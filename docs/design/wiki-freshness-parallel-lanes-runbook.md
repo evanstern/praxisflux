@@ -85,3 +85,4 @@ The board is the plan of record. This file carries only ordering, doctrine, and 
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
+| 2026-11-29 | TASK-0148 | — | — | — | phases: 1 dispatched (sonnet via general-purpose + model=sonnet; `sonnet-implementer` not registered in this session, because the orchestrator session was rooted in infinitynode.media) |
