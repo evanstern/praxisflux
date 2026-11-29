@@ -3,9 +3,11 @@ id: TASK-0148
 title: >-
   grounding-wiki: diff-scoped wiki-freshness for parallel lanes (scope: pr),
   report mode for main, source fan-out warn, sweep re-ground step
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-29T06:31:00Z'
+updated_date: '2026-11-29T06:40:00Z'
 labels:
   - gates
   - grounding
@@ -19,6 +21,8 @@ ordinal: 175000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Origin: the-stacks decision-0041 (D29, INF-80, commit d031b595), agreed between the operator session and the-stacks CTO on 2026-11-29. Problem: the freshness gate checks git log <pin>..HEAD -- <sources> at the PR merge ref. With N parallel lanes, every merge that touches a pinned source stales every sibling PR. The siblings then re-pin notes they never touched, and those re-pins conflict with each other on the same frontmatter line. The-stacks PRs #217 and #219-221 went red this way. Fix: a new CI mode that blocks only on drift the PR itself caused. grounding-wiki/gates/repin-window.mjs already computes this as the 'inside' verdict, but stop-docs.mjs reads inside as an excuse. CI must read inside as the blocking verdict and outside as a notice. Consumer: the-stacks TASK-0370 bumps its gates.yml pin to the release this task cuts. Related: TASK-105 (sign-off artifact). Its hotspot note applies: sequence this task with TASK-105 and TASK-96 for edits to pdlc/skills/sweep/SKILL.md.
+
+Spec: specs/075-wiki-freshness-pr-scope
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
