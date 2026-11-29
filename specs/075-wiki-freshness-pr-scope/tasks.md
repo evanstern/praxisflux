@@ -1,8 +1,8 @@
 # Tasks 075
 
 ## Phase 1: Gate logic
-- [ ] T001 repin-window.mjs: `--no-merges` in noteWindow; add `resolveBase`; extend test/repin-window.test.mjs (merge-commit case)
-- [ ] T002 freshness.mjs: options object (`scope`, `base`, `fanoutMax`), pr-scope downgrade, fail-closed base, `stale` list, fan-out warning with `fanout_exempt`; tests in test/grounding-wiki.freshness.test.mjs (inside, outside, pin-only, re-pinned-own-drift, missing base, fan-out, exemption)
+- [x] T001 repin-window.mjs: `--no-merges` in noteWindow; add `resolveBase`; extend test/repin-window.test.mjs (merge-commit case)
+- [x] T002 freshness.mjs: options object (`scope`, `base`, `fanoutMax`), pr-scope downgrade, fail-closed base, `stale` list, fan-out warning with `fanout_exempt`; tests in test/grounding-wiki.freshness.test.mjs (inside, outside, pin-only, re-pinned-own-drift, missing base, fan-out, exemption)
 
 ## Phase 2: Runner and action surface
 - [ ] T003 run-gates.mjs: `--scope`/`--mode`/`--base`/`--fanout-max`, usage errors, report mode exit 0, GITHUB_STEP_SUMMARY and GITHUB_OUTPUT writes; tests in test/run-gates.test.mjs

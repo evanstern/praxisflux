@@ -10,6 +10,9 @@ import { join, isAbsolute, basename } from "node:path";
 import { execFileSync } from "node:child_process";
 import { parseFrontmatter, stripCode, extractWikilinks } from "../lib/markdown.mjs";
 import { checkCapsuleTier, noteFiles } from "./capsules.mjs";
+// Import cycle: repin-window.mjs imports noteSources from here. ESM resolves it because every
+// cross-module use is at call time, never at module evaluation — keep it that way.
+import { resolveBase, baseExists, noteWindow } from "./repin-window.mjs";
 
 function git(repoRoot, args) {
   return execFileSync("git", args, { cwd: repoRoot, encoding: "utf8" }).trim();
@@ -47,16 +50,26 @@ export function noteSources(text, fm = parseFrontmatter(text)) {
 
 /**
  * Check every note in a corpus for staleness against the repo's git history.
- * corpusDir is relative to repoRoot unless absolute. Returns { fails, warns, checked };
- * fails non-empty ⇒ the corpus is stale (or malformed) and the gate should block.
+ * corpusDir is relative to repoRoot unless absolute. Returns { fails, warns, checked, stale };
+ * fails non-empty ⇒ the corpus is stale (or malformed) and the gate should block. `stale` lists
+ * every STALE note's corpus-relative path, under either scope.
+ *
+ * scope "full" (default) fails every STALE note. scope "pr" fails only STALE notes inside the
+ * repin window (./repin-window.mjs) against `base`; outside ones — drift inherited from base —
+ * become warns. An unresolvable base fails closed. Non-STALE failures fail under both scopes.
+ * Fan-out: a source listed in more than `fanoutMax` notes warns (never fails); notes with
+ * `fanout_exempt: <reason>` frontmatter are not counted (decision D29).
  */
-export function validateFreshness(repoRoot, corpusDir = "docs/wiki") {
+export function validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "full", base, fanoutMax = 2 } = {}) {
   const fails = [];
   const warns = [];
+  const stale = [];
+  const staleNotes = []; // { rel, line, pin, sources } — pr scope re-judges these
+  const fanout = new Map(); // source path → notes listing it
   const dir = isAbsolute(corpusDir) ? corpusDir : join(repoRoot, corpusDir);
 
   if (!existsSync(join(dir, "INDEX.md"))) {
-    return { fails: [`not a corpus: ${join(dir, "INDEX.md")} missing`], warns, checked: 0 };
+    return { fails: [`not a corpus: ${join(dir, "INDEX.md")} missing`], warns, checked: 0, stale };
   }
 
   const files = noteFiles(dir); // INDEX.md and the generated CAPSULES.md are not notes
@@ -81,6 +94,8 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki") {
     }
 
     const sources = noteSources(text, fm);
+    if (!fm.fanout_exempt)
+      for (const s of sources) fanout.set(s, [...(fanout.get(s) || []), file]);
     if (sources.length === 0) {
       warns.push(`${rel}: no sources listed — staleness is unverifiable`);
     } else {
@@ -97,7 +112,10 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki") {
       }
       if (changed) {
         const lines = changed.split("\n");
-        fails.push(`${rel}: STALE — sources changed since ${pin.slice(0, 12)} (${lines.length} commit(s), e.g. ${lines[0]})`);
+        const line = `${rel}: STALE — sources changed since ${pin.slice(0, 12)} (${lines.length} commit(s), e.g. ${lines[0]})`;
+        stale.push(rel);
+        if (scope === "pr") staleNotes.push({ rel, line, pin, sources });
+        else fails.push(line);
       }
     }
 
@@ -106,13 +124,30 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki") {
     }
   }
 
+  if (scope === "pr" && staleNotes.length) {
+    const b = resolveBase({ base });
+    if (!baseExists(repoRoot, b)) {
+      fails.push(...staleNotes.map((n) => n.line));
+      fails.push(`wiki-freshness scope=pr: base ref ${b} does not resolve — cannot prove drift is inherited; fetch the base branch (actions/checkout fetch-depth: 0)`);
+    } else {
+      for (const n of staleNotes) {
+        if (noteWindow(repoRoot, { pin: n.pin, sources: n.sources, base: b }).inside) fails.push(n.line);
+        else warns.push(`${n.rel}: STALE (inherited from ${b}, not this PR) — ${n.line.split("STALE — ")[1]}`);
+      }
+    }
+  }
+
+  for (const [s, notes] of fanout)
+    if (notes.length > fanoutMax)
+      warns.push(`source ${s} is listed in ${notes.length} notes (max ${fanoutMax}): ${notes.join(", ")} — narrow sources to one owning note, or add fanout_exempt: <reason> (decision D29)`);
+
   // v2 token-economy budgets (capsule ≤500 chars, body ≤8,000 chars, CAPSULES.md currency):
   // FAILs once the corpus has adopted CAPSULES.md, WARN-only notices before.
   const tier = checkCapsuleTier(repoRoot, corpusDir);
   fails.push(...tier.fails);
   warns.push(...tier.warns);
 
-  return { fails, warns, checked };
+  return { fails, warns, checked, stale };
 }
 
 /* ── plan: classify stale notes into computed re-pins vs review work ───── */
