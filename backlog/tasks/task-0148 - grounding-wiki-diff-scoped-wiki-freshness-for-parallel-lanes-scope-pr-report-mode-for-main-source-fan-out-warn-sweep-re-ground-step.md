@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T06:31:00Z'
-updated_date: '2026-11-29T06:40:00Z'
+updated_date: '2026-11-29T06:48:00Z'
 labels:
   - gates
   - grounding
@@ -35,4 +35,8 @@ Spec: specs/075-wiki-freshness-pr-scope
 - [ ] #6 pdlc/skills/sweep/SKILL.md gains a re-ground step after each wave's last merge. The step is framed as a handler for merge-induced drift, and per-PR re-pins of a PR's own drift stay the primary obligation
 - [ ] #7 Tests cover the inside, outside, pin-only, merge-ref and missing-base verdicts, report mode, and the fan-out warn
 - [ ] #8 docs/consuming-gates.md documents scope and mode. A release tag is cut (v1.0.3 or the next free version) with the lockstep version bumps
+- [ ] #9 Spec phase: Gate logic
+- [ ] #10 Spec phase: Runner and action surface
+- [ ] #11 Spec phase: Doctrine and release
+- [ ] #12 Spec phase: Grounding
 <!-- AC:END -->

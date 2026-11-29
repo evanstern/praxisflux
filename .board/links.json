@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-11-29T06:41:51.150Z",
+  "generatedAt": "2026-11-29T06:49:48.985Z",
   "links": [
     {
       "id": "TASK-27",
@@ -3907,6 +3907,26 @@
           "index": 8,
           "checked": false,
           "text": "docs/consuming-gates.md documents scope and mode. A release tag is cut (v1.0.3 or the next free version) with the lockstep version bumps"
+        },
+        {
+          "index": 9,
+          "checked": false,
+          "text": "Spec phase: Gate logic"
+        },
+        {
+          "index": 10,
+          "checked": false,
+          "text": "Spec phase: Runner and action surface"
+        },
+        {
+          "index": 11,
+          "checked": false,
+          "text": "Spec phase: Doctrine and release"
+        },
+        {
+          "index": 12,
+          "checked": false,
+          "text": "Spec phase: Grounding"
         }
       ],
       "labels": [
