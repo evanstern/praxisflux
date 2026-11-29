@@ -26,6 +26,10 @@
 // opens exactly where it must stay shut. The per-note form below cannot make that mistake: it
 // asks which commits stale THIS note, not where HEAD happens to be.
 //
+// MERGE COMMITS ARE NEVER INSIDE. The window query passes `--no-merges`: a CI merge ref
+// (refs/pull/N/merge) or a `git merge` of base into the branch is a merge commit that is not
+// on base, and without the flag it would read as this branch's own staling work.
+//
 // FAIL CLOSED. Every unknown resolves to OUTSIDE the window (block). No base ref, no git, an
 // unreadable note — none of them open the window. A gate that cannot prove the mid-task
 // excuse must not grant it; the cost of a wrong "outside" is one honest re-pin, and the cost
@@ -40,6 +44,14 @@ import { noteFiles } from "./capsules.mjs";
 /** The base a branch's work is measured against. Overridable for tests and for hosts whose
  *  default branch isn't `main`. */
 export const DEFAULT_BASE = "origin/main";
+
+/** The base to measure against: explicit `base`, else the PR's `origin/$GITHUB_BASE_REF`
+ *  (set by GitHub Actions on pull_request events), else DEFAULT_BASE. */
+export function resolveBase({ base, env = process.env } = {}) {
+  if (base) return base;
+  if (env.GITHUB_BASE_REF) return `origin/${env.GITHUB_BASE_REF}`;
+  return DEFAULT_BASE;
+}
 
 /** Run git, returning { ok, out }. Never throws: a git failure is data here, not an exception,
  *  because every failure mode resolves to the same fail-closed answer. */
@@ -62,7 +74,7 @@ export function baseExists(repoRoot, base = DEFAULT_BASE) {
  * when inside, and [] otherwise. `reason` always explains the verdict in one clause, because
  * every caller surfaces it to a human.
  *
- * The command is deliberately `<pin>..HEAD --not <base> -- <sources>`: the `..HEAD` half is the
+ * The command is deliberately `--no-merges <pin>..HEAD --not <base> -- <sources>`: the `..HEAD` half is the
  * same range freshness.mjs uses to decide staleness at all, and `--not <base>` subtracts
  * everything already merged. What survives is precisely "commits that stale this note AND are
  * not yet on the base branch".
@@ -73,7 +85,7 @@ export function noteWindow(repoRoot, { pin, sources, base = DEFAULT_BASE }) {
   if (!baseExists(repoRoot, base))
     return { inside: false, reason: `base ref ${base} does not resolve — cannot prove the staling work is unmerged`, commits: [] };
 
-  const r = git(repoRoot, ["log", "--oneline", `${pin}..HEAD`, "--not", base, "--", ...sources]);
+  const r = git(repoRoot, ["log", "--oneline", "--no-merges", `${pin}..HEAD`, "--not", base, "--", ...sources]);
   if (!r.ok)
     return { inside: false, reason: `git log failed over ${sources.length} source path(s)`, commits: [] };
   if (!r.out)
