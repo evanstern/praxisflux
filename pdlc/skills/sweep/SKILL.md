@@ -1,6 +1,6 @@
 ---
 name: sweep
-version: 0.25.0
+version: 0.26.0
 description: Orchestrate a multi-task board sweep through the full PDLC — author a dependency-laned runbook from a set of board tasks (or adopt an existing runbook), get operator sign-off on the lanes, then execute every task automatically through spec → link → worktree → delegated implementation → PR → merge → re-ground, parallelizing development across lanes while merging serially, under explicit concurrency doctrine for repos where other agents/sessions are working at the same time. Use when the user wants to "run the sweep", "work through these tasks automatically", "act as orchestrator", "execute the runbook", "run these tasks through the SDLC/PDLC end to end", hands over a wave plan or reorientation synthesis naming several tasks, or asks to parallelize board work "creating PRs along the way" — even if they don't say "sweep".
 ---
 
@@ -295,7 +295,11 @@ one at a time. For **each task**, the loop is the host PDLC's, instantiated:
    touched any note's sources — re-orienting capsule-first: `CAPSULES.md` when present
    for the whole-corpus view, full notes only for the concepts the merge touched (else
    INDEX + just-in-time); run the project's downstream doc skills if their freshness
-   checks say stale.
+   checks say stale. After a wave's last merge, run one re-ground pass over whatever
+   went stale on the base branch — hosts that run the `wiki-freshness` gate at
+   `scope: pr` with a `mode: report` backstop on main surface this as a tracker. That
+   pass handles drift caused by merges; re-pinning a PR's own drift before its PR opens
+   stays the primary obligation, and a diff-scoped gate blocks exactly that.
 10. **Log it:** the closing row update at merge — the task's in-flight row (maintained
     at each dispatch boundary, step 5) is completed with the PR, merge sha, tokens/cost
     best-effort from the harness/transcript, and date. Board hygiene

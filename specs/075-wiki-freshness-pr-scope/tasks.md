@@ -9,7 +9,7 @@
 - [x] T004 action.yml inputs and outputs; docs/consuming-gates.md (inputs, outputs, D29 two-job example)
 
 ## Phase 3: Doctrine and release
-- [ ] T005 pdlc/skills/sweep/SKILL.md step 9 wave re-ground sentence; skill version 0.26.0; `node scripts/sync-version.mjs 1.1.0`; full `node --test` green
+- [x] T005 pdlc/skills/sweep/SKILL.md step 9 wave re-ground sentence; skill version 0.26.0; `node scripts/sync-version.mjs 1.1.0`; full `node --test` green
 
 ## Phase 4: Grounding
 - [ ] T006 wiki-update for notes whose sources changed; freshness gate green

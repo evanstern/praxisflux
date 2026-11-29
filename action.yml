@@ -63,7 +63,7 @@ runs:
       env:
         BASE: ${{ inputs.base }}
       run: |
-        npx --yes @praxisflux/gates@1.0.2 \
+        npx --yes @praxisflux/gates@1.1.0 \
           --gates "${{ inputs.gates }}" \
           --path "${{ inputs.path }}" \
           --wiki-dir "${{ inputs['wiki-dir'] }}" \
