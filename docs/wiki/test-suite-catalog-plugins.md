@@ -5,7 +5,7 @@ kind: pattern
 sources:
   - docs/wiki/test-suite-catalog-plugins-gates.md
   - docs/wiki/test-suite-catalog-plugins-pipeline.md
-verified_against: ca7adee9e9ae21a39ea9fedf208cc79a20ff4af2
+verified_against: b4f455dea97b4c68e298076962b1de52f47d550f
 ---
 
 # Test suite — per-file coverage catalog (plugin gates & seams)
