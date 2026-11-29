@@ -5,7 +5,7 @@ kind: component
 sources:
   - pdlc/skills/sweep/SKILL.md
   - pdlc/skills/sweep/templates/runbook.md
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # pdlc:sweep — the board-sweep orchestrator
@@ -50,7 +50,8 @@ Two phases, gate → work → gate:
   before PR"** section, reconcile with `origin/main` (pin rule below), PR, serial
   merge (verify merged before cleanup), re-ground (ticks before `spec-bridge:sync`,
   whose derived plan is the only path to Done on a linked task — the sweep never
-  hand-sets Done), one execution-log line.
+  hand-sets Done; after a wave's last merge, one wave re-ground pass over base-branch
+  drift), one execution-log line.
 
 ## Standing doctrine
 
@@ -107,8 +108,7 @@ The doctrine accreted release by release, from merge-drift gates in 0.12.1 throu
 lane-handoff template in 0.63.1 ([[pdlc-refactor-triage]] arrived at 0.40.0 as the
 post-sweep review). **[[pdlc-sweep-history]] is the release index** — which rule landed
 when, the field case that forced it, the superseded conventions downstream hosts may have
-inherited. Re-enumerating it here drifted: that list had stalled at 0.51.0 while the
-children carried 0.55.0 and 0.57.0.
+inherited. Re-enumerating it here drifted.
 
 **Session-portable handoffs** — [[pdlc-sweep-handoffs]]. Two templates: `runbook.md` is
 the contract at a *lane boundary* (a fresh session resumes from it plus the board alone;

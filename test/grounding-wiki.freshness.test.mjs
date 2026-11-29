@@ -268,3 +268,105 @@ test("repin: refuses a note that sits outside any git repo", (t) => {
   assert.throws(() => repin(notePath, "a".repeat(40)), /not inside a git repo/);
   assert.equal(readFileSync(notePath, "utf8"), before, "refusal must leave the note byte-identical");
 });
+
+/* ── scope: pr, fan-out, stale list (spec 075, TASK-0148) ─────────────── */
+
+/** A repo on branch `base` with one fresh note (alpha → src/a.txt), then a `task` branch. */
+function prRepo(t) {
+  const repo = makeRepo();
+  t.after(() => removeFixtureDir(repo));
+  git(repo, "checkout", "-q", "-b", "base");
+  const pin = git(repo, "rev-parse", "HEAD");
+  writeFileSync(join(repo, "docs", "wiki", "alpha.md"), note({ name: "alpha", pin, sources: ["src/a.txt"] }));
+  git(repo, "add", "."); git(repo, "commit", "-qm", "base: note");
+  git(repo, "checkout", "-q", "-b", "task");
+  return { repo, pin };
+}
+const edit = (repo, file, body, msg) => {
+  writeFileSync(join(repo, file), body);
+  git(repo, "add", "."); git(repo, "commit", "-qm", msg);
+};
+const PR = { scope: "pr", base: "base" };
+
+test("scope pr: drift from this branch (inside) fails", (t) => {
+  const { repo } = prRepo(t);
+  edit(repo, "src/a.txt", "two\n", "task: edit a");
+  const r = validateFreshness(repo, "docs/wiki", PR);
+  assert.equal(r.fails.length, 1, JSON.stringify(r.fails));
+  assert.match(r.fails[0], /alpha\.md: STALE — /);
+  assert.deepEqual(r.stale, ["docs/wiki/alpha.md"]);
+});
+
+test("scope pr: drift inherited from base (outside) warns and passes; full scope still fails", (t) => {
+  const { repo } = prRepo(t);
+  git(repo, "checkout", "-q", "base");
+  edit(repo, "src/a.txt", "two\n", "base: edit a");
+  git(repo, "checkout", "-q", "task");
+  git(repo, "merge", "-q", "--no-ff", "-m", "merge base", "base");
+
+  const r = validateFreshness(repo, "docs/wiki", PR);
+  assert.deepEqual(r.fails, []);
+  assert.ok(r.warns.some((w) => /^docs\/wiki\/alpha\.md: STALE \(inherited from base, not this PR\) — sources changed since/.test(w)),
+    JSON.stringify(r.warns));
+  assert.deepEqual(r.stale, ["docs/wiki/alpha.md"]);
+
+  const full = validateFreshness(repo, "docs/wiki", { scope: "full", base: "base" });
+  assert.equal(full.fails.length, 1, JSON.stringify(full.fails));
+  assert.deepEqual(full.stale, ["docs/wiki/alpha.md"]);
+});
+
+test("scope pr: a pin-only PR passes", (t) => {
+  const { repo } = prRepo(t);
+  const head = git(repo, "rev-parse", "HEAD");
+  edit(repo, "docs/wiki/alpha.md", note({ name: "alpha", pin: head, sources: ["src/a.txt"] }), "task: re-pin");
+  const r = validateFreshness(repo, "docs/wiki", PR);
+  assert.deepEqual(r.fails, []);
+  assert.deepEqual(r.stale, []);
+});
+
+test("scope pr: re-pinned own drift while base moved passes, with an outside warning", (t) => {
+  const { repo } = prRepo(t);
+  edit(repo, "src/a.txt", "two\n", "task: edit a");
+  const head = git(repo, "rev-parse", "HEAD");
+  edit(repo, "docs/wiki/alpha.md", note({ name: "alpha", pin: head, sources: ["src/a.txt", "src/b.txt"] }), "task: re-pin");
+  git(repo, "checkout", "-q", "base");
+  edit(repo, "src/b.txt", "base change\n", "base: edit b");
+  git(repo, "checkout", "-q", "task");
+  git(repo, "merge", "-q", "--no-ff", "-m", "merge base", "base");
+
+  const r = validateFreshness(repo, "docs/wiki", PR);
+  assert.deepEqual(r.fails, [], JSON.stringify(r.fails));
+  assert.ok(r.warns.some((w) => w.includes("alpha.md: STALE (inherited from base")), JSON.stringify(r.warns));
+});
+
+test("scope pr: an unresolvable base fails closed", (t) => {
+  const { repo } = prRepo(t);
+  git(repo, "checkout", "-q", "base");
+  edit(repo, "src/a.txt", "two\n", "base: edit a");
+  git(repo, "checkout", "-q", "task");
+  git(repo, "merge", "-q", "--no-ff", "-m", "merge base", "base");
+
+  const r = validateFreshness(repo, "docs/wiki", { scope: "pr", base: "origin/nope" });
+  assert.equal(r.fails.length, 2, JSON.stringify(r.fails));
+  assert.match(r.fails[0], /alpha\.md: STALE — /);
+  assert.equal(r.fails[1], "wiki-freshness scope=pr: base ref origin/nope does not resolve — cannot prove drift is inherited; fetch the base branch (actions/checkout fetch-depth: 0)");
+});
+
+test("fan-out: a source in more than fanoutMax notes warns (default 2); fanout_exempt is not counted", (t) => {
+  const repo = makeRepo();
+  t.after(() => removeFixtureDir(repo));
+  const pin = git(repo, "rev-parse", "HEAD");
+  for (const n of ["a1", "a2", "a3"])
+    writeFileSync(join(repo, "docs", "wiki", `${n}.md`), note({ name: n, pin, sources: ["src/a.txt"] }));
+  const fan = (r) => r.warns.filter((w) => w.startsWith("source src/a.txt"));
+
+  const r = validateFreshness(repo, "docs/wiki");
+  assert.deepEqual(r.fails, []);
+  assert.deepEqual(fan(r), ["source src/a.txt is listed in 3 notes (max 2): a1.md, a2.md, a3.md — narrow sources to one owning note, or add fanout_exempt: <reason> (decision D29)"]);
+  assert.deepEqual(fan(validateFreshness(repo, "docs/wiki", { fanoutMax: 3 })), []);
+  assert.equal(fan(validateFreshness(repo, "docs/wiki", { scope: "pr", base: "HEAD" })).length, 1, "fan-out runs under pr scope too");
+
+  writeFileSync(join(repo, "docs", "wiki", "a3.md"),
+    note({ name: "a3", pin, sources: ["src/a.txt"] }).replace("kind: component\n", "kind: component\nfanout_exempt: shared index\n"));
+  assert.deepEqual(fan(validateFreshness(repo, "docs/wiki")), []);
+});

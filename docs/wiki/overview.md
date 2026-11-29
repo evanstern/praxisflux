@@ -5,7 +5,7 @@ kind: concept
 sources:
   - README.md
   - AGENTS.md
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # praxisflux — system overview

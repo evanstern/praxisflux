@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { removeFixtureDir } from "./fixture-teardown.mjs";
 
-import { noteWindow, corpusWindow, staleNotesFrom, baseExists } from "../grounding-wiki/gates/repin-window.mjs";
+import { noteWindow, corpusWindow, staleNotesFrom, baseExists, resolveBase, DEFAULT_BASE } from "../grounding-wiki/gates/repin-window.mjs";
 
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 
@@ -153,4 +153,29 @@ test("repin-window: staleNotesFrom parses freshness STALE lines and ignores othe
     "docs/wiki/c.md: STALE — sources changed since 99f1a2b3 (2 commit(s), e.g. def5678 y)",
   ]);
   assert.deepEqual([...stale].sort(), ["docs/wiki/a.md", "docs/wiki/c.md"]);
+});
+
+test("repin-window: merging base into the branch (--no-ff) after base staled the note ⇒ OUTSIDE", () => {
+  const { dir, note } = fixture();
+  git(dir, "checkout", "-q", "-b", "task-1");
+  writeFileSync(join(dir, "unrelated.md"), "x\n");
+  git(dir, "add", "-A");
+  git(dir, "commit", "-qm", "task-1: unrelated change");
+  git(dir, "checkout", "-q", "base");
+  touchSource(dir, "base: edit the source", "// v2\n");
+  git(dir, "checkout", "-q", "task-1");
+  // The merge commit is not on base and its diff touches the source — exactly the shape of a
+  // CI refs/pull/N/merge commit. It must not read as this branch's own staling work.
+  git(dir, "merge", "-q", "--no-ff", "-m", "merge base", "base");
+
+  const w = noteWindow(dir, { ...note, base: "base" });
+  assert.equal(w.inside, false, w.reason);
+  removeFixtureDir(dir);
+});
+
+test("repin-window: resolveBase — explicit base, then origin/$GITHUB_BASE_REF, then DEFAULT_BASE", () => {
+  assert.equal(resolveBase({ base: "base", env: { GITHUB_BASE_REF: "dev" } }), "base");
+  assert.equal(resolveBase({ env: { GITHUB_BASE_REF: "dev" } }), "origin/dev");
+  assert.equal(resolveBase({ env: {} }), DEFAULT_BASE);
+  assert.equal(DEFAULT_BASE, "origin/main");
 });

@@ -1,18 +1,18 @@
 ---
 name: pdlc-sweep-history-recent
-description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split summary-style off the parent at the 8,000-char cap. Covers 0.47.0 onward — doctrine-seam reconciliation, background-job mode, two-track landing, the hand-authored-specs hatch, the config-driven tier rubric, the claim/board-commit boundary, the gate-readable dispatch record plus lane-handoff template. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
+description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split summary-style off the parent at the 8,000-char cap. Covers 0.47.0 onward — seam reconciliation, background-job mode, two-track landing, the hand-authored-specs hatch, the config-driven tier rubric, the claim/board-commit boundary, the gate-readable dispatch record plus lane-handoff template, the wave re-ground. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
 kind: note
 sources:
   - pdlc/skills/sweep/SKILL.md
   - pdlc/skills/sweep/templates/runbook.md
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # pdlc:sweep — doctrine history (0.47.0–)
 
 Newer half of [[pdlc-sweep-history]]'s release-by-release record, split summary-style
 when the parent neared the 8,000-char body cap. Covers 0.47.0 onward — doctrine-seam
-reconciliation through the gate-readable dispatch record — and is the child that receives
+reconciliation through the wave re-ground — and is the child that receives
 every future sweep-doctrine release. The earlier releases (0.12.1 through 0.44.0) live in
 [[pdlc-sweep-history-early]]; [[pdlc-sweep]] states current doctrine.
 
@@ -38,11 +38,7 @@ board-Done, the runbook log row) ride the NEXT claimed task's branch instead of 
 commit; sweep-close lands via a small wrap-up PR. Reconciles explicitly with the
 two-track landing rule 0.50.0 later planted. **Superseded convention:** steps 2/9/10's
 assumption that board/spec commands always run from a main-tracking root — default
-wording stays for the interactive case, but this mode reads the substitute clause. (Note:
-`pdlc-sweep.md`'s release list still labels this doctrine "0.48.0" — the version TASK-90
-targeted before a same-day collision with sibling PR TASK-80 took 0.48.0 for unrelated
-refactor-triage content, forcing a restamp. 0.49.0 is what `marketplace.json`'s history
-actually carries; "0.48.0" there is a stale pre-collision label, not a second release.)
+wording stays for the interactive case, but this mode reads the substitute clause.
 
 Since 0.50.0 (skill 0.16.0) the **two-track landing rule** — board/bookkeeping
 commits land direct on the default branch, deliverable work lands by PR — moves from an
@@ -111,6 +107,12 @@ the claim commit on the branch — two-track landing's "direct to `main`" covers
 ticks, labels, and new cards only. Splitting it leaves root and branch describing different
 states; field case 2026-08-27, a by-the-book claim took the root suite 417/0 → 416/1 and
 surfaced ~50 findings, one per Done-eligible spec.
+
+Since 1.1.0 (skill 0.26.0, TASK-0148, spec 075, decision D29) step 9 adds a **wave
+re-ground**: after a wave's last merge, one pass re-grounds whatever went stale on the base
+branch. Hosts running `wiki-freshness` at `scope: pr` with a `mode: report` backstop on
+main surface it as a tracker. Re-pinning a PR's own drift before its PR opens stays the
+primary obligation; the diff-scoped gate blocks exactly that.
 
 ## Connections
 

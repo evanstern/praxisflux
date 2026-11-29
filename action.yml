@@ -31,14 +31,44 @@ inputs:
     description: "Built course directory for the course gate, relative to path"
     required: false
     default: "docs/course"
+  scope:
+    description: "wiki-freshness scope: full (every stale note fails) or pr (only drift this PR introduced fails; drift inherited from base is a notice)"
+    required: false
+    default: "full"
+  mode:
+    description: "enforce (a failing gate fails the step) or report (print and write outputs, always exit 0)"
+    required: false
+    default: "enforce"
+  base:
+    description: "Base ref for scope pr. Empty resolves origin/$GITHUB_BASE_REF, else origin/main"
+    required: false
+    default: ""
+  fanout-max:
+    description: "wiki-freshness warns when one source is listed in more than this many notes"
+    required: false
+    default: "2"
+outputs:
+  stale-notes:
+    description: "Comma-separated stale wiki note paths (empty when none)"
+    value: ${{ steps.run.outputs.stale-notes }}
+  failed:
+    description: "true when any gate had problems, in either mode"
+    value: ${{ steps.run.outputs.failed }}
 runs:
   using: "composite"
   steps:
     - name: Run praxisflux gates
+      id: run
       shell: bash
+      env:
+        BASE: ${{ inputs.base }}
       run: |
-        npx --yes @praxisflux/gates@1.0.2 \
+        npx --yes @praxisflux/gates@1.1.0 \
           --gates "${{ inputs.gates }}" \
           --path "${{ inputs.path }}" \
           --wiki-dir "${{ inputs['wiki-dir'] }}" \
-          --course-dir "${{ inputs['course-dir'] }}"
+          --course-dir "${{ inputs['course-dir'] }}" \
+          --scope "${{ inputs.scope }}" \
+          --mode "${{ inputs.mode }}" \
+          --fanout-max "${{ inputs['fanout-max'] }}" \
+          ${BASE:+--base "$BASE"}

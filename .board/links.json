@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-10-15T19:50:41.493Z",
+  "generatedAt": "2026-11-29T12:54:07.648Z",
   "links": [
     {
       "id": "TASK-27",
@@ -3861,6 +3861,88 @@
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=claude-sonnet-5",
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=claude-sonnet-5",
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=claude-sonnet-5"
+      ]
+    },
+    {
+      "id": "TASK-0148",
+      "status": "In Progress",
+      "specDir": "specs/075-wiki-freshness-pr-scope",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "action.yml accepts scope: pr for wiki-freshness. A STALE note blocks only when the note is inside per repin-window.mjs: the PR's own non-merge commits touch its sources. Outside (inherited) staleness prints a notice and does not fail."
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "scope: pr uses base origin/$GITHUB_BASE_REF, passes --no-merges so the synthetic refs/pull/N/merge commit never reads as inside, and fails closed when the base does not resolve"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "A pin-only PR passes, and so does a PR that re-pins its own drift to its branch head while main has moved since"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "action.yml accepts mode: report. The gate runs in full, always exits 0, writes a GitHub job summary, and emits the stale-note list as a step output so a consumer can upsert one tracker card"
+        },
+        {
+          "index": 5,
+          "checked": false,
+          "text": "The freshness gate soft-warns when one source file is listed in more than N notes (default 2). A per-note frontmatter key, styled like size_budget_exempt, exempts a note with a stated reason"
+        },
+        {
+          "index": 6,
+          "checked": false,
+          "text": "pdlc/skills/sweep/SKILL.md gains a re-ground step after each wave's last merge. The step is framed as a handler for merge-induced drift, and per-PR re-pins of a PR's own drift stay the primary obligation"
+        },
+        {
+          "index": 7,
+          "checked": false,
+          "text": "Tests cover the inside, outside, pin-only, merge-ref and missing-base verdicts, report mode, and the fan-out warn"
+        },
+        {
+          "index": 8,
+          "checked": false,
+          "text": "docs/consuming-gates.md documents scope and mode. A release tag is cut (v1.0.3 or the next free version) with the lockstep version bumps"
+        },
+        {
+          "index": 9,
+          "checked": false,
+          "text": "Spec phase: Gate logic"
+        },
+        {
+          "index": 10,
+          "checked": false,
+          "text": "Spec phase: Runner and action surface"
+        },
+        {
+          "index": 11,
+          "checked": false,
+          "text": "Spec phase: Doctrine and release"
+        },
+        {
+          "index": 12,
+          "checked": false,
+          "text": "Spec phase: Grounding"
+        }
+      ],
+      "labels": [
+        "gates",
+        "grounding",
+        "ci"
+      ],
+      "dispatches": [
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 1 gate logic; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 2 runner and action; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 3 doctrine and release; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 4 wiki re-verify; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5"
       ]
     }
   ]

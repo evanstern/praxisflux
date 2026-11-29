@@ -19,7 +19,7 @@ sources:
   - test/sync-version.test.mjs
   - test/triage-offload.test.mjs
   - test/version-bump.test.mjs
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # Test suite — per-file coverage catalog (chassis, tooling & release)
@@ -27,9 +27,8 @@ verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
 The per-file map of the [[test-suite]] (conventions, hook and CI enforcement live there),
 split summary-style across two notes. This half: the repo's own machinery — the shared
 chassis, packaging and release tooling, docs drift, scaffolding, the CI gate runner, and
-the marketplace install path. The plugin-gate and cross-plugin-seam suites (spec-bridge,
-grounding-wiki, educate/build, codebase-to-course, research, reorient, team-review, pdlc)
-are cataloged one-bullet-per-file in [[test-suite-catalog-plugins]].
+the marketplace install path. The plugin-gate and cross-plugin-seam suites are cataloged
+in [[test-suite-catalog-plugins]].
 
 One bullet per `test/*.test.mjs` file:
 
@@ -64,12 +63,12 @@ One bullet per `test/*.test.mjs` file:
   (catalog-derived), copy the plugin (no symlink survives — a no-op now that `lib/` is
   already real), then spawn the exact Stop command from hooks.json with fake hook JSON on
   stdin — exit 0 clean, exit 2 with the gate's message on a violating fixture, exit 0 under
-  `stop_hook_active`, and exit 0 from a spaced install path; (2) `simulateFlattenedArchive()`
+  `stop_hook_active` and from a spaced install path; (2) `simulateFlattenedArchive()`
   (TASK-0147) reproduces the Claude desktop app's symlink-unaware sync (every symlink
   written as plain text) — for all ten plugins, `lib/` survives as a real directory and
   every `.mjs` module's imports resolve (no `ERR_MODULE_NOT_FOUND`), and hook-shipping
   plugins' Stop hooks run clean from that tree. Runs hooks as Claude Code spawns them, not
-  in-process; also its own CI job.
+  in-process; own CI job.
   Plus educate's plant simulation: the rendered `templates/AGENTS.md` leaves no
   `{{…}}`/`${CLAUDE_PLUGIN_ROOT}` behind, and every planted command runs as written from a
   user project with `CLAUDE_PLUGIN_ROOT` scrubbed from the environment.
@@ -84,12 +83,13 @@ One bullet per `test/*.test.mjs` file:
   resolving no roots), and non-kebab-case names are rejected before touching disk.
 - `test/run-gates.test.mjs` — `scripts/run-gates.mjs` (the CI consumption surface behind
   action.yml): unknown or empty gate lists are usage errors (exit 2), never silent skips;
-  `ci.yml` still runs the repo's own spec-bridge + wiki-freshness self-checks (spec 057 moved
-  that assertion out of `node --test`, since it is repo-state, red by construction mid-PR);
-  failures name the fix (course's missing index.html, shallow clone → `fetch-depth: 0`); an
+  `ci.yml` still runs the repo's own spec-bridge + wiki-freshness self-checks (spec 057:
+  repo-state, so not a `node --test` assertion); failures name the fix (course's missing index.html, shallow clone → `fetch-depth: 0`); an
   exception thrown while a gate runs exits 1, never 2; the `GATES` registry and action.yml's
-  gate list are drift-checked against each other; and the realpathed run-as-CLI guard fires
-  through a symlinked checkout.
+  gate list are drift-checked against each other; the realpathed run-as-CLI guard fires
+  through a symlinked checkout; bad `--scope`/`--mode`/`--fanout-max` exit 2;
+  `--scope pr` reaches wiki-freshness; report mode exits 0 with `failed=true`; `writeCiFiles`
+  writes only when the env names its files.
 - `test/structured-offload.test.mjs` — `lib/structured-offload.mjs` (spec 063) against
   `node:http` stubs, no live model: a valid response validates for both `api` values, and
   the request body carries the schema structurally (Ollama `format`, OpenAI-compatible

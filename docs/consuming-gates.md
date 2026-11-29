@@ -44,6 +44,20 @@ Dependabot's `github-actions` ecosystem automates that.
 | `path`       | `.`           | Repository root to check, relative to the workspace. |
 | `wiki-dir`   | `docs/wiki`   | Grounded-corpus directory for `wiki-freshness`. |
 | `course-dir` | `docs/course` | Built course directory for the `course` gate. |
+| `scope`      | `full`        | `wiki-freshness` scope: `full` or `pr` (see below). |
+| `mode`       | `enforce`     | `enforce` fails the step when any gate fails. `report` prints the same lines, writes the outputs, and always passes. Applies to every gate. |
+| `base`       | `""`          | Base ref for `scope: pr`. Empty resolves `origin/$GITHUB_BASE_REF`, else `origin/main`. |
+| `fanout-max` | `2`           | `wiki-freshness` warns when one source path is listed in more notes than this. |
+
+### Outputs
+
+| output        | meaning |
+|---------------|---------|
+| `stale-notes` | Comma-separated stale `wiki-freshness` note paths, failed or downgraded. Empty when none. |
+| `failed`      | `true` when any gate had problems, in either mode; else `false`. |
+
+The runner also appends a markdown summary of every gate's problems and warnings to the job's
+step summary.
 
 ### The gates
 
@@ -54,6 +68,50 @@ Dependabot's `github-actions` ecosystem automates that.
   granularity). The contract for both lives in `spec-bridge/README.md`.
 - **`wiki-freshness`** — every `docs/wiki` note is fresh against its `verified_against` pin
   (needs full git history: `fetch-depth: 0`; a shallow clone fails with exactly that fix).
+  Under `scope: pr`, a stale note fails only when this PR's own commits drifted its sources
+  (inside the window). Drift inherited from base (outside) is a notice, not a failure. When the
+  base ref does not resolve, `scope: pr` fails closed: every stale note fails. Non-stale
+  failures (unknown pin, missing source) fail under both scopes. The gate also warns when one
+  source path is listed in more than `fanout-max` notes. A note with `fanout_exempt: <reason>`
+  in its frontmatter is not counted. The fan-out warning never fails the gate.
+
+### Parallel lanes (decision D29 pattern)
+
+With several PRs open at once, each merge would otherwise turn every sibling PR red. Gate PRs on
+their own drift only, and catch inherited drift on `main` with a report-mode backstop:
+
+```yaml
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  pr-gates:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: evanstern/praxisflux@v1.1.0
+        with:
+          gates: spec-bridge, wiki-freshness
+          scope: pr
+  main-backstop:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: gates
+        uses: evanstern/praxisflux@v1.1.0
+        with:
+          gates: wiki-freshness
+          mode: report
+      - if: steps.gates.outputs.stale-notes != ''
+        env:
+          STALE: ${{ steps.gates.outputs.stale-notes }}
+        run: echo "stale on main: $STALE"  # upsert a re-ground tracker card here
+```
 - **`course`** — a built codebase-to-course course passes its output gate (self-contained,
   quizzes/translations per module, current chrome stamp).
 

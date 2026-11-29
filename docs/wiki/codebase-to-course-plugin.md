@@ -16,7 +16,7 @@ sources:
   - codebase-to-course/skills/codebase-to-course/references/validate.mjs
   - codebase-to-course/gates/course.mjs
   - codebase-to-course/gates/cli.mjs
-verified_against: d7c10aaf28463e9c09532f3719bea45775e41be5
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # codebase-to-course plugin

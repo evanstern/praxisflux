@@ -5,7 +5,7 @@ kind: note
 sources:
   - pdlc/skills/sweep/SKILL.md
   - pdlc/skills/sweep/templates/runbook.md
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # pdlc:sweep — doctrine history
@@ -28,7 +28,7 @@ neared the 8,000-char body cap:
 - [[pdlc-sweep-history-recent]] — 0.47.0 onward: doctrine-seam reconciliation,
   background-job mode, two-track landing, the hand-authored-specs hatch, the
   config-driven tier rubric, the claim/board-commit boundary, and the gate-readable
-  dispatch record plus lane-handoff template. This is the child that receives new
+  dispatch record plus lane-handoff template, and the wave re-ground. This is the child that receives new
   entries.
 
 ## Superseded conventions

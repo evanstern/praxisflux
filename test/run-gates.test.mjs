@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
 
-import { runGates, GATES } from "../scripts/run-gates.mjs";
+import { runGates, GATES, validateOptions, writeCiFiles } from "../scripts/run-gates.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const opts = (root, extra = {}) => ({ root, wikiDir: "docs/wiki", courseDir: "docs/course", ...extra });
@@ -109,4 +109,92 @@ test("run-gates: CLI fires through a symlinked checkout — no silent zero-gate 
     assert.equal(r.status, 2, `via ${base}: expected usage-error exit, got ${r.status}`);
     assert.match(r.stderr, /unknown gate "bogus"/);
   }
+});
+
+/* ── scope / mode / CI files (spec 075, TASK-0148) ─────────────────────── */
+
+const RUNNER = join(repo, "scripts", "run-gates.mjs");
+const cli = (args, env = {}) => spawnSync(process.execPath, [RUNNER, ...args], {
+  encoding: "utf8",
+  env: { ...process.env, GITHUB_STEP_SUMMARY: "", GITHUB_OUTPUT: "", ...env },
+});
+
+test("run-gates: invalid --scope, --mode, --fanout-max are usage errors (exit 2)", () => {
+  assert.throws(() => validateOptions({ scope: "branch" }), /invalid --scope "branch"/);
+  assert.throws(() => validateOptions({ mode: "warn" }), /invalid --mode "warn"/);
+  assert.throws(() => validateOptions({ fanoutMax: "two" }), /invalid --fanout-max "two"/);
+  assert.throws(() => validateOptions({ fanoutMax: "-1" }), /invalid --fanout-max/);
+  assert.equal(validateOptions({}), 2);
+  assert.equal(validateOptions({ scope: "pr", mode: "report", fanoutMax: "5" }), 5);
+  for (const bad of [["--scope", "x"], ["--mode", "x"], ["--fanout-max", "1.5"]]) {
+    const r = cli(["--gates", "course", "--path", repo, ...bad]);
+    assert.equal(r.status, 2, `${bad}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /^usage error: invalid --/);
+  }
+});
+
+const GIT_ID = ["-c", "user.email=t@t", "-c", "user.name=t"];
+const g = (cwd, ...a) => execFileSync("git", [...GIT_ID, ...a], { cwd, encoding: "utf8" }).trim();
+const wikiNote = (pin) =>
+  `---\nname: alpha\ndescription: t\nkind: component\nsources:\n  - src/a.txt\nverified_against: ${pin}\n---\n\n# alpha\n`;
+
+/** Branch `task` whose only stale note drifted on `base` (outside the PR window). */
+function outsideStaleRepo() {
+  const dir = mkdtempSync(join(tmpdir(), "run-gates-scope-"));
+  g(dir, "init", "-q", "-b", "base");
+  mkdirSync(join(dir, "src")); mkdirSync(join(dir, "docs", "wiki"), { recursive: true });
+  writeFileSync(join(dir, "src", "a.txt"), "one\n");
+  writeFileSync(join(dir, "docs", "wiki", "INDEX.md"), "# index\n- [alpha](alpha.md)\n");
+  g(dir, "add", "."); g(dir, "commit", "-qm", "c1");
+  writeFileSync(join(dir, "docs", "wiki", "alpha.md"), wikiNote(g(dir, "rev-parse", "HEAD")));
+  g(dir, "add", "."); g(dir, "commit", "-qm", "note");
+  g(dir, "checkout", "-q", "-b", "task");
+  g(dir, "checkout", "-q", "base");
+  writeFileSync(join(dir, "src", "a.txt"), "two\n");
+  g(dir, "commit", "-qam", "base: edit a");
+  g(dir, "checkout", "-q", "task");
+  g(dir, "merge", "-q", "--no-ff", "-m", "merge base", "base");
+  return dir;
+}
+
+test("run-gates: scope pr reaches wiki-freshness — outside-only drift passes under pr, fails under full", () => {
+  const dir = outsideStaleRepo();
+  const [full] = runGates(["wiki-freshness"], opts(dir, { scope: "full", base: "base", fanoutMax: 2 }));
+  assert.equal(full.problems.length, 1, JSON.stringify(full));
+  const [pr] = runGates(["wiki-freshness"], opts(dir, { scope: "pr", base: "base", fanoutMax: 2 }));
+  assert.deepEqual(pr.problems, []);
+  assert.ok(pr.warnings.some((w) => /inherited from base/.test(w)), JSON.stringify(pr.warnings));
+  assert.deepEqual(pr.stale, ["docs/wiki/alpha.md"]);
+
+  assert.equal(cli(["--gates", "wiki-freshness", "--path", dir, "--base", "base"]).status, 1);
+  assert.equal(cli(["--gates", "wiki-freshness", "--path", dir, "--base", "base", "--scope", "pr"]).status, 0);
+});
+
+test("run-gates: report mode exits 0 on a failing gate and writes failed=true", () => {
+  const dir = outsideStaleRepo();
+  const out = join(dir, "gh-output"), sum = join(dir, "gh-summary");
+  const r = cli(["--gates", "wiki-freshness", "--path", dir, "--base", "base", "--mode", "report"],
+    { GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: sum });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /\[wiki-freshness\] GATE FAILED/);
+  assert.equal(readFileSync(out, "utf8"), "stale-notes=docs/wiki/alpha.md\nfailed=true\n");
+  assert.match(readFileSync(sum, "utf8"), /^## praxisflux gates \(report\)\n[\s\S]*❌ \*\*wiki-freshness\*\*[\s\S]*- docs\/wiki\/alpha\.md: STALE/);
+});
+
+test("run-gates: writeCiFiles — summary bullets and outputs; nothing written without env", () => {
+  const dir = mkdtempSync(join(tmpdir(), "run-gates-ci-"));
+  const out = join(dir, "out"), sum = join(dir, "sum");
+  const results = [
+    { gate: "spec-bridge", problems: [], warnings: ["w1"], ok: "ok" },
+    { gate: "wiki-freshness", problems: [], warnings: [], stale: [], ok: "ok" },
+  ];
+  writeCiFiles(results, "enforce", {});
+  writeCiFiles(results, "enforce", { GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: sum });
+  assert.equal(readFileSync(out, "utf8"), "stale-notes=\nfailed=false\n");
+  const md = readFileSync(sum, "utf8");
+  assert.match(md, /^## praxisflux gates \(enforce\)/);
+  assert.match(md, /✅ \*\*spec-bridge\*\*\n\n- warn: w1/);
+  assert.match(md, /✅ \*\*wiki-freshness\*\*/);
+  writeCiFiles([{ gate: "course", problems: ["p1"], warnings: [], ok: "" }], "report", { GITHUB_OUTPUT: out });
+  assert.match(readFileSync(out, "utf8"), /failed=false\nstale-notes=\nfailed=true\n$/);
 });
