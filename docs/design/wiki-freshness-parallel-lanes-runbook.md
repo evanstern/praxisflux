@@ -92,4 +92,4 @@ session model, inherited).
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
-| 2026-11-29 | TASK-0148 | — | — | — | phases: 1 dispatched (sonnet via general-purpose + model=sonnet; `sonnet-implementer` not registered in this session, because the orchestrator session was rooted in infinitynode.media) |
+| 2026-11-29 | TASK-0148 | — | — | — | phases: 1 done (7519660, 054bd08; 1371/0; served cc/claude-opus-5-5 after the approved escalation), 2 dispatched (Opus 5.5) |
