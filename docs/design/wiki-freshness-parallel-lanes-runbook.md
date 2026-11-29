@@ -1,0 +1,87 @@
+# Wiki freshness under parallel lanes — sweep runbook (2026-11-29)
+
+**You (the session reading this) are the ORCHESTRATOR** for the task below. Run it
+through the full PDLC: spec → link → worktree → delegated implementation → PR → merge →
+re-ground. Direction is decided; do not re-litigate it. The direction source is
+the-stacks `decision-0041` (D29, commits `d031b595` and `06991c58`) and Paperclip INF-80.
+The board is the plan of record. This file carries only ordering, doctrine, and the log.
+
+**Status:** draft · operator sign-off on lanes: pending
+
+## Read first (in this order)
+
+1. `backlog task view TASK-0148 --plain`: the problem, the D29 origin, and 8 ACs.
+2. `grounding-wiki/gates/repin-window.mjs` and `grounding-wiki/gates/freshness.mjs`.
+3. `scripts/run-gates.mjs`, `action.yml`, `docs/consuming-gates.md`, `docs/releasing.md`.
+4. `backlog task list --plain`.
+
+## State when this runbook was written (2026-11-29T06:45Z)
+
+- **Done already:** TASK-0148 carded (`16e5dbe`).
+- **In flight in other sessions:** TASK-0134 (AGENTS.md planting) on
+  `task-0134-agents-md`. Its diff touches none of this task's files.
+- **Paused — untouched:** none.
+- **Queued:** TASK-0148.
+
+## Execution lanes
+
+**Lane 1 — start immediately:**
+- **TASK-0148 (sonnet · model `cc/claude-sonnet-5[1m]`, no fallback declared).** The
+  judgment calls are settled by D29 and the card's ACs, so the task runs at
+  `defaultTier`. The CLI-flag shape for `scope`/`mode` is the only design choice. The
+  spec settles it before dispatch. Scope: diff-scoped `scope: pr`, `mode: report`, the
+  fan-out warn, the `pdlc:sweep` re-ground step, tests, docs, and a release.
+
+## Per-PR gates this project enforces
+
+- **Merge-drift gate: absent.** The raw git commands stand.
+- `node --test` passes (the pre-commit hook runs it).
+- The pre-push hook runs `scripts/check-docs.mjs` plus the wiki freshness gate.
+- Released surface is touched (`grounding-wiki/`, `scripts/`, `action.yml`,
+  `pdlc/skills/sweep/SKILL.md`). The PR bumps the marketplace version and the edited
+  skill's `version:` per `docs/releasing.md`. CI enforces the bump. The `action.yml` npx
+  pin follows `scripts/sync-version.mjs`.
+- Re-ground: run `/grounding-wiki:wiki-update` before the PR for any note whose sources
+  this branch touches.
+
+## Per-task artifacts required before PR
+
+- [ ] `specs/075-wiki-freshness-pr-scope/` carries a real `spec.md`, `plan.md` and
+      `tasks.md`, committed on the task branch.
+- [ ] The card carries its Spec marker from the claim commit, and phase ACs are seeded
+      from tasks.md before dispatch.
+- **Escape lines (operator-signed only):** none.
+- **Host addition:** the release tag exists after merge. The-stacks TASK-0370 depends
+  on it.
+
+## Concurrency & conflict doctrine
+
+- **Hotspots:** `pdlc/skills/sweep/SKILL.md` (TASK-105 and TASK-96 also target it; neither
+  is in flight), `action.yml`, `scripts/run-gates.mjs`.
+- This branch carries wiki pins. It merges `origin/main` in, never rebases. Its PR lands
+  as a merge commit.
+- Re-pin honestly: classify each stale pin as RE-PIN-ONLY or NEEDS-REVIEW against the
+  diff it covers.
+- Re-run the gates and the freshness probe after every history move.
+- Claim before work. Push the claim immediately. Never force-push.
+- Verify the merge with `gh api … --jq .merged` before deleting the branch or worktree.
+
+## Operator checkpoints
+
+- Escalating above sonnet.
+- Any softening of D29's contract: inside blocks, outside is a notice, fail closed.
+
+## Done means
+
+- TASK-0148 is Done via its own merged PR.
+- `specs/075-*` holds spec, plan and tasks.
+- CI is green on main.
+- The release tag is published.
+- The wiki is fresh.
+- No `.worktrees/task-0148` remains.
+- This log is complete and the status reads done.
+
+## Execution log
+
+| date | task | PR | merge | tokens/cost (best-effort) | notes |
+|------|------|----|-------|---------------------------|-------|
