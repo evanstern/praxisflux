@@ -6,7 +6,7 @@ re-ground. Direction is decided; do not re-litigate it. The direction source is
 the-stacks `decision-0041` (D29, commits `d031b595` and `06991c58`) and Paperclip INF-80.
 The board is the plan of record. This file carries only ordering, doctrine, and the log.
 
-**Status:** draft · operator sign-off on lanes: pending
+**Status:** signed-off · operator sign-off on lanes: 2026-11-29 (Evan, in chat: "Signed off, go")
 
 ## Read first (in this order)
 
