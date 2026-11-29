@@ -3,11 +3,11 @@ id: TASK-0148
 title: >-
   grounding-wiki: diff-scoped wiki-freshness for parallel lanes (scope: pr),
   report mode for main, source fan-out warn, sweep re-ground step
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-29T06:31:00Z'
-updated_date: '2026-11-29T12:53:00Z'
+updated_date: '2026-11-29T12:57:00Z'
 labels:
   - gates
   - grounding
@@ -27,24 +27,26 @@ Spec: specs/075-wiki-freshness-pr-scope
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 action.yml accepts scope: pr for wiki-freshness. A STALE note blocks only when the note is inside per repin-window.mjs: the PR's own non-merge commits touch its sources. Outside (inherited) staleness prints a notice and does not fail.
-- [ ] #2 scope: pr uses base origin/$GITHUB_BASE_REF, passes --no-merges so the synthetic refs/pull/N/merge commit never reads as inside, and fails closed when the base does not resolve
-- [ ] #3 A pin-only PR passes, and so does a PR that re-pins its own drift to its branch head while main has moved since
-- [ ] #4 action.yml accepts mode: report. The gate runs in full, always exits 0, writes a GitHub job summary, and emits the stale-note list as a step output so a consumer can upsert one tracker card
-- [ ] #5 The freshness gate soft-warns when one source file is listed in more than N notes (default 2). A per-note frontmatter key, styled like size_budget_exempt, exempts a note with a stated reason
-- [ ] #6 pdlc/skills/sweep/SKILL.md gains a re-ground step after each wave's last merge. The step is framed as a handler for merge-induced drift, and per-PR re-pins of a PR's own drift stay the primary obligation
-- [ ] #7 Tests cover the inside, outside, pin-only, merge-ref and missing-base verdicts, report mode, and the fan-out warn
-- [ ] #8 docs/consuming-gates.md documents scope and mode. A release tag is cut (v1.0.3 or the next free version) with the lockstep version bumps
-- [ ] #9 Spec phase: Gate logic
-- [ ] #10 Spec phase: Runner and action surface
-- [ ] #11 Spec phase: Doctrine and release
-- [ ] #12 Spec phase: Grounding
+- [x] #1 action.yml accepts scope: pr for wiki-freshness. A STALE note blocks only when the note is inside per repin-window.mjs: the PR's own non-merge commits touch its sources. Outside (inherited) staleness prints a notice and does not fail.
+- [x] #2 scope: pr uses base origin/$GITHUB_BASE_REF, passes --no-merges so the synthetic refs/pull/N/merge commit never reads as inside, and fails closed when the base does not resolve
+- [x] #3 A pin-only PR passes, and so does a PR that re-pins its own drift to its branch head while main has moved since
+- [x] #4 action.yml accepts mode: report. The gate runs in full, always exits 0, writes a GitHub job summary, and emits the stale-note list as a step output so a consumer can upsert one tracker card
+- [x] #5 The freshness gate soft-warns when one source file is listed in more than N notes (default 2). A per-note frontmatter key, styled like size_budget_exempt, exempts a note with a stated reason
+- [x] #6 pdlc/skills/sweep/SKILL.md gains a re-ground step after each wave's last merge. The step is framed as a handler for merge-induced drift, and per-PR re-pins of a PR's own drift stay the primary obligation
+- [x] #7 Tests cover the inside, outside, pin-only, merge-ref and missing-base verdicts, report mode, and the fan-out warn
+- [x] #8 docs/consuming-gates.md documents scope and mode. A release tag is cut (v1.0.3 or the next free version) with the lockstep version bumps
+- [x] #9 Spec phase: Gate logic
+- [x] #10 Spec phase: Runner and action surface
+- [x] #11 Spec phase: Doctrine and release
+- [x] #12 Spec phase: Grounding
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Dispatches 1-4 = phases 1 (gate logic), 2 (runner/action), 3 (doctrine/release), 4 (wiki re-verify). All at Opus 5.5 under the operator-approved escalation from sonnet (runbook amendment 2026-11-29).
+
+spec-bridge sync: Gate logic: 2/2 · Runner and action surface: 2/2 · Doctrine and release: 1/1 · Grounding: 1/1 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -114,3 +116,9 @@ Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Gate logic: 2/2 · Runner and action surface: 2/2 · Doctrine and release: 1/1 · Grounding: 1/1). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->

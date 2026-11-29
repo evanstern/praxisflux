@@ -6,7 +6,7 @@ re-ground. Direction is decided; do not re-litigate it. The direction source is
 the-stacks `decision-0041` (D29, commits `d031b595` and `06991c58`) and Paperclip INF-80.
 The board is the plan of record. This file carries only ordering, doctrine, and the log.
 
-**Status:** signed-off · operator sign-off on lanes: 2026-11-29 (Evan, in chat: "Signed off, go")
+**Status:** done · operator sign-off on lanes: 2026-11-29 (Evan, in chat: "Signed off, go")
 
 ## Read first (in this order)
 
@@ -92,4 +92,4 @@ session model, inherited).
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
-| 2026-11-29 | TASK-0148 | — | — | — | phases: 1 done (7519660, 054bd08; 1371/0; served cc/claude-opus-5-5 after the approved escalation), 2 dispatched (Opus 5.5) |
+| 2026-11-29 | TASK-0148 | [#161](https://github.com/evanstern/praxisflux/pull/161) | 1e28199 (merge commit) | subagents: ~74k + ~72k + ~56k + ~107k tokens (phases 1-4) | phases 1-4 done, served cc/claude-opus-5-5 (operator-approved escalation). CI first failed on the missing dispatch records; fixed in 63e62a8. Released v1.1.0 (tag plus npm @praxisflux/gates@1.1.0). Wiki 46/46 fresh on main. |
