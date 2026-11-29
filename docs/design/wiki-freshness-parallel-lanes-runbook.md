@@ -32,6 +32,13 @@ The board is the plan of record. This file carries only ordering, doctrine, and 
   spec settles it before dispatch. Scope: diff-scoped `scope: pr`, `mode: report`, the
   fan-out warn, the `pdlc:sweep` re-ground step, tests, docs, and a release.
 
+**Amendment 2026-11-29 (tier escalation, operator checkpoint).** The runbook pins sonnet, but no
+sonnet path works from this orchestrator session. `sonnet-implementer` is not registered, because the
+session is rooted in infinitynode.media. The `sonnet` alias resolves to `claude-sonnet-5-5`, which
+9router rejects with a 404. Headless `claude -p` was blocked. Evan approved escalation in chat: "YOu can
+run it here as Opus 5.5". Every TASK-0148 phase therefore dispatches at `cc/claude-opus-5-5` (the
+session model, inherited).
+
 ## Per-PR gates this project enforces
 
 - **Merge-drift gate: absent.** The raw git commands stand.
@@ -85,3 +92,4 @@ The board is the plan of record. This file carries only ordering, doctrine, and 
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
+| 2026-11-29 | TASK-0148 | — | — | — | phases: 1 done (7519660, 054bd08; 1371/0; served cc/claude-opus-5-5 after the approved escalation), 2 dispatched (Opus 5.5) |
