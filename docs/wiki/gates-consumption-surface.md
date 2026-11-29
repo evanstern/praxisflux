@@ -1,13 +1,13 @@
 ---
 name: gates-consumption-surface
-description: How consumer repos run praxisflux gates, split from [[build-and-release]] — the @praxisflux/gates npm package staged by build-npm.mjs, the composite GitHub Action (action.yml) that runs it at a pinned release via npx, and the shared runner scripts/run-gates.mjs with its exit-code contract (0 pass, 1 gate failure, 2 usage error). Load when changing build-npm.mjs, action.yml, run-gates.mjs, or docs/consuming-gates.md, or when debugging a consumer repo's gate run.
+description: How consumer repos run praxisflux gates, split from [[build-and-release]] — the @praxisflux/gates npm package from build-npm.mjs, the composite action (action.yml) running it at a pinned release via npx, and scripts/run-gates.mjs: exit codes (0 pass, 1 fail, 2 usage), scope full|pr, report mode, stale-notes/failed outputs. Load when changing build-npm.mjs, action.yml, run-gates.mjs, or docs/consuming-gates.md, or debugging a consumer's gate run.
 kind: component
 sources:
   - scripts/build-npm.mjs
   - scripts/run-gates.mjs
   - action.yml
   - docs/consuming-gates.md
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # Gates consumption surface
@@ -50,6 +50,21 @@ consumer workspace. Exit codes are the contract (0 pass · 1 gate failure — a 
 crashes while running counts as failed · 2 usage error); `wiki-freshness` detects shallow
 clones and names the `fetch-depth: 0` fix.
 
+## Scope, mode, and CI outputs
+
+Since 1.1.0 (spec 075, decision D29) the runner takes `--scope full|pr`, `--mode
+enforce|report`, `--base <ref>`, and `--fanout-max <int>`; action.yml exposes them as the
+`scope`, `mode`, `base`, and `fanout-max` inputs (defaults `full`, `enforce`, empty, `2`).
+`validateOptions` rejects bad values as usage errors (exit 2). Only `wiki-freshness` reads
+scope/base/fanoutMax: under `scope: pr` it fails only drift from the PR's own commits,
+downgrades drift inherited from base to a warning, and fails closed when the base does not
+resolve (empty `base` resolves `origin/$GITHUB_BASE_REF`, else `origin/main`; semantics in
+[[grounding-wiki-plugin]]). `--mode report` prints the same lines and always exits 0.
+`writeCiFiles` appends a markdown summary to `GITHUB_STEP_SUMMARY` and writes the
+`stale-notes` / `failed` outputs to `GITHUB_OUTPUT` when those env vars are set; `failed`
+is true whenever any gate had problems, in either mode. `docs/consuming-gates.md` documents
+the parallel-lanes pattern: `scope: pr` on PRs plus a report-mode backstop on `main`.
+
 ## Connections
 
 - Split summary-style from [[build-and-release]], which owns the packaging, catalog,
@@ -64,7 +79,8 @@ clones and names the `fetch-depth: 0` fix.
   are judged at the granularity they opted into.
 - Guarded by the [[test-suite]]: `test/build-npm.test.mjs` (packed-tarball bin contract) and
   `test/run-gates.test.mjs` (gate registry ↔ action.yml agreement, shallow-clone failure,
-  symlinked-checkout invocation, crash-during-run exit code).
+  symlinked-checkout invocation, crash-during-run exit code, option validation, report
+  mode, CI files).
 
 ## Operational notes
 
@@ -75,7 +91,8 @@ clones and names the `fetch-depth: 0` fix.
   exit having checked nothing). `test/run-gates.test.mjs` regression-covers the symlinked
   invocation.
 - An empty or unknown `--gates` list is a usage error (exit 2), never a silent skip —
-  `validateGateNames` throws these, and they are the ONLY exit-2 paths.
+  `validateGateNames` throws these. With `validateOptions`' bad scope/mode/fanout-max, they
+  are the ONLY exit-2 paths (report mode still exits 2 on them).
 - An exception thrown WHILE a gate runs is that gate's failure (exit 1), never usage:
   `runGates` converts the throw into a problem naming the gate and the error. The CLI's
   usage try/catch wraps validation only — gate execution sits outside it, so a crashing

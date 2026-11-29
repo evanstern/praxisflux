@@ -15,7 +15,7 @@ sources:
   - educate/scripts/wiki.mjs
   - educate/templates/AGENTS.md
   - educate/templates/progress.schema.json
-verified_against: d7c10aaf28463e9c09532f3719bea45775e41be5
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # educate plugin

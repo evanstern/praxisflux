@@ -12,15 +12,14 @@ sources:
   - test/spec-bridge.test.mjs
   - test/spec-derive.test.mjs
   - test/team-review.test.mjs
-verified_against: dfda8804540bbbd40e1f3439044eff0076004e4f
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # Test suite — per-file coverage catalog (single-plugin output gates)
 
 One half of the plugin catalog, split summary-style from [[test-suite-catalog-plugins]]: the
 suites that prove one plugin's own output gate against its own fixtures, no cross-plugin
-seam involved. pdlc's own gate suites — its plant surface and its opt-in root-guard hook —
-outgrew this note on their own and split further into
+seam involved. pdlc's own gate suites (plant surface, opt-in root-guard hook) split into
 [[test-suite-catalog-plugins-gates-pdlc]] (`test/pdlc.test.mjs`, `root-guard-hook.test.mjs`,
 `root-guard-scan.test.mjs`). One bullet per remaining `test/*.test.mjs` file:
 
@@ -35,8 +34,9 @@ outgrew this note on their own and split further into
   staleness-check identically; missing/renamed source paths block naming note + path)
   against a throwaway git repo, plus the plan loop (`classifyNote` truth table,
   stamp-only re-pin round-trip through `repin.mjs`, code-diff work orders,
-  fresh-corpus silence, repin refusals — incl. a well-formed hash naming no commit
-  and notes outside git, note untouched).
+  fresh-corpus silence, repin refusals incl. unknown hashes and notes outside git), plus
+  `scope: "pr"` (own drift fails, inherited drift warns, pin-only PRs pass, missing base
+  fails closed) and the fan-out warning with `fanout_exempt`.
 - `test/phase-status.test.mjs` — the opt-in phase-grain status vocabulary (additive to the
   spec-derive/spec-bridge suites): the five-stage derivation ladder (specifying →
   planning → implementing → validating → reviewing, incl. single-phase tasks.md and
@@ -61,7 +61,7 @@ outgrew this note on their own and split further into
   (ENOENT/timeout ⇒ never green; `isTreeDirty` itself fails closed to clean/blocking on any spawn
   error); **dirty-tree label** (a red gate on a dirty tree ⇒ labeled, non-blocking warning; the
   same red gate on a clean tree ⇒ still blocks, the control; both `checkBridge` and `verifyBridge`,
-  the latter now `{ problems, warnings }` rather than a flat array, T018a); **no-config parity**
+  the latter returning `{ problems, warnings }`, T018a); **no-config parity**
   (0 gate calls; frozen 3-status strings); **guard/sharing** (injected `run` bypasses
   `SPEC_BRIDGE_GATE_ACTIVE` while the default runner short-circuits; each command spawned once);
   **`bridgeGate` wiring** (the dirty-tree warning reaches `warn()` from `check()`'s single gate
@@ -72,11 +72,10 @@ outgrew this note on their own and split further into
   trace** (opt-in `SPEC_BRIDGE_GATE_TRACE`: absent ⇒ no file
   written, verdict unchanged; set ⇒ one JSONL record naming resolved roots + bounded per-command
   argv/status/stdout/stderr; a write failure is swallowed, never affecting the verdict; the
-  capped-length case now pins the exact `TRACE_CAP` (4000) with an `elided middle` marker,
-  spec 068's tightened check); **068 R1** (`capTrace` keeps a distinctive marker in the last
+  capped-length case pins the exact `TRACE_CAP` (4000) with an `elided middle` marker,
+  spec 068); **068 R1** (`capTrace` keeps a distinctive marker in the last
   ~1000 chars of a stream well over the cap — proving head+tail survival, since a node --test
-  failure summary prints last and a head-only cap, TASK-119's own residue, would have dropped
-  it); **068 R2** (`runGateCommand`'s injected-`spawn` child env has `SPEC_BRIDGE_GATE_TRACE`
+  failure summary prints last and a head-only cap would have dropped it); **068 R2** (`runGateCommand`'s injected-`spawn` child env has `SPEC_BRIDGE_GATE_TRACE`
   absent entirely — not `""`/`"0"` — while `SPEC_BRIDGE_GATE_ACTIVE: "1"` still reaches it, so
   a traced Stop invocation can't hand tracing down to a suite the gate spawns).
 - `test/reorient.test.mjs` — reorient end to end: the output gate (`checkReorient` blocks

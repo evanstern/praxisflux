@@ -1,6 +1,6 @@
 ---
 name: grounding-wiki-plugin
-description: The grounding-wiki plugin — builds and maintains a code-grounded corpus at docs/wiki in a target repo, with notes pinned to commits, a git-based freshness gate that also enforces the corpus-spec v2 token budgets (capsule/body size, CAPSULES.md currency), and a generator for the CAPSULES.md capsule rollup.
+description: The grounding-wiki plugin — builds and maintains a code-grounded corpus at docs/wiki in a target repo, with notes pinned to commits, a git-based freshness gate (scope full or pr, fan-out warning) that also enforces the corpus-spec v2 token budgets (capsule/body size, CAPSULES.md currency), and a generator for the CAPSULES.md capsule rollup.
 kind: component
 sources:
   - grounding-wiki/.claude-plugin/plugin.json
@@ -13,7 +13,7 @@ sources:
   - grounding-wiki/scripts/repin.mjs
   - grounding-wiki/scripts/triage-offload.mjs
   - grounding-wiki/templates/note.md
-verified_against: d7c10aaf28463e9c09532f3719bea45775e41be5
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # Grounding-wiki plugin
@@ -37,8 +37,7 @@ Operational notes sections.
 **Build vs update routing.** `wiki-build` pins the pass to `git rev-parse HEAD`, but if
 `docs/wiki/INDEX.md` already exists it stops — that is an update job for `wiki-update`.
 Build writes `INDEX.md` first (grouped one-liners doubling as the plan), then an `overview`
-note, then the rest (typically 15–25 notes, 40–90 lines each, code read before writing, paths
-and symbols but never line numbers), then generates `CAPSULES.md` — every build pass ends
+note, then the rest (code read first; paths and symbols, never line numbers), then generates `CAPSULES.md` — every build pass ends
 with `scripts/capsules.mjs`, and note authoring carries the v2 budgets (capsule ≤500 chars
 written for routing, body ≤8,000 chars with summary-style splits, `size_budget_exempt:
 <reason>` for the unsplittable). `wiki-update` starts from the **plan
@@ -57,9 +56,9 @@ a no-op. For review notes the skill reads the diff (`git diff P..HEAD -- <source
 updates every claim to match current source, then re-pins via `repin.mjs` — the hard rule is
 **never bump a pin without reading the diff**, except through RE-PIN-ONLY lines (or a
 validated offloaded `computed-re-pin`) whose point is that the diff is proven safe.
-`scripts/repin.mjs` is the pin loop's one writer (full 40-char hashes only, which must name a
-real commit in the note's repo — probed with `git cat-file -e` before any write — and refuses
-pinless or missing notes, or a note outside any git repo); the planner itself stays read-only. Update passes end by regenerating
+`scripts/repin.mjs` is the pin loop's one writer (full 40-char hashes naming a real commit,
+probed with `git cat-file -e` before any write; refuses pinless, missing, or out-of-repo
+notes); the planner stays read-only. Update passes end by regenerating
 `CAPSULES.md` when the corpus has one (a corpus without one predates v2; the skill offers
 adoption, noting it flips budget enforcement on).
 
@@ -76,27 +75,28 @@ adopted corpora FAIL on a `description:` over `CAPSULE_BUDGET` (500 chars), a bo
 `size_budget_exempt: <reason>` frontmatter key downgrades that one to WARN), and a stale or
 hand-edited `CAPSULES.md` — detected by re-rendering at the commit the header names and
 byte-comparing, with the regeneration command in the failure. Render and check both
-canonicalize the corpus dir first (`normalizeCorpusDir`: repo-relative, forward slashes, no
-trailing slash) before embedding it in the header, so regenerate-and-compare is invariant to
-how the generator was invoked; a pre-normalization header whose only difference is that
+canonicalize the corpus dir (`normalizeCorpusDir`: repo-relative, forward slashes, no
+trailing slash), so regenerate-and-compare is invariant to invocation spelling; a pre-normalization header whose only difference is that
 spelling degrades to a WARN naming the regeneration command, not a hand-edit failure.
 Unadopted corpora get the same checks as WARN-only notices, so v1 corpora stay green until
 they adopt.
 
-**Freshness gate** (`gates/freshness.mjs`, `validateFreshness(repoRoot, corpusDir = "docs/wiki")`):
+**Freshness gate** (`gates/freshness.mjs`, `validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "full", base, fanoutMax = 2 })`, returning `{ fails, warns, checked, stale }`):
 - Missing `INDEX.md` fails as `not a corpus`. Every other `.md` in the dir is checked.
 - A note fails if it has no frontmatter, no `verified_against` pin, or a pin that is not a
   known commit (`git cat-file -e <pin>^{commit}`).
-- `noteSources` reads both sanctioned `sources:` spellings — inline `[a, b]` arrays via
-  `lib/markdown.mjs` `parseFrontmatter`, YAML block lists via `parseSourcesBlock` — so both
-  staleness-check identically.
-- A source path absent from the working tree fails the note, naming note + path: `git log`
-  over a nonexistent pathspec is silently empty, which would otherwise report FRESH forever
-  after a rename, delete, or typo. `plan` surfaces the same case as a `# problem:` instead of
-  planning over it.
+- `noteSources` reads inline `[a, b]` arrays (`parseFrontmatter`) and YAML block lists
+  (`parseSourcesBlock`) identically.
+- A source path absent from the working tree fails the note, naming note + path (`git log`
+  over a missing pathspec is silently empty, so a rename would read FRESH forever). `plan`
+  surfaces it as a `# problem:`.
 - Staleness: `git log --oneline <pin>..HEAD -- <sources>`; any output fails the note as STALE,
   reporting the commit count and first commit. Empty `sources:` only warns ("staleness is
   unverifiable").
+- Scope (spec 075, D29): `full` fails every STALE note; `pr` fails only those inside the
+  repin window against `base` (`repin-window.mjs` `noteWindow`), warns on inherited drift,
+  and fails closed on an unresolvable base. `stale` lists STALE notes under either scope.
+- Fan-out: a source in more than `fanoutMax` notes warns; `fanout_exempt:` notes don't count.
 - Wikilink resolution: `extractWikilinks(stripCode(text))` targets that are not sibling note
   names produce warnings, not failures.
 - `INDEX.md` and the generated `CAPSULES.md` are never checked as notes (`noteFiles`), and
@@ -110,10 +110,9 @@ through `scripts/repin.mjs`.
 
 ## Connections
 
-The corpus format the plugin produces and enforces is [[grounded-corpus-spec]] — including
-its v2 capsule tier and note size budget; this repo's own `docs/wiki/` is an instance
-(adopted: `CAPSULES.md` present, so the budgets enforce hard). The corpus feeds downstream consumers — [[codebase-to-course-plugin]]
-grounds course content on it, and [[educate-plugin]] lessons can draw on it. Skills follow
+The corpus format the plugin produces and enforces is [[grounded-corpus-spec]], incl. its v2
+capsule tier and size budget; this repo's `docs/wiki/` is an adopted instance. Downstream,
+[[codebase-to-course-plugin]] grounds courses on it and [[educate-plugin]] lessons draw on it. Skills follow
 [[skill-patterns]]; the gate follows [[gates-convention]] and builds on [[markdown-module]]
 (`parseFrontmatter`, `stripCode`, `extractWikilinks`). Packaged with the [[chassis]] by
 [[build-and-release]].
@@ -122,7 +121,7 @@ grounds course content on it, and [[educate-plugin]] lessons can draw on it. Ski
 
 Gate command: `node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs freshness <repo-root> [corpus-dir]`,
 corpus dir defaulting to `docs/wiki`. The target must be a git repo (staleness is computed with
-git plumbing run in `repoRoot`). Both skills suggest wiring the same command as unattended
-enforcement — a Stop/pre-commit hook or a CI pre-merge check — but offer rather than assume.
+git plumbing run in `repoRoot`). Both skills offer, never assume, wiring it as a Stop/pre-commit
+hook or CI pre-merge check.
 Recommended refresh commits pair the wiki with the code change that staled it:
 `wiki: re-verify <notes> against <short-hash>`.

@@ -16,7 +16,7 @@ sources:
   - research/hooks/hooks.json
   - research/scripts/gate.sh
   - research/scripts/stop.mjs
-verified_against: d7c10aaf28463e9c09532f3719bea45775e41be5
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # Research plugin

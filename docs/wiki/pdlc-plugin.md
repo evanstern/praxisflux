@@ -16,7 +16,7 @@ sources:
   - pdlc/hooks/read-size-gate.mjs
   - pdlc/hooks/README-read-size-gate.md
 size_budget_exempt: over cap and growing — 8047/8000 at TASK-0138; splitting is separable
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # pdlc plugin
