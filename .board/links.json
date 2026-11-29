@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-11-29T06:49:48.985Z",
+  "generatedAt": "2026-11-29T12:54:07.648Z",
   "links": [
     {
       "id": "TASK-27",
@@ -3933,6 +3933,16 @@
         "gates",
         "grounding",
         "ci"
+      ],
+      "dispatches": [
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 1 gate logic; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 2 runner and action; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 3 doctrine and release; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 4 wiki re-verify; operator-approved escalation from sonnet (runbook amendment 2026-11-29)",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5",
+        "tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5"
       ]
     }
   ]

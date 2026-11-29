@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T06:31:00Z'
-updated_date: '2026-11-29T06:48:00Z'
+updated_date: '2026-11-29T12:53:00Z'
 labels:
   - gates
   - grounding
@@ -40,3 +40,77 @@ Spec: specs/075-wiki-freshness-pr-scope
 - [ ] #11 Spec phase: Doctrine and release
 - [ ] #12 Spec phase: Grounding
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatches 1-4 = phases 1 (gate logic), 2 (runner/action), 3 (doctrine/release), 4 (wiki re-verify). All at Opus 5.5 under the operator-approved escalation from sonnet (runbook amendment 2026-11-29).
+<!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-11-29T12:43:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 1 gate logic; operator-approved escalation from sonnet (runbook amendment 2026-11-29)
+
+---
+
+created: 2026-11-29T12:44:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 2 runner and action; operator-approved escalation from sonnet (runbook amendment 2026-11-29)
+
+---
+
+created: 2026-11-29T12:45:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 3 doctrine and release; operator-approved escalation from sonnet (runbook amendment 2026-11-29)
+
+---
+
+created: 2026-11-29T12:46:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5 — phase 4 wiki re-verify; operator-approved escalation from sonnet (runbook amendment 2026-11-29)
+
+---
+
+created: 2026-11-29T12:48:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5
+
+---
+
+created: 2026-11-29T12:49:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5
+
+---
+
+created: 2026-11-29T12:50:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5
+
+---
+
+created: 2026-11-29T12:52:00Z
+
+---
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5 served=cc/claude-opus-5-5
+
+---
+<!-- COMMENTS:END -->
