@@ -1,17 +1,23 @@
 ---
 name: wiki-update
-version: 0.3.0
+version: 0.4.0
 description: Refresh a code-grounded corpus (docs/wiki) in place after code changes — plan the reconciliation (computed re-pins vs review work), re-verify what needs judgment against the actual diff, and re-pin. Use when the user asks to update/refresh/sync the wiki, when the freshness gate fails, or before merging changes that touch files listed in any note's sources.
 ---
 
 # wiki-update — refresh a grounding wiki against the current code
 
 The in-place update loop for a corpus built by `wiki-build` (format:
-`docs/corpus-spec.md`). Notes pin the commit they were last verified against
-(`verified_against:`) and the paths that invalidate them (`sources:`); this skill closes
-the gap between those pins and HEAD.
+`docs/corpus-spec.md`). A note pins each source's content hash (`path@<blob sha>` in
+`sources:`); the legacy form (`verified_against: <commit>` plus bare paths) is deprecated
+but still read. This skill closes the gap between those pins and the current content.
 
 ## Precondition gate — the plan command is the backbone
+
+**First, check for legacy pins.** Run
+`node ${CLAUDE_PLUGIN_ROOT}/scripts/migrate-pins.mjs --check <repo-root> docs/wiki`. Exit 1
+means legacy `verified_against:` notes remain. Tell the operator and offer to migrate
+(`node ${CLAUDE_PLUGIN_ROOT}/scripts/migrate-pins.mjs <repo-root> docs/wiki`) before anything
+else below.
 
 Run `node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs plan <repo-root> docs/wiki`.
 
@@ -42,7 +48,9 @@ Run `node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs plan <repo-root> docs/wiki`.
    2. Update the body so every claim matches current source: symbols, defaults, env vars,
       behavior, verbatim snippets, quoted version numbers. Keep the neutral tone; paths +
       symbols, never line numbers. Update `sources:` if code moved or split.
-   3. Re-pin: `node ${CLAUDE_PLUGIN_ROOT}/scripts/repin.mjs <note-path> $(git rev-parse HEAD)`.
+   3. Re-pin: `node ${CLAUDE_PLUGIN_ROOT}/scripts/repin.mjs <note-path>` — the one-argument
+      form rewrites every source to its current content sha (blob pin). A note still on
+      `verified_against:` after the precondition migration is malformed; migrate it first.
 
 Structural drift:
 - **New subsystem** no note covers → write a new note (`templates/note.md`), link it with

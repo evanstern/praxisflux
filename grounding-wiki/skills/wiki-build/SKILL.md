@@ -1,6 +1,6 @@
 ---
 name: wiki-build
-version: 0.2.0
+version: 0.3.0
 description: Generate a code-grounded corpus (docs/wiki) for a codebase — per-concept MD notes pinned to the current commit, interlinked and indexed, passing the freshness gate. Use when the user wants a grounding wiki, a queryable knowledge base for a repo, or says "build a wiki for this codebase" / "ground this repo".
 ---
 
@@ -13,10 +13,14 @@ files whose change invalidates it.
 
 ## Precondition gate
 
-- The target must be a git repo with a clean-enough tree to pin: run
-  `git rev-parse HEAD` — this hash is the pin for every note written in this pass.
+- The target must be a git repo with a clean-enough tree to pin.
 - If `docs/wiki/INDEX.md` already exists, STOP: this is an update job — use the
   `wiki-update` skill instead.
+- **If the corpus already has notes** (an update job elsewhere, or notes left from a prior
+  partial build), run
+  `node ${CLAUDE_PLUGIN_ROOT}/scripts/migrate-pins.mjs --check <repo-root> docs/wiki` first.
+  Exit 1 means legacy `verified_against:` notes remain. Tell the operator and offer to
+  migrate before writing any new note.
 
 ## Work
 
@@ -27,8 +31,13 @@ files whose change invalidates it.
 3. **Write the remaining notes** (parallel subagents are fine for >10 notes; group by
    subsystem). For every note:
    - READ the actual source before writing; the code is ground truth, not docs or comments.
-   - Follow `templates/note.md`: frontmatter `name`/`description`/`kind`/`sources:`/
-     `verified_against: <the pin>`, then Title / How it works / Connections / Operational notes.
+   - Follow `templates/note.md`: frontmatter `name`/`description`/`kind`/`sources:`, then
+     Title / How it works / Connections / Operational notes. Write **blob pins**: each
+     `sources:` entry is `<path>@<blob sha>` (`git hash-object <path>` for a file; the dir
+     digest, see `docs/corpus-spec.md`, for a directory) — no `verified_against:` key.
+     Easiest in practice: list bare paths while drafting, then run
+     `node ${CLAUDE_PLUGIN_ROOT}/scripts/repin.mjs <note-path>` once the note is written to
+     stamp every pin from the current working tree.
    - Neutral, factual tone. File paths + symbol names, never line numbers. Short verbatim
      snippets only where load-bearing. 40–90 lines. `[[links]]` only to notes on the list.
    - `sources:` lists every file whose change should invalidate the note — no more, no less.

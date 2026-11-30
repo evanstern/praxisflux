@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-version: 0.14.0
+version: 0.15.0
 description: Bootstrap a NEW or EXISTING project folder for the praxis development lifecycle (PDLC), OR update an already-bootstrapped one after a plugin upgrade. Use when the user wants to set up praxisflux in a project, says "bootstrap this project for praxis/PDLC", "init the praxis lifecycle here", "wire this repo for grounding-wiki/spec-bridge/codebase-to-course", or asks how to get a folder ready for the plugin suite. Plants the always-on PDLC grounding (AGENTS.md block, with a CLAUDE.md pointer so Claude Code loads the same bytes), gitignores the .handoff/ transport, and handles the officially supported peer utilities — Backlog.md, GitHub Spec Kit, and Jira (mutually exclusive with Backlog.md) — recommending installation/connection when absent and offering opt-in (running their inits, or discovering Jira's site coordinates) when present. Also offers local-only planting mode (--local-only) for a repo the operator is a guest in, not a project we own — PDLC's footprint lands in .git/info/exclude instead of tracked files.
 ---
 
@@ -46,6 +46,11 @@ heavy lifting is deterministic — `scripts/plant.mjs` on the chassis (`lib/inst
 2. **Detect the mode.** `<root>/.pdlc` exists → **update** (re-bootstrap after a plugin
    upgrade, or changing peer opt-ins; read the file — it records the previous choices).
    Absent → **fresh** (even if the folder already has code and an `AGENTS.md` or `CLAUDE.md`).
+   **On update, if `<root>/docs/wiki/INDEX.md` exists**, run
+   `node <grounding-wiki-plugin-root>/scripts/migrate-pins.mjs --check <root> docs/wiki` and
+   report the result: exit 0 means the corpus is already on blob pins; exit 1 names the
+   legacy-note count — tell the operator and point at `/grounding-wiki:wiki-update` (or the
+   script directly) to migrate before the next squash merge.
 3. If `<root>` is not a git repository, say so and continue — planting still works; the
    `.gitignore` entry becomes meaningful once they `git init`. **Local-only mode degrades the
    same way, one step further:** `.git/info/exclude` cannot exist before `.git/` does, so
