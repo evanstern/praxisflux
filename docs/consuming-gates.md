@@ -66,8 +66,12 @@ step summary.
   The gate honors the checked repo's own `.spec-bridge.json`: `strictDone` (analyze-gated
   Done) and `statusVocabulary` (opt-in phase-level status names, enforced at that finer
   granularity). The contract for both lives in `spec-bridge/README.md`.
-- **`wiki-freshness`** — every `docs/wiki` note is fresh against its `verified_against` pin
-  (needs full git history: `fetch-depth: 0`; a shallow clone fails with exactly that fix).
+- **`wiki-freshness`** — every `docs/wiki` note is fresh against its pin. A blob-pinned note
+  (`path@<sha>` in `sources:`, no `verified_against:`) checks content only and passes in a
+  shallow clone. `fetch-depth: 0` is needed only while any note still carries a legacy
+  `verified_against:` commit pin — a shallow clone fails those with exactly that fix; once
+  the corpus is fully migrated (`grounding-wiki/scripts/migrate-pins.mjs --check` exits 0),
+  drop `fetch-depth: 0`.
   Under `scope: pr`, a stale note fails only when this PR's own commits drifted its sources
   (inside the window). Drift inherited from base (outside) is a notice, not a failure. When the
   base ref does not resolve, `scope: pr` fails closed: every stale note fails. Non-stale

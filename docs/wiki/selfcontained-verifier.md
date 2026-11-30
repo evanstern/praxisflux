@@ -3,8 +3,7 @@ name: selfcontained-verifier
 description: The chassis HTML self-containment checker — checkHtml flags external scripts, styles, images, fonts, and runtime fetches that the Artifact CSP would block; externalLoads lists each occurrence
 kind: component
 sources:
-  - lib/selfcontained.mjs
-verified_against: 617c27cb8a6578af4d6541f51c2d5c7522cfacf0
+  - lib/selfcontained.mjs@14056371d67bbb8abd7286b3da56e7eca95d062d
 ---
 
 # Self-contained HTML verifier

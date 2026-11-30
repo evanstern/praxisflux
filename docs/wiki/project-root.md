@@ -3,8 +3,7 @@ name: project-root
 description: Chassis module that locates project roots by walking the filesystem — upward for favored-home layouts, downward for drop-anywhere sentinel layouts.
 kind: component
 sources:
-  - lib/project-root.mjs
-verified_against: 5206515c5f118a291cfddcf01870a219ee28c3d9
+  - lib/project-root.mjs@0ae33b0e2f6577c9637f2515b1a899be41af2ba3
 ---
 
 # Project Root

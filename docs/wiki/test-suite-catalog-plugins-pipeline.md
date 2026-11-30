@@ -3,14 +3,13 @@ name: test-suite-catalog-plugins-pipeline
 description: Per-file coverage of the content-authoring pipeline and cross-plugin handoff test suites — codebase-to-course's course-gate and chrome validator, educate's deck self-containment and topic-wiki roll-up, the build↔educate handoff/return-leg seam (TASK-63), and toolkit-borrow's cross-plugin DoD proof — one bullet per file. Split summary-style from test-suite-catalog-plugins; the single-plugin gate half lives in test-suite-catalog-plugins-gates.
 kind: pattern
 sources:
-  - test/codebase-to-course.course-gate.test.mjs
-  - test/codebase-to-course.validate.test.mjs
-  - test/educate-deck-selfcontained.test.mjs
-  - test/handoff.test.mjs
-  - test/return-leg.test.mjs
-  - test/toolkit-borrow.test.mjs
-  - test/wiki.test.mjs
-verified_against: 253e0a979a77df83ef234ddc2bfb89e175da6ef6
+  - test/codebase-to-course.course-gate.test.mjs@0939d5e6359cd2e72387a370275a3f42f16840c7
+  - test/codebase-to-course.validate.test.mjs@05ea6841d3374263656ea79a7c4e711007a2c291
+  - test/educate-deck-selfcontained.test.mjs@629b6b871653f9fd6804d30d74c3b99915fc20e2
+  - test/handoff.test.mjs@11d7de57c8b47ca8bd1b7ffb8fe86d0db3a15c3b
+  - test/return-leg.test.mjs@0a3767acd40d118afb65f89c1522bfc05546a6b9
+  - test/toolkit-borrow.test.mjs@d895ed2fc79917f18709f896cd5e4a0c9acc62c8
+  - test/wiki.test.mjs@8b32b7518406bd627d19ae6c2d7dd53f188d0235
 ---
 
 # Test suite — per-file coverage catalog (content pipeline & handoff seams)

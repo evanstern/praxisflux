@@ -109,13 +109,26 @@ parent with nothing splittable is acceptable — flag it, don't butcher it.
 Every note must carry provenance in exactly one of two dialects. Provenance is what makes a
 corpus *grounded* rather than merely written.
 
-**Code dialect** — the note describes source code in a git repo:
+**Code dialect** — the note describes source code in a git repo. Each `sources:` entry pins
+a **blob sha** — the content hash of that path, not a commit:
 
 ```yaml
 sources:                # every file whose change invalidates this note — no more, no less
-  - internal/reranker/reranker.go
-verified_against: <full commit hash the claims were last verified at>
+  - internal/reranker/reranker.go@3f1e9a0c2b8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f
 ```
+
+The sha after the last `@` is the pin; the path is everything before it. For a file, it's
+`git hash-object <path>`. For a directory, it's the **dir digest**: sha1 over the lines
+`<blob> <path>\n`, sorted by path, for every file under the directory — an added or
+removed file changes it. A blob-pinned note carries no `verified_against:` key: the pin
+names content, not history, so it survives a squash merge or a shallow clone.
+
+**Deprecated — legacy commit pins.** A note may still carry `verified_against: <full commit
+hash>` alongside bare (unpinned) `sources:` paths; readers keep checking these the old way
+(any source changed since that commit). Legacy pins are still accepted but no longer
+written — migrate with `grounding-wiki/scripts/migrate-pins.mjs` before the corpus's first
+squash merge. A note mixing both forms (some `path@sha` entries, some bare, or either form
+plus `verified_against:`) is malformed.
 
 **Web dialect** — the note describes external knowledge (research-vault's shape):
 
@@ -132,8 +145,10 @@ where claims are made. `updated` is the web dialect's pin.
 
 A note is **stale** when its provenance no longer proves its content:
 
-- Code dialect: any path in `sources:` changed after `verified_against:`
+- Code dialect, blob pin: any source's current content sha differs from its pin — a check
+  that reads no history, so it passes after a squash merge and in a shallow clone
   (mechanically checkable — `grounding-wiki`'s freshness gate does exactly this).
+- Code dialect, legacy pin: any path in `sources:` changed after `verified_against:`.
 - Web dialect: `updated` is older than the consumer's tolerance, or a cited source is gone.
 
 A stale note is not deleted — it is re-verified and re-pinned (see the `wiki-update` skill).

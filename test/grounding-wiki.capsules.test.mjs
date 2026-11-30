@@ -99,7 +99,9 @@ test("CAPSULES.md generated with an absolute/trailing-slash corpusDir passes the
 
   const r = validateFreshness(repo, "docs/wiki");
   assert.deepEqual(r.fails, [], JSON.stringify(r.fails));
-  assert.deepEqual(r.warns, [], JSON.stringify(r.warns));
+  // legacy (verified_against) notes from makeRepo() always carry the migration notice (R3) —
+  // this test is about the capsule-spelling check, so only assert nothing ELSE warns.
+  assert.deepEqual(r.warns.filter((w) => !w.includes("legacy commit pins")), [], JSON.stringify(r.warns));
 });
 
 test("pre-normalization header (old spelling, current content) degrades to a WARN with regeneration guidance", (t) => {
@@ -225,6 +227,8 @@ test("existing freshness behavior is unchanged by the capsule tier: within-budge
   t.after(() => removeFixtureDir(repo));
   const r = validateFreshness(repo, "docs/wiki");
   assert.deepEqual(r.fails, [], JSON.stringify(r.fails));
-  assert.deepEqual(r.warns, [], "no v2 notices for a within-budget unadopted corpus");
+  // legacy (verified_against) notes always carry the migration notice (R3); no OTHER v2
+  // notices apply to a within-budget unadopted corpus.
+  assert.deepEqual(r.warns.filter((w) => !w.includes("legacy commit pins")), []);
   assert.equal(r.checked, 2);
 });

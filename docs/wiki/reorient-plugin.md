@@ -3,14 +3,13 @@ name: reorient-plugin
 description: The reorient plugin — a corpus-grounded reorientation loop where N parallel evaluators judge research branches under a stated lens against the project's wiki and board, the operator steers between rounds, and one synthesis lands as board moves; proven by an output gate over per-branch analyses and synthesis sections. Runs are session-owned, worktree-first, and target-rooted — records live at the TARGET project's root, wherever the CLI is invoked from (reorient-run-ownership).
 kind: component
 sources:
-  - reorient/.claude-plugin/plugin.json
-  - reorient/skills/reorient/SKILL.md
-  - reorient/gates/reorient.mjs
-  - reorient/hooks/hooks.json
-  - reorient/scripts/gate.sh
-  - reorient/scripts/stop.mjs
-  - reorient/scripts/run.mjs
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - reorient/.claude-plugin/plugin.json@c786603a0359bca332f32fe630df3cb52a5d5f8f
+  - reorient/skills/reorient/SKILL.md@296cb27760d4d3c777ee3f5487e67ae0ab78cab8
+  - reorient/gates/reorient.mjs@d8debce6c7243b9a7b13516a63c4930639519f95
+  - reorient/hooks/hooks.json@14f49ae0ca467a65501d1382d8ae798bdb029061
+  - reorient/scripts/gate.sh@109f419d8d19558d68cd03d2e71f4d63c7bc9b71
+  - reorient/scripts/stop.mjs@f1dae567bf93ecf222a19ec961bc9be261f8d664
+  - reorient/scripts/run.mjs@7d084b88975f57c7db9b96b843ab1773964cddd3
 ---
 
 # reorient plugin

@@ -3,8 +3,7 @@ name: installer
 description: lib/installer.mjs — dotfile-safe, idempotent project-planting helpers (copyDir, copyFile, ensureGitignore, ensureExclude, verifyPresent, installMode) used by plugin start skills
 kind: component
 sources:
-  - lib/installer.mjs
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+  - lib/installer.mjs@9e69924b7e40b87ea1d27d9eb2a41e4b170c59c9
 ---
 
 # Installer

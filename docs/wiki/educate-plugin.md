@@ -3,19 +3,18 @@ name: educate-plugin
 description: Socratic learning-project plugin — plants a project AGENTS.md (with a CLAUDE.md pointer), orchestrates the lesson lifecycle, hands SPECs to build, and gates "done" on artifacts via a Stop hook.
 kind: component
 sources:
-  - educate/.claude-plugin/plugin.json
-  - educate/skills/start/SKILL.md
-  - educate/skills/lesson/SKILL.md
-  - educate/gates/dod.mjs
-  - educate/gates/wiki.mjs
-  - educate/hooks/hooks.json
-  - educate/scripts/gate.sh
-  - educate/scripts/progress.mjs
-  - educate/scripts/stop.mjs
-  - educate/scripts/wiki.mjs
-  - educate/templates/AGENTS.md
-  - educate/templates/progress.schema.json
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - educate/.claude-plugin/plugin.json@69abab757bbeea5d9cf70697613fb9168f8b6f3a
+  - educate/skills/start/SKILL.md@bf1bd56d768e0dc2384d2790d2071a1bc674fac5
+  - educate/skills/lesson/SKILL.md@4288c0c92250a65b8ce962f60cc9e3537bc5cde6
+  - educate/gates/dod.mjs@93d2523443d6b20cecd09712596128f3c2792922
+  - educate/gates/wiki.mjs@0803459b3ab6c7a5b5af43107aaae5553ab7ea28
+  - educate/hooks/hooks.json@f7839da53b2aa9382ffbb02790e23efc7fde55ad
+  - educate/scripts/gate.sh@a87f16ca937104046acd1d844dc34ab0c6b9ea6b
+  - educate/scripts/progress.mjs@92ec4f44c656ee572a5e49531945e66904817135
+  - educate/scripts/stop.mjs@5824e149c281307b067db8e6c594ce6cfbbd9361
+  - educate/scripts/wiki.mjs@449d53484157297e327c1bd77a0c032e76fa13af
+  - educate/templates/AGENTS.md@eb2f7b7de67ae322cdf7c69d9222ae2d3b36a569
+  - educate/templates/progress.schema.json@da965801b112f65982e92a06fadb3d846f0f1b57
 ---
 
 # educate plugin

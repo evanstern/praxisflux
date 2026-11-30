@@ -170,16 +170,15 @@ Backlog.md is this project's kanban; the board is the plan of record. Statuses f
 - **One task, one PR:** a top-level TASK gets one branch and one PR. Dotted-id subtasks
   (TASK-x.y) are internal breakdown — they ride the parent task's branch and merge in its
   PR, never their own.
-- **Two-track landing:** board/bookkeeping commits (cards, status flips, notes, AC ticks)
-  land direct on the default branch; deliverable work lands by PR. This is one-task-one-PR
-  applied, not an exception to it — a PR exists only where it carries a stated reason for a
-  human to approve, and a board card carries no such decision. Where main-push is
-  unavailable (background jobs, protected `main`), the board track degrades to riding the
-  next task branch or a wrap-up PR. **The claim flip is the exception: it is deliverable
-  state.** "Direct to `main`" covers notes, AC ticks, labels, and new cards — never the
-  status flip that claims a task, which belongs in the claim commit on the branch beside
-  the spec dir and the link. Splitting it leaves the board and the spec dir describing
-  different states in different checkouts, which is exactly what the bridge gate reports.
+- **Board edits ride the task's own branch.** A task's claim, notes, AC ticks, dispatch
+  lines, and Done flip all land as commits on that task's branch. They merge with the rest
+  of the task's PR — never as a separate commit on the default branch.
+- **Edits not tied to one task land separately.** New cards, triage, and sweep logs batch
+  into one `board: sync` commit per session or sweep, on the default branch.
+- **Main's board lags open branches by design.** A card can show In Progress on its own
+  branch before main sees it. This is expected, not drift.
+- **Gates judge board state on the PR branch.** A gate never compares main's board against
+  an open branch's spec state.
 - **Never hand-edit** files under `backlog/` — always the `backlog` CLI, so metadata and
   relationships stay consistent.
 <!-- pdlc:peer:backlog END -->

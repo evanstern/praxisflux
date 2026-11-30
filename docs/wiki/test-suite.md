@@ -3,9 +3,8 @@ name: test-suite
 description: The zero-dependency node --test suite under test/ that covers the chassis, every plugin's gates, the handoff return leg, and shared-region drift.
 kind: pattern
 sources:
-  - .githooks/pre-commit
-  - .githooks/pre-push
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+  - .githooks/pre-commit@20f6d6e5d2471aa0640d8c6eccfbe238e60b473d
+  - .githooks/pre-push@57e9ec2981b42d23ecc0c694cd6d464e5deeb127
 ---
 
 # Test suite

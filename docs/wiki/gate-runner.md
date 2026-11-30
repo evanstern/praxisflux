@@ -3,8 +3,7 @@ name: gate-runner
 description: The shared Stop-hook harness in lib/gate-runner.mjs — reads Claude Code hook input, runs a plugin's gates over their resolved roots, and blocks (exit 2) or allows (exit 0) the stop.
 kind: component
 sources:
-  - lib/gate-runner.mjs
-verified_against: c58d21d3a9fcd6274686c72c9e4234feda787485
+  - lib/gate-runner.mjs@0f011129e1f44fa7c7a2a43eda2c3d17d2ded148
 ---
 
 # Gate Runner

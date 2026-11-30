@@ -51,17 +51,52 @@ test("run-gates: course gate failure names the fix (missing index.html)", () => 
   assert.match(r.problems[0], /no index\.html .* run build\.sh/);
 });
 
-test("run-gates: wiki-freshness on a shallow clone fails with the fetch-depth fix", () => {
+// The shallow-clone catch applies only while the corpus still has legacy (verified_against)
+// pins (spec 076 R2) — those are the only pins that need history at all. This fixture's
+// corpus carries one legacy note so the scenario is still exercised.
+test("run-gates: wiki-freshness on a shallow clone fails with the fetch-depth fix (legacy-pinned corpus)", () => {
   const src = mkdtempSync(join(tmpdir(), "run-gates-src-"));
-  const git = (cwd, ...a) => execFileSync("git", a, { cwd, stdio: "pipe" });
-  git(src, "init", "-q");
-  git(src, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "one");
-  git(src, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "two");
+  const git = (cwd, ...a) => execFileSync("git", [...a], { cwd, encoding: "utf8" }).trim();
+  const gitQ = (cwd, ...a) => execFileSync("git", a, { cwd, stdio: "pipe" });
+  gitQ(src, "init", "-q");
+  mkdirSync(join(src, "docs", "wiki"), { recursive: true });
+  writeFileSync(join(src, "docs", "wiki", "INDEX.md"), "# index\n");
+  writeFileSync(join(src, "a.txt"), "one\n");
+  gitQ(src, "add", "-A");
+  gitQ(src, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "one");
+  const pin = git(src, "rev-parse", "HEAD");
+  writeFileSync(join(src, "docs", "wiki", "alpha.md"),
+    `---\nname: alpha\ndescription: d\nkind: component\nsources:\n  - a.txt\nverified_against: ${pin}\n---\n\n# alpha\n`);
+  gitQ(src, "add", "-A");
+  gitQ(src, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "two");
   const dst = mkdtempSync(join(tmpdir(), "run-gates-shallow-"));
-  git(dst, "clone", "-q", "--depth", "1", `file://${src}`, "clone");
+  gitQ(dst, "clone", "-q", "--depth", "1", `file://${src}`, "clone");
   const [r] = runGates(["wiki-freshness"], opts(join(dst, "clone")));
   assert.equal(r.problems.length, 1);
   assert.match(r.problems[0], /shallow clone.*fetch-depth: 0/);
+});
+
+// Spec 076 R2: a corpus with no legacy pins needs no history at all, so a shallow clone is
+// never wiki-freshness's problem — blob pins resolve entirely from the working tree.
+test("run-gates: wiki-freshness on a shallow clone of an all-blob-pinned corpus is unaffected", () => {
+  const src = mkdtempSync(join(tmpdir(), "run-gates-src-blob-"));
+  const git = (cwd, ...a) => execFileSync("git", [...a], { cwd, encoding: "utf8" }).trim();
+  const gitQ = (cwd, ...a) => execFileSync("git", a, { cwd, stdio: "pipe" });
+  gitQ(src, "init", "-q");
+  mkdirSync(join(src, "docs", "wiki"), { recursive: true });
+  writeFileSync(join(src, "docs", "wiki", "INDEX.md"), "# index\n");
+  writeFileSync(join(src, "a.txt"), "one\n");
+  gitQ(src, "add", "-A");
+  gitQ(src, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "one");
+  const sha = git(src, "hash-object", "a.txt");
+  writeFileSync(join(src, "docs", "wiki", "alpha.md"),
+    `---\nname: alpha\ndescription: d\nkind: component\nsources:\n  - a.txt@${sha}\n---\n\n# alpha\n`);
+  gitQ(src, "add", "-A");
+  gitQ(src, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "two");
+  const dst = mkdtempSync(join(tmpdir(), "run-gates-shallow-blob-"));
+  gitQ(dst, "clone", "-q", "--depth", "1", `file://${src}`, "clone");
+  const [r] = runGates(["wiki-freshness"], opts(join(dst, "clone")));
+  assert.deepEqual(r.problems, [], JSON.stringify(r.problems));
 });
 
 // Regression: gate execution used to run inside the CLI's usage-error try/catch, so an

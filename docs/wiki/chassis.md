@@ -3,12 +3,11 @@ name: chassis
 description: The shared zero-dependency Node module layer in lib/, vendored into each plugin as a real, committed copy (scripts/sync-lib.mjs) rather than a symlink.
 kind: component
 sources:
-  - lib/README.md
-  - scripts/build.mjs
-  - scripts/sync-lib.mjs
-  - lib/toolkit/README.md
-  - lib/structured-offload.mjs
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+  - lib/README.md@96d9becf5acef444f1e0a8a3a06d14746472bd23
+  - scripts/build.mjs@2e4695ef2ef410b367a833c039c6cb6e72dc63a8
+  - scripts/sync-lib.mjs@16abf2cc0d21f6cf2d038538820f3689a8ba1b72
+  - lib/toolkit/README.md@7d042029d481b01679cb16efc06d55c5030fb23c
+  - lib/structured-offload.mjs@a14602063974196df87b7a02bae272c592821d97
 ---
 
 # Chassis

@@ -3,10 +3,9 @@ name: chassis-utilities
 description: The smallest chassis modules — lib/dates.mjs (ISO date helpers today/bumpUpdated), lib/template.mjs ({{PLACEHOLDER}} render for planted boilerplate), and lib/cli.mjs (symlink-safe run-as-CLI guard)
 kind: component
 sources:
-  - lib/dates.mjs
-  - lib/template.mjs
-  - lib/cli.mjs
-verified_against: 4faeaebb97616d2a8e0b2d7ce26387c89d7861ea
+  - lib/dates.mjs@92d04dfd98ca387e222c18d4c63866c44aebc4dc
+  - lib/template.mjs@66b711368d60abd31046593ffa0e2685973e8b66
+  - lib/cli.mjs@6e8082c81d0e87a5c8e77fab502f1809745f56ab
 ---
 
 # Chassis utilities

@@ -104,12 +104,14 @@ at the end.
   `backlog task edit --labels`, provenance in its append-notes) is listed in the state
   snapshot above and NEVER claimed, rebased, or cleaned — its branches and worktrees
   belong to the pausing operator.
-- Reconcile by what the branch carries: a **pin-carrying branch** (its own commits are
-  referenced by re-pins it carries — wiki notes, design-reference pins) **merges
-  `origin/main` in** — squash, rebase, and force-push all rewrite the branch's hashes
-  and stale every carried pin, so its PR also lands as a merge commit, never a squash;
-  a **pin-free branch rebases**. Take main's side for anything you didn't deliberately
-  change.
+- **Check the corpus's pin format first:** `migrate-pins.mjs --check` exit 0 means every
+  note is blob-pinned — every branch rebases, every PR squash-merges, the rest of this
+  bullet doesn't apply. Exit 1 (legacy pins remain): reconcile by what the branch
+  carries. A **pin-carrying branch** (its own commits are referenced by re-pins it
+  carries — wiki notes, design-reference pins) **merges `origin/main` in** — squash,
+  rebase, and force-push all rewrite the branch's hashes and stale every carried pin, so
+  its PR also lands as a merge commit, never a squash; a **pin-free branch rebases**.
+  Take main's side for anything you didn't deliberately change.
 - **Honest re-pins only — a merge-in never justifies a pin bump** (pin = merge commit
   empties the freshness probe's `git log <pin>..HEAD -- <sources>` range by
   construction). Route every pin the merge staled or conflicted through the

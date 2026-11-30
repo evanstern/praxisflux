@@ -3,23 +3,23 @@ name: test-suite-catalog
 description: Per-file coverage catalog of the node --test suite, repo-tooling half — what each chassis, packaging, scaffolding, docs-drift, install-path, and CI-runner test file pins down, one bullet per file. Plugin-gate and cross-plugin-seam suites are cataloged in test-suite-catalog-plugins.
 kind: pattern
 sources:
-  - test/build.test.mjs
-  - test/build-npm.test.mjs
-  - test/chassis.test.mjs
-  - test/check-docs.test.mjs
-  - test/gate-shim.test.mjs
-  - test/gen-marketplace.test.mjs
-  - test/html-base.test.mjs
-  - test/install-path.test.mjs
-  - test/new-plugin.test.mjs
-  - test/run-gates.test.mjs
-  - test/structured-offload.test.mjs
-  - test/sync-lib.test.mjs
-  - test/sync-shared.test.mjs
-  - test/sync-version.test.mjs
-  - test/triage-offload.test.mjs
-  - test/version-bump.test.mjs
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - test/build.test.mjs@198dd4cfd6387a14b73f80e7cbe21d79814b5c9a
+  - test/build-npm.test.mjs@d66553f0777af4a75bd2dbee731ac05eab4dcedb
+  - test/chassis.test.mjs@ac8c84d51a45092944c594967f81d4f7f533da81
+  - test/check-docs.test.mjs@fcd9e2734dcdc3f3df44a8e0600a8c879badbdf1
+  - test/gate-shim.test.mjs@94208086b0259173f5376d6589da130a39434838
+  - test/gen-marketplace.test.mjs@933148b7299b7b68bf87bf8d19a79a61baac9f34
+  - test/html-base.test.mjs@787d3f7de9b13e8992f4be3483315ca9adefb295
+  - test/install-path.test.mjs@6390fe4a937a0f1bd757874a66b2f78c6ab17cb7
+  - test/new-plugin.test.mjs@575bd97529dd15a3bc140ff80570800c61399007
+  - test/run-gates.test.mjs@a9d7b8d30e3809a8185b8ec1dcccefd033d48d5f
+  - test/structured-offload.test.mjs@e3627d73a258c2e7b05c725a235b0368228d4477
+  - test/sync-lib.test.mjs@c097cdb1f644f8140975b61b3f4feaa470360e98
+  - test/sync-shared.test.mjs@361865f92e9b00f8ee02cb313867e7bdb61a8a00
+  - test/sync-version.test.mjs@ea6883d6b3c6a04fbcbac0d92657eda9270e8236
+  - test/triage-offload.test.mjs@716a6f2e2777d9115865461e58f602e548879c4c
+  - test/version-bump.test.mjs@00ded355de0539d5044b5f6bdae576118755755c
+size_budget_exempt: dense one-bullet-per-file catalog, nothing splittable without losing per-file granularity — over cap and growing — 8134/8000 at TASK-0149
 ---
 
 # Test suite — per-file coverage catalog (chassis, tooling & release)
@@ -84,12 +84,14 @@ One bullet per `test/*.test.mjs` file:
 - `test/run-gates.test.mjs` — `scripts/run-gates.mjs` (the CI consumption surface behind
   action.yml): unknown or empty gate lists are usage errors (exit 2), never silent skips;
   `ci.yml` still runs the repo's own spec-bridge + wiki-freshness self-checks (spec 057:
-  repo-state, so not a `node --test` assertion); failures name the fix (course's missing index.html, shallow clone → `fetch-depth: 0`); an
-  exception thrown while a gate runs exits 1, never 2; the `GATES` registry and action.yml's
-  gate list are drift-checked against each other; the realpathed run-as-CLI guard fires
-  through a symlinked checkout; bad `--scope`/`--mode`/`--fanout-max` exit 2;
-  `--scope pr` reaches wiki-freshness; report mode exits 0 with `failed=true`; `writeCiFiles`
-  writes only when the env names its files.
+  repo-state, so not a `node --test` assertion); failures name the fix (course's missing
+  index.html, shallow clone → `fetch-depth: 0`) — the shallow-clone catch now applies only
+  with a legacy-pinned corpus (spec 076 R2); an all-blob-pinned one is unaffected, proven
+  both ways; an exception thrown while a gate runs exits 1, never 2; the
+  `GATES` registry and action.yml's gate list are drift-checked against each other; the
+  realpathed run-as-CLI guard fires through a symlinked checkout; bad
+  `--scope`/`--mode`/`--fanout-max` exit 2; `--scope pr` reaches wiki-freshness; report mode
+  exits 0 with `failed=true`; `writeCiFiles` writes only when the env names its files.
 - `test/structured-offload.test.mjs` — `lib/structured-offload.mjs` (spec 063) against
   `node:http` stubs, no live model: a valid response validates for both `api` values, and
   the request body carries the schema structurally (Ollama `format`, OpenAI-compatible

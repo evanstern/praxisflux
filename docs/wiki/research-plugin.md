@@ -3,20 +3,19 @@ name: research-plugin
 description: The research plugin — a three-phase thinking-vault pipeline (EMBED, QUERY, RENDER) with drop-anywhere vault detection, per-phase gates, and a self-containment Stop hook.
 kind: component
 sources:
-  - research/.claude-plugin/plugin.json
-  - research/skills/research-vault/SKILL.md
-  - research/skills/analyze-vault/SKILL.md
-  - research/skills/vault-artifact/SKILL.md
-  - research/skills/vault-artifact/references/artifact-layer.md
-  - research/gates/branch.mjs
-  - research/gates/analysis.mjs
-  - research/gates/artifact.mjs
-  - research/gates/vault.mjs
-  - research/gates/cli.mjs
-  - research/hooks/hooks.json
-  - research/scripts/gate.sh
-  - research/scripts/stop.mjs
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - research/.claude-plugin/plugin.json@82dea8b4aae12c626c7b3c69a83ba7f8870667c5
+  - research/skills/research-vault/SKILL.md@0afc3f9ec9959df8f915a4abbae139050e0d830a
+  - research/skills/analyze-vault/SKILL.md@21dfe778d9e636b65a2ba709f3e22d141dd3bc96
+  - research/skills/vault-artifact/SKILL.md@5acdf892fd0c9c177a7fa0548529db8ca2d0ec14
+  - research/skills/vault-artifact/references/artifact-layer.md@f259a912deb9ac3f00d653b1ddb20474d02ef5d7
+  - research/gates/branch.mjs@2b9a189c7dc5b26ca2547a7c8d08997b71e00054
+  - research/gates/analysis.mjs@9c6f3ee0aa53fc304cfaadc25c8513fe6b371325
+  - research/gates/artifact.mjs@263460ba65fa0802dbdb9e46b4c81476be8f7b21
+  - research/gates/vault.mjs@de3122b165f176694d086fc9a2fd7763548debff
+  - research/gates/cli.mjs@c1fa9ca58e06c415dfad46ed2b405a3e41b00b0c
+  - research/hooks/hooks.json@0fa8ec892b80c0ff8d1f1b04bff342690354504e
+  - research/scripts/gate.sh@0d96890f174e18396c2680d5425c5da4de02d74f
+  - research/scripts/stop.mjs@40ed3fa235f3971450dd28aa4a02e63fef7187a3
 ---
 
 # Research plugin

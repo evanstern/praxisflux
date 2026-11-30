@@ -3,16 +3,15 @@ name: team-review-plugin
 description: The team-review plugin — a lead-plus-subagent architecture review of a caller-supplied codebase, read-only by doctrine, proven by an output gate (report sections + resolving citations + target untouched) and a Stop hook over in-flight run records.
 kind: component
 sources:
-  - team-review/.claude-plugin/plugin.json
-  - team-review/README.md
-  - team-review/skills/team-review/SKILL.md
-  - team-review/gates/review.mjs
-  - team-review/hooks/hooks.json
-  - team-review/scripts/gate.sh
-  - team-review/scripts/stop.mjs
-  - team-review/scripts/run.mjs
-  - team-review/scripts/orient.mjs
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - team-review/.claude-plugin/plugin.json@d824c9068d1c386f5a652fc17ebe87b52494afec
+  - team-review/README.md@889daea83b0e6f25ebb99bf580d55ff4cee6fb52
+  - team-review/skills/team-review/SKILL.md@947160588511f60185cb4657b9b6b9d7d2d1a6b6
+  - team-review/gates/review.mjs@85c3e42ea7ada8baa975c8581adfff66b306804b
+  - team-review/hooks/hooks.json@1af0a954372718665c6938d911027a0c2997f7e0
+  - team-review/scripts/gate.sh@8dc21c018027abd00a454cc73583ea0b7af4fc5d
+  - team-review/scripts/stop.mjs@6e68887fa6336860bb2161f3d4fa834014ef19ac
+  - team-review/scripts/run.mjs@92ddd13c18e4c7855afb71177461a9a6f3f03548
+  - team-review/scripts/orient.mjs@8c077cbcb70d4ba062ed8b97c043a39d316d19d4
 ---
 
 # team-review plugin

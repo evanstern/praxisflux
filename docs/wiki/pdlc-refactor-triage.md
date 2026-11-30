@@ -3,8 +3,7 @@ name: pdlc-refactor-triage
 description: The pdlc:refactor-triage skill — the post-sweep (and periodic) debt evaluator: sweep → refactor-triage → debt tasks → next sweep; four entry modes (range, whole-repo, headless, since-last-triage); team-review is the evaluation engine via its lens (inline pass when absent); a range-only intent-drift pass vs runbook + specs + pinned wiki notes; accept/reject/defer dispositions in a tracked record; accepted findings carded via the `board:create` verb.
 kind: component
 sources:
-  - pdlc/skills/refactor-triage/SKILL.md
-verified_against: 4381ba8816e043ceec8c6d5dbcf0aa1c5467c045
+  - pdlc/skills/refactor-triage/SKILL.md@ce145f1fb397f7b674edf3081ebf9a3db839a741
 ---
 
 # pdlc:refactor-triage — evaluate merged work, card the debt

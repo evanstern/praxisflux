@@ -3,10 +3,9 @@ name: pdlc-sweep-handoffs
 description: The two session-portable artifacts a pdlc:sweep hands the next session — the runbook as a lane-boundary contract (whose authority the adopt path verifies before obeying) and templates/lane-handoff.md for resuming mid-lane, whose role-before-content shape is load-bearing after a field case where a tier named as a field was resumed by a session that implemented the lane inline. Split summary-style off pdlc-sweep at the 8,000-char cap.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md
-  - pdlc/skills/sweep/templates/runbook.md
-  - pdlc/skills/sweep/templates/lane-handoff.md
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - pdlc/skills/sweep/SKILL.md@ac9f487b517a0059677a2707f4342c445dc8ced0
+  - pdlc/skills/sweep/templates/runbook.md@e3d6ddbfdea145ebf159940e4c80393376cc9cf7
+  - pdlc/skills/sweep/templates/lane-handoff.md@f2f280057b1e3813de60421fd2141d532018e11a
 ---
 
 # pdlc:sweep — the session-portable handoff artifacts

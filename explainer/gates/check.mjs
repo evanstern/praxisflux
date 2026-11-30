@@ -10,6 +10,7 @@
 // scripts/lib/check.mjs for the status rules.
 
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -1271,12 +1272,14 @@ export function runFactChecker({ artifactDir }) {
 }
 
 /**
- * Every grounding-wiki note cited as a `file` source (a path under `docs/wiki/`) is fresh:
- * no path in its `sources:` frontmatter changed after its `verified_against:` pin. A stale
- * note is a warning, never an error — the note may still be right, but the fact built on it
- * is no longer proven against current code. Re-verify the cited fact, or run
- * /grounding-wiki:wiki-update. Mirrors grounding-wiki's freshness rule without importing it
- * (plugins compose through files, never through each other's code).
+ * Every grounding-wiki note cited as a `file` source (a path under `docs/wiki/`) is fresh.
+ * A note's `sources:` entries are either legacy bare paths (checked against the note's
+ * `verified_against:` commit pin) or spec-076 blob pins (`path@<40-hex sha>`, checked by
+ * recomputing each source's current content hash — no history needed). A stale note is a
+ * warning, never an error — the note may still be right, but the fact built on it is no
+ * longer proven against current code. Re-verify the cited fact, or run
+ * /grounding-wiki:wiki-update. Mirrors grounding-wiki's freshness rule (R1–R3) without
+ * importing it (plugins compose through files, never through each other's code).
  */
 export function runWikiFresh({ contents, repoRoot }) {
   const notes = [...new Set((contents.sources || []).filter((s) => s.kind === "file" && /^docs\/wiki\/.+\.md$/.test(s.path)).map((s) => s.path))];
@@ -1292,8 +1295,31 @@ export function runWikiFresh({ contents, repoRoot }) {
       continue;
     }
     const text = fs.readFileSync(full, "utf8");
-    const pin = parseFrontmatter(text)?.verified_against;
-    const sources = noteSources(text);
+    const fm = parseFrontmatter(text);
+    const raw = rawNoteSources(text, fm);
+    const kind = classifyPinsLocal(raw);
+
+    if (kind === "mixed") {
+      messages.push({ severity: "warning", text: `cited wiki note ${note} mixes blob pins and legacy bare paths — malformed` });
+      continue;
+    }
+
+    if (kind === "blob") {
+      const pins = raw.map(splitPinnedSource);
+      const missing = pins.filter((p) => !fs.existsSync(path.join(repoRoot, p.path)));
+      if (missing.length) {
+        messages.push({ severity: "warning", text: `cited wiki note ${note}: source missing from the working tree: ${missing.map((p) => p.path).join(", ")}` });
+        continue;
+      }
+      const changed = pins.filter((p) => currentShaLocal(repoRoot, p.path) !== p.sha);
+      if (changed.length)
+        messages.push({ severity: "warning", text: `cited wiki note ${note} is STALE — content changed for ${changed.map((p) => p.path).join(", ")}; re-verify the facts citing it or run /grounding-wiki:wiki-update` });
+      continue;
+    }
+
+    // Legacy (commit-pinned) note.
+    const pin = fm?.verified_against;
+    const sources = raw;
     if (!pin || sources.length === 0) {
       messages.push({ severity: "warning", text: `cited wiki note ${note} has no verified_against pin or sources — freshness unverifiable` });
       continue;
@@ -1309,14 +1335,14 @@ export function runWikiFresh({ contents, repoRoot }) {
   return { messages };
 }
 
-/** A note's `sources:` — inline `[a, b]` or a YAML block list (both corpus spellings). */
-function noteSources(text) {
-  const inline = parseFrontmatter(text)?.sources;
-  if (Array.isArray(inline)) return inline;
-  const fm = /^---\s*\n([\s\S]*?)\n---/.exec(text.replace(/^\s+/, ""));
+/** A note's raw `sources:` entries — inline `[a, b]` or a YAML block list (both corpus
+ *  spellings), unsplit (blob pins keep their `@sha` suffix). */
+function rawNoteSources(text, fm = parseFrontmatter(text)) {
+  if (Array.isArray(fm?.sources)) return fm.sources;
+  const m = /^---\s*\n([\s\S]*?)\n---/.exec(text.replace(/^\s+/, ""));
   const out = [];
   let inBlock = false;
-  for (const line of fm ? fm[1].split("\n") : []) {
+  for (const line of m ? m[1].split("\n") : []) {
     if (/^sources:\s*$/.test(line)) { inBlock = true; continue; }
     if (!inBlock) continue;
     const item = /^\s+-\s+(.+)$/.exec(line);
@@ -1324,4 +1350,41 @@ function noteSources(text) {
     else if (!/^\s/.test(line)) inBlock = false;
   }
   return out;
+}
+
+const SHA_RE = /^[0-9a-f]{40}$/;
+
+/** Split a raw `sources:` entry on its last "@" iff the suffix is a full 40-hex sha — spec
+ *  076 R1's blob-pin spelling, mirrored from grounding-wiki/gates/pins.mjs parsePinnedSource. */
+function splitPinnedSource(raw) {
+  const i = raw.lastIndexOf("@");
+  if (i === -1) return { path: raw, sha: null };
+  const sha = raw.slice(i + 1);
+  return SHA_RE.test(sha) ? { path: raw.slice(0, i), sha } : { path: raw, sha: null };
+}
+
+/** "blob" when every raw source carries a pin, "legacy" when none do, "mixed" otherwise. */
+function classifyPinsLocal(rawSources) {
+  if (!rawSources.length) return "legacy"; // unverifiable either way — the legacy branch warns
+  const n = rawSources.filter((s) => splitPinnedSource(s).sha).length;
+  if (n === rawSources.length) return "blob";
+  if (n === 0) return "legacy";
+  return "mixed";
+}
+
+/** The current content sha of a working-tree file or directory — mirrors
+ *  grounding-wiki/gates/pins.mjs currentSha. A directory's sha is a digest over
+ *  `<blob> <path>\n` lines (sorted by path) for its tracked + untracked-but-not-ignored
+ *  files, so an added or removed file changes it, same as a changed file's own sha. */
+function currentShaLocal(repoRoot, relPath) {
+  const full = path.join(repoRoot, relPath);
+  if (fs.statSync(full).isDirectory()) {
+    const r = spawnSync("git", ["ls-files", "-co", "--exclude-standard", "--", relPath], { cwd: repoRoot, encoding: "utf8" });
+    const files = (r.stdout || "").trim().split("\n").filter(Boolean);
+    const entries = files
+      .map((p) => ({ path: p, sha: spawnSync("git", ["hash-object", p], { cwd: repoRoot, encoding: "utf8" }).stdout.trim() }))
+      .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+    return crypto.createHash("sha1").update(entries.map((e) => `${e.sha} ${e.path}\n`).join("")).digest("hex");
+  }
+  return spawnSync("git", ["hash-object", relPath], { cwd: repoRoot, encoding: "utf8" }).stdout.trim();
 }

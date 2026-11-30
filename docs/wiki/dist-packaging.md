@@ -3,9 +3,8 @@ name: dist-packaging
 description: How scripts/build.mjs packages each registered plugin self-contained into dist/<plugin>/ — full-build vs --plugin scoped cleaning, the plain recursive copy (each plugin already vendors a real lib/), the drift warning, and the argv/exit-code contract. Split summary-style from [[build-and-release]]; load when packaging plugins or debugging dist/ output.
 kind: pipeline
 sources:
-  - scripts/build.mjs
-  - test/build.test.mjs
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+  - scripts/build.mjs@2e4695ef2ef410b367a833c039c6cb6e72dc63a8
+  - test/build.test.mjs@198dd4cfd6387a14b73f80e7cbe21d79814b5c9a
 ---
 
 # dist/ packaging (scripts/build.mjs)

@@ -3,8 +3,7 @@ name: grounded-corpus-spec
 description: The grounded-corpus interchange contract (spec v2) — corpus layout, the consumption protocol (INDEX.md-first, just-in-time note loads), the capsule tier and generated CAPSULES.md, the 8k-character note size budget with summary-style splits, section addressability, code vs web provenance dialects, freshness semantics, and the low-coupling guardrails. Load when producing or consuming a corpus, or checking what the format requires.
 kind: concept
 sources:
-  - docs/corpus-spec.md
-verified_against: e7fdd779ae15cd949313171084c4a02acff9fa7a
+  - docs/corpus-spec.md@6ec6b9fbf235ab74986806f60d380944072661b5
 ---
 
 # The grounded corpus — praxisflux's interchange contract
@@ -57,17 +56,26 @@ splittable is flagged, not butchered.
 
 **Provenance dialects.** Every note carries provenance in exactly one of two dialects:
 
-- *Code dialect* — `sources:` (every file whose change invalidates the note — no more, no
-  less) plus `verified_against:` (the full commit hash the claims were last verified at).
+- *Code dialect* — `sources:` entries pin a **blob sha** (the content hash of that path,
+  not a commit): `path@<blob sha>` (a directory pins a dir digest — sha1 over every
+  contained file's `<blob> <path>\n`, sorted by path). A blob-pinned note carries no
+  `verified_against:` key; the pin names content, not history, so it survives a squash
+  merge or a shallow clone. *Deprecated — legacy commit pins*: a note may still carry
+  `verified_against: <full commit hash>` alongside bare (unpinned) `sources:` paths;
+  still read, no longer written — migrate with `grounding-wiki/scripts/migrate-pins.mjs`
+  before the corpus's first squash merge. Mixing both forms in one note is malformed.
 - *Web dialect* — `type: note` (aliased to `kind:` in this spec), `created`/`updated`
   dates, and a `## Grounding` section citing `[[_grounding]]` claims or `[source](url)`
   links. `updated` is the web dialect's pin.
 
 **Freshness.** A note is stale when its provenance no longer proves its content: for the
-code dialect, any `sources:` path changed after `verified_against:` (mechanically checked
-by [[grounding-wiki-plugin]]'s freshness gate); for the web dialect, `updated` exceeds the
-consumer's tolerance or a cited source is gone. Stale notes are re-verified and re-pinned,
-never deleted — and a pin must never be bumped without re-reading the underlying diff.
+code dialect's blob pins, any source's current content sha differs from its pin — a check
+that reads no history, so it passes after a squash merge or in a shallow clone (mechanically
+checked by [[grounding-wiki-plugin]]'s freshness gate); for legacy commit pins, any
+`sources:` path changed after `verified_against:`; for the web dialect, `updated` exceeds
+the consumer's tolerance or a cited source is gone. Stale notes are re-verified and
+re-pinned, never deleted — and a pin must never be bumped without re-reading the underlying
+diff.
 
 ## Connections
 

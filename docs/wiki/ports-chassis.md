@@ -3,14 +3,13 @@ name: ports-chassis
 description: The pdlc ports chassis (decision-0002, spec 073, TASK-0138) — the shared machinery every driven port (Tracker, Forge, Spec, Harness) builds on: port/adapter declaration and resolve, the .pdlc.json adapter configurator, byte-deterministic receipts, a one-suite contract-test harness, a gh-free credential helper, and the pdlc doctor CLI. No port is registered yet.
 kind: component
 sources:
-  - lib/port-registry.mjs
-  - lib/pdlc-config.mjs
-  - lib/receipts.mjs
-  - lib/contract-harness.mjs
-  - lib/credentials.mjs
-  - pdlc/scripts/pdlc.mjs
-  - docs/receipts.md
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+  - lib/port-registry.mjs@c7d081ece05cdd240cf2dce5c37dad9d9b5f079f
+  - lib/pdlc-config.mjs@a72365756681cad025e09e909f994ef2da39ad43
+  - lib/receipts.mjs@90bcb385d87964f24463fcb5ebfd3d1acfeacc26
+  - lib/contract-harness.mjs@a60bf70d1b3ab11bd5de986b4633e110370f9758
+  - lib/credentials.mjs@48be75a18e7657641d0006a365a0f65da47cc706
+  - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
+  - docs/receipts.md@ad6d1a6ccd026eb97b8b38424c7028ef218f3a59
 ---
 
 # The pdlc ports chassis

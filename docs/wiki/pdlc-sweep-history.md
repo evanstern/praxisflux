@@ -3,9 +3,8 @@ name: pdlc-sweep-history
 description: Entry point and release→child index for the pdlc:sweep skill's doctrine history, split summary-style into pdlc-sweep-history-early (0.12.1–0.42.0) and pdlc-sweep-history-recent (0.47.0 onward, the child that receives new releases). Parent keeps the framing paragraph and a superseded-conventions summary spanning both children. Load when tracing a rule's origin, not for current doctrine — that's pdlc-sweep.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md
-  - pdlc/skills/sweep/templates/runbook.md
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - pdlc/skills/sweep/SKILL.md@ac9f487b517a0059677a2707f4342c445dc8ced0
+  - pdlc/skills/sweep/templates/runbook.md@e3d6ddbfdea145ebf159940e4c80393376cc9cf7
 ---
 
 # pdlc:sweep — doctrine history
@@ -26,10 +25,11 @@ neared the 8,000-char body cap:
   claim-step reconciliation, refactor-triage handoff, model-ID pinning, phase-scoped
   dispatch.
 - [[pdlc-sweep-history-recent]] — 0.47.0 onward: doctrine-seam reconciliation,
-  background-job mode, two-track landing, the hand-authored-specs hatch, the
-  config-driven tier rubric, the claim/board-commit boundary, and the gate-readable
-  dispatch record plus lane-handoff template, and the wave re-ground. This is the child that receives new
-  entries.
+  background-job mode, two-track landing (superseded by board-edits-ride-the-branch), the
+  hand-authored-specs hatch, the config-driven tier rubric, the claim/board-commit
+  boundary, the gate-readable dispatch record plus lane-handoff template, the wave
+  re-ground, and pin-format-conditional reconciliation/merge rules. This is the child
+  that receives new entries.
 
 ## Superseded conventions
 

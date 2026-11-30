@@ -179,3 +179,89 @@ test("repin-window: resolveBase — explicit base, then origin/$GITHUB_BASE_REF,
   assert.equal(resolveBase({ env: {} }), DEFAULT_BASE);
   assert.equal(DEFAULT_BASE, "origin/main");
 });
+
+/* ── blob-pin window (spec 076, T002) ──────────────────────────────────── */
+
+/** A repo with a `base` branch, one source file, and a BLOB-pinned note (no verified_against). */
+function blobFixture() {
+  const dir = mkdtempSync(join(tmpdir(), "repin-window-blob-"));
+  git(dir, "init", "-q", "-b", "base");
+  git(dir, "config", "user.email", "t@example.com");
+  git(dir, "config", "user.name", "t");
+  mkdirSync(join(dir, "docs", "wiki"), { recursive: true });
+  mkdirSync(join(dir, "src"), { recursive: true });
+  writeFileSync(join(dir, "src", "thing.mjs"), "// v1\n");
+  writeFileSync(join(dir, "docs", "wiki", "INDEX.md"), "# index\n");
+  git(dir, "add", "-A");
+  git(dir, "commit", "-qm", "base: source + index");
+  const sha = git(dir, "hash-object", "src/thing.mjs");
+  writeFileSync(
+    join(dir, "docs", "wiki", "thing.md"),
+    `---\nname: thing\ndescription: d\nkind: module\nsources:\n  - src/thing.mjs@${sha}\n---\n\n# Thing\n`,
+  );
+  git(dir, "add", "-A");
+  git(dir, "commit", "-qm", "base: note");
+  return { dir, pins: [{ path: "src/thing.mjs", sha }] };
+}
+
+test("repin-window blob pin: unmerged staling commit ⇒ INSIDE (base still has the pinned content)", () => {
+  const { dir, pins } = blobFixture();
+  git(dir, "checkout", "-q", "-b", "task-1");
+  touchSource(dir, "task-1: edit the source", "// v2\n");
+
+  const w = noteWindow(dir, { pins, base: "base" });
+  assert.equal(w.inside, true, w.reason);
+  removeFixtureDir(dir);
+});
+
+test("repin-window blob pin: staleness already on base (pin no longer matches base content) ⇒ OUTSIDE", () => {
+  const { dir, pins } = blobFixture();
+  touchSource(dir, "base: edit the source without re-pinning", "// v2\n");
+
+  const w = noteWindow(dir, { pins, base: "base" });
+  assert.equal(w.inside, false);
+  assert.match(w.reason, /does not match the pin/);
+  removeFixtureDir(dir);
+});
+
+test("repin-window blob pin: missing base ref ⇒ OUTSIDE, fail closed", () => {
+  const { dir, pins } = blobFixture();
+  git(dir, "checkout", "-q", "-b", "task-1");
+  touchSource(dir, "task-1: edit the source", "// v2\n");
+
+  const w = noteWindow(dir, { pins, base: "origin/nope" });
+  assert.equal(w.inside, false);
+  assert.match(w.reason, /origin\/nope does not resolve/);
+  removeFixtureDir(dir);
+});
+
+test("repin-window blob pin: source unresolvable at base (e.g. added on this branch) ⇒ OUTSIDE, fail closed", () => {
+  const { dir } = blobFixture();
+  git(dir, "checkout", "-q", "-b", "task-1");
+  writeFileSync(join(dir, "src", "new.mjs"), "// new\n");
+  git(dir, "add", "-A");
+  git(dir, "commit", "-qm", "task-1: add new file");
+  const sha = git(dir, "hash-object", "src/new.mjs");
+
+  const w = noteWindow(dir, { pins: [{ path: "src/new.mjs", sha }], base: "base" });
+  assert.equal(w.inside, false);
+  assert.match(w.reason, /not resolvable at base/);
+  removeFixtureDir(dir);
+});
+
+test("repin-window blob pin: no stale pins given ⇒ OUTSIDE, never a crash", () => {
+  const { dir } = blobFixture();
+  assert.equal(noteWindow(dir, { pins: [], base: "base" }).inside, false);
+  removeFixtureDir(dir);
+});
+
+test("repin-window: corpusWindow dispatches blob-pinned notes through the blob window", () => {
+  const { dir, pins } = blobFixture();
+  git(dir, "checkout", "-q", "-b", "task-1");
+  touchSource(dir, "task-1: edit the source", "// v2\n");
+
+  const { notes } = corpusWindow(dir, "docs/wiki", { base: "base" });
+  assert.deepEqual(notes.map((n) => n.file), ["thing.md"]);
+  assert.equal(notes[0].inside, true, notes[0].reason);
+  removeFixtureDir(dir);
+});

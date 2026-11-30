@@ -3,8 +3,7 @@ name: pdlc-design-rounds
 description: The pdlc:design-rounds skill — the pre-spec seam for work whose deliverable is unknowable until an operator picks among options; cadence worktree → claim → N rounds of comparable demo artifacts → operator selects → decision record → spec → hand off; the card stays In Progress across rounds and a round is a commit plus a card note, never a status change; spec number and spec-bridge:link deliberately deferred until after the decision.
 kind: component
 sources:
-  - pdlc/skills/design-rounds/SKILL.md
-verified_against: 33b6fb248fc56c1697fce87098b2785343e2b496
+  - pdlc/skills/design-rounds/SKILL.md@6a9d4bd01d947fcf8edb63a2f60d37b8056632ca
 ---
 
 # pdlc:design-rounds — choose the direction, then spec it
