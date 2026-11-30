@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-11-30T20:51:56.450Z",
+  "generatedAt": "2026-11-30T21:19:17.479Z",
   "links": [
     {
       "id": "TASK-27",
@@ -3947,72 +3947,72 @@
     },
     {
       "id": "TASK-0149",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/076-squash-safe-history",
       "acs": [
         {
           "index": 1,
-          "checked": false,
+          "checked": true,
           "text": "Freshness gate accepts per-source blob-sha pins and passes after a squash merge and in a shallow clone; covered by tests"
         },
         {
           "index": 2,
-          "checked": false,
+          "checked": true,
           "text": "Freshness gate still accepts legacy verified_against pins and warns that the corpus needs migration"
         },
         {
           "index": 3,
-          "checked": false,
+          "checked": true,
           "text": "A migration script converts every legacy note to blob pins read at its pinned commit; a note stale before migration is stale after; orphaned pins are reported for re-verification, not guessed"
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "repin and wiki-update write blob pins and show the diff from the pinned blob, falling back to full re-verify when the blob is unreachable"
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "Glob or directory sources pin every matched file, so an added or removed file makes the note stale"
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "wiki-update, wiki-build, and pdlc:bootstrap detect a legacy corpus and prompt the operator to migrate before the first squash merge"
         },
         {
           "index": 7,
-          "checked": false,
+          "checked": true,
           "text": "Doctrine updated (AGENTS.md, planted PDLC block, sweep skill, docs): squash merge allowed after migration; commit-often applies to task branches; board edits ride the task branch or a batched board sync commit; board drift on main is expected and gates judge board state on the PR branch"
         },
         {
           "index": 8,
-          "checked": false,
+          "checked": true,
           "text": "This repo migrated: all notes on blob pins, backlog auto_commit off, merge-only rule removed"
         },
         {
           "index": 9,
-          "checked": false,
+          "checked": true,
           "text": "Versions bumped per docs/releasing.md and wiki re-grounded"
         },
         {
           "index": 10,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Pin format and gate"
         },
         {
           "index": 11,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Doctrine and detection"
         },
         {
           "index": 12,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Migrate and release"
         },
         {
           "index": 13,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Grounding"
         }
       ],
@@ -4022,6 +4022,7 @@
         "doctrine"
       ],
       "dispatches": [
+        "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5",
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5",
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5"
       ]
