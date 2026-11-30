@@ -3,19 +3,18 @@ name: explainer-plugin
 description: The explainer plugin — builds cited, house-style HTML explainers (PR explainers, architecture sites, decision briefings, onboarding guides) from wiki-first facts; read-only check suite in gates/, Stop hook keeps built dist/ pages self-contained.
 kind: component
 sources:
-  - explainer/.claude-plugin/plugin.json
-  - explainer/README.md
-  - explainer/skills/explainer/SKILL.md
-  - explainer/agents/fact-gatherer.md
-  - explainer/agents/fact-checker.md
-  - explainer/gates/check.mjs
-  - explainer/gates/explainer.mjs
-  - explainer/hooks/hooks.json
-  - explainer/scripts/explainer.mjs
-  - explainer/scripts/lib/check.mjs
-  - explainer/scripts/lib/plant.mjs
-  - explainer/templates/AGENTS.md
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - explainer/.claude-plugin/plugin.json@7dcc762c8d4a42f63fe870458459960b056b66b6
+  - explainer/README.md@6310bbdabfa9fba1d4075ab1d360c82c0deab651
+  - explainer/skills/explainer/SKILL.md@49d3e0a7e0478c06e78577743c14ea982a4bad2b
+  - explainer/agents/fact-gatherer.md@b4af4510fc122f1c1b28430a614ae5026605bb73
+  - explainer/agents/fact-checker.md@16bf3f40c757b8fb60c05a098676186d977ef733
+  - explainer/gates/check.mjs@ecc6ae293c94f4c3dfca27991c2c7e9d405ad399
+  - explainer/gates/explainer.mjs@016b1900b9947ca513314bf304c1d1335ddf30b8
+  - explainer/hooks/hooks.json@4901ef0346550afd369f47fe4df560d2081047ae
+  - explainer/scripts/explainer.mjs@430f1f4ab918323c84fb4f60e8a1a39ee6e1997c
+  - explainer/scripts/lib/check.mjs@cc9acb9410931dc2fffca70797afb78d640590b3
+  - explainer/scripts/lib/plant.mjs@d9fd0cf6fcc1b77a6f17c436df4234f7e8e5e930
+  - explainer/templates/AGENTS.md@513897e15305587560c58b8a34ed25f771d0930c
 ---
 
 # explainer plugin

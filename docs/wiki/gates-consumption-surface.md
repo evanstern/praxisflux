@@ -3,11 +3,10 @@ name: gates-consumption-surface
 description: How consumer repos run praxisflux gates, split from [[build-and-release]] — the @praxisflux/gates npm package from build-npm.mjs, the composite action (action.yml) running it at a pinned release via npx, and scripts/run-gates.mjs: exit codes (0 pass, 1 fail, 2 usage), scope full|pr, report mode, stale-notes/failed outputs. Load when changing build-npm.mjs, action.yml, run-gates.mjs, or docs/consuming-gates.md, or debugging a consumer's gate run.
 kind: component
 sources:
-  - scripts/build-npm.mjs
-  - scripts/run-gates.mjs
-  - action.yml
-  - docs/consuming-gates.md
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - scripts/build-npm.mjs@11932fdebc65eef5e857c8cbd39e155bccaabed7
+  - scripts/run-gates.mjs@ae72d8a0d6041e49e42146d4aa9664f5e87a47ce
+  - action.yml@d5add51ace52a49f6299badcd47f9d2a46e70943
+  - docs/consuming-gates.md@8abe5ca5312aed5c744d3a887ad6bac5a5afef87
 ---
 
 # Gates consumption surface

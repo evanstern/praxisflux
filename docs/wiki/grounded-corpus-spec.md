@@ -3,8 +3,7 @@ name: grounded-corpus-spec
 description: The grounded-corpus interchange contract (spec v2) — corpus layout, the consumption protocol (INDEX.md-first, just-in-time note loads), the capsule tier and generated CAPSULES.md, the 8k-character note size budget with summary-style splits, section addressability, code vs web provenance dialects, freshness semantics, and the low-coupling guardrails. Load when producing or consuming a corpus, or checking what the format requires.
 kind: concept
 sources:
-  - docs/corpus-spec.md
-verified_against: e7fdd779ae15cd949313171084c4a02acff9fa7a
+  - docs/corpus-spec.md@b93adc28938e58bd8434b5fc987ea132941d557a
 ---
 
 # The grounded corpus — praxisflux's interchange contract

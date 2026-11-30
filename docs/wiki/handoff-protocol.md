@@ -3,9 +3,8 @@ name: handoff-protocol
 description: How one plugin hands work to another — shared transport in lib/handoff.mjs with gitignored .handoff/ payloads, plugin-pair payload schemas, and durable evidence in tracked state
 kind: pattern
 sources:
-  - docs/handoff-protocol.md
-  - lib/handoff.mjs
-verified_against: bd5adf6a1d849ed129b00547a75e199b0c6631dd
+  - docs/handoff-protocol.md@f84d2821f71f7fe7e1ccfb6b621e2a9939ce4178
+  - lib/handoff.mjs@4e1d1785848c1b8a9b9e88ddfd6d68b58f788a56
 ---
 
 # The handoff protocol

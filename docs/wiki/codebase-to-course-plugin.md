@@ -3,20 +3,19 @@ name: codebase-to-course-plugin
 description: Plugin that turns any codebase into a self-contained single-page interactive HTML course for non-technical learners, with a corpus-aware analysis phase and an output gate.
 kind: component
 sources:
-  - codebase-to-course/.claude-plugin/plugin.json
-  - codebase-to-course/README.md
-  - codebase-to-course/skills/codebase-to-course/SKILL.md
-  - codebase-to-course/skills/codebase-to-course/references/content-philosophy.md
-  - codebase-to-course/skills/codebase-to-course/references/design-system.md
-  - codebase-to-course/skills/codebase-to-course/references/gotchas.md
-  - codebase-to-course/skills/codebase-to-course/references/interactive-elements.md
-  - codebase-to-course/skills/codebase-to-course/references/module-brief-template.md
-  - codebase-to-course/skills/codebase-to-course/references/main.js
-  - codebase-to-course/skills/codebase-to-course/references/build.sh
-  - codebase-to-course/skills/codebase-to-course/references/validate.mjs
-  - codebase-to-course/gates/course.mjs
-  - codebase-to-course/gates/cli.mjs
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - codebase-to-course/.claude-plugin/plugin.json@16ed5772928446cafdf876a9bece10da149a7854
+  - codebase-to-course/README.md@d3c6b19cf8cd9c225923ba57b882af6b2a4df28a
+  - codebase-to-course/skills/codebase-to-course/SKILL.md@782bc4685dfce55d3733ced3f7f47187b5f9be0a
+  - codebase-to-course/skills/codebase-to-course/references/content-philosophy.md@7013652806b1add8b7fdb3d2c1681f3d9a159fe4
+  - codebase-to-course/skills/codebase-to-course/references/design-system.md@91294fdd4bb7e0b6f7ed927c6f6814df62c0f46b
+  - codebase-to-course/skills/codebase-to-course/references/gotchas.md@6279565eda5f5268a1b7d12a8eee044d295eb587
+  - codebase-to-course/skills/codebase-to-course/references/interactive-elements.md@cc202b8757aee33d5ce899bd703c2a2780883586
+  - codebase-to-course/skills/codebase-to-course/references/module-brief-template.md@06f320a6cf4d6ae0542bf1f6417951cf5a1b9a68
+  - codebase-to-course/skills/codebase-to-course/references/main.js@9678966e48e230dbb78741f655d4710e53f34c55
+  - codebase-to-course/skills/codebase-to-course/references/build.sh@333fadee18c2b589d4075bcfd57f2d90288f5f8f
+  - codebase-to-course/skills/codebase-to-course/references/validate.mjs@82f7ba42eda95264857498432a6a24a16f2cda5a
+  - codebase-to-course/gates/course.mjs@ffcf3a60cc79d296214f6920242d561a48134a82
+  - codebase-to-course/gates/cli.mjs@30c94030abec19d2eb16ccd750e1f492e7492fd1
 ---
 
 # codebase-to-course plugin

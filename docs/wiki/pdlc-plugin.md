@@ -3,20 +3,19 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json
-  - pdlc/README.md
-  - pdlc/skills/bootstrap/SKILL.md
-  - pdlc/skills/design-rounds/SKILL.md
-  - pdlc/skills/pr-review-sweep/SKILL.md
-  - pdlc/scripts/plant.mjs
-  - pdlc/scripts/tiers.mjs
-  - pdlc/scripts/pdlc.mjs
-  - pdlc/templates/AGENTS.md
-  - pdlc/templates/model-tiers.json
-  - pdlc/hooks/read-size-gate.mjs
-  - pdlc/hooks/README-read-size-gate.md
+  - pdlc/.claude-plugin/plugin.json@6dfbdfe3c222c1105fb5e3b3fa33516973baa733
+  - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
+  - pdlc/skills/bootstrap/SKILL.md@f7f614b42e3c67e6909c71f7fec53e1ef1027844
+  - pdlc/skills/design-rounds/SKILL.md@6a9d4bd01d947fcf8edb63a2f60d37b8056632ca
+  - pdlc/skills/pr-review-sweep/SKILL.md@5da588a467b8bf4f0e7660078681abf4fc48244f
+  - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
+  - pdlc/scripts/tiers.mjs@d617e66b5394334742c4a771d422c0ac6b880eb0
+  - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
+  - pdlc/templates/AGENTS.md@e11270c459b4dae2ed7a3d0c259f7720ecb1b849
+  - pdlc/templates/model-tiers.json@77003d7b9015519d706513eaa9f5eaf31bd2c9c3
+  - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
+  - pdlc/hooks/README-read-size-gate.md@14ce01ee975e3e5b793906c4d9f50aa4e19810e4
 size_budget_exempt: over cap and growing — 8047/8000 at TASK-0138; splitting is separable
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
 ---
 
 # pdlc plugin

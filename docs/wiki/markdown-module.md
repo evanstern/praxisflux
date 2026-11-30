@@ -3,8 +3,7 @@ name: markdown-module
 description: Chassis module lib/markdown.mjs — the minimal Markdown/YAML/wikilink parsing slice gates need: frontmatter, code stripping, wikilink extraction and resolution.
 kind: component
 sources:
-  - lib/markdown.mjs
-verified_against: ee95e70091ec1719a250fee57cf2925622c16ff1
+  - lib/markdown.mjs@e742f488d3b9abca89467f77cd36d62dc1a7dd60
 ---
 
 # Markdown Module

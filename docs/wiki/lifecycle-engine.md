@@ -3,8 +3,7 @@ name: lifecycle-engine
 description: lib/lifecycle.mjs — the "status cannot exceed proven artifacts" engine; ordered states, artifact-to-filename maps, and disk-derived evidence checks
 kind: component
 sources:
-  - lib/lifecycle.mjs
-verified_against: ee95e70091ec1719a250fee57cf2925622c16ff1
+  - lib/lifecycle.mjs@0b3238c08375e80dce210ef98d52d76a962d00e7
 ---
 
 # Lifecycle engine

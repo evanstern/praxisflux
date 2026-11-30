@@ -3,9 +3,8 @@ name: test-suite-catalog-plugins
 description: Entry point for the plugin half of the per-file test-suite map, split summary-style into two children — test-suite-catalog-plugins-gates (single-plugin output-gate suites; pdlc's own gate suites split further into test-suite-catalog-plugins-gates-pdlc) and test-suite-catalog-plugins-pipeline (content-authoring pipeline and cross-plugin handoff suites). Repo-tooling suites live in test-suite-catalog.
 kind: pattern
 sources:
-  - docs/wiki/test-suite-catalog-plugins-gates.md
-  - docs/wiki/test-suite-catalog-plugins-pipeline.md
-verified_against: b4f455dea97b4c68e298076962b1de52f47d550f
+  - docs/wiki/test-suite-catalog-plugins-gates.md@4bb3e870e133b41cfc6ec764b992d37659eca92d
+  - docs/wiki/test-suite-catalog-plugins-pipeline.md@e33646f454e9e302a2403f9082a616c02b78a795
 ---
 
 # Test suite — per-file coverage catalog (plugin gates & seams)

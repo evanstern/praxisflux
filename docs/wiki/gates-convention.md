@@ -3,10 +3,9 @@ name: gates-convention
 description: The cross-cutting pattern that a declared status can never exceed the on-disk artifacts that prove it, enforced by lifecycle declarations plus a Stop hook.
 kind: pattern
 sources:
-  - docs/skill-patterns.md
-  - lib/lifecycle.mjs
-  - lib/gate-runner.mjs
-verified_against: 7a3051e7624d902028f0e39152e1e5373267d3c7
+  - docs/skill-patterns.md@813b31524ddcd9c8a2a43207f804af9b50f0e80c
+  - lib/lifecycle.mjs@0b3238c08375e80dce210ef98d52d76a962d00e7
+  - lib/gate-runner.mjs@0f011129e1f44fa7c7a2a43eda2c3d17d2ded148
 ---
 
 # Gates convention

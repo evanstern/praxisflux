@@ -3,9 +3,8 @@ name: pdlc-sweep
 description: The pdlc:sweep skill — board-sweep orchestrator; authors a dependency-laned, operator-signed-off runbook over board tasks — model tiers pinned to explicit model IDs — then runs each through claim+link → real Spec Kit artifacts → worktree → phase-scoped, turn-hygienic implementation → PR → serial merge → re-ground, under concurrency doctrine (claim-before-work, paused lanes, merge-drift gates, pin-aware reconciliation, honest re-pins) and a per-task spec+plan+tasks-or-escape-line Output gate.
 kind: component
 sources:
-  - pdlc/skills/sweep/SKILL.md
-  - pdlc/skills/sweep/templates/runbook.md
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - pdlc/skills/sweep/SKILL.md@93191ac5f87c336ba8e21fef0ae8c7cffdf42224
+  - pdlc/skills/sweep/templates/runbook.md@242be3e28f7ebd726eac562ec098d8bdf4e48c19
 ---
 
 # pdlc:sweep — the board-sweep orchestrator

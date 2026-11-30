@@ -3,12 +3,11 @@ name: board-provider-seam
 description: The board provider seam (specs 052-056) — how spec-bridge's gate reads a board it cannot recompute. A providers registry keyed on requiresSync, the .board/links.json mirror as the single read surface, two status maps with deliberately different shapes, and the MCP-free boundary that puts Jira's projection in a skill rather than lib/.
 kind: component
 sources:
-  - lib/board-mirror.mjs
-  - spec-bridge/gates/bridge.mjs
-  - spec-bridge/skills/board-sync/SKILL.md
-  - docs/board-verbs.md
-  - docs/design/board-provider-seam.md
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+  - lib/board-mirror.mjs@afdbdc774d5fe346c5c1e77f42d0994f4ecd4173
+  - spec-bridge/gates/bridge.mjs@de7d09699ae8ae79d8e989a36aa230a4540a3857
+  - spec-bridge/skills/board-sync/SKILL.md@fc77c826f4605830af54c0cd9761770a3a775f29
+  - docs/board-verbs.md@0de37920471831751ce42ed62dd6a80febca7d59
+  - docs/design/board-provider-seam.md@352b1488e4e95b791f99f44fc595b53f649f3b0f
 ---
 
 # The board provider seam

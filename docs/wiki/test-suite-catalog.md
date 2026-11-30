@@ -3,23 +3,22 @@ name: test-suite-catalog
 description: Per-file coverage catalog of the node --test suite, repo-tooling half — what each chassis, packaging, scaffolding, docs-drift, install-path, and CI-runner test file pins down, one bullet per file. Plugin-gate and cross-plugin-seam suites are cataloged in test-suite-catalog-plugins.
 kind: pattern
 sources:
-  - test/build.test.mjs
-  - test/build-npm.test.mjs
-  - test/chassis.test.mjs
-  - test/check-docs.test.mjs
-  - test/gate-shim.test.mjs
-  - test/gen-marketplace.test.mjs
-  - test/html-base.test.mjs
-  - test/install-path.test.mjs
-  - test/new-plugin.test.mjs
-  - test/run-gates.test.mjs
-  - test/structured-offload.test.mjs
-  - test/sync-lib.test.mjs
-  - test/sync-shared.test.mjs
-  - test/sync-version.test.mjs
-  - test/triage-offload.test.mjs
-  - test/version-bump.test.mjs
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - test/build.test.mjs@198dd4cfd6387a14b73f80e7cbe21d79814b5c9a
+  - test/build-npm.test.mjs@d66553f0777af4a75bd2dbee731ac05eab4dcedb
+  - test/chassis.test.mjs@ac8c84d51a45092944c594967f81d4f7f533da81
+  - test/check-docs.test.mjs@fcd9e2734dcdc3f3df44a8e0600a8c879badbdf1
+  - test/gate-shim.test.mjs@94208086b0259173f5376d6589da130a39434838
+  - test/gen-marketplace.test.mjs@933148b7299b7b68bf87bf8d19a79a61baac9f34
+  - test/html-base.test.mjs@787d3f7de9b13e8992f4be3483315ca9adefb295
+  - test/install-path.test.mjs@6390fe4a937a0f1bd757874a66b2f78c6ab17cb7
+  - test/new-plugin.test.mjs@575bd97529dd15a3bc140ff80570800c61399007
+  - test/run-gates.test.mjs@7e30f85081eb23cf15647ea94e463eb237919595
+  - test/structured-offload.test.mjs@e3627d73a258c2e7b05c725a235b0368228d4477
+  - test/sync-lib.test.mjs@c097cdb1f644f8140975b61b3f4feaa470360e98
+  - test/sync-shared.test.mjs@361865f92e9b00f8ee02cb313867e7bdb61a8a00
+  - test/sync-version.test.mjs@ea6883d6b3c6a04fbcbac0d92657eda9270e8236
+  - test/triage-offload.test.mjs@716a6f2e2777d9115865461e58f602e548879c4c
+  - test/version-bump.test.mjs@00ded355de0539d5044b5f6bdae576118755755c
 ---
 
 # Test suite — per-file coverage catalog (chassis, tooling & release)

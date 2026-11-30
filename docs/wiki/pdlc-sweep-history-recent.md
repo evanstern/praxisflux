@@ -3,9 +3,8 @@ name: pdlc-sweep-history-recent
 description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split summary-style off the parent at the 8,000-char cap. Covers 0.47.0 onward — seam reconciliation, background-job mode, two-track landing, the hand-authored-specs hatch, the config-driven tier rubric, the claim/board-commit boundary, the gate-readable dispatch record plus lane-handoff template, the wave re-ground. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md
-  - pdlc/skills/sweep/templates/runbook.md
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - pdlc/skills/sweep/SKILL.md@93191ac5f87c336ba8e21fef0ae8c7cffdf42224
+  - pdlc/skills/sweep/templates/runbook.md@242be3e28f7ebd726eac562ec098d8bdf4e48c19
 ---
 
 # pdlc:sweep — doctrine history (0.47.0–)

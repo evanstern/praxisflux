@@ -3,12 +3,11 @@ name: release-pipeline
 description: The merge-to-main release mechanics, split from [[build-and-release]] — the version-bump gate on released-surface PRs (check-version-bump.mjs, mirrored by pre-push), ci.yml's per-PR checks including the planted-PDLC-block drift gate a bump forces a re-plant for, and release.yml's npm-before-tag publish ordering with OIDC trusted publishing. Load when touching the workflows, the bump gate, or the hooks, when deciding if a change needs a bump or a re-plant, or when a publish misbehaves.
 kind: pipeline
 sources:
-  - scripts/check-version-bump.mjs
-  - .github/workflows/ci.yml
-  - .github/workflows/release.yml
-  - .githooks/pre-push
-  - docs/releasing.md
-verified_against: 43db0f01fb30a277be5d15ec56165e5bd5b33269
+  - scripts/check-version-bump.mjs@2d5f7e82925a95a79ecba374788bc77b54e3232d
+  - .github/workflows/ci.yml@975b64fea3d83903157049728732b062c59d660b
+  - .github/workflows/release.yml@9747846042ffed9c3cc9158ef337619ab93b7c84
+  - .githooks/pre-push@57e9ec2981b42d23ecc0c694cd6d464e5deeb127
+  - docs/releasing.md@aef2c5bf35de2b06a34f482b5688b2431bf29245
 ---
 
 # Release pipeline

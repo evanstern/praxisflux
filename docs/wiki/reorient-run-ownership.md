@@ -3,11 +3,10 @@ name: reorient-run-ownership
 description: How reorient runs stay safe across concurrent sessions — the registry lives at the TARGET root each subcommand resolves (never the invoking cwd), worktree-first begin keyed to the target checkout (a shared primary checkout target is refused unless the recorded --shared-checkout override is given), owner + heartbeat on the manifest, Stop gate nagging only the owner, non-blocking orphan notices for stale foreign runs, run-id-keyed synthesis targets, and explicit takeover/abandon semantics.
 kind: component
 sources:
-  - reorient/scripts/run.mjs
-  - reorient/gates/reorient.mjs
-  - reorient/scripts/stop.mjs
-  - lib/gate-runner.mjs
-verified_against: c58d21d3a9fcd6274686c72c9e4234feda787485
+  - reorient/scripts/run.mjs@7d084b88975f57c7db9b96b843ab1773964cddd3
+  - reorient/gates/reorient.mjs@d8debce6c7243b9a7b13516a63c4930639519f95
+  - reorient/scripts/stop.mjs@f1dae567bf93ecf222a19ec961bc9be261f8d664
+  - lib/gate-runner.mjs@0f011129e1f44fa7c7a2a43eda2c3d17d2ded148
 ---
 
 # reorient run ownership

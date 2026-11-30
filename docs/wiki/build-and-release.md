@@ -3,17 +3,16 @@ name: build-and-release
 description: Repo-level build tooling, the hub of the release story — packages each plugin self-contained into dist/ (build.mjs) and keeps the marketplace catalog, lockstep versions, stamped shared regions, and grounding docs consistent. Load for how in-repo plugin sources become installable packages; the merge-to-main release mechanics live in [[release-pipeline]] and the external npm-package/composite-action surface in [[gates-consumption-surface]].
 kind: pipeline
 sources:
-  - scripts/build.mjs
-  - scripts/sync-lib.mjs
-  - scripts/sync-shared.mjs
-  - scripts/gen-marketplace.mjs
-  - scripts/sync-version.mjs
-  - scripts/check-docs.mjs
-  - scripts/stop-docs.mjs
-  - .claude/settings.json
-  - .claude-plugin/marketplace.json
-  - .githooks/pre-commit
-verified_against: 52e99dacf37939a4054cb09f8157bffb973b6647
+  - scripts/build.mjs@2e4695ef2ef410b367a833c039c6cb6e72dc63a8
+  - scripts/sync-lib.mjs@16abf2cc0d21f6cf2d038538820f3689a8ba1b72
+  - scripts/sync-shared.mjs@374d248a8d76cc816c930d5760a81f7ce07f9f14
+  - scripts/gen-marketplace.mjs@8b603f138e19ea036f69c4838479cf82c1792db1
+  - scripts/sync-version.mjs@b3159d494b176c18cadb7a60f6f1c01ef919a6d0
+  - scripts/check-docs.mjs@655f58bb2848805d4045187a7df822d576c667fd
+  - scripts/stop-docs.mjs@cd495cb1db7914d8acc779f05435af0d4a4217fd
+  - .claude/settings.json@0c79587ada2088d326c3da3ac4ccfe9c8dcca53d
+  - .claude-plugin/marketplace.json@e82d0d7f84637cf1773c3943c1d0a6fee538a220
+  - .githooks/pre-commit@20f6d6e5d2471aa0640d8c6eccfbe238e60b473d
 ---
 
 # Build and release

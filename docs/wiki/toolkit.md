@@ -3,14 +3,13 @@ name: toolkit
 description: lib/toolkit — shared educational content modules (tooltips, pedagogy, diagrams, code translation, quizzes) skills read while authoring, distinct from lib/'s importable plumbing.
 kind: component
 sources:
-  - lib/toolkit/README.md
-  - lib/toolkit/tooltip.md
-  - lib/toolkit/pedagogy.md
-  - lib/toolkit/svg-diagrams.md
-  - lib/toolkit/code-translation.md
-  - lib/toolkit/quiz-patterns.md
-  - lib/toolkit/diagrams.md
-verified_against: bb813579099e655a1c486e7a1921164058a03fb2
+  - lib/toolkit/README.md@7d042029d481b01679cb16efc06d55c5030fb23c
+  - lib/toolkit/tooltip.md@a1bf801b878a188939e100af5503a27933ba2c00
+  - lib/toolkit/pedagogy.md@d6dfb11c3aa23f67511c2287bafebc63abb02fa5
+  - lib/toolkit/svg-diagrams.md@872548572deba8a150a7e03e58d3205aecb2d945
+  - lib/toolkit/code-translation.md@8c77ca81c605b5fb12a44fe28d4791440a421310
+  - lib/toolkit/quiz-patterns.md@aa2a2176aa9cee8a584369a63c4b065d72df4fdd
+  - lib/toolkit/diagrams.md@ee34e655261486894205a824f26a52d822f6a708
 ---
 
 # Toolkit
