@@ -21,13 +21,15 @@ import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { runAsCli } from "../lib/cli.mjs";
 import { checkBridge } from "../spec-bridge/gates/bridge.mjs";
-import { validateFreshness } from "../grounding-wiki/gates/freshness.mjs";
+import { validateFreshness, corpusHasLegacyPins } from "../grounding-wiki/gates/freshness.mjs";
 import { validateCourse } from "../codebase-to-course/gates/course.mjs";
 
-/** wiki-freshness resolves verified_against pins through git history, which a shallow CI
- *  clone doesn't have — catch that up front with the exact fix instead of a wall of
- *  unknown-pin failures. */
-function shallowCloneProblem(root) {
+/** wiki-freshness resolves legacy (verified_against) pins through git history, which a
+ *  shallow CI clone doesn't have — catch that up front with the exact fix instead of a wall
+ *  of unknown-pin failures. A fully blob-pinned corpus needs no history at all (spec 076 R2),
+ *  so this problem applies only while the corpus still has legacy pins. */
+function shallowCloneProblem(root, wikiDir) {
+  if (!corpusHasLegacyPins(root, wikiDir)) return null;
   const r = spawnSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: root, encoding: "utf8" });
   if (r.status === 0 && r.stdout.trim() === "true")
     return `${root} is a shallow clone — wiki-freshness needs full history to resolve verified_against pins; set "fetch-depth: 0" on actions/checkout`;
@@ -43,7 +45,7 @@ export const GATES = {
     return { problems, warnings, ok: `spec-bridge ok: ${links.length} linked task(s), none exceed their artifacts` };
   },
   "wiki-freshness": ({ root, wikiDir, scope, base, fanoutMax }) => {
-    const shallow = shallowCloneProblem(root);
+    const shallow = shallowCloneProblem(root, wikiDir);
     if (shallow) return { problems: [shallow], warnings: [], ok: "" };
     const { fails, warns, checked, stale } = validateFreshness(root, wikiDir, { scope, base, fanoutMax });
     return { problems: fails, warnings: warns, stale, ok: `wiki-freshness ok: ${checked} note(s) fresh against their pinned sources` };

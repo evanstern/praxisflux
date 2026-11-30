@@ -64,6 +64,20 @@ export function rawNoteSources(text, fm = parseFrontmatter(text)) {
   return Array.isArray(fm?.sources) ? fm.sources : parseSourcesBlock(text);
 }
 
+/** Does this corpus still have any legacy (verified_against) notes? Cheap pre-check for
+ *  run-gates.mjs's shallow-clone problem (R2): that problem applies only to legacy pins —
+ *  an all-blob-pinned corpus needs no history at all, so a shallow clone is never its fault. */
+export function corpusHasLegacyPins(repoRoot, corpusDir = "docs/wiki") {
+  const dir = isAbsolute(corpusDir) ? corpusDir : join(repoRoot, corpusDir);
+  if (!existsSync(join(dir, "INDEX.md"))) return false;
+  for (const file of noteFiles(dir)) {
+    const text = readFileSync(join(dir, file), "utf8");
+    const fm = parseFrontmatter(text);
+    if (fm && classifyPins(rawNoteSources(text, fm)).kind === "legacy") return true;
+  }
+  return false;
+}
+
 /**
  * Check every note in a corpus for staleness against the repo's git history.
  * corpusDir is relative to repoRoot unless absolute. Returns { fails, warns, checked, stale };
