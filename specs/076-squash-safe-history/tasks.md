@@ -1,11 +1,11 @@
 # Tasks 076
 
 ## Phase 1: Pin format and gate
-- [ ] T001 pins.mjs helpers; freshness.mjs blob branch, legacy warning, mixed-note fail; noteSources strips `@sha`; tests (fresh, stale, squash-survives, shallow clone, dir add/remove, legacy, mixed)
-- [ ] T002 repin-window.mjs blob-pin window; tests (inside, outside, missing base)
-- [ ] T003 repin.mjs one-arg form; planFreshness blob diff and REVIEW fallback; cli.mjs plan emits new command; tests
-- [ ] T004 migrate-pins.mjs with `--check`; tests (fresh stays fresh, stale stays stale, orphaned pin reported, rerun no-op, exit codes)
-- [ ] T005 run-gates.mjs shallow-clone check only with legacy pins; explainer runWikiFresh mirror; tests
+- [x] T001 pins.mjs helpers; freshness.mjs blob branch, legacy warning, mixed-note fail; noteSources strips `@sha`; tests (fresh, stale, squash-survives, shallow clone, dir add/remove, legacy, mixed)
+- [x] T002 repin-window.mjs blob-pin window; tests (inside, outside, missing base)
+- [x] T003 repin.mjs one-arg form; planFreshness blob diff and REVIEW fallback; cli.mjs plan emits new command; tests
+- [x] T004 migrate-pins.mjs with `--check`; tests (fresh stays fresh, stale stays stale, orphaned pin reported, rerun no-op, exit codes)
+- [x] T005 run-gates.mjs shallow-clone check only with legacy pins; explainer runWikiFresh mirror; tests
 
 ## Phase 2: Doctrine and detection
 - [ ] T006 wiki-update, wiki-build, bootstrap SKILL.md migration check step; wiki-build writes blob pins
