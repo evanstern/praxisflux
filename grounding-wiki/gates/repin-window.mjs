@@ -38,8 +38,9 @@ import { readFileSync } from "node:fs";
 import { join, isAbsolute } from "node:path";
 import { spawnSync } from "node:child_process";
 import { parseFrontmatter } from "../lib/markdown.mjs";
-import { noteSources } from "./freshness.mjs";
+import { noteSources, rawNoteSources } from "./freshness.mjs";
 import { noteFiles } from "./capsules.mjs";
+import { classifyPins, shaAt } from "./pins.mjs";
 
 /** The base a branch's work is measured against. Overridable for tests and for hosts whose
  *  default branch isn't `main`. */
@@ -68,7 +69,7 @@ export function baseExists(repoRoot, base = DEFAULT_BASE) {
 }
 
 /**
- * The window test for ONE note, given its pin and sources.
+ * The window test for ONE legacy (commit-pinned) note, given its pin and sources.
  *
  * Returns { inside, reason, commits } where `commits` is the unmerged staling commits (oneline)
  * when inside, and [] otherwise. `reason` always explains the verdict in one clause, because
@@ -79,7 +80,7 @@ export function baseExists(repoRoot, base = DEFAULT_BASE) {
  * everything already merged. What survives is precisely "commits that stale this note AND are
  * not yet on the base branch".
  */
-export function noteWindow(repoRoot, { pin, sources, base = DEFAULT_BASE }) {
+function legacyWindow(repoRoot, { pin, sources, base }) {
   if (!pin) return { inside: false, reason: "no verified_against pin", commits: [] };
   if (!sources?.length) return { inside: false, reason: "no sources listed", commits: [] };
   if (!baseExists(repoRoot, base))
@@ -97,6 +98,41 @@ export function noteWindow(repoRoot, { pin, sources, base = DEFAULT_BASE }) {
     reason: `${commits.length} unmerged commit(s) on this branch touch its sources (e.g. ${commits[0]})`,
     commits,
   };
+}
+
+/**
+ * The window test for ONE blob-pinned note (spec 076 R6), given its STALE pins (the
+ * `{ path, sha }` entries whose current content no longer matches the pin — callers filter to
+ * these; a pin that still matches isn't staling anything).
+ *
+ * Inside iff every stale source's content AT base equals its pin: that proves base still has
+ * the pinned content, so only this branch could have changed it. A source unresolvable at
+ * base (added on this branch, or base itself unresolvable) fails closed — exactly the same
+ * posture as the legacy window's unresolvable-base case.
+ */
+function blobWindow(repoRoot, { pins, base }) {
+  if (!pins?.length) return { inside: false, reason: "no stale sources to check", commits: [] };
+  if (!baseExists(repoRoot, base))
+    return { inside: false, reason: `base ref ${base} does not resolve — cannot prove the staling work is unmerged`, commits: [] };
+
+  for (const p of pins) {
+    let atBase;
+    try { atBase = shaAt(repoRoot, base, p.path); }
+    catch { return { inside: false, reason: `source ${p.path} is not resolvable at ${base} — cannot prove the staling work is unmerged`, commits: [] }; }
+    if (atBase !== p.sha)
+      return { inside: false, reason: `source ${p.path}'s content at ${base} does not match the pin — the staling predates this branch`, commits: [] };
+  }
+  return { inside: true, reason: `every stale source's content at ${base} still matches its pin — this branch changed it`, commits: [] };
+}
+
+/**
+ * The window test for ONE note — legacy (commit-pinned: `{ pin, sources }`) or blob-pinned
+ * (`{ pins }`, pre-filtered to the stale ones). Dispatches on which shape the caller passes;
+ * see legacyWindow/blobWindow for the per-kind semantics. Both fail closed identically on an
+ * unresolvable base.
+ */
+export function noteWindow(repoRoot, { pin, sources, pins, base = DEFAULT_BASE } = {}) {
+  return pins !== undefined ? blobWindow(repoRoot, { pins, base }) : legacyWindow(repoRoot, { pin, sources, base });
 }
 
 /**
@@ -118,7 +154,10 @@ export function corpusWindow(repoRoot, corpusDir = "docs/wiki", { base = DEFAULT
     try { text = readFileSync(join(dir, file), "utf8"); }
     catch { notes.push({ file, inside: false, reason: "unreadable" }); continue; }
     const fm = parseFrontmatter(text);
-    const w = noteWindow(repoRoot, { pin: fm?.verified_against, sources: noteSources(text, fm), base });
+    const classified = classifyPins(rawNoteSources(text, fm));
+    const w = classified.kind === "blob"
+      ? noteWindow(repoRoot, { pins: classified.pins, base })
+      : noteWindow(repoRoot, { pin: fm?.verified_against, sources: noteSources(text, fm), base });
     notes.push({ file, inside: w.inside, reason: w.reason });
   }
   return { notes, allInside: notes.length > 0 && notes.every((n) => n.inside), base };

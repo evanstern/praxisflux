@@ -118,10 +118,9 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "
       const changedPaths = present.filter((p) => currentSha(repoRoot, p.path) !== p.sha);
       if (changedPaths.length) {
         stale.push(rel);
-        // ponytail: T002 adds a blob-pin repin window so a stale blob pin caused by unmerged
-        // branch work can warn under scope=pr instead of always failing, mirroring legacy's
-        // noteWindow treatment below. Until then this fails under every scope — fail closed.
-        fails.push(`${rel}: STALE — content changed for ${changedPaths.map((p) => p.path).join(", ")}`);
+        const line = `${rel}: STALE — content changed for ${changedPaths.map((p) => p.path).join(", ")}`;
+        if (scope === "pr") staleNotes.push({ rel, line, kind: "blob", pins: changedPaths });
+        else fails.push(line);
       }
 
       for (const link of extractWikilinks(stripCode(text))) {
@@ -182,7 +181,10 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "
       fails.push(`wiki-freshness scope=pr: base ref ${b} does not resolve — cannot prove drift is inherited; fetch the base branch (actions/checkout fetch-depth: 0)`);
     } else {
       for (const n of staleNotes) {
-        if (noteWindow(repoRoot, { pin: n.pin, sources: n.sources, base: b }).inside) fails.push(n.line);
+        const w = n.kind === "blob"
+          ? noteWindow(repoRoot, { pins: n.pins, base: b })
+          : noteWindow(repoRoot, { pin: n.pin, sources: n.sources, base: b });
+        if (w.inside) fails.push(n.line);
         else warns.push(`${n.rel}: STALE (inherited from ${b}, not this PR) — ${n.line.split("STALE — ")[1]}`);
       }
     }
