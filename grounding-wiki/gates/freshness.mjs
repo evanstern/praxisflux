@@ -10,6 +10,7 @@ import { join, isAbsolute, basename } from "node:path";
 import { execFileSync } from "node:child_process";
 import { parseFrontmatter, stripCode, extractWikilinks } from "../lib/markdown.mjs";
 import { checkCapsuleTier, noteFiles } from "./capsules.mjs";
+import { parsePinnedSource, classifyPins, currentSha } from "./pins.mjs";
 // Import cycle: repin-window.mjs imports noteSources from here. ESM resolves it because every
 // cross-module use is at call time, never at module evaluation — keep it that way.
 import { resolveBase, baseExists, noteWindow } from "./repin-window.mjs";
@@ -41,11 +42,19 @@ export function parseSourcesBlock(text) {
  * A note's `sources:` paths — both sanctioned spellings, one truth: inline `sources: [a, b]`
  * arrays come from lib/markdown.mjs `parseFrontmatter` (already parsed on `fm`), YAML block
  * lists from parseSourcesBlock above. Aligning on parseFrontmatter for the inline form keeps
- * this from growing a second frontmatter dialect.
+ * this from growing a second frontmatter dialect. Bare paths either way: a blob-pinned entry
+ * (`path@<sha>`) is stripped to `path`, so every existing caller keeps working unchanged.
  */
 export function noteSources(text, fm = parseFrontmatter(text)) {
-  if (Array.isArray(fm?.sources)) return fm.sources;
-  return parseSourcesBlock(text);
+  const raw = Array.isArray(fm?.sources) ? fm.sources : parseSourcesBlock(text);
+  return raw.map((s) => parsePinnedSource(s).path);
+}
+
+/** A note's raw (unsplit) `sources:` entries — same two spellings as noteSources, without
+ *  stripping pins. Callers that need to tell blob-pinned from legacy use this with
+ *  classifyPins/notePins. */
+export function rawNoteSources(text, fm = parseFrontmatter(text)) {
+  return Array.isArray(fm?.sources) ? fm.sources : parseSourcesBlock(text);
 }
 
 /**
@@ -76,6 +85,8 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "
   const names = new Set(files.map((f) => basename(f, ".md")));
   let checked = 0;
 
+  let legacyCount = 0;
+
   for (const file of files) {
     const rel = `${corpusDir}/${file}`;
     const text = readFileSync(join(dir, file), "utf8");
@@ -84,6 +95,43 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "
 
     if (!fm) { fails.push(`${rel}: no frontmatter — not a corpus note`); continue; }
 
+    const rawSources = rawNoteSources(text, fm);
+    const pinInfo = classifyPins(rawSources);
+
+    if (pinInfo.kind === "mixed") {
+      fails.push(`${rel}: sources mix blob pins (path@sha) and legacy bare paths — malformed`);
+      continue;
+    }
+
+    if (pinInfo.kind === "blob") {
+      // Blob-pinned note (R1/R2): content pins, no commit history read — survives a squash
+      // merge and a shallow clone. No verified_against is expected or consulted.
+      const sources = pinInfo.pins.map((p) => p.path);
+      if (!fm.fanout_exempt)
+        for (const s of sources) fanout.set(s, [...(fanout.get(s) || []), file]);
+
+      const missing = pinInfo.pins.filter((p) => !existsSync(join(repoRoot, p.path)));
+      for (const p of missing)
+        fails.push(`${rel}: source missing from the working tree: ${p.path} — renamed, deleted, or a typo; fix the note's sources`);
+
+      const present = pinInfo.pins.filter((p) => !missing.includes(p));
+      const changedPaths = present.filter((p) => currentSha(repoRoot, p.path) !== p.sha);
+      if (changedPaths.length) {
+        stale.push(rel);
+        // ponytail: T002 adds a blob-pin repin window so a stale blob pin caused by unmerged
+        // branch work can warn under scope=pr instead of always failing, mirroring legacy's
+        // noteWindow treatment below. Until then this fails under every scope — fail closed.
+        fails.push(`${rel}: STALE — content changed for ${changedPaths.map((p) => p.path).join(", ")}`);
+      }
+
+      for (const link of extractWikilinks(stripCode(text))) {
+        if (!names.has(link)) warns.push(`${rel}: [[${link}]] does not resolve to a sibling note`);
+      }
+      continue;
+    }
+
+    // Legacy (commit-pinned) note — today's path, unchanged.
+    legacyCount++;
     const pin = fm.verified_against;
     if (!pin) { fails.push(`${rel}: no verified_against pin`); continue; }
     try {
@@ -123,6 +171,9 @@ export function validateFreshness(repoRoot, corpusDir = "docs/wiki", { scope = "
       if (!names.has(link)) warns.push(`${rel}: [[${link}]] does not resolve to a sibling note`);
     }
   }
+
+  if (legacyCount > 0)
+    warns.push(`${legacyCount} notes use legacy commit pins — run grounding-wiki/scripts/migrate-pins.mjs before the first squash merge`);
 
   if (scope === "pr" && staleNotes.length) {
     const b = resolveBase({ base });
