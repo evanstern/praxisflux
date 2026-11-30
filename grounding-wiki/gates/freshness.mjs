@@ -19,6 +19,13 @@ function git(repoRoot, args) {
   return execFileSync("git", args, { cwd: repoRoot, encoding: "utf8" }).trim();
 }
 
+/** Is `sha` a real blob object (not a tree/commit, and not a dir digest that merely looks
+ *  like one)? planFreshness's REVIEW fallback uses this to tell a diffable file pin from a
+ *  dir pin, whose "sha" is a digest with no object to diff. */
+function isBlobObject(repoRoot, sha) {
+  try { return git(repoRoot, ["cat-file", "-t", sha]) === "blob"; } catch { return false; }
+}
+
 /**
  * Parse a `sources:` block list from raw frontmatter text. lib/markdown.mjs handles only
  * inline `[a, b]` arrays; corpus notes use YAML block lists for readability.
@@ -247,6 +254,52 @@ export function planFreshness(repoRoot, corpusDir = "docs/wiki") {
     const rel = `${corpusDir}/${file}`;
     const text = readFileSync(join(dir, file), "utf8");
     const fm = parseFrontmatter(text);
+    if (!fm) { problems.push(`${rel}: no frontmatter — not a corpus note`); continue; }
+
+    const pinInfo = classifyPins(rawNoteSources(text, fm));
+    if (pinInfo.kind === "mixed") {
+      problems.push(`${rel}: sources mix blob pins (path@sha) and legacy bare paths — malformed`);
+      continue;
+    }
+    if (pinInfo.kind === "blob") {
+      const missing = pinInfo.pins.filter((p) => !existsSync(join(repoRoot, p.path)));
+      if (missing.length) {
+        problems.push(`${rel}: source missing from the working tree: ${missing.map((p) => p.path).join(", ")} — fix the note's sources first`);
+        continue;
+      }
+      const changed = pinInfo.pins
+        .map((p) => ({ ...p, curSha: currentSha(repoRoot, p.path) }))
+        .filter((p) => p.curSha !== p.sha);
+      if (!changed.length) continue; // fresh
+
+      // The ONE provably-safe blob diff class: every changed source is a FILE (not a dir —
+      // its "sha" is a digest, not a real blob, so there's no single object to diff) whose
+      // pinned blob is still in the object store (not fallen out via gc or a shallow clone).
+      // Anything else defaults to REVIEW rather than guess (R5).
+      const diffable = changed.every((p) => isBlobObject(repoRoot, p.sha));
+      if (!diffable) {
+        entries.push({
+          note: rel, absPath: join(dir, file), pin: null, head, commits: changed.length, files: [],
+          cls: "REVIEW", reason: "pinned content unreachable — re-verify in full",
+        });
+        continue;
+      }
+      const files = changed.map((p) => {
+        const numstat = git(repoRoot, ["diff", "--numstat", p.sha, p.curSha]);
+        const [plus, minus] = numstat ? numstat.split("\t") : ["0", "0"];
+        return { path: p.path, plus: +plus || 0, minus: +minus || 0 };
+      });
+      const changedLines = changed.flatMap((p) =>
+        git(repoRoot, ["diff", "-U0", p.sha, p.curSha])
+          .split("\n")
+          .filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
+          .map((l) => l.slice(1))
+          .filter((l) => l.trim() !== ""));
+      entries.push({ note: rel, absPath: join(dir, file), pin: null, head, commits: changed.length, files, ...classifyNote(changedLines, text) });
+      continue;
+    }
+
+    // Legacy (commit-pinned) note — today's path, unchanged.
     const pin = fm?.verified_against;
     if (!pin) { problems.push(`${rel}: no verified_against pin`); continue; }
     try { git(repoRoot, ["cat-file", "-e", `${pin}^{commit}`]); }

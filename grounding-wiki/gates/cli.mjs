@@ -40,11 +40,13 @@ if (cmd === "freshness") {
   const repinScript = join(dirname(fileURLToPath(import.meta.url)), "..", "scripts", "repin.mjs");
   const summary = (e) => e.files.map((f) => `${f.path} (+${f.plus}/-${f.minus})`).join(", ");
   for (const e of entries) {
+    // e.pin is null for a blob-pinned note (R5): its repin command takes no commit arg.
+    const pinLabel = e.pin ? `pin ${e.pin.slice(0, 12)}, ` : "";
     if (e.cls === "REPIN") {
       console.log(`# RE-PIN-ONLY ${e.note} — ${e.reason} (${e.commits} commit(s): ${summary(e)})`);
-      console.log(`node ${repinScript} ${e.absPath} ${head}`);
+      console.log(e.pin ? `node ${repinScript} ${e.absPath} ${head}` : `node ${repinScript} ${e.absPath}`);
     } else {
-      console.log(`# NEEDS-REVIEW ${e.note} — pin ${e.pin.slice(0, 12)}, ${e.commits} commit(s); ${e.reason}; changed: ${summary(e)}`);
+      console.log(`# NEEDS-REVIEW ${e.note} — ${pinLabel}${e.commits} commit(s); ${e.reason}; changed: ${summary(e)}`);
     }
   }
 } else {
