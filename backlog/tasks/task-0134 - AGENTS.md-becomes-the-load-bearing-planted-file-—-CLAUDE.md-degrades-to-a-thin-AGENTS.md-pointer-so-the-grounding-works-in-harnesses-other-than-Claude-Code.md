@@ -3,11 +3,11 @@ id: TASK-0134
 title: >-
   AGENTS.md becomes the load-bearing planted file — CLAUDE.md degrades to a thin
   @AGENTS.md pointer so the grounding works in harnesses other than Claude Code
-status: In Progress
+status: Done
 assignee:
   - '@claude'
-created_date: '2026-09-20 01:59'
-updated_date: '2026-10-15 19:48'
+created_date: 2026-09-20 01:59
+updated_date: '2026-11-30T22:23:00Z'
 labels:
   - pdlc
   - educate
@@ -34,22 +34,22 @@ Spec: specs/074-agents-md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pdlc plants the grounding block (markers, peer blocks, tier section) into <root>/AGENTS.md; the rendered content is byte-identical to what CLAUDE.md carried, and AGENTS.md is a required artifact in the plant report's missing check
-- [ ] #2 CLAUDE.md is planted as a thin pointer whose first directive is the @AGENTS.md import; content a project has added below the pointer survives a re-plant untouched
-- [ ] #3 Drift and consent operate on the new target: extractBlock, --check, and --force key on AGENTS.md, and an unconfirmed drift still refuses to advance the .pdlc sentinel
-- [ ] #4 An already-planted host migrates on re-plant: the block moves from CLAUDE.md to AGENTS.md and the pointer replaces it, reported as honest drift needing consent rather than performed silently
-- [ ] #5 Local-only planting still leaves git status clean on a first plant and the excludes-before-artifacts ordering holds; the exclude set needs no new line because /AGENTS.md is already in it
-- [ ] #6 pdlc:bootstrap teaches the AGENTS.md-first shape and the pointer's purpose, and its report names both files and which one is load-bearing
-- [ ] #7 educate:start and research:research-vault plant AGENTS.md plus the pointer on the same pattern, from their own templates
-- [ ] #8 praxisflux's own root is migrated (dogfood): AGENTS.md carries the content, CLAUDE.md is the pointer, and scripts/check-docs.mjs plus the hooks, CI, and the repo Stop hook check the load-bearing file
-- [ ] #9 Every prose reference that names CLAUDE.md as the always-on file is corrected: README.md, docs/principles.md, docs/skill-patterns.md, the constitution's source citations, and the root-guard hook's blocking messages
-- [ ] #10 Tests pin the behavior: planting target, pointer content, drift and consent on the new path, migration of an existing plant, and the cross-plugin planters
-- [ ] #11 Wiki re-pinned for every note whose sources this change touches; marketplace version and each edited skill version bumped; gates green
-- [ ] #12 Spec phase: Phase 1 — plant.mjs plants AGENTS.md with a CLAUDE.md pointer
-- [ ] #13 Spec phase: Phase 2 — repo tooling follows the load-bearing file
-- [ ] #14 Spec phase: Phase 3 — dogfood this repo, and bootstrap teaches it
-- [ ] #15 Spec phase: Phase 4 — cross-plugin planters and prose (haiku-suitable)
-- [ ] #16 Spec phase: Phase 5 — release, re-ground, gates
+- [x] #1 pdlc plants the grounding block (markers, peer blocks, tier section) into <root>/AGENTS.md; the rendered content is byte-identical to what CLAUDE.md carried, and AGENTS.md is a required artifact in the plant report's missing check
+- [x] #2 CLAUDE.md is planted as a thin pointer whose first directive is the @AGENTS.md import; content a project has added below the pointer survives a re-plant untouched
+- [x] #3 Drift and consent operate on the new target: extractBlock, --check, and --force key on AGENTS.md, and an unconfirmed drift still refuses to advance the .pdlc sentinel
+- [x] #4 An already-planted host migrates on re-plant: the block moves from CLAUDE.md to AGENTS.md and the pointer replaces it, reported as honest drift needing consent rather than performed silently
+- [x] #5 Local-only planting still leaves git status clean on a first plant and the excludes-before-artifacts ordering holds; the exclude set needs no new line because /AGENTS.md is already in it
+- [x] #6 pdlc:bootstrap teaches the AGENTS.md-first shape and the pointer's purpose, and its report names both files and which one is load-bearing
+- [x] #7 educate:start and research:research-vault plant AGENTS.md plus the pointer on the same pattern, from their own templates
+- [x] #8 praxisflux's own root is migrated (dogfood): AGENTS.md carries the content, CLAUDE.md is the pointer, and scripts/check-docs.mjs plus the hooks, CI, and the repo Stop hook check the load-bearing file
+- [x] #9 Every prose reference that names CLAUDE.md as the always-on file is corrected: README.md, docs/principles.md, docs/skill-patterns.md, the constitution's source citations, and the root-guard hook's blocking messages
+- [x] #10 Tests pin the behavior: planting target, pointer content, drift and consent on the new path, migration of an existing plant, and the cross-plugin planters
+- [x] #11 Wiki re-pinned for every note whose sources this change touches; marketplace version and each edited skill version bumped; gates green
+- [x] #12 Spec phase: Phase 1 — plant.mjs plants AGENTS.md with a CLAUDE.md pointer
+- [x] #13 Spec phase: Phase 2 — repo tooling follows the load-bearing file
+- [x] #14 Spec phase: Phase 3 — dogfood this repo, and bootstrap teaches it
+- [x] #15 Spec phase: Phase 4 — cross-plugin planters and prose (haiku-suitable)
+- [x] #16 Spec phase: Phase 5 — release, re-ground, gates
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -76,4 +76,12 @@ Phase 4b: explainer plant consent-gates only the legacy CLAUDE.md migration; in-
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5[1m] served=claude-sonnet-5
 Orchestrator re-ran all 9 runbook per-PR gates at e54e9ef: all exit 0.
+
+Close-out 2026-11-30: PR evanstern/praxisflux#156 merged 2026-10-30 (branch tip 94ce24a is an ancestor of main). Verified on main: spec 074 derives Done-eligible (33/33 tasks across 6 phases); CLAUDE.md is exactly the @AGENTS.md pointer; AGENTS.md carries one pdlc:grounding block; plant.mjs --check exit 0; educate/research/explainer planters target AGENTS.md; check-docs.mjs keys on AGENTS.md; README/principles/skill-patterns name AGENTS.md as load-bearing; full node --test green. The card was left In Progress after merge.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+AGENTS.md is now the load-bearing planted file; CLAUDE.md is a thin @AGENTS.md pointer, so the PDLC grounding works in harnesses other than Claude Code. plant.mjs, bootstrap, educate, research and explainer planters all target AGENTS.md with drift/consent and migration of existing CLAUDE.md plants; repo tooling, hooks, CI and prose follow. praxisflux itself is migrated. Shipped in release 1.0.0 via PR 156.
+<!-- SECTION:FINAL_SUMMARY:END -->
