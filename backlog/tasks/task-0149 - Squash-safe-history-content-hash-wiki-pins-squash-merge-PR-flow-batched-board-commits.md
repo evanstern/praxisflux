@@ -3,9 +3,11 @@ id: TASK-0149
 title: >-
   Squash-safe history: content-hash wiki pins, squash-merge PR flow, batched
   board commits
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-30T19:39:00Z'
+updated_date: '2026-11-30T19:41:00Z'
 labels:
   - grounding-wiki
   - pdlc
