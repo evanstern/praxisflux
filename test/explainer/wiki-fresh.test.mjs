@@ -13,7 +13,7 @@ function repoWithNote(sourcesFrontmatter) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "explainer-wiki-fresh-"));
   const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", env }).trim();
-  git("init", "-q");
+  git("init", "-q", "-b", "main");
   fs.writeFileSync(path.join(root, "app.js"), "v1\n");
   git("add", "-A"); git("commit", "-qm", "code");
   const pin = git("rev-parse", "HEAD");
@@ -62,7 +62,7 @@ function repoWithBlobNote() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "explainer-wiki-fresh-blob-"));
   const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", env }).trim();
-  git("init", "-q");
+  git("init", "-q", "-b", "main");
   fs.writeFileSync(path.join(root, "app.js"), "v1\n");
   git("add", "-A"); git("commit", "-qm", "code");
   const sha = git("hash-object", "app.js");
@@ -111,7 +111,7 @@ test("wiki.fresh: a note mixing blob pins and legacy bare paths warns as malform
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "explainer-wiki-fresh-mixed-"));
   const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", env }).trim();
-  git("init", "-q");
+  git("init", "-q", "-b", "main");
   fs.writeFileSync(path.join(root, "app.js"), "v1\n");
   fs.writeFileSync(path.join(root, "other.js"), "v1\n");
   git("add", "-A"); git("commit", "-qm", "code");

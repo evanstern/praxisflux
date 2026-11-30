@@ -24,7 +24,7 @@ function blobNote({ name, pins, extra = "" }) {
 
 function makeRepo() {
   const repo = mkdtempSync(join(tmpdir(), "gw-pins-"));
-  git(repo, "init", "-q");
+  git(repo, "init", "-q", "-b", "main");
   mkdirSync(join(repo, "src"), { recursive: true });
   writeFileSync(join(repo, "src", "a.txt"), "one\n");
   git(repo, "add", ".");
