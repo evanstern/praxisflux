@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-11-30T19:48:17.784Z",
+  "generatedAt": "2026-11-30T20:33:26.790Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4020,6 +4020,9 @@
         "grounding-wiki",
         "pdlc",
         "doctrine"
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5"
       ]
     }
   ]

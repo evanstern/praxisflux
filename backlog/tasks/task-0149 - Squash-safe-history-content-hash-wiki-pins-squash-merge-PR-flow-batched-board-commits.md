@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-30T19:39:00Z'
-updated_date: '2026-11-30T19:46:00Z'
+updated_date: '2026-11-30T20:31:00Z'
 labels:
   - grounding-wiki
   - pdlc
@@ -49,3 +49,9 @@ Spec: specs/076-squash-safe-history
 <!-- SECTION:PLAN:BEGIN -->
 Spec 076 (spec/plan/tasks). Dispatch phases 1-3 to sonnet-implementer per tasks.md; orchestrator verifies, records dispatch lines, runs wiki-update (phase 4), opens PR.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5
+<!-- SECTION:NOTES:END -->
