@@ -4,9 +4,9 @@ description: How consumer repos run praxisflux gates, split from [[build-and-rel
 kind: component
 sources:
   - scripts/build-npm.mjs@11932fdebc65eef5e857c8cbd39e155bccaabed7
-  - scripts/run-gates.mjs@ae72d8a0d6041e49e42146d4aa9664f5e87a47ce
-  - action.yml@d5add51ace52a49f6299badcd47f9d2a46e70943
-  - docs/consuming-gates.md@8abe5ca5312aed5c744d3a887ad6bac5a5afef87
+  - scripts/run-gates.mjs@b8895cd9f27b84113e5e0a1bf0b5a3a85c034fa7
+  - action.yml@dd653f817a897b2211168c8e6b5f6a9d33021cd2
+  - docs/consuming-gates.md@71403a701e99293a82d2a869ab03dc4ddf806e3b
 ---
 
 # Gates consumption surface
@@ -46,8 +46,10 @@ release ordering in [[release-pipeline]] (the TASK-17 migration; the run-from-ch
 ended with it). Non-GitHub CI and local one-offs call `npx @praxisflux/gates` directly.
 Either way `run-gates.mjs` maps gate names onto the existing gate functions against the
 consumer workspace. Exit codes are the contract (0 pass · 1 gate failure — a gate that
-crashes while running counts as failed · 2 usage error); `wiki-freshness` detects shallow
-clones and names the `fetch-depth: 0` fix.
+crashes while running counts as failed · 2 usage error); `wiki-freshness` detects a shallow
+clone and names the `fetch-depth: 0` fix — but only while the corpus still has legacy
+(`verified_against`) pins (`corpusHasLegacyPins`); a fully blob-pinned corpus needs no
+history and the check is skipped.
 
 ## Scope, mode, and CI outputs
 

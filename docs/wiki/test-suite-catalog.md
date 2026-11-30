@@ -12,13 +12,14 @@ sources:
   - test/html-base.test.mjs@787d3f7de9b13e8992f4be3483315ca9adefb295
   - test/install-path.test.mjs@6390fe4a937a0f1bd757874a66b2f78c6ab17cb7
   - test/new-plugin.test.mjs@575bd97529dd15a3bc140ff80570800c61399007
-  - test/run-gates.test.mjs@7e30f85081eb23cf15647ea94e463eb237919595
+  - test/run-gates.test.mjs@a9d7b8d30e3809a8185b8ec1dcccefd033d48d5f
   - test/structured-offload.test.mjs@e3627d73a258c2e7b05c725a235b0368228d4477
   - test/sync-lib.test.mjs@c097cdb1f644f8140975b61b3f4feaa470360e98
   - test/sync-shared.test.mjs@361865f92e9b00f8ee02cb313867e7bdb61a8a00
   - test/sync-version.test.mjs@ea6883d6b3c6a04fbcbac0d92657eda9270e8236
   - test/triage-offload.test.mjs@716a6f2e2777d9115865461e58f602e548879c4c
   - test/version-bump.test.mjs@00ded355de0539d5044b5f6bdae576118755755c
+size_budget_exempt: dense one-bullet-per-file catalog, nothing splittable without losing per-file granularity — over cap and growing — 8134/8000 at TASK-0149
 ---
 
 # Test suite — per-file coverage catalog (chassis, tooling & release)
@@ -83,12 +84,14 @@ One bullet per `test/*.test.mjs` file:
 - `test/run-gates.test.mjs` — `scripts/run-gates.mjs` (the CI consumption surface behind
   action.yml): unknown or empty gate lists are usage errors (exit 2), never silent skips;
   `ci.yml` still runs the repo's own spec-bridge + wiki-freshness self-checks (spec 057:
-  repo-state, so not a `node --test` assertion); failures name the fix (course's missing index.html, shallow clone → `fetch-depth: 0`); an
-  exception thrown while a gate runs exits 1, never 2; the `GATES` registry and action.yml's
-  gate list are drift-checked against each other; the realpathed run-as-CLI guard fires
-  through a symlinked checkout; bad `--scope`/`--mode`/`--fanout-max` exit 2;
-  `--scope pr` reaches wiki-freshness; report mode exits 0 with `failed=true`; `writeCiFiles`
-  writes only when the env names its files.
+  repo-state, so not a `node --test` assertion); failures name the fix (course's missing
+  index.html, shallow clone → `fetch-depth: 0`) — the shallow-clone catch now applies only
+  with a legacy-pinned corpus (spec 076 R2); an all-blob-pinned one is unaffected, proven
+  both ways; an exception thrown while a gate runs exits 1, never 2; the
+  `GATES` registry and action.yml's gate list are drift-checked against each other; the
+  realpathed run-as-CLI guard fires through a symlinked checkout; bad
+  `--scope`/`--mode`/`--fanout-max` exit 2; `--scope pr` reaches wiki-freshness; report mode
+  exits 0 with `failed=true`; `writeCiFiles` writes only when the env names its files.
 - `test/structured-offload.test.mjs` — `lib/structured-offload.mjs` (spec 063) against
   `node:http` stubs, no live model: a valid response validates for both `api` values, and
   the request body carries the schema structurally (Ollama `format`, OpenAI-compatible

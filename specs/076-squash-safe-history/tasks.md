@@ -15,4 +15,4 @@
 - [x] T008 Run migrate-pins on docs/wiki; `backlog config set auto_commit false`; versions (marketplace 1.2.0, edited skills); full `node --test` green
 
 ## Phase 4: Grounding
-- [ ] T009 wiki-update for notes whose sources changed; freshness gate green
+- [x] T009 wiki-update for notes whose sources changed; freshness gate green

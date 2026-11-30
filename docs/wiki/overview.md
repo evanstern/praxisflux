@@ -4,7 +4,7 @@ description: What praxisflux is — a Claude Code plugin marketplace on one shar
 kind: concept
 sources:
   - README.md@92ccb911d1ae0b1fcb4afbe4abf3e2622e24929e
-  - AGENTS.md@b931907dbdbfc3155255a775581420821be73788
+  - AGENTS.md@0b81a0a91db8eff007ae1a6a15c035db66ddb107
 ---
 
 # praxisflux — system overview
@@ -28,7 +28,7 @@ grounding-wiki ────┘             (teach)          (implement)         
 ```
 
 - [[research-plugin]] gathers cited facts on external topics into thinking-vault branches.
-- [[grounding-wiki-plugin]] grounds a *codebase* as a corpus of commit-pinned notes
+- [[grounding-wiki-plugin]] grounds a *codebase* as a corpus of blob-pinned notes
   (`docs/wiki/`, this corpus).
 - [[educate-plugin]] teaches from that grounding and authors a build SPEC.
 - [[build-plugin]] implements the SPEC and returns findings for the lesson to fold in.
@@ -72,11 +72,14 @@ invoking root.
   task. Courses are opt-in per project (per-task | per-feature | none); praxisflux's is
   **per-feature**, snapshot-exempt from freshness (`docs/task-courses.md`).
 - The repo uses a PR flow: per-task branches pushed to `origin`
-  (`github.com:evanstern/praxisflux.git`), merged into `main` via `gh` — with merge commits,
-  never squash, so `verified_against` pins stay reachable. Each branch is checked out in a
-  **worktree** under the gitignored `.worktrees/`, never by switching the root checkout: the
-  root stays on `main` as the shared read surface every session reads the board, `specs/`, and
-  `docs/wiki/` from (AGENTS.md, "Worktree discipline").
+  (`github.com:evanstern/praxisflux.git`), merged into `main` via `gh`. Merge method depends
+  on the corpus's pin format (`migrate-pins.mjs --check`): all-blob-pinned (exit 0)
+  squash-merges, one commit per TASK; any legacy `verified_against:` pin remaining (exit 1)
+  merges with a merge commit, never squash, so those pins stay reachable. Each branch is
+  checked out in a **worktree** under the gitignored `.worktrees/`, never by switching the
+  root checkout: the root stays on `main` as the shared read surface (AGENTS.md, "Worktree
+  discipline"). Board edits ride the task's own branch and merge with its PR; edits not
+  tied to one task batch into a `board: sync` commit on `main`.
 - Releases are automated: a PR touching released surface (plugin dirs, `lib/`, `scripts/`,
   `.claude-plugin/`) must bump the marketplace version — and any edited skill's `version:` —
   per `docs/releasing.md`; CI enforces it, and each merge to `main` auto-publishes
@@ -88,22 +91,19 @@ invoking root.
   to end a turn while they fail.
 - Install surfaces are public (the repo and the `@praxisflux/gates` npm package need no
   special access) and platform support is an explicit recorded decision: macOS/Linux
-  supported, native Windows out of scope (the Stop-hook shims are bash; WSL works) — see
-  README's Install section. The install path itself is CI-proven end to end
-  (`test/install-path.test.mjs`), including a simulated symlink-unaware marketplace archive
-  across all ten plugins.
+  supported, native Windows out of scope (Stop-hook shims are bash; WSL works). The install
+  path is CI-proven end to end (`test/install-path.test.mjs`), incl. a simulated
+  symlink-unaware marketplace archive across all ten plugins.
 - The flow also runs under external orchestration with humans only at the approval seam:
   `docs/headless-runner.md` (the agent-node recipe) and `docs/orchestration/` (the n8n
   pilot — workflow, host runner, run log, findings).
 - The repo is itself PDLC-bootstrapped (dogfood): its own `AGENTS.md` ends with the planted
   `pdlc:grounding` block (`CLAUDE.md` is a thin `@AGENTS.md` pointer; Backlog.md peer
-  opted in; Spec Kit and Jira not, both recorded in
-  `.pdlc`'s `peersOmitted` — specs are hand-authored), the sentinel records the plant and the
-  version planted, `.handoff/` is gitignored, and its dispatch tiers ride the mechanism it
-  ships (`.claude/model-tiers.json` → `tiers.mjs` → `.claude/agents/*`), including re-planting
-  `--force` when the template moves ([[pdlc-grounding-block]]). CI now checks the plant
-  (spec 066, [[release-pipeline]]) — added after this repo was found running a `v0.57.0` block
-  against a `v0.63.1` marketplace: the check had always worked, but nothing invoked it.
+  opted in; Spec Kit and Jira not, recorded in `.pdlc`'s `peersOmitted` — specs are
+  hand-authored), the sentinel records the plant and version, `.handoff/` is gitignored,
+  and its dispatch tiers ride the mechanism it ships (`.claude/model-tiers.json` →
+  `tiers.mjs` → `.claude/agents/*`), re-planting `--force` when the template moves
+  ([[pdlc-grounding-block]]). CI now checks the plant (spec 066, [[release-pipeline]]).
 - Foundational ("101") principles (`docs/principles.md`, the canonical statement, planted
   into every bootstrapped project by [[pdlc-plugin]], binding this repo too):
   **artifact-grounded action** — never act without a durable paper trail and/or gating on
@@ -116,10 +116,7 @@ invoking root.
 - Enforcement is split by design (README, AGENTS.md): local Stop hooks are
   advisory/opt-in — present only where a plugin is installed and `node` resolves — while CI
   (the composite action / `@praxisflux/gates`, see [[gates-consumption-surface]]) is
-  authoritative: gates make dishonest status expensive locally and impossible in CI. The
-  exceptions are [[pdlc-plugin]]'s **opt-in** `PreToolUse` hooks, which hard-block a tool
-  call — off by default, so the split holds everywhere they are not adopted. The README
-  plugin table's Enforcement column records each plugin's actual surface: Stop hook
-  (research, educate, spec-bridge — which also has a CI gate — team-review, reorient),
-  CLI/CI gate only (grounding-wiki, codebase-to-course), skill-only for the lifecycle
-  (build; pdlc — plus those hooks).
+  authoritative. The exception is [[pdlc-plugin]]'s **opt-in** `PreToolUse` hooks, which
+  hard-block a tool call — off by default. Enforcement surface per plugin: Stop hook
+  (research, educate, spec-bridge — plus a CI gate — team-review, reorient), CLI/CI gate
+  only (grounding-wiki, codebase-to-course), skill-only (build; pdlc — plus those hooks).

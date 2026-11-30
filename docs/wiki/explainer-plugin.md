@@ -3,12 +3,12 @@ name: explainer-plugin
 description: The explainer plugin — builds cited, house-style HTML explainers (PR explainers, architecture sites, decision briefings, onboarding guides) from wiki-first facts; read-only check suite in gates/, Stop hook keeps built dist/ pages self-contained.
 kind: component
 sources:
-  - explainer/.claude-plugin/plugin.json@7dcc762c8d4a42f63fe870458459960b056b66b6
+  - explainer/.claude-plugin/plugin.json@8e8d0b8cdb2dff16b6d758240ccf1c06aceee60a
   - explainer/README.md@6310bbdabfa9fba1d4075ab1d360c82c0deab651
   - explainer/skills/explainer/SKILL.md@49d3e0a7e0478c06e78577743c14ea982a4bad2b
   - explainer/agents/fact-gatherer.md@b4af4510fc122f1c1b28430a614ae5026605bb73
   - explainer/agents/fact-checker.md@16bf3f40c757b8fb60c05a098676186d977ef733
-  - explainer/gates/check.mjs@ecc6ae293c94f4c3dfca27991c2c7e9d405ad399
+  - explainer/gates/check.mjs@34e618e1c7bea32a6afd58a9335061c378c9bd62
   - explainer/gates/explainer.mjs@016b1900b9947ca513314bf304c1d1335ddf30b8
   - explainer/hooks/hooks.json@4901ef0346550afd369f47fe4df560d2081047ae
   - explainer/scripts/explainer.mjs@430f1f4ab918323c84fb4f60e8a1a39ee6e1997c
@@ -33,9 +33,10 @@ open comment threads on a published artifact from the same facts. It uses the
 **Wiki first.** Every profile lists a `wiki` source kind first, and the where-to-look
 interview pre-selects "Grounding wiki". When `docs/wiki/INDEX.md` exists, the
 fact-gatherer reads the corpus ([[grounded-corpus-spec]]) before code and cites notes as
-`file` sources. A note stale against its `verified_against` pin is not trusted — the
-gatherer cites code instead. The fact-checker checks wiki-cited facts against a code path
-the note lists, and the code wins on disagreement. A project with no wiki loses nothing.
+`file` sources. A note stale against its pin (a blob sha per source, or the legacy
+`verified_against` commit) is not trusted — the gatherer cites code instead. The
+fact-checker checks wiki-cited facts against a code path the note lists, and the code wins
+on disagreement. A project with no wiki loses nothing.
 
 **Checks split along [[gates-convention]].** `gates/check.mjs` holds the read-only checks
 (markup balance, `node --check` piped on stdin, self-containment, titles, references,
@@ -45,8 +46,10 @@ browser runs and their screenshots, `fact.real-fresh` (re-running generators cac
 `dist/gen/`), and `dist/check.json` + `dist/check-report.md`.
 
 **`wiki.fresh`** warns (never errors) when a cited `docs/wiki/` note's sources changed
-after its pin. It mirrors grounding-wiki's freshness rule without importing that plugin —
-plugins compose through files, not code.
+after its pin — a blob-pinned note by recomputing each source's current content hash (no
+history read), a legacy note against its `verified_against` commit. It mirrors
+grounding-wiki's freshness rule without importing that plugin — plugins compose through
+files, not code.
 
 **Self-containment** uses [[selfcontained-verifier]]'s `externalLoads` in both the
 `self.contained` check and the Stop hook ([[gate-runner]]). The hook resolves every

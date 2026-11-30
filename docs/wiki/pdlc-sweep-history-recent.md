@@ -1,10 +1,11 @@
 ---
 name: pdlc-sweep-history-recent
-description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split summary-style off the parent at the 8,000-char cap. Covers 0.47.0 onward — seam reconciliation, background-job mode, two-track landing, the hand-authored-specs hatch, the config-driven tier rubric, the claim/board-commit boundary, the gate-readable dispatch record plus lane-handoff template, the wave re-ground. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
+description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split off the parent at the 8,000-char cap. Covers 0.47.0 onward — seam reconciliation, background-job mode, two-track landing (superseded by board-edits-ride-the-branch), config-driven tiers, the gate-readable dispatch record, the wave re-ground, pin-format-conditional reconciliation. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md@93191ac5f87c336ba8e21fef0ae8c7cffdf42224
-  - pdlc/skills/sweep/templates/runbook.md@242be3e28f7ebd726eac562ec098d8bdf4e48c19
+  - pdlc/skills/sweep/SKILL.md@ac9f487b517a0059677a2707f4342c445dc8ced0
+  - pdlc/skills/sweep/templates/runbook.md@e3d6ddbfdea145ebf159940e4c80393376cc9cf7
+size_budget_exempt: append-only release ledger, each entry needed for provenance — over cap and growing — 8494/8000 at TASK-0149; re-splitting into a third chronological child is separable
 ---
 
 # pdlc:sweep — doctrine history (0.47.0–)
@@ -112,6 +113,13 @@ re-ground**: after a wave's last merge, one pass re-grounds whatever went stale 
 branch. Hosts running `wiki-freshness` at `scope: pr` with a `mode: report` backstop on
 main surface it as a tracker. Re-pinning a PR's own drift before its PR opens stays the
 primary obligation; the diff-scoped gate blocks exactly that.
+
+Since 1.2.0 (skill 0.27.0, spec 076): reconciliation/merge become **conditional on pin
+format** (`migrate-pins.mjs --check`) — legacy pins keep steps 7/8's pin-carrying/pin-free
+split; blob-pinned, every branch rebases and every PR squash-merges. **Superseded: the
+two-track landing rule** (0.50.0) — now **board edits ride the task's own branch**: claim,
+notes, AC ticks, dispatch, and Done land on that branch with its PR; untied edits batch
+into `board: sync`. The claim/board-commit-boundary carve-out (0.57.0) folds in.
 
 ## Connections
 

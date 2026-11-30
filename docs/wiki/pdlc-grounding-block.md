@@ -3,15 +3,15 @@ name: pdlc-grounding-block
 description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, and the Dispatch: record marker a gate reads.
 kind: concept
 sources:
-  - pdlc/templates/AGENTS.md@e11270c459b4dae2ed7a3d0c259f7720ecb1b849
+  - pdlc/templates/AGENTS.md@fe2a862270b24a89ecbeed9138731ac51018d327
   - pdlc/templates/model-tiers.json@77003d7b9015519d706513eaa9f5eaf31bd2c9c3
   - pdlc/scripts/tiers.mjs@d617e66b5394334742c4a771d422c0ac6b880eb0
 ---
 
 # The planted PDLC grounding block
 
-What [[pdlc-plugin]]'s `bootstrap` skill writes into a host's `AGENTS.md`, and why each
-rule is phrased the way it is. Split summary-style off the parent at the 8,000-char cap.
+What [[pdlc-plugin]]'s `bootstrap` skill writes into a host's `AGENTS.md`, and why. Split
+summary-style off the parent at the 8,000-char cap.
 
 ## A marked block, not a file
 
@@ -21,10 +21,10 @@ Everything planted rides between `<!-- pdlc:grounding BEGIN/END -->` markers ren
 - **Compose with an existing `AGENTS.md`** — appended, never clobbered (a legacy `CLAUDE.md`
   block migrates only under `--force`).
 - **Refresh wholesale on update** — the block is boilerplate; user edits belong *outside* the markers.
-- **Honest drift handling** — a block differing from the current render reports `drifted`
-  and is never overwritten without `--force`; the skill diffs and gets consent.
+- **Honest drift handling** — a block differing from the render reports `drifted` and is
+  never overwritten without `--force`; the skill diffs and gets consent.
 
-Peer conventions are nested `pdlc:peer:backlog` / `pdlc:peer:spec-kit` / `pdlc:peer:jira`
+Peer conventions are nested `pdlc:peer:backlog`/`pdlc:peer:spec-kit`/`pdlc:peer:jira`
 sub-blocks, stripped at render time unless opted in.
 
 ## The 101 principles and their peer mappings
@@ -36,26 +36,25 @@ bootstrapped project inherits them; each peer sub-block adds that system's mappi
 (Backlog.md dotted-id subtasks ride the parent's PR; Spec Kit phases are not PR boundaries).
 Since 0.16.0 the one-TASK-one-PR rule carries P2's ratified refinements — the three-tier
 model and the reason-to-approve test (no PR without a stated reason for a human to
-approve); `test/pdlc.test.mjs` asserts both. Since 0.50.0 (bootstrap 0.8.0) the Backlog
-peer block also carries the **two-track landing rule** (TASK-85): board/bookkeeping commits
-(cards, status flips, notes, AC ticks) land direct on the default branch, deliverable work
-by PR — derived from the reason-to-approve test (a board card carries no reviewable
-decision), so it is one-TASK-one-PR applied, not an exception. The **claim flip is
-carved out** (spec 057): "direct to `main`" covers notes, AC ticks, labels, and new cards,
-never the status flip that claims a task — that belongs in the claim commit on the branch,
-beside the spec dir and the link, or the board and the spec dir describe different states in
-different checkouts. Where main-push is
-unavailable it degrades to riding the next branch, matching [[pdlc-sweep]]'s
-background-job / no-main-push mode.
+approve); `test/pdlc.test.mjs` asserts both. Since bootstrap 0.15.0 (spec 076) the Backlog
+peer block's landing rule is **board edits ride the task's own branch**: a task's claim,
+notes, AC ticks, dispatch lines, and Done flip all land as commits on that task's branch
+and merge with its PR — never as a separate commit on the default branch. Edits not tied
+to one task (new cards, triage, sweep logs) still batch into one `board: sync` commit per
+session or sweep, and main's board is expected to lag an open branch's. This replaces the
+earlier **two-track landing rule** (TASK-85, since bootstrap 0.8.0), whose carve-out for
+the claim flip (spec 057) split the board and the spec dir across checkouts — exactly what
+the bridge gate reported; folding the claim flip onto the branch with the rest of a task's
+board edits removes the split instead of carving around it.
 
 ## Corpus-loading and Gates
 
 Since 0.14.0 the rules also carry a **corpus-loading** rule — [[grounded-corpus-spec]] v2
-consumption always-on (INDEX-first routing, just-in-time notes, `CAPSULES.md` orientation).
-Since 0.34.0 (bootstrap 0.6.0) the **Gates** rule states ship-reality instead of the blanket
-"plugins ship Stop hooks" overclaim (TASK-60): spec-bridge, educate, research, reorient, and
-team-review ship Stop hooks; grounding-wiki's freshness gate runs as check scripts and CI,
-not a hook — so a bootstrapped host is never told a gate exists that nothing installs.
+consumption always-on (INDEX-first routing, just-in-time notes, `CAPSULES.md`).
+Since 0.34.0 (bootstrap 0.6.0) the **Gates** rule states ship-reality instead of a blanket
+"plugins ship Stop hooks" overclaim (TASK-60): spec-bridge, educate, research, reorient,
+and team-review ship Stop hooks; grounding-wiki's freshness gate runs as check scripts and
+CI, not a hook — a bootstrapped host is never told a gate exists that nothing installs.
 
 ## Model tiers — posture in the block, ladder in config
 

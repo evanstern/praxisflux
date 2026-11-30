@@ -3,7 +3,7 @@ name: test-suite-catalog-plugins-gates
 description: Per-file coverage of single-plugin output-gate suites — grounding-wiki's capsule + freshness gate, phase-status's vocabulary ladder, project-gates' tick-vs-red check, reorient's output gate and run lifecycle, research's branch/analysis gates, spec-bridge's bridge gate, spec-derive's pure derivation, and team-review's output gate. pdlc's own gate suites (plant surface + root-guard hook) split out to test-suite-catalog-plugins-gates-pdlc.
 kind: pattern
 sources:
-  - test/grounding-wiki.capsules.test.mjs@184f4d1503db9c929b2bbb7fb922fee27a5227e0
+  - test/grounding-wiki.capsules.test.mjs@570dcefe0c658e6aadab35b6ad85cdaf2c549a83
   - test/grounding-wiki.freshness.test.mjs@fe2a9920f00a16fee0800d3dcf7b0360987aee3e
   - test/phase-status.test.mjs@0df2fb867c06877a8ca9f0639c30d739f8a77192
   - test/project-gates.test.mjs@8f60358be4033fe8a52d548d50ad82ed4b07bc80

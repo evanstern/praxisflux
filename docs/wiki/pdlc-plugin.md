@@ -3,15 +3,15 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@6dfbdfe3c222c1105fb5e3b3fa33516973baa733
+  - pdlc/.claude-plugin/plugin.json@a72adbe7ee688fe76e9444eed85f2319f1827ec6
   - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
-  - pdlc/skills/bootstrap/SKILL.md@f7f614b42e3c67e6909c71f7fec53e1ef1027844
+  - pdlc/skills/bootstrap/SKILL.md@cb754dd76e226c63e8b3cac7e2e36dc920a7b12d
   - pdlc/skills/design-rounds/SKILL.md@6a9d4bd01d947fcf8edb63a2f60d37b8056632ca
   - pdlc/skills/pr-review-sweep/SKILL.md@5da588a467b8bf4f0e7660078681abf4fc48244f
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
   - pdlc/scripts/tiers.mjs@d617e66b5394334742c4a771d422c0ac6b880eb0
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@e11270c459b4dae2ed7a3d0c259f7720ecb1b849
+  - pdlc/templates/AGENTS.md@fe2a862270b24a89ecbeed9138731ac51018d327
   - pdlc/templates/model-tiers.json@77003d7b9015519d706513eaa9f5eaf31bd2c9c3
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
   - pdlc/hooks/README-read-size-gate.md@14ce01ee975e3e5b793906c4d9f50aa4e19810e4
@@ -53,6 +53,13 @@ Gates rules, `## Model tiers` and its `Dispatch:` record marker).
 One property belongs here, because `plant.mjs` is where it bites: the BEGIN marker **stamps
 the planting version**, so a marketplace bump drifts every planted block by construction and
 forces the re-plant into the same PR ([[release-pipeline]]).
+
+Since bootstrap 0.15.0 (spec 076) an **update** run adds a precondition check ahead of the
+plant: when `<root>/docs/wiki/INDEX.md` exists, it runs
+`grounding-wiki/scripts/migrate-pins.mjs --check <root> docs/wiki` and reports the result —
+exit 0 means the corpus is already on blob pins, exit 1 names the legacy-note count, and
+the skill tells the operator to migrate (`/grounding-wiki:wiki-update` or the script
+directly) before the repo's next squash merge.
 
 ## Deterministic core: scripts/plant.mjs
 
