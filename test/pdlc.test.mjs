@@ -123,13 +123,13 @@ test("sweep's Handing off names refactor-triage as the post-sweep review step", 
 
 // --- template shape ---
 
-// spec 074 R1: the rename (pdlc/templates/CLAUDE.md → AGENTS.md) must move zero bytes of
-// content — the hash is a snapshot taken from the pre-rename file, so a future edit that also
-// changes bytes during a rename-shaped diff fails loud here instead of passing as "renamed".
-test("template rename moved zero bytes: AGENTS.md hashes identically to the pre-074 CLAUDE.md template", () => {
+// Frozen snapshot: catches an accidental byte change to the planted template between
+// deliberate content edits (each of which bumps this hash in the same commit). Last bumped
+// by spec 076 R9 (TASK-0149): the Board doctrine's "Two-track landing" bullet was rewritten.
+test("template content is the frozen snapshot — bump this hash deliberately, in the same commit as the edit", () => {
   assert.equal(
     createHash("sha256").update(TEMPLATE).digest("hex"),
-    "4657277b6eab1609e3b3955bad666293dd69cdeb143c89e5c05b661a0b800dad",
+    "fbeb86469ec22e3f4adba5589a3daeb140c559ab34ad1b6056d1133566fdc5fa",
   );
 });
 

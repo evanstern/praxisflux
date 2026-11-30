@@ -1,6 +1,6 @@
 ---
 name: sweep
-version: 0.26.0
+version: 0.27.0
 description: Orchestrate a multi-task board sweep through the full PDLC — author a dependency-laned runbook from a set of board tasks (or adopt an existing runbook), get operator sign-off on the lanes, then execute every task automatically through spec → link → worktree → delegated implementation → PR → merge → re-ground, parallelizing development across lanes while merging serially, under explicit concurrency doctrine for repos where other agents/sessions are working at the same time. Use when the user wants to "run the sweep", "work through these tasks automatically", "act as orchestrator", "execute the runbook", "run these tasks through the SDLC/PDLC end to end", hands over a wave plan or reorientation synthesis naming several tasks, or asks to parallelize board work "creating PRs along the way" — even if they don't say "sweep".
 ---
 
@@ -265,8 +265,9 @@ one at a time. For **each task**, the loop is the host PDLC's, instantiated:
    expensive implementers averaged ~300 output tokens per request.
 6. Run the runbook's enumerated per-PR gates in the worktree; produce any same-PR
    companion artifacts they demand (design-doc amendments, reference re-pins).
-7. Reconcile with fresh `origin/main` per the concurrency doctrine below: a
-   **pin-carrying branch merges main in**; a pin-free branch rebases. The merge-in
+7. Reconcile with fresh `origin/main` per the concurrency doctrine below: once the corpus
+   is on blob pins, every branch rebases; until then, a **pin-carrying branch merges main
+   in**, a pin-free branch rebases. The merge-in
    itself licenses no pin bump — route the staleness it creates through the
    wiki-update plan loop (the "honest re-pins" rule below): classify every stale or
    conflicted pin against the main-side diff over the note's sources
@@ -283,9 +284,11 @@ one at a time. For **each task**, the loop is the host PDLC's, instantiated:
    wiki-pinned sources, design surfaces) are the same-PR companion-artifact checklist.
    Then open the PR from the worktree.
 8. **Merge serially:** before merging, confirm the branch still sits on current
-   `origin/main`; after merging, verify (`gh api ... --jq .merged`) BEFORE deleting
-   anything; then remove the worktree, delete the branch, ff-pull root. Never
-   delete+recreate a closed PR's head branch — open a fresh PR instead.
+   `origin/main`. Squash-merge once the corpus is on blob pins
+   (`migrate-pins.mjs --check` exits 0); otherwise merge with a merge commit. After
+   merging, verify (`gh api ... --jq .merged`) BEFORE deleting anything; then remove the
+   worktree, delete the branch, ff-pull root. Never delete+recreate a closed PR's head
+   branch — open a fresh PR instead.
 9. **Re-ground — the merge is not the end:** tick the spec's tasks.md at root FIRST,
    then `spec-bridge:sync` (under the background-job / no-main-push execution mode below,
    these post-merge closures ride the NEXT claimed task's branch instead of a root commit) — sync derives the board from the spec artifacts, so it must
@@ -327,7 +330,11 @@ one at a time. For **each task**, the loop is the host PDLC's, instantiated:
 Other agents are working the same repo — the runbook's authoring assumed it; execution
 must too:
 
-- Reconcile by what the branch carries. A **pin-carrying branch** — one whose own
+- **This rule applies only while the host's wiki corpus carries legacy pins** — run
+  `node grounding-wiki/scripts/migrate-pins.mjs --check .`; exit 0 means every note is
+  blob-pinned and the rest of this bullet doesn't apply, so reconcile by rebasing and let
+  every PR (this task's and the merge-in's) land as a squash. Exit 1 (legacy pins remain):
+  reconcile by what the branch carries. A **pin-carrying branch** — one whose own
   commits are referenced by re-pins it carries (wiki notes, design-reference pins;
   routine on hosts with a wiki-in-PR lifecycle) — **merges `origin/main` into the
   branch**. All three history-rewriting moves break pins the same way: **squash,
