@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-30T19:39:00Z'
-updated_date: '2026-11-30T20:31:00Z'
+updated_date: '2026-11-30T20:51:00Z'
 labels:
   - grounding-wiki
   - pdlc
@@ -54,4 +54,8 @@ Spec 076 (spec/plan/tasks). Dispatch phases 1-3 to sonnet-implementer per tasks.
 
 <!-- SECTION:NOTES:BEGIN -->
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5
+
+spec-bridge finding (R9): checkBridge/boardLinks (spec-bridge/gates/bridge.mjs:708-781 via lib/board-mirror.mjs:423-448) reads backlog/tasks from the invoking checkout's working tree; it never compares main's board to a branch. No gate change needed.
 <!-- SECTION:NOTES:END -->
