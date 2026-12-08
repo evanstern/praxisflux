@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-08T03:50:32.898Z",
+  "generatedAt": "2026-12-08T03:54:21.915Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4061,6 +4061,26 @@
           "index": 6,
           "checked": false,
           "text": "Marketplace and edited skill versions are bumped per docs/releasing.md, and the planted AGENTS.md Model tiers section mentions the advisor"
+        },
+        {
+          "index": 7,
+          "checked": false,
+          "text": "Spec phase: Config key and check"
+        },
+        {
+          "index": 8,
+          "checked": false,
+          "text": "Spec phase: Doctrine"
+        },
+        {
+          "index": 9,
+          "checked": false,
+          "text": "Spec phase: Grounding"
+        },
+        {
+          "index": 10,
+          "checked": false,
+          "text": "Spec phase: Cost note"
         }
       ],
       "labels": [

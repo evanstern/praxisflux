@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T03:21:00Z'
-updated_date: '2026-12-08T03:46:00Z'
+updated_date: '2026-12-08T03:54:00Z'
 labels:
   - pdlc
   - tiers
@@ -54,4 +54,14 @@ Spec: specs/077-advisor-checkpoints
 - [ ] #4 model-tiers.json accepts a top-level advisor key (model and consultAt) without generating an agent def; tiers.mjs --check warns when the key is set but the host advisorModel is absent
 - [ ] #5 A dated cost note compares an Opus+advisor orchestrator run against the Fable-orchestrator baseline in board-cost-test-runbook.md before any default changes
 - [ ] #6 Marketplace and edited skill versions are bumped per docs/releasing.md, and the planted AGENTS.md Model tiers section mentions the advisor
+- [ ] #7 Spec phase: Config key and check
+- [ ] #8 Spec phase: Doctrine
+- [ ] #9 Spec phase: Grounding
+- [ ] #10 Spec phase: Cost note
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Advisor: phase=sweep-lanes served=claude-fable-5-2 outcome=adopted
+<!-- SECTION:NOTES:END -->
