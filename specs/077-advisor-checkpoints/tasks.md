@@ -8,7 +8,7 @@
 - [x] T003 pdlc/templates/AGENTS.md advisor block (guardrails, line grammar); re-plant repo AGENTS.md
 - [x] T004 sweep SKILL.md checkpoints (sweep-lanes, sweep-conflict, Advisor checkpoints subsection, implementer-stuck mention) and runbook template line
 - [x] T005 refactor-triage, design-rounds, pr-review-sweep SKILL.md checkpoint paragraphs
-- [ ] T006 implementer-agent.md implementer-stuck rule; bootstrap SKILL.md advisor item; repo model-tiers.json advisor key; regenerate agents
+- [x] T006 implementer-agent.md implementer-stuck rule; bootstrap SKILL.md advisor item; repo model-tiers.json advisor key; regenerate agents
 - [ ] T007 Versions: sync-version 1.3.0, five skill versions; full node --test and check-docs green
 
 ## Phase 3: Grounding

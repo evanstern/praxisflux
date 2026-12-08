@@ -251,6 +251,10 @@ Model IDs date fast, and the config is where they live, so keep them honest:
 6. **The tier map is open.** Do not treat the template's three tiers as the allowed set. A host
    that wants a `fable` tier, or a family that did not exist when this plugin shipped, adds a
    key — the generator has no closed list to update.
+7. **The `advisor` key is opt-in.** Never plant it by default: `templates/model-tiers.json`
+   stays without it. A host opts in with a top-level `"advisor": { "model": "<id>" }` (optional
+   `consultAt` lists checkpoint IDs). It is never a tier. `tiers.mjs --check` warns, with the
+   exit code unchanged, when the key is set and no host `advisorModel` is found.
 
 **Refresh path — two doors, don't confuse them:**
 
