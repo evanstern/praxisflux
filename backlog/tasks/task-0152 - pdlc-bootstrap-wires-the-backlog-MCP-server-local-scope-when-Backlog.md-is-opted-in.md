@@ -3,11 +3,11 @@ id: TASK-0152
 title: >-
   pdlc:bootstrap wires the backlog MCP server (local scope) when Backlog.md is
   opted in
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T04:08:00Z'
-updated_date: '2026-12-08T04:17:00Z'
+updated_date: '2026-12-08T04:37:00Z'
 labels:
   - pdlc
 dependencies: []
@@ -45,3 +45,9 @@ Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
 Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
 claude mcp exit codes probed in a scratch dir: get absent=1, get present=0, duplicate add=1.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+pdlc:bootstrap 0.17.0 (release 1.4.0) wires the backlog MCP server at Claude Code local scope when the Backlog.md peer is opted in: get-then-add, idempotent at any scope, skips without the claude CLI, verified in the output gate. Merged as PR 165 (7a9c72f).
+<!-- SECTION:FINAL_SUMMARY:END -->
