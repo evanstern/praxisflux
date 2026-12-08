@@ -1,11 +1,11 @@
 ---
 id: TASK-0150
 title: Re-pin model tiers for the direct-subscription host (drop 9router cc/ IDs)
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T03:20:00Z'
-updated_date: '2026-12-08T03:23:00Z'
+updated_date: '2026-12-08T03:30:00Z'
 labels:
   - pdlc
   - tiers
@@ -27,7 +27,7 @@ On 2026-12-07 the operator moved this checkout off 9router to a direct Claude su
 - [x] #2 The kimi tier is removed, and no doc or agent def still dispatches to it
 - [x] #3 The _comment states the direct-subscription host form and the date it was verified
 - [x] #4 node pdlc/scripts/tiers.mjs --root . --check exits 0 after regeneration
-- [ ] #5 A dispatch through each regenerated tier serves its pinned model, confirmed from the transcript
+- [x] #5 A dispatch through each regenerated tier serves its pinned model, confirmed from the transcript
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -48,4 +48,17 @@ Dispatched via the general-purpose agent with model=sonnet: every generated <tie
 Commit 339a56f: pins are now claude-haiku-5-5 / claude-sonnet-5-5 / claude-opus-5-5, opus.fallback and the kimi tier are removed, kimi-implementer.md is deleted, and _comment is rewritten. tiers.mjs --check exits 0 (orchestrator re-ran it). node --test 1415/1415; check-docs ok.
 AC5 is open. The agent registry is read at session start, so the operator must restart the session before each regenerated tier can be probed and served= confirmed.
 Out of scope, operator-owned: ~/.claude/settings.json env still sets ANTHROPIC_DEFAULT_OPUS_MODEL / ANTHROPIC_DEFAULT_HAIKU_MODEL / ANTHROPIC_SMALL_FAST_MODEL to cc/ IDs, which makes haiku-alias agents (e.g. claude-code-guide) 404.
+
+Post-merge probe (PR #163 merged as d73d056, then session restarted, 2026-12-07):
+Dispatch: tier=haiku pinned=claude-haiku-5-5 served=claude-haiku-5-5
+Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
+Dispatch: tier=opus pinned=claude-opus-5-5 served=claude-opus-5-5
+served= is read from each probe transcript's assistant message.model, not from self-report. Each transcript also has an advisor_tool attachment (available=true, model=claude-fable-5-2): tier implementers get the advisor tool, Fable-backed. That attachment is not a served response. This is evidence for TASK-0151.
+Operator-owned follow-up done same day: the cc/ ANTHROPIC_DEFAULT_*/SMALL_FAST overrides were removed from ~/.claude/settings.json.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Re-pinned .claude/model-tiers.json for the direct-subscription host after the operator left the 9router gateway. Pins are bare IDs (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5). The 9router-only kimi tier and the opus fallback are removed, and _comment is rewritten. Agent defs were regenerated, tiers.mjs --check exits 0, node --test passed 1415/1415, and check-docs passed. After merge (PR #163) and a session restart, each tier served its pinned model, confirmed from the transcripts. Risk: switching back to a routing proxy needs this config re-pinned to that proxy's accepted form.
+<!-- SECTION:FINAL_SUMMARY:END -->
