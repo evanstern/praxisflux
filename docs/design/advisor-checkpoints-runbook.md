@@ -6,7 +6,7 @@ re-ground. Direction is decided; do not re-litigate it. The direction source is 
 TASK-0151 card (Description, Guardrails, ACs). The board is the plan of record. This file
 carries only ordering, doctrine, and the log.
 
-**Status:** signed-off · operator sign-off on lanes: 2026-12-07 (Evan, in chat: "Signed off, go")
+**Status:** done · operator sign-off on lanes: 2026-12-07 (Evan, in chat: "Signed off, go")
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -150,6 +150,51 @@ $184.17. This sweep is one task, so totals do not compare. The note reports:
   orchestrator row excludes it too.
 - State the caveats plainly: n=1, one task, unscheduled consults included.
 
+## AC5 cost note (2026-12-07, sweep close, measurement cutoff at the PR 164 merge)
+
+Method as fixed above. Every transcript parsed from its JSONL, usage deduped by message id,
+priced at current list rates per MTok (input / output / cache read): Opus 5.5 $4 / $20 /
+$0.20; Sonnet 5.5 $2 / $10 / $0.10; Fable 5.2 $8 / $40 / $0.20. Cache writes at 1.25×
+input, the baseline's method (this session wrote to the 1-hour cache; if that bills at a
+higher multiplier, every row below rises by the same factor and the comparison holds).
+
+| bucket | model | reqs | avg context | cache-read | output | cost |
+|---|---|---|---|---|---|---|
+| Orchestrator | claude-opus-5-5 | 64 | 165k | 10.38M | 43k | **$3.95** |
+| Advisor consults (1, `sweep-lanes`) | claude-fable-5-2 | 1 | 128k uncached | 0 | 4.5k | **$1.20** |
+| Phase 1 implementer | claude-sonnet-5-5 | 6 | 92k | 0.45M | 6k | $0.36 |
+| Phase 2 implementer | claude-sonnet-5-5 | 20 | 82k | 1.56M | 10k | $0.50 |
+| Phase 3 implementer (wiki) | claude-sonnet-5-5 | 23 | 96k | 2.14M | 14k | $0.58 |
+| **Total** | | **114** | | | | **$6.59** |
+
+**Per request (orchestrator + advisor vs the baseline's orchestrator row):** $0.080/request at
+165k average context, against $0.539/request at ~347k on the 2026-07-31 Fable 5 baseline.
+Most of that gap is not the lever: it comes from list prices (the baseline's cache reads cost
+$1.00/MTok; both current models cost $0.20) and from half the average context.
+
+**The lever itself — counterfactual on this run's own profile:** the same 64 requests priced
+at Fable 5.2 come to **$5.83**. Opus 5.5 + one consult came to **$5.15**: a saving of $0.68
+(12%). The advisor consult is the swing term. Its input is **not cache-read**, so each consult
+costs about context × $8/MTok (here 128k → $1.02 input + $0.18 output). **Break-even is about
+1.6 consults at this context**; at two or more consults per sweep, an Opus orchestrator plus
+advisor costs more than a Fable 5.2 orchestrator. Consults late in a long session cost more
+than early ones, because context grows monotonically.
+
+**Consult census:** 1 named (`sweep-lanes`, adopted), 0 unscheduled, 0 `implementer-stuck`.
+Implementers carried the advisor tool (transcript `advisorModel=claude-fable-5-2` on every
+Sonnet request) and never consulted. Implementer spend ($1.44) is reported here but excluded
+from the comparison, as in the baseline.
+
+**Verdict: no default changes.** Under Fable 5.2 pricing, the Opus-plus-advisor lever is thin
+— it pays only with at most one consult, front-loaded while context is small. The large
+saving the card anticipated was a Fable 5 artifact: cache reads at 5× Opus. The doctrine as
+shipped (few, named, front-loaded consults) is the only regime where the lever pays. A larger
+change (Sonnet plus advisor replacing opus escalations) still needs its own bake-off.
+
+**Caveats:** n=1, one task (the baseline was ten); doctrine-and-prose work; figures are
+API-list-equivalent from transcripts, not subscription marginal cost; the orchestrator
+figure stops at the merge and excludes this note's own requests.
+
 ## Done means
 
 TASK-0151 Done on the board via spec-bridge sync after its merged PR; `specs/077-*/` holds
@@ -162,4 +207,5 @@ no stale worktree; this log complete and status flipped to done.
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
 | 2026-12-07 | TASK-0151 | — | — | — | runbook drafted; consult `sweep-lanes` served=claude-fable-5-2 (127,531 in uncached / 4,544 out), outcome=adopted — six runbook fixes applied |
-| 2026-12-07 | TASK-0151 | — | — | — | in flight: claimed 31b2d80, spec 077 c5aa8e6; phases: 1 dispatched (sonnet-implementer) |
+| 2026-12-07 | TASK-0151 | — | — | — | claimed 31b2d80, spec 077 c5aa8e6; phases 1–3 dispatched to sonnet-implementer (served claude-sonnet-5-5 each, transcript-verified); phase 4 (AC5 note) orchestrator-owned |
+| 2026-12-07 | TASK-0151 | #164 | bfeb66b | $6.59 total (orchestrator $3.95, advisor $1.20, implementers $1.44) | merged; Done via spec-bridge sync; AC5 note above — lever saves 12% at one consult, break-even ~1.6 |

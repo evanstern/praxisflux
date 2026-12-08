@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-08T04:12:50.055Z",
+  "generatedAt": "2026-12-08T04:18:03.432Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4029,7 +4029,7 @@
     },
     {
       "id": "TASK-0151",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/077-advisor-checkpoints",
       "acs": [
         {
@@ -4054,7 +4054,7 @@
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "A dated cost note compares an Opus+advisor orchestrator run against the Fable-orchestrator baseline in board-cost-test-runbook.md before any default changes"
         },
         {
@@ -4079,7 +4079,7 @@
         },
         {
           "index": 10,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Cost note"
         }
       ],

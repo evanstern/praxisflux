@@ -15,4 +15,4 @@
 - [x] T008 wiki-update for notes whose sources changed; freshness gate green
 
 ## Phase 4: Cost note
-- [ ] T009 AC5 dated cost note in docs/design/advisor-checkpoints-runbook.md (orchestrator, sweep-close)
+- [x] T009 AC5 dated cost note in docs/design/advisor-checkpoints-runbook.md (orchestrator, sweep-close)
