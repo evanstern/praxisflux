@@ -5,7 +5,7 @@
 - [x] T002 Tests in test/pdlc.test.mjs per plan (valid, rejects, no agent def, exit 0 with warning on empty home, three-path precedence, unknown consultAt warns, absent key null)
 
 ## Phase 2: Doctrine
-- [ ] T003 pdlc/templates/AGENTS.md advisor block (guardrails, line grammar); re-plant repo AGENTS.md
+- [x] T003 pdlc/templates/AGENTS.md advisor block (guardrails, line grammar); re-plant repo AGENTS.md
 - [ ] T004 sweep SKILL.md checkpoints (sweep-lanes, sweep-conflict, Advisor checkpoints subsection, implementer-stuck mention) and runbook template line
 - [ ] T005 refactor-triage, design-rounds, pr-review-sweep SKILL.md checkpoint paragraphs
 - [ ] T006 implementer-agent.md implementer-stuck rule; bootstrap SKILL.md advisor item; repo model-tiers.json advisor key; regenerate agents

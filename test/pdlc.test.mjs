@@ -129,7 +129,7 @@ test("sweep's Handing off names refactor-triage as the post-sweep review step", 
 test("template content is the frozen snapshot — bump this hash deliberately, in the same commit as the edit", () => {
   assert.equal(
     createHash("sha256").update(TEMPLATE).digest("hex"),
-    "fbeb86469ec22e3f4adba5589a3daeb140c559ab34ad1b6056d1133566fdc5fa",
+    "70b8ecb522dd12d1950a50ea49838c3a4218be136945bea8556521361bd39637",
   );
 });
 

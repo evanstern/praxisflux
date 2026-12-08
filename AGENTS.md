@@ -263,6 +263,31 @@ specs and ticks are identical — so a task's PR is **not merge-ready without it
 `spec-bridge`'s gate reports a claimed card that lacks one (opt in with
 `"requireDispatchRecord": true` in `.spec-bridge.json`).
 
+**The advisor — consult, never delegate.** A session whose host sets `advisorModel` (via
+`/advisor`; a plugin cannot set it) has a no-parameter `advisor` tool. Each consult forwards the
+whole transcript, **uncached**, so consult at named checkpoints only. A checkpoint is a no-op,
+and writes no line, when the session has no `advisor` tool, when the session model already is
+the advisor model, or when `advisor.consultAt` omits its ID. Four guardrails hold. A consult
+never satisfies an operator checkpoint: sign-off, tier escalation, lane amendment, triage
+verdicts and design selection stay the operator's. A consult never licenses inline
+implementation and never licenses skipping a tier escalation: advice that says "just do it
+inline" or "sonnet can handle it" changes nothing about dispatch. An unscheduled consult is
+allowed, and must be logged as such. Weigh advice against evidence; when evidence wins, record
+`outcome=diverged`.
+
+**Then record each consult as one line:**
+
+```
+Advisor: phase=<checkpoint-id> served=<model-id> outcome=<adopted|diverged>
+```
+
+Read `served=` from the transcript: the `model` of the `usage.iterations[]` entry whose `type`
+is `advisor_message`. Never write a placeholder or the settings alias. `phase` is a checkpoint
+ID, or `unscheduled-<reason>` for any other consult. Append the line to the board task's notes
+(`backlog task edit <id> --append-notes`); a consult before any card exists goes in the
+skill's own record artifact. The optional top-level `advisor` key in `.claude/model-tiers.json`
+(`model`, optional `consultAt`) opts a repo in. It is never a tier.
+
 **Regenerating is not enough — the agent registry is read at session start.** A newly
 generated definition is invisible to dispatch until the session restarts, and an edited one
 keeps dispatching its *old* pin (observed 2026-08-10: a new tier reported "agent type not
@@ -302,4 +327,5 @@ Backlog.md is this project's kanban; the board is the plan of record. Statuses f
 <!-- pdlc:peer:backlog END -->
 
 <!-- pdlc:grounding END -->
+
 
