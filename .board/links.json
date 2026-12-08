@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-11-30T22:23:58.255Z",
+  "generatedAt": "2026-12-08T03:50:32.898Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4025,6 +4025,48 @@
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5",
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5",
         "tier=sonnet pinned=cc/claude-sonnet-5[1m] served=cc/claude-sonnet-5"
+      ]
+    },
+    {
+      "id": "TASK-0151",
+      "status": "In Progress",
+      "specDir": "specs/077-advisor-checkpoints",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "The sweep, refactor-triage, design-rounds and pr-review-sweep skills name their advisor checkpoints, conditional on the advisor tool being present"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "Doctrine states that an advisor consult never satisfies an operator checkpoint and never licenses inline work or a skipped escalation"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "Each consult leaves a machine-findable board line: Advisor: phase=<phase> served=<model-id> outcome=<adopted|diverged>"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "model-tiers.json accepts a top-level advisor key (model and consultAt) without generating an agent def; tiers.mjs --check warns when the key is set but the host advisorModel is absent"
+        },
+        {
+          "index": 5,
+          "checked": false,
+          "text": "A dated cost note compares an Opus+advisor orchestrator run against the Fable-orchestrator baseline in board-cost-test-runbook.md before any default changes"
+        },
+        {
+          "index": 6,
+          "checked": false,
+          "text": "Marketplace and edited skill versions are bumped per docs/releasing.md, and the planted AGENTS.md Model tiers section mentions the advisor"
+        }
+      ],
+      "labels": [
+        "pdlc",
+        "tiers",
+        "cost"
       ]
     }
   ]

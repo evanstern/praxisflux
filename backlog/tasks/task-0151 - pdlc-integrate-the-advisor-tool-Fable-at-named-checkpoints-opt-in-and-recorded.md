@@ -3,9 +3,11 @@ id: TASK-0151
 title: >-
   pdlc: integrate the advisor tool (Fable) at named checkpoints, opt-in and
   recorded
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T03:21:00Z'
+updated_date: '2026-12-08T03:46:00Z'
 labels:
   - pdlc
   - tiers
@@ -40,6 +42,8 @@ Guardrails:
 Config: use a top-level advisor key in .claude/model-tiers.json, never under tiers, or tiers.mjs would generate an advisor-implementer. validateConfig only reads tiers, defaultTier and escalationTier, so a top-level key passes.
 
 Open question for the operator: can Sonnet plus advisor replace some opus escalations? This needs a bake-off (TASK-0146 is the precedent). It is not a default.
+
+Spec: specs/077-advisor-checkpoints
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
