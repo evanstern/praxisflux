@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-08T04:07:12.297Z",
+  "generatedAt": "2026-12-08T04:12:50.055Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4044,7 +4044,7 @@
         },
         {
           "index": 3,
-          "checked": false,
+          "checked": true,
           "text": "Each consult leaves a machine-findable board line: Advisor: phase=<phase> served=<model-id> outcome=<adopted|diverged>"
         },
         {
@@ -4074,7 +4074,7 @@
         },
         {
           "index": 9,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Grounding"
         },
         {
@@ -4089,6 +4089,7 @@
         "cost"
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5",
         "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5",
         "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5"
       ]
