@@ -3,8 +3,8 @@ name: pdlc-sweep
 description: The pdlc:sweep skill — board-sweep orchestrator; authors a dependency-laned, operator-signed-off runbook over board tasks — model tiers pinned to explicit model IDs — then runs each through claim+link → real Spec Kit artifacts → worktree → phase-scoped, turn-hygienic implementation → PR → serial merge → re-ground, under concurrency doctrine (claim-before-work, paused lanes, merge-drift gates, pin-aware reconciliation, honest re-pins) and a per-task spec+plan+tasks-or-escape-line Output gate.
 kind: component
 sources:
-  - pdlc/skills/sweep/SKILL.md@ac9f487b517a0059677a2707f4342c445dc8ced0
-  - pdlc/skills/sweep/templates/runbook.md@e3d6ddbfdea145ebf159940e4c80393376cc9cf7
+  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
+  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
 ---
 
 # pdlc:sweep — the board-sweep orchestrator
@@ -101,11 +101,12 @@ Every substitute enters as one such line — one task, one signed runbook — ne
 mechanism. The **precondition gate** passes on `.specify/` present; absent, it stops,
 naming `specify init` as the fix.
 
-The doctrine accreted release by release, from merge-drift gates in 0.12.1 through the
-lane-handoff template in 0.63.1 ([[pdlc-refactor-triage]] arrived at 0.40.0 as the
-post-sweep review). **[[pdlc-sweep-history]] is the release index** — which rule landed
-when, the field case that forced it, the superseded conventions downstream hosts may
-inherit. Re-enumerating it here drifts.
+**Advisor checkpoints** (skill 0.28.0, spec 077): `sweep-lanes`, `sweep-conflict`,
+`implementer-stuck` — optional consults replacing no operator checkpoint or escalation;
+each logs an `Advisor:` line.
+
+**[[pdlc-sweep-history]] is the release index** — which rule landed when, the field case
+that forced it, the superseded conventions. Re-enumerating it here drifts.
 
 **Session-portable handoffs** — [[pdlc-sweep-handoffs]]. Two templates: `runbook.md` is
 the contract at a *lane boundary* (a fresh session resumes from it plus the board alone;

@@ -3,15 +3,15 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@a72adbe7ee688fe76e9444eed85f2319f1827ec6
+  - pdlc/.claude-plugin/plugin.json@b5a44f3c45261e83df0ab6ecec640735c8d1c676
   - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
-  - pdlc/skills/bootstrap/SKILL.md@cb754dd76e226c63e8b3cac7e2e36dc920a7b12d
-  - pdlc/skills/design-rounds/SKILL.md@6a9d4bd01d947fcf8edb63a2f60d37b8056632ca
-  - pdlc/skills/pr-review-sweep/SKILL.md@5da588a467b8bf4f0e7660078681abf4fc48244f
+  - pdlc/skills/bootstrap/SKILL.md@157f969fb1f49628f6f7da880594db21492e2e9b
+  - pdlc/skills/design-rounds/SKILL.md@0299f586edb266a633e268e2550641be726b80b2
+  - pdlc/skills/pr-review-sweep/SKILL.md@e88cdc84e5babd2e51c7e7e9cc64c8666e4f284a
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
-  - pdlc/scripts/tiers.mjs@d617e66b5394334742c4a771d422c0ac6b880eb0
+  - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@fe2a862270b24a89ecbeed9138731ac51018d327
+  - pdlc/templates/AGENTS.md@f7cb00ad41c38e3184705df53eaedf10897c711f
   - pdlc/templates/model-tiers.json@77003d7b9015519d706513eaa9f5eaf31bd2c9c3
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
   - pdlc/hooks/README-read-size-gate.md@14ce01ee975e3e5b793906c4d9f50aa4e19810e4
@@ -60,6 +60,11 @@ plant: when `<root>/docs/wiki/INDEX.md` exists, it runs
 exit 0 means the corpus is already on blob pins, exit 1 names the legacy-note count, and
 the skill tells the operator to migrate (`/grounding-wiki:wiki-update` or the script
 directly) before the repo's next squash merge.
+
+Since 1.3.0 (spec 077, bootstrap 0.16.0) the bootstrap skill treats the top-level `advisor`
+key of `.claude/model-tiers.json` as **opt-in, never planted by default and never a tier**;
+`scripts/tiers.mjs` validates it (`ADVISOR_CHECKPOINTS`, `hostAdvisorModel`, `advisorReport`)
+and warns, exit code unchanged, when no host `advisorModel` is found.
 
 ## Deterministic core: scripts/plant.mjs
 

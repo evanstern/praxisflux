@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-version: 0.15.0
+version: 0.16.0
 description: Bootstrap a NEW or EXISTING project folder for the praxis development lifecycle (PDLC), OR update an already-bootstrapped one after a plugin upgrade. Use when the user wants to set up praxisflux in a project, says "bootstrap this project for praxis/PDLC", "init the praxis lifecycle here", "wire this repo for grounding-wiki/spec-bridge/codebase-to-course", or asks how to get a folder ready for the plugin suite. Plants the always-on PDLC grounding (AGENTS.md block, with a CLAUDE.md pointer so Claude Code loads the same bytes), gitignores the .handoff/ transport, and handles the officially supported peer utilities — Backlog.md, GitHub Spec Kit, and Jira (mutually exclusive with Backlog.md) — recommending installation/connection when absent and offering opt-in (running their inits, or discovering Jira's site coordinates) when present. Also offers local-only planting mode (--local-only) for a repo the operator is a guest in, not a project we own — PDLC's footprint lands in .git/info/exclude instead of tracked files.
 ---
 
@@ -251,6 +251,10 @@ Model IDs date fast, and the config is where they live, so keep them honest:
 6. **The tier map is open.** Do not treat the template's three tiers as the allowed set. A host
    that wants a `fable` tier, or a family that did not exist when this plugin shipped, adds a
    key — the generator has no closed list to update.
+7. **The `advisor` key is opt-in.** Never plant it by default: `templates/model-tiers.json`
+   stays without it. A host opts in with a top-level `"advisor": { "model": "<id>" }` (optional
+   `consultAt` lists checkpoint IDs). It is never a tier. `tiers.mjs --check` warns, with the
+   exit code unchanged, when the key is set and no host `advisorModel` is found.
 
 **Refresh path — two doors, don't confuse them:**
 

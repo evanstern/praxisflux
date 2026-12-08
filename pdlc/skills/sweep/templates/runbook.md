@@ -86,6 +86,9 @@ at the end.
 - [ ] The card carries its Spec marker from the claim commit (`spec-bridge:link`
       against the stub), and phase ACs are seeded from tasks.md (link update mode)
       before implementation dispatch.
+- [ ] Each advisor consult left one `Advisor: phase=<checkpoint-id> served=<model-id>
+      outcome=<adopted|diverged>` line on the card's notes — one per consult, unscheduled
+      ones included — or the host has no advisor.
 - **Escape lines (operator-signed only):** {{one line per excused task, naming the task
   and the stand-in — e.g. "TASK-<n>: hand-authored spec set per host precedent —
   signed <operator> <date>" — or "none"}}. Whatever sanctions a substitute enters the

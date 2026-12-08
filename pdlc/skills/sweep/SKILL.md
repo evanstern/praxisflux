@@ -1,6 +1,6 @@
 ---
 name: sweep
-version: 0.27.0
+version: 0.28.0
 description: Orchestrate a multi-task board sweep through the full PDLC — author a dependency-laned runbook from a set of board tasks (or adopt an existing runbook), get operator sign-off on the lanes, then execute every task automatically through spec → link → worktree → delegated implementation → PR → merge → re-ground, parallelizing development across lanes while merging serially, under explicit concurrency doctrine for repos where other agents/sessions are working at the same time. Use when the user wants to "run the sweep", "work through these tasks automatically", "act as orchestrator", "execute the runbook", "run these tasks through the SDLC/PDLC end to end", hands over a wave plan or reorientation synthesis naming several tasks, or asks to parallelize board work "creating PRs along the way" — even if they don't say "sweep".
 ---
 
@@ -153,6 +153,13 @@ staleness is detectable. Commit it — then **get operator sign-off on the
 lanes** before executing. Lane construction is judgment, and it's the one place a wrong
 guess costs days instead of minutes.
 
+**Advisor checkpoint `sweep-lanes`.** Consult once after you draft the lanes and tiers and
+before you ask for sign-off. Ask the advisor to stress-test lane splits, dependencies and tier
+choices. The checkpoint is a no-op when the session has no `advisor` tool, when the session
+model is the advisor model, or when `advisor.consultAt` omits `sweep-lanes`. The consult
+never replaces sign-off. Record the `Advisor:` line in the runbook's execution log (see
+[Advisor checkpoints](#advisor-checkpoints)).
+
 ## Phase 2 — EXECUTE
 
 Work lane by lane. Within a lane, open parallel worktrees and dispatch; across merges, go
@@ -262,10 +269,17 @@ one at a time. For **each task**, the loop is the host PDLC's, instantiated:
    narration; run mechanical phases at lower reasoning effort, which produces fewer,
    more consolidated tool calls. Same structural mechanism, prompt-level lever:
    micro-turns pay that cost on every call — field case: the
-   expensive implementers averaged ~300 output tokens per request.
+   expensive implementers averaged ~300 output tokens per request. The block also
+   carries the `implementer-stuck` checkpoint: tell the implementer it may consult the
+   advisor once after two failed attempts at the same gate or test, and must report the
+   `Advisor:` line in its final report. Record that line on the task's notes.
 6. Run the runbook's enumerated per-PR gates in the worktree; produce any same-PR
    companion artifacts they demand (design-doc amendments, reference re-pins).
-7. Reconcile with fresh `origin/main` per the concurrency doctrine below: once the corpus
+7. **Advisor checkpoint `sweep-conflict`:** before you resolve a non-trivial merge
+   conflict, consult once. Describe both sides and ask which intent should win. The
+   consult never licenses a lane amendment; amendments stay operator checkpoints. Record the
+   `Advisor:` line on the task's notes.
+   Reconcile with fresh `origin/main` per the concurrency doctrine below: once the corpus
    is on blob pins, every branch rebases; until then, a **pin-carrying branch merges main
    in**, a pin-free branch rebases. The merge-in
    itself licenses no pin bump — route the staleness it creates through the
@@ -423,6 +437,22 @@ block carries (board/bookkeeping commits direct to `main`, deliverables by PR): 
 mode the board track's "direct to `main`" degrades to rides-the-next-branch / wrap-up PR,
 while the deliverable track is unchanged. Field provenance: the 2026-07-30/31 sweep runbooks
 (`docs/design/speckit-degradation-runbook.md`, `docs/design/board-cost-test-runbook.md`).
+
+### Advisor checkpoints
+
+A host that sets `advisorModel` (via `/advisor`) gives the session an `advisor` tool. This
+skill names three checkpoints: `sweep-lanes` (Phase 1, before sign-off), `sweep-conflict`
+(Execute step 7, before a non-trivial conflict resolution), and `implementer-stuck` (an
+implementer, after two failed attempts at the same gate). A checkpoint is a no-op, and writes
+no line, when the session has no `advisor` tool, when the session model is the advisor model,
+or when `advisor.consultAt` omits its ID. The guardrails live in the planted `## Model tiers`
+section. A consult never satisfies an operator checkpoint, never licenses inline work, and
+never licenses a skipped escalation. Record each consult as one line on the task's notes
+(an unscheduled consult uses `phase=unscheduled-<reason>`):
+
+```
+Advisor: phase=<checkpoint-id> served=<model-id> outcome=<adopted|diverged>
+```
 
 ### Operator checkpoints — never proceed silently past
 

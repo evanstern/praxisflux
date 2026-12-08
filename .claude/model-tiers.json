@@ -3,6 +3,7 @@
   "_comment": "Model IDs here are in the direct-subscription host's accepted form: bare API IDs (e.g. claude-sonnet-5-5), verified 2026-12-07 with ANTHROPIC_BASE_URL=https://api.anthropic.com. The earlier cc/...[1m] form belonged to the 9router gateway this checkout used before, and now fails with model_not_found. A host behind a routing proxy must resolve its own accepted form before editing - see the bootstrap skill's Model tiers section.",
   "defaultTier": "sonnet",
   "escalationTier": "opus",
+  "advisor": { "model": "claude-fable-5-2" },
   "tiers": {
     "haiku": {
       "model": "claude-haiku-5-5",

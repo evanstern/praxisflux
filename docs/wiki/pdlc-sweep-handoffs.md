@@ -3,8 +3,8 @@ name: pdlc-sweep-handoffs
 description: The two session-portable artifacts a pdlc:sweep hands the next session — the runbook as a lane-boundary contract (whose authority the adopt path verifies before obeying) and templates/lane-handoff.md for resuming mid-lane, whose role-before-content shape is load-bearing after a field case where a tier named as a field was resumed by a session that implemented the lane inline. Split summary-style off pdlc-sweep at the 8,000-char cap.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md@ac9f487b517a0059677a2707f4342c445dc8ced0
-  - pdlc/skills/sweep/templates/runbook.md@e3d6ddbfdea145ebf159940e4c80393376cc9cf7
+  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
+  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
   - pdlc/skills/sweep/templates/lane-handoff.md@f2f280057b1e3813de60421fd2141d532018e11a
 ---
 
@@ -22,6 +22,10 @@ contract **at a lane boundary**: a fresh session resumes the sweep from it plus 
 alone. Lanes, per-PR gate lines, concurrency hotspots, operator checkpoints, the
 done-means, and the execution log all live there because none of them survive in a chat
 transcript the next session cannot read.
+
+The runbook's Output-gate checklist also asks that each advisor consult left one
+`Advisor: phase=… served=… outcome=…` line on the card (spec 077), or that the host has no
+advisor.
 
 A runbook is an **instruction-bearing artifact a session obeys**, which makes its own
 authority a thing to check rather than assume. The adopt path (taking over an existing

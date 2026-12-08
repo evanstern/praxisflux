@@ -3,8 +3,8 @@ name: pdlc-sweep-history-recent
 description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split off the parent at the 8,000-char cap. Covers 0.47.0 onward — seam reconciliation, background-job mode, two-track landing (superseded by board-edits-ride-the-branch), config-driven tiers, the gate-readable dispatch record, the wave re-ground, pin-format-conditional reconciliation. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md@ac9f487b517a0059677a2707f4342c445dc8ced0
-  - pdlc/skills/sweep/templates/runbook.md@e3d6ddbfdea145ebf159940e4c80393376cc9cf7
+  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
+  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
 size_budget_exempt: append-only release ledger, each entry needed for provenance — over cap and growing — 8494/8000 at TASK-0149; re-splitting into a third chronological child is separable
 ---
 
@@ -120,6 +120,12 @@ split; blob-pinned, every branch rebases and every PR squash-merges. **Supersede
 two-track landing rule** (0.50.0) — now **board edits ride the task's own branch**: claim,
 notes, AC ticks, dispatch, and Done land on that branch with its PR; untied edits batch
 into `board: sync`. The claim/board-commit-boundary carve-out (0.57.0) folds in.
+
+Since 1.3.0 (skill 0.28.0, spec 077): the skill names three **advisor checkpoints** —
+`sweep-lanes` (before sign-off), `sweep-conflict` (before a non-trivial conflict resolution)
+and `implementer-stuck` (an implementer, after two failed attempts at one gate) — each a
+no-op without an `advisor` tool, logged as an `Advisor:` line; the runbook template gains a
+matching Output-gate line. The consult never satisfies an operator checkpoint.
 
 ## Connections
 

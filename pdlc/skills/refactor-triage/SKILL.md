@@ -1,6 +1,6 @@
 ---
 name: refactor-triage
-version: 0.3.2
+version: 0.4.0
 description: Evaluate a body of merged work — a post-sweep commit range or the whole repo — for tech debt and intent drift, triage every finding with the operator (accept / reject / defer, rationale recorded), and execute accepted findings onto the Backlog board as cited, labeled, immediately sweepable debt tasks. Use when the user wants to "triage the merged work", "evaluate for tech debt", "card the debt", run a "post-sweep review" or "refactor triage", asks what debt or drift a sweep left behind, or a harness invokes it headless with a scope plus a declared triage policy. Orchestrates team-review:team-review as the evaluation engine when installed (inline eval pass when absent); team-review itself is unchanged.
 ---
 
@@ -112,6 +112,14 @@ decision clobbered in a conflict resolution, a spec requirement quietly dropped,
 note whose prose the merge made false without an amendment. Every finding — engine or
 intent-drift — needs **file:line evidence**; a finding without a citation does not enter
 triage.
+
+**Advisor checkpoint `triage-pre-triage`.** Consult once after EVALUATE and before TRIAGE.
+Ask the advisor which findings look weakly evidenced or misgraded. The checkpoint is a no-op
+when the session has no `advisor` tool, when the session model is the advisor model, or when
+`advisor.consultAt` omits `triage-pre-triage`. The guardrails live in the planted
+`## Model tiers` section: the consult never replaces the operator's triage verdicts. No cards
+exist yet, so write the `Advisor: phase=triage-pre-triage served=<model-id>
+outcome=<adopted|diverged>` line into the triage record.
 
 ## Phase 3 — TRIAGE
 

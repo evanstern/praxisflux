@@ -1,11 +1,11 @@
 ---
 name: pdlc-grounding-block
-description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, and the Dispatch: record marker a gate reads.
+description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, the Dispatch: record marker a gate reads, and the consult-only advisor rule.
 kind: concept
 sources:
-  - pdlc/templates/AGENTS.md@fe2a862270b24a89ecbeed9138731ac51018d327
+  - pdlc/templates/AGENTS.md@f7cb00ad41c38e3184705df53eaedf10897c711f
   - pdlc/templates/model-tiers.json@77003d7b9015519d706513eaa9f5eaf31bd2c9c3
-  - pdlc/scripts/tiers.mjs@d617e66b5394334742c4a771d422c0ac6b880eb0
+  - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
 ---
 
 # The planted PDLC grounding block
@@ -63,45 +63,40 @@ and since 0.55.0 (bootstrap 0.11.0) it carries **posture, not a ladder** (TASK-1
 thinking is Opus/Fable-tier, execution is Sonnet/Haiku-tier, escalation an operator
 checkpoint.
 
-Since 0.63.1 (spec 066 R1/R4) that section's **grammatical subject is the reader**. It had
-opened *"A sweep dispatches each task's implementation to a subagent"* — subject *a sweep* —
-so a session that arrived any other way read the whole section as inapplicable to itself. It
-now opens on the obligation: implementation work is dispatched to an implementer agent at the
+Since 0.63.1 (spec 066 R1/R4) that section's **grammatical subject is the reader**: it had
+opened *"A sweep dispatches…"*, so a session that arrived any other way read it as
+inapplicable. It now opens on the obligation: implementation work is dispatched to an implementer agent at the
 task's tier, your own hands do not do it, **however this work reached you** — through
 `pdlc:sweep`, a handoff document, or a direct operator request — and if you are holding a
 spec, a task id, or a handoff and are about to edit the files it names, the next action is a
-dispatch, not an edit. Same posture, binding on a reader who never loaded the sweep skill.
+dispatch, not an edit. Same posture, binding on any reader.
 
 Alongside it the block carries a **positive rejection record**: there is no
-"this one is knowledge-shaped" exemption, and it was *considered and refused*, not merely
-unmentioned. Doctrine, prose, and docs edits dispatch like everything else — the 2026-07-30
+"this one is knowledge-shaped" exemption — *considered and refused*. Doctrine, prose, and docs edits dispatch like everything else — the 2026-07-30
 `docs/design/sweep-cost-levers-runbook.md` dispatched TASK-86/87/88, all pure prose edits to
 a SKILL.md, to an opus implementer rather than inline. "Knowledge-shaped" is not a boundary:
-any lane can be argued into it after the fact by the party that did the work, which is
-exactly how the 2026-09-10 Lane 4 miss (`docs/design/lane-4-dispatch-gap.md`) would be
-retroactively legitimized. Where inline is right it is an **operator checkpoint recorded
+any lane can be argued into it after the fact — exactly how the 2026-09-10 Lane 4 miss
+(`docs/design/lane-4-dispatch-gap.md`) would be legitimized. Where inline is right it is an **operator checkpoint recorded
 before the work**, structurally identical to a tier escalation rather than a new category.
-Silence would not have carried that; the ruling is in the text because a reader looks for
-permission where the rule is stated.
+The ruling is in the text because readers look for permission where rules are stated.
 
 The ladder moved to **`.claude/model-tiers.json`**, which
-`pdlc/scripts/tiers.mjs` compiles into `.claude/agents/<tier>-implementer.md`. A generator
-is needed because config alone cannot drive dispatch: only an agent definition's frontmatter
-`model:` (or the dispatch-call parameter) reaches the harness. Keeping the ladder out of the
-block is the point — a model bump becomes a one-line config edit plus a regenerate instead
-of a re-plant + drift + `--force` — and the tier map is deliberately **open**, so a `fable`
+`pdlc/scripts/tiers.mjs` compiles into `.claude/agents/<tier>-implementer.md`. Config alone cannot
+drive dispatch: only an agent definition's frontmatter `model:` (or the dispatch-call
+parameter) reaches the harness. Keeping the ladder out of the block makes a model bump a
+one-line edit plus a regenerate, not a re-plant + `--force` — and the tier map is deliberately **open**, so a `fable`
 tier, or a family that did not exist when the plugin shipped, is a config key rather than a
 code change.
 
-Three findings from the 2026-08-10 dogfood are doctrine here:
+Three 2026-08-10 dogfood findings are doctrine:
 
 - **Model IDs are host-form.** A 9router host rejected both `claude-sonnet-5` and the
   `sonnet` alias in agent-def frontmatter, accepting `cc/claude-sonnet-5[1m]`. Bootstrap
   resolves the ID *and* the host's ID form against the live harness (standing source: the
   `claude-api` skill), never from memory.
-- **Both pin mechanisms have failed in the field** — the dispatch-call parameter silently
-  ignored on 2026-07-31, the frontmatter pin rejecting a valid ID on 2026-08-10 — so the
-  load-bearing rule is verifying the **served** model from a transcript, not trusting either.
+- **Both pin mechanisms have failed in the field** — the dispatch-call parameter ignored on
+  2026-07-31, the frontmatter pin rejecting a valid ID on 2026-08-10 — so the rule is verifying
+  the **served** model from a transcript.
 - **The agent registry is read at session start**, so a regenerated definition does not take
   effect until the session restarts; an edited tier keeps dispatching its old pin until then.
 
@@ -118,10 +113,17 @@ does not count, and neither does prose trailing the ID. The block states why it 
 thing that could work: an inline-implemented task leaves artifacts *identical* to a
 dispatched one — same commits, same spec dir, same ticked boxes — so `served=` is the sole
 residue separating them, and a task's PR is **not merge-ready without it**. Specifying the
-form (rather than "record the model") is what makes it machine-findable, and
+form is what makes it machine-findable, and
 [[spec-bridge-plugin]]'s gate reads it: a claimed card lacking one is reported, opt-in via
 `"requireDispatchRecord": true` in `.spec-bridge.json`. The doctrine that mandates the record
 lives here; the half that judges it lives in the plugin that already walks board cards.
+
+Since 1.3.0 (spec 077) the section adds **"The advisor — consult, never delegate"**: a host
+`advisorModel` gives the session an `advisor` tool; consults happen only at named
+checkpoints, never satisfy an operator checkpoint or license inline work, and are logged as
+`Advisor: phase=<id> served=<model-id> outcome=<adopted|diverged>`. The optional top-level
+`advisor` key in `.claude/model-tiers.json` opts in; `tiers.mjs` validates it and never
+generates an agent definition for it.
 
 ## Connections
 
