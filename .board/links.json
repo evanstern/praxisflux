@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-08T03:54:21.915Z",
+  "generatedAt": "2026-12-08T03:58:41.673Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4064,7 +4064,7 @@
         },
         {
           "index": 7,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Config key and check"
         },
         {
@@ -4087,6 +4087,9 @@
         "pdlc",
         "tiers",
         "cost"
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5"
       ]
     }
   ]
