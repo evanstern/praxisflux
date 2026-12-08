@@ -162,3 +162,4 @@ no stale worktree; this log complete and status flipped to done.
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
 | 2026-12-07 | TASK-0151 | — | — | — | runbook drafted; consult `sweep-lanes` served=claude-fable-5-2 (127,531 in uncached / 4,544 out), outcome=adopted — six runbook fixes applied |
+| 2026-12-07 | TASK-0151 | — | — | — | in flight: claimed 31b2d80, spec 077 c5aa8e6; phases: 1 dispatched (sonnet-implementer) |
