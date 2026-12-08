@@ -1,6 +1,6 @@
 ---
 name: pr-review-sweep
-version: 0.2.0
+version: 0.3.0
 description: Work a GitHub pull-request review end to end — read the review and every child comment, triage each one (fix / pass with a reasoned reply / already covered by an epic or ticket / defer to its own task), card the accepted fixes and the deferrals on the Backlog board, run pdlc:sweep over the fix tasks, then reply on each review thread with the fix commit or the reason for passing. Use when the user hands over a PR review URL or comment link and says "address these comments", "examine this review and its children", "triage the PR feedback", "fix the review comments and reply", or "pass on what's not valid but say why" — including a single reviewer comment to act on ("reviewer says X, is that right? fix it and answer them") and PRs that are already merged. Not for reviewing a PR (that is a review skill), not for evaluating merged work (pdlc:refactor-triage), and not for a task set that did not come from review comments (pdlc:sweep directly).
 ---
 
