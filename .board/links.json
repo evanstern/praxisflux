@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-08T03:58:41.673Z",
+  "generatedAt": "2026-12-08T04:07:12.297Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4034,12 +4034,12 @@
       "acs": [
         {
           "index": 1,
-          "checked": false,
+          "checked": true,
           "text": "The sweep, refactor-triage, design-rounds and pr-review-sweep skills name their advisor checkpoints, conditional on the advisor tool being present"
         },
         {
           "index": 2,
-          "checked": false,
+          "checked": true,
           "text": "Doctrine states that an advisor consult never satisfies an operator checkpoint and never licenses inline work or a skipped escalation"
         },
         {
@@ -4049,7 +4049,7 @@
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "model-tiers.json accepts a top-level advisor key (model and consultAt) without generating an agent def; tiers.mjs --check warns when the key is set but the host advisorModel is absent"
         },
         {
@@ -4059,7 +4059,7 @@
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "Marketplace and edited skill versions are bumped per docs/releasing.md, and the planted AGENTS.md Model tiers section mentions the advisor"
         },
         {
@@ -4069,7 +4069,7 @@
         },
         {
           "index": 8,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Doctrine"
         },
         {
@@ -4089,6 +4089,7 @@
         "cost"
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5",
         "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5"
       ]
     }

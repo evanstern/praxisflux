@@ -3,7 +3,7 @@ name: grounding-wiki-plugin
 description: The grounding-wiki plugin — builds and maintains a code-grounded corpus at docs/wiki in a target repo, with notes pinned to blob (content) shas, a git-based freshness gate (scope full or pr, fan-out warning) that also enforces the corpus-spec v2 token budgets (capsule/body size, CAPSULES.md currency), legacy-commit-pin migration, and a generator for the CAPSULES.md capsule rollup.
 kind: component
 sources:
-  - grounding-wiki/.claude-plugin/plugin.json@1154ea56c2fe3ce7371f62b6da7b0aa79748db80
+  - grounding-wiki/.claude-plugin/plugin.json@52778257464602a37b282e7fce665a819ccbf25b
   - grounding-wiki/skills/wiki-build/SKILL.md@24e9b7d8c61359bd041f0be78bb9f64025f1a0ab
   - grounding-wiki/skills/wiki-update/SKILL.md@2005a96ef8d9c582bc2d633765c27d164c5be8ea
   - grounding-wiki/gates/freshness.mjs@5b448fa91ebb7d138aad7368adc27f3b356b4c3f

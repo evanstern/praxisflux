@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T03:21:00Z'
-updated_date: '2026-12-08T03:58:00Z'
+updated_date: '2026-12-08T04:06:00Z'
 labels:
   - pdlc
   - tiers
@@ -48,14 +48,14 @@ Spec: specs/077-advisor-checkpoints
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The sweep, refactor-triage, design-rounds and pr-review-sweep skills name their advisor checkpoints, conditional on the advisor tool being present
-- [ ] #2 Doctrine states that an advisor consult never satisfies an operator checkpoint and never licenses inline work or a skipped escalation
+- [x] #1 The sweep, refactor-triage, design-rounds and pr-review-sweep skills name their advisor checkpoints, conditional on the advisor tool being present
+- [x] #2 Doctrine states that an advisor consult never satisfies an operator checkpoint and never licenses inline work or a skipped escalation
 - [ ] #3 Each consult leaves a machine-findable board line: Advisor: phase=<phase> served=<model-id> outcome=<adopted|diverged>
-- [ ] #4 model-tiers.json accepts a top-level advisor key (model and consultAt) without generating an agent def; tiers.mjs --check warns when the key is set but the host advisorModel is absent
+- [x] #4 model-tiers.json accepts a top-level advisor key (model and consultAt) without generating an agent def; tiers.mjs --check warns when the key is set but the host advisorModel is absent
 - [ ] #5 A dated cost note compares an Opus+advisor orchestrator run against the Fable-orchestrator baseline in board-cost-test-runbook.md before any default changes
-- [ ] #6 Marketplace and edited skill versions are bumped per docs/releasing.md, and the planted AGENTS.md Model tiers section mentions the advisor
+- [x] #6 Marketplace and edited skill versions are bumped per docs/releasing.md, and the planted AGENTS.md Model tiers section mentions the advisor
 - [x] #7 Spec phase: Config key and check
-- [ ] #8 Spec phase: Doctrine
+- [x] #8 Spec phase: Doctrine
 - [ ] #9 Spec phase: Grounding
 - [ ] #10 Spec phase: Cost note
 <!-- AC:END -->
@@ -68,4 +68,8 @@ Advisor: phase=sweep-lanes served=claude-fable-5-2 outcome=adopted
 Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
 
 Phase 1 (798c29d): served model transcript-verified. Its transcript records advisorModel=claude-fable-5-2 on every Sonnet request with no advisor_message iteration, which transcript-confirms the card's 2026-12-07 self-report: a Sonnet subagent carries the advisor tool. 12 requests, 603k cache-read, 384k cache-write, 12.9k out.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
+
+Phase 2 (701aba1..e2d8103): served model transcript-verified, no advisor consult. 20 requests, 1.56M cache-read, 95k cache-write, 10.2k out. Re-planted with --peer backlog only (.pdlc lists only backlog; spec-kit would add an unrelated block). pr-review-sweep's record is named 'triage record', so the line goes there.
 <!-- SECTION:NOTES:END -->
