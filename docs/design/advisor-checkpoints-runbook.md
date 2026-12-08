@@ -6,7 +6,7 @@ re-ground. Direction is decided; do not re-litigate it. The direction source is 
 TASK-0151 card (Description, Guardrails, ACs). The board is the plan of record. This file
 carries only ordering, doctrine, and the log.
 
-**Status:** draft · operator sign-off on lanes: pending
+**Status:** signed-off · operator sign-off on lanes: 2026-12-07 (Evan, in chat: "Signed off, go")
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
