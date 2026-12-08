@@ -4,7 +4,7 @@ description: What praxisflux is — a Claude Code plugin marketplace on one shar
 kind: concept
 sources:
   - README.md@92ccb911d1ae0b1fcb4afbe4abf3e2622e24929e
-  - AGENTS.md@0b81a0a91db8eff007ae1a6a15c035db66ddb107
+  - AGENTS.md@c29a0c44c22954248266571bb0c06b293bc7cabe
 ---
 
 # praxisflux — system overview
@@ -103,7 +103,8 @@ invoking root.
   hand-authored), the sentinel records the plant and version, `.handoff/` is gitignored,
   and its dispatch tiers ride the mechanism it ships (`.claude/model-tiers.json` →
   `tiers.mjs` → `.claude/agents/*`), re-planting `--force` when the template moves
-  ([[pdlc-grounding-block]]). CI now checks the plant (spec 066, [[release-pipeline]]).
+  ([[pdlc-grounding-block]]); an optional top-level `advisor` key there declares a
+  consult-only model and is never a tier. CI now checks the plant (spec 066, [[release-pipeline]]).
 - Foundational ("101") principles (`docs/principles.md`, the canonical statement, planted
   into every bootstrapped project by [[pdlc-plugin]], binding this repo too):
   **artifact-grounded action** — never act without a durable paper trail and/or gating on

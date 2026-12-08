@@ -3,7 +3,7 @@ name: pdlc-pr-review-sweep
 description: The pdlc:pr-review-sweep skill — works a GitHub pull-request review end to end: read the review and child comments, triage each (fix, pass-not-valid, pass-covered, defer, already-resolved), card fixes and deferrals on the board, run pdlc:sweep over the fixes under the host's standing orders, then reply on each thread; resolves the PR head branch (merged PRs via the PR ref), treats a deferral as a board task not a PR, gates replies as outward-facing.
 kind: component
 sources:
-  - pdlc/skills/pr-review-sweep/SKILL.md@5da588a467b8bf4f0e7660078681abf4fc48244f
+  - pdlc/skills/pr-review-sweep/SKILL.md@e88cdc84e5babd2e51c7e7e9cc64c8666e4f284a
 ---
 
 # pdlc:pr-review-sweep — review comments to triage, tasks, sweep, replies
@@ -42,6 +42,13 @@ pass cites checkable evidence.
   reachable (a squash merge or an unpushed branch makes quoted SHAs dead links); deferral
   replies must link something the reviewer can open, since a local board is invisible to them.
 - **Sibling sweep.** A pattern defect is grepped across the codebase before carding.
+
+## Advisor checkpoint
+
+Since 0.3.0 (spec 077) the skill names `review-pre-card`: one optional advisor consult after
+TRIAGE and before CARD, checking each disposition against its evidence. It never replaces the
+operator's go-ahead on replies. No card exists yet, so the `Advisor:` line goes in the triage
+record ([[pdlc-grounding-block]]).
 
 ## Provenance
 

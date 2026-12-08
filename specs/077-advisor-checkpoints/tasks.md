@@ -12,7 +12,7 @@
 - [x] T007 Versions: sync-version 1.3.0, five skill versions; full node --test and check-docs green
 
 ## Phase 3: Grounding
-- [ ] T008 wiki-update for notes whose sources changed; freshness gate green
+- [x] T008 wiki-update for notes whose sources changed; freshness gate green
 
 ## Phase 4: Cost note
 - [ ] T009 AC5 dated cost note in docs/design/advisor-checkpoints-runbook.md (orchestrator, sweep-close)

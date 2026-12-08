@@ -3,7 +3,7 @@ name: pdlc-design-rounds
 description: The pdlc:design-rounds skill — the pre-spec seam for work whose deliverable is unknowable until an operator picks among options; cadence worktree → claim → N rounds of comparable demo artifacts → operator selects → decision record → spec → hand off; the card stays In Progress across rounds and a round is a commit plus a card note, never a status change; spec number and spec-bridge:link deliberately deferred until after the decision.
 kind: component
 sources:
-  - pdlc/skills/design-rounds/SKILL.md@6a9d4bd01d947fcf8edb63a2f60d37b8056632ca
+  - pdlc/skills/design-rounds/SKILL.md@0299f586edb266a633e268e2550641be726b80b2
 ---
 
 # pdlc:design-rounds — choose the direction, then spec it
@@ -72,6 +72,13 @@ Both follow from the same fact — the spec's content is not knowable at claim t
 - **Long-running means resumable.** The test: if the session ended right now, what is lost?
   The answer must be "nothing" — card notes, option files, and the decision record carry
   the state.
+
+## Advisor checkpoint
+
+Since 0.2.0 (spec 077) one consult is named, `design-pre-spec`: after the decision record
+and before the spec, the session may ask the advisor to find gaps in the spec it plans to
+write. It is a no-op without an `advisor` tool, and it never substitutes for the operator's
+selection; the `Advisor:` line lands on the design task's card ([[pdlc-grounding-block]]).
 
 ## Connections
 

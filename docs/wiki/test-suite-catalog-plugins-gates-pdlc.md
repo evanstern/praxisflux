@@ -3,7 +3,7 @@ name: test-suite-catalog-plugins-gates-pdlc
 description: Per-file coverage of pdlc's own gate suites — the plant/tiers surface (test/pdlc.test.mjs, including the planted-block drift gate wired into ci.yml) and the two opt-in PreToolUse hooks (test/root-guard-hook.test.mjs, test/root-guard-scan.test.mjs, test/read-size-gate.test.mjs). Split summary-style from test-suite-catalog-plugins-gates, whose remaining files it still catalogs directly.
 kind: pattern
 sources:
-  - test/pdlc.test.mjs@01ed670bea8b0fb00cacf81c1e6afcf0fb8f67fd
+  - test/pdlc.test.mjs@049425c122ca2eb652a5176d54f3023e009685bc
   - test/root-guard-hook.test.mjs@2a0ec478d7117e12034bb80dab01f3627cc826b1
   - test/root-guard-scan.test.mjs@0db8d5c54910d527bd7fb69eb9e910db0b48f45b
   - test/read-size-gate.test.mjs@03a88e04fa3aea9da2e83be73a6355caeaedc2a7
@@ -23,7 +23,9 @@ One bullet per `test/*.test.mjs` file:
   markers before peer blocks, the agent-def `model:` pin authoritative, IDs resolved
   against the live harness (`claude-api`) — and its tier **config** surface
   (`pdlc/scripts/tiers.mjs`, TASK-106): open tier map, generated `model:` equal to the
-  config, named schema rejections; planting fresh/append/idempotent, peer-change drift,
+  config, named schema rejections; the optional `advisor` key (spec 077) — valid shape,
+  named rejections, never a tier, `hostAdvisorModel` precedence across three settings paths,
+  report-only warnings that leave the exit code 0; planting fresh/append/idempotent, peer-change drift,
   `--check` writing nothing and exiting 1 — one drifted/`--force` contract covers the
   AGENTS.md block (plus the legacy CLAUDE.md-resident block's migration) and a
   hand-authored tier def; the `peersOmitted` trace (one stderr notice

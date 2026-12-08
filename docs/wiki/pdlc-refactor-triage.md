@@ -3,7 +3,7 @@ name: pdlc-refactor-triage
 description: The pdlc:refactor-triage skill — the post-sweep (and periodic) debt evaluator: sweep → refactor-triage → debt tasks → next sweep; four entry modes (range, whole-repo, headless, since-last-triage); team-review is the evaluation engine via its lens (inline pass when absent); a range-only intent-drift pass vs runbook + specs + pinned wiki notes; accept/reject/defer dispositions in a tracked record; accepted findings carded via the `board:create` verb.
 kind: component
 sources:
-  - pdlc/skills/refactor-triage/SKILL.md@ce145f1fb397f7b674edf3081ebf9a3db839a741
+  - pdlc/skills/refactor-triage/SKILL.md@bbd20a477d142ee0b09b113667ec87decfd3fb36
 ---
 
 # pdlc:refactor-triage — evaluate merged work, card the debt
@@ -72,6 +72,11 @@ Gate → four phases → gate:
   finding it cites; no "triage done" without BOTH the evaluation report and the
   triage record tracked on disk (a report left in `.handoff/` is not tracked); every finding disposed with rationale; the board shows exactly
   the accepted set. Status can never exceed artifacts ([[gates-convention]]).
+
+Since 0.4.0 (spec 077) the skill names the advisor checkpoint `triage-pre-triage`: one
+optional consult after Evaluate and before Triage, asking which findings are weakly evidenced
+or misgraded. It never replaces the operator's verdicts; the `Advisor:` line goes in the
+triage record, as no card exists yet ([[pdlc-grounding-block]]).
 
 Handing off suggests, never starts, the natural next step: a sweep over the new debt
 tasks, closing the cycle — [[pdlc-sweep]] documents its own Handing-off precedent for
