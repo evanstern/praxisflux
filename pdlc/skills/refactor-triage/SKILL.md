@@ -113,6 +113,14 @@ note whose prose the merge made false without an amendment. Every finding — en
 intent-drift — needs **file:line evidence**; a finding without a citation does not enter
 triage.
 
+**Advisor checkpoint `triage-pre-triage`.** Consult once after EVALUATE and before TRIAGE.
+Ask the advisor which findings look weakly evidenced or misgraded. The checkpoint is a no-op
+when the session has no `advisor` tool, when the session model is the advisor model, or when
+`advisor.consultAt` omits `triage-pre-triage`. The guardrails live in the planted
+`## Model tiers` section: the consult never replaces the operator's triage verdicts. No cards
+exist yet, so write the `Advisor: phase=triage-pre-triage served=<model-id>
+outcome=<adopted|diverged>` line into the triage record.
+
 ## Phase 3 — TRIAGE
 
 Walk **every** finding with the operator: **accept / reject / defer**, a one-line

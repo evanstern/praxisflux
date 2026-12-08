@@ -159,6 +159,14 @@ scale" in conversation is a decision that exists nowhere a future implementer ca
 Commit it, and note it on the card. This record is the input to Phase 5, and it is what a
 fresh session reads to continue the work without re-litigating the choice.
 
+**Advisor checkpoint `design-pre-spec`.** Consult once after the decision record and before
+Phase 5. Ask the advisor to find gaps in the spec you plan to write against the chosen
+direction. The checkpoint is a no-op when the session has no `advisor` tool, when the session
+model is the advisor model, or when `advisor.consultAt` omits `design-pre-spec`. The
+guardrails live in the planted `## Model tiers` section. A consult never substitutes for the
+operator's selection. Record the `Advisor: phase=design-pre-spec served=<model-id>
+outcome=<adopted|diverged>` line on the design task's card.
+
 ## Phase 5 — SPEC AND HAND OFF
 
 Now the spec can be written, because there is something to write about.

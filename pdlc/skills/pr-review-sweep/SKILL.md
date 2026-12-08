@@ -139,6 +139,14 @@ the operator, so show those dispositions (and the reply drafts) and get a go-ahe
 they said to post without asking. Reply drafts for *fix* dispositions need the same
 go-ahead, but only at reply time (Phase 5).
 
+**Advisor checkpoint `review-pre-card`.** Consult once after TRIAGE and before CARD. Ask the
+advisor to check each disposition against the evidence. The checkpoint is a no-op when the
+session has no `advisor` tool, when the session model is the advisor model, or when
+`advisor.consultAt` omits `review-pre-card`. The guardrails live in the planted
+`## Model tiers` section: the consult never replaces the operator's go-ahead on public
+replies. No cards exist yet, so write the `Advisor: phase=review-pre-card served=<model-id>
+outcome=<adopted|diverged>` line into the triage record.
+
 ## Phase 3 — CARD
 
 One task per **fix** and per **defer**, via the `backlog` CLI/MCP (never hand-edit task
