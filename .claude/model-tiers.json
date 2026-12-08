@@ -1,32 +1,25 @@
 {
   "configVersion": 1,
-  "_comment": "Model IDs here are in THIS HOST's accepted form, which is not the bare API ID. This checkout routes through 9router (see ANTHROPIC_BASE_URL), which augments model names and requires the cc/ prefix and the [1m] context suffix; the bare `claude-sonnet-5` and the `sonnet` alias are both rejected in agent-def frontmatter here (verified 2026-08-10). Resolve your own host's accepted form before editing — see the bootstrap skill's Model tiers section. Non-Claude provider IDs (e.g. kimi/kimi-for-coding) use the gateway's own provider prefix instead of cc/ — that prefix is not the [1m]-suffixed Claude convention above.",
+  "_comment": "Model IDs here are in the direct-subscription host's accepted form: bare API IDs (e.g. claude-sonnet-5-5), verified 2026-12-07 with ANTHROPIC_BASE_URL=https://api.anthropic.com. The earlier cc/...[1m] form belonged to the 9router gateway this checkout used before, and now fails with model_not_found. A host behind a routing proxy must resolve its own accepted form before editing - see the bootstrap skill's Model tiers section.",
   "defaultTier": "sonnet",
   "escalationTier": "opus",
   "tiers": {
     "haiku": {
-      "model": "cc/claude-haiku-4-5-20251001",
+      "model": "claude-haiku-5-5",
       "contextWindow": "200K",
       "for": "narrow mechanical slices — single-file edits, corpus hygiene, tests written to a sibling standard",
       "caution": "200K context (the smallest tier): sized for one phase-scoped dispatch, not for wide-context reads across a corpus. Escalate rather than truncate."
     },
     "sonnet": {
-      "model": "cc/claude-sonnet-5[1m]",
+      "model": "claude-sonnet-5-5",
       "contextWindow": "1M",
       "for": "the default implementer — work to an existing pattern or a written spec, where the judgment calls are already made"
     },
     "opus": {
-      "model": "cc/claude-opus-5[1m]",
-      "fallback": "cc/claude-opus-4-8[1m]",
+      "model": "claude-opus-5-5",
       "contextWindow": "1M",
       "escalation": true,
       "for": "escalation only — design work, cross-surface doctrine, anything with a real judgment call the spec does not already settle"
-    },
-    "kimi": {
-      "model": "kimi/kimi-for-coding",
-      "contextWindow": "256K",
-      "for": "work to a written spec with tight, testable ACs (non-default; adopted for narrower scope by TASK-0146 on one bake-off sample) — not for doctrine, design, or anything with an unsettled judgment call",
-      "caution": "Dispatch via the agent definition's frontmatter pin only — the Agent tool's model parameter rejects non-Claude IDs. Tool use through 9router worked in TASK-0146 (0 tool errors over 21 calls), but that is one sample: confirm served= from the transcript on every dispatch."
     }
   }
 }
