@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T04:08:00Z'
-updated_date: '2026-12-08T04:08:00Z'
+updated_date: '2026-12-08T04:17:00Z'
 labels:
   - pdlc
 dependencies: []
@@ -22,11 +22,11 @@ Operator moved the backlog MCP server from user scope to per-project local scope
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Bootstrap's Backlog.md opt-in wires the backlog MCP server via claude mcp add -s local, as a step separate from the backlog/ init skip
-- [ ] #2 Wiring is idempotent: claude mcp get backlog from <root> is checked first and any existing scope is left alone
-- [ ] #3 No claude CLI on PATH: the step is skipped and reported, not failed
-- [ ] #4 Output gate verifies claude mcp get backlog from <root> and reports created/skipped
-- [ ] #5 Skill version and marketplace version bumped; check-version-bump and check-docs pass
+- [x] #1 Bootstrap's Backlog.md opt-in wires the backlog MCP server via claude mcp add -s local, as a step separate from the backlog/ init skip
+- [x] #2 Wiring is idempotent: claude mcp get backlog from <root> is checked first and any existing scope is left alone
+- [x] #3 No claude CLI on PATH: the step is skipped and reported, not failed
+- [x] #4 Output gate verifies claude mcp get backlog from <root> and reports created/skipped
+- [x] #5 Skill version and marketplace version bumped; check-version-bump and check-docs pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -37,3 +37,11 @@ Operator moved the backlog MCP server from user scope to per-project local scope
 3. Rebuild dist if tracked; run check-version-bump, check-docs, wiki freshness
 4. PR
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
+Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
+claude mcp exit codes probed in a scratch dir: get absent=1, get present=0, duplicate add=1.
+<!-- SECTION:NOTES:END -->
