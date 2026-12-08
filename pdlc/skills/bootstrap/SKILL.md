@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-version: 0.16.0
+version: 0.17.0
 description: Bootstrap a NEW or EXISTING project folder for the praxis development lifecycle (PDLC), OR update an already-bootstrapped one after a plugin upgrade. Use when the user wants to set up praxisflux in a project, says "bootstrap this project for praxis/PDLC", "init the praxis lifecycle here", "wire this repo for grounding-wiki/spec-bridge/codebase-to-course", or asks how to get a folder ready for the plugin suite. Plants the always-on PDLC grounding (AGENTS.md block, with a CLAUDE.md pointer so Claude Code loads the same bytes), gitignores the .handoff/ transport, and handles the officially supported peer utilities — Backlog.md, GitHub Spec Kit, and Jira (mutually exclusive with Backlog.md) — recommending installation/connection when absent and offering opt-in (running their inits, or discovering Jira's site coordinates) when present. Also offers local-only planting mode (--local-only) for a repo the operator is a guest in, not a project we own — PDLC's footprint lands in .git/info/exclude instead of tracked files.
 ---
 
@@ -89,6 +89,22 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
      Otherwise run `board:init` (`docs/board-verbs.md`): on a Backlog.md host that's
      `backlog init "<project name>"` from `<root>`; it may prompt — accept defaults unless
      the user directs otherwise.
+   - **Backlog.md — wire the MCP server.** This sub-step is separate from the skip above.
+     It also runs in update mode and for boards that already exist.
+     - Run it only when the backlog peer is opted in.
+     - If `command -v claude` fails, skip and report `backlog MCP: skipped (no claude CLI)`.
+       Never fail bootstrap for this. Other harnesses use this skill.
+     - From `<root>`, run `claude mcp get backlog`. Exit 0 means the server is already
+       configured at some scope. Skip, report the scope it prints, and leave user-scope or
+       project-scope entries alone.
+     - A nonzero exit means the server is absent. From `<root>`, run
+       `claude mcp add -s local backlog backlog mcp start`.
+     - `claude mcp add` exits 1 when the name already exists in that scope. That is why
+       `get` runs first.
+     - Local scope writes only the operator's `~/.claude.json` and nothing in the repo, so it
+       is safe in `--local-only` mode. It is private to the operator. Sessions in git
+       worktrees under `<root>` inherit it. Sessions in unrelated folders never load it, so
+       the server's instructions stay out of their context.
    - **Spec Kit:** if `<root>/.specify/` already exists, skip. Otherwise check
      `specify init --help` and run its init for **the current directory** with the
      **claude** assistant option (e.g. `specify init --here --ai claude`).
@@ -300,8 +316,12 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    reminder to the operator that `board:sync` must run at least once before the bridge gate
    has any evidence at all — an unsynced `.board/links.json` is not a passing gate, it is an
    absent one.
-4. Report exactly what was **created**, **refreshed**, **skipped** (e.g. `backlog init`
-   skipped because `backlog/` existed), and **left untouched** (everything outside the
+4. **If `backlog` was opted in and the `claude` CLI exists:** run `claude mcp get backlog`
+   from `<root>` and confirm exit 0. The config lives in `~/.claude.json`, not the project.
+   Verify by command, never by reading project files.
+5. Report exactly what was **created**, **refreshed**, **skipped** (e.g. `backlog init`
+   skipped because `backlog/` existed; backlog MCP created, skipped-already-present, or
+   skipped-no-CLI), and **left untouched** (everything outside the
    markers; all user content).
 
 ## Handing off

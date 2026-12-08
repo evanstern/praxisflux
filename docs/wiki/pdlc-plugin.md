@@ -3,9 +3,9 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@b5a44f3c45261e83df0ab6ecec640735c8d1c676
+  - pdlc/.claude-plugin/plugin.json@84b3cef674dc016ebb63dc52cd77253bb558955b
   - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
-  - pdlc/skills/bootstrap/SKILL.md@157f969fb1f49628f6f7da880594db21492e2e9b
+  - pdlc/skills/bootstrap/SKILL.md@97e0bcee783a2b741e510a9c58311a7d3cc72561
   - pdlc/skills/design-rounds/SKILL.md@0299f586edb266a633e268e2550641be726b80b2
   - pdlc/skills/pr-review-sweep/SKILL.md@e88cdc84e5babd2e51c7e7e9cc64c8666e4f284a
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
@@ -65,6 +65,12 @@ Since 1.3.0 (spec 077, bootstrap 0.16.0) the bootstrap skill treats the top-leve
 key of `.claude/model-tiers.json` as **opt-in, never planted by default and never a tier**;
 `scripts/tiers.mjs` validates it (`ADVISOR_CHECKPOINTS`, `hostAdvisorModel`, `advisorReport`)
 and warns, exit code unchanged, when no host `advisorModel` is found.
+
+Since 1.4.0 (TASK-0152, bootstrap 0.17.0), when the Backlog.md peer is opted in, bootstrap wires the
+`backlog` MCP server at Claude Code local scope: `claude mcp get backlog` first, then
+`claude mcp add -s local backlog backlog mcp start` if absent; skipped and reported when the
+`claude` CLI is missing. It runs in update mode too, writes only the operator's `~/.claude.json`
+(safe in local-only mode), and the output gate verifies it by command.
 
 ## Deterministic core: scripts/plant.mjs
 
