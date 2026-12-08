@@ -1,8 +1,8 @@
 # Tasks 077
 
 ## Phase 1: Config key and check
-- [ ] T001 tiers.mjs: ADVISOR_CHECKPOINTS, advisor shape validation, hostAdvisorModel, advisorReport, report field, stderr warnings with exit codes unchanged
-- [ ] T002 Tests in test/pdlc.test.mjs per plan (valid, rejects, no agent def, exit 0 with warning on empty home, three-path precedence, unknown consultAt warns, absent key null)
+- [x] T001 tiers.mjs: ADVISOR_CHECKPOINTS, advisor shape validation, hostAdvisorModel, advisorReport, report field, stderr warnings with exit codes unchanged
+- [x] T002 Tests in test/pdlc.test.mjs per plan (valid, rejects, no agent def, exit 0 with warning on empty home, three-path precedence, unknown consultAt warns, absent key null)
 
 ## Phase 2: Doctrine
 - [ ] T003 pdlc/templates/AGENTS.md advisor block (guardrails, line grammar); re-plant repo AGENTS.md

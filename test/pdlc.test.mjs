@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { removeFixtureDir } from "./fixture-teardown.mjs";
 
 import { plant, renderGrounding, extractBlock, resolveProjectName, PEERS, HOOKS, rootGuardHookEntries, SENTINEL, excludeSet, POINTER } from "../pdlc/scripts/plant.mjs";
-import { generate, validateConfig, agentPath, CONFIG_PATH, GENERATED_MARKER } from "../pdlc/scripts/tiers.mjs";
+import { generate, validateConfig, agentPath, CONFIG_PATH, GENERATED_MARKER, ADVISOR_CHECKPOINTS, hostAdvisorModel } from "../pdlc/scripts/tiers.mjs";
 import { parseFrontmatter } from "../lib/markdown.mjs";
 import { ensureExclude } from "../lib/installer.mjs";
 
@@ -989,6 +989,110 @@ test("the CLI fails with a named error and exit 2 when the config is absent or u
     assert.equal(r.status, 2, "unparseable config exits 2");
     assert.match(r.stderr, /invalid JSON/, "and names the parse failure");
   } finally { done(); }
+});
+
+// --- advisor key (spec 077 R4) ---
+const withAdvisor = (advisor) => ({ ...plantedConfig(), advisor });
+function emptyHome() {
+  const home = mkdtempSync(join(tmpdir(), "pdlc-home-"));
+  return { home, done: () => rmSync(home, { recursive: true, force: true }) };
+}
+function writeSettings(dir, name, obj) {
+  mkdirSync(join(dir, ".claude"), { recursive: true });
+  writeFileSync(join(dir, ".claude", name), typeof obj === "string" ? obj : JSON.stringify(obj));
+}
+
+test("advisor: a valid key is accepted and the six R1 checkpoint IDs are exported", () => {
+  assert.equal(ADVISOR_CHECKPOINTS.length, 6);
+  assert.doesNotThrow(() => validateConfig(withAdvisor({ model: "m" })));
+  assert.doesNotThrow(() => validateConfig(withAdvisor({ model: "m", consultAt: ["sweep-lanes"] })));
+});
+
+test("advisor: bad shapes are rejected with named errors", () => {
+  const cases = [
+    [[], /"advisor" must be an object/],
+    ["x", /"advisor" must be an object/],
+    [null, /"advisor" must be an object/],
+    [{}, /missing a "model"/],
+    [{ model: "" }, /missing a "model"/],
+    [{ model: "m", consultAt: [] }, /non-empty array/],
+    [{ model: "m", consultAt: "sweep-lanes" }, /non-empty array/],
+    [{ model: "m", consultAt: [3] }, /non-empty strings/],
+    [{ model: "m", consultAt: [""] }, /non-empty strings/],
+  ];
+  for (const [advisor, pattern] of cases) {
+    assert.throws(() => validateConfig(withAdvisor(advisor)), pattern, JSON.stringify(advisor));
+  }
+});
+
+test("advisor: never a tier — no advisor-implementer.md, no agents entry", () => {
+  const config = withAdvisor({ model: "claude-fable-5-2" });
+  const { root, done } = tierProj(config);
+  const h = emptyHome();
+  try {
+    const report = generate(root, tierOpts({ config, homeDir: h.home }));
+    assert.equal(report.agents.advisor, undefined);
+    assert.equal(existsSync(join(root, agentPath("advisor"))), false);
+  } finally { done(); h.done(); }
+});
+
+test("advisor: absent key → report.advisor is null", () => {
+  const config = plantedConfig();
+  const { root, done } = tierProj(config);
+  try {
+    assert.equal(generate(root, tierOpts({ config })).advisor, null);
+  } finally { done(); }
+});
+
+test("advisor: set key on an empty home warns, report shows null host model, CLI exits 0 in check and write mode", () => {
+  const config = withAdvisor({ model: "claude-fable-5-2" });
+  const { root, done } = tierProj(config);
+  const h = emptyHome();
+  try {
+    const report = generate(root, tierOpts({ config, homeDir: h.home }));
+    assert.equal(report.advisor.hostAdvisorModel, null);
+    assert.equal(report.advisor.warnings.length, 1);
+    assert.deepEqual(report.advisor.consultAt, ADVISOR_CHECKPOINTS);
+
+    const run = (args) => spawnSync(process.execPath, [TIERS_CLI, ...args], { encoding: "utf8", env: { ...process.env, HOME: h.home } });
+    let r = run(["--root", root]);
+    assert.equal(r.status, 0, "write mode exits 0 despite the warning");
+    assert.match(r.stderr, /tiers: warning: /);
+    r = run(["--root", root, "--check"]);
+    assert.equal(r.status, 0, "check mode exits 0 despite the warning");
+    assert.match(r.stderr, /tiers: warning: /);
+  } finally { done(); h.done(); }
+});
+
+test("advisor: host advisorModel is read from three paths in precedence order, bad JSON skipped", () => {
+  const { root, done } = proj();
+  const h = emptyHome();
+  try {
+    assert.equal(hostAdvisorModel(root, { homeDir: h.home }), null);
+    writeSettings(h.home, "settings.json", { advisorModel: "from-home" });
+    assert.equal(hostAdvisorModel(root, { homeDir: h.home }), "from-home");
+    writeSettings(root, "settings.json", { advisorModel: "from-project" });
+    assert.equal(hostAdvisorModel(root, { homeDir: h.home }), "from-project");
+    writeSettings(root, "settings.local.json", { advisorModel: "from-local" });
+    assert.equal(hostAdvisorModel(root, { homeDir: h.home }), "from-local");
+    writeSettings(root, "settings.local.json", "{not json");
+    assert.equal(hostAdvisorModel(root, { homeDir: h.home }), "from-project", "invalid JSON is skipped");
+
+    const config = withAdvisor({ model: "m" });
+    assert.deepEqual(generate(root, tierOpts({ config, homeDir: h.home })).advisor.warnings, [], "no warning when a host model exists");
+  } finally { done(); h.done(); }
+});
+
+test("advisor: an unknown consultAt entry warns instead of throwing", () => {
+  const config = withAdvisor({ model: "m", consultAt: ["sweep-lanes", "bogus-id"] });
+  const { root, done } = tierProj(config);
+  const h = emptyHome();
+  try {
+    writeSettings(h.home, "settings.json", { advisorModel: "x" });
+    const report = generate(root, tierOpts({ config, homeDir: h.home }));
+    assert.equal(report.advisor.warnings.length, 1);
+    assert.match(report.advisor.warnings[0], /bogus-id/);
+  } finally { done(); h.done(); }
 });
 
 test("the planted tier section points at the config and warns off hand-editing generated defs", () => {
