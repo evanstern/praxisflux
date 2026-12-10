@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:07:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - pdlc
   - gates
@@ -37,3 +38,9 @@ The fix in the host project is one line and is carded there (the-stacks TASK-040
 - [ ] #2 If owned: a precondition check reports a core.hooksPath hook that is present but not executable, in pdlc:sweep or pdlc:bootstrap
 - [ ] #3 If owned: doctrine tells a host project to commit hook files with mode 100755, and not to rely on a setup script
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Correction, 2026-12-10: the cause of the reset is inferred, not observed. The file is tracked as 100644 and was 644 on disk after a pull that included the commit that last edited it; no step was watched resetting the mode. The tracked mode and the ignored-hook hint are observed facts.
+<!-- SECTION:NOTES:END -->
