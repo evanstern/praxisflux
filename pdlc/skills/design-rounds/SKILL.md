@@ -67,7 +67,8 @@ work proceeded around it.
    a later session finds the work instead of starting over.
 3. **Claim commit:** read the card's holder first. Claim a free card (`board:claim`). If this
    lane already holds it, send a status-only edit without `-a`. If any other holder has it,
-   stop and surface it. Never pass `--take-over`. The commit carries the card → **In Progress**, the card present on the branch, and the
+   stop and surface it. Never pass `--take-over`. The commit carries the card → **In Progress**,
+   the card present on the branch, and the
    worktree path recorded in the card's notes. Push immediately
    (`git push -u origin <branch>`) so in-flight design work is auditable from any clone.
 

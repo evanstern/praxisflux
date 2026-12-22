@@ -982,8 +982,9 @@ export function planIntents(task, derived, profile = null) {
  * Render one task's intents as the exact `backlog task edit …` command strings — today's
  * literal bytes (spec 053 R5). Order: AC removals → AC additions → check → uncheck →
  * status move → one append-notes. Criteria go first because Backlog.md 2.x refuses Done while
- * any criterion is unchecked; the note goes last because it claims the move. `id` is taken as a parameter rather than read off `intents` so
- * a renderer never has to trust the blob it's handed.
+ * any criterion is unchecked; the note goes last because it claims the move. `id` is taken as a
+ * parameter rather than read off `intents` so a renderer never has to trust the blob it's
+ * handed.
  */
 export function renderBacklog(id, intents) {
   const cmds = [];
@@ -1124,7 +1125,8 @@ function resolvedProvider(root) {
  * status }] for verdict-unknown tasks (custom status: don't guess) — is returned either way.
  * For the `backlog` provider: `{ commands, skipped, held }`, the exact `backlog task edit`
  * strings (empty `commands` on a reconciled board is still a no-op) plus one `held` entry per
- * card whose Done move an open human criterion holds (see `holdDone`). For any other provider: `{ intents, skipped, notice }` — the same
+ * card whose Done move an open human criterion holds (see `holdDone`).
+ * For any other provider: `{ intents, skipped, notice }` — the same
  * reconciliation as structured intents, plus a notice that command rendering is
  * provider-specific (spec 055 owns that verb table; guessing it here would mean writing it
  * twice). Read-only like everything in gates/: plan computes edits, it never executes them.

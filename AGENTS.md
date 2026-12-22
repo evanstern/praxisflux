@@ -47,7 +47,8 @@ plan of record. Statuses flow **To Do → In Progress → Done**. Per task:
 
 1. **Pick** — respect dependencies (only start a task whose deps are `Done`).
    `backlog task list --exclude-status Done --plain --max-count 1000` → `backlog task view TASK-x --plain`.
-2. **Start** — `backlog task edit TASK-x -s "In Progress" -a @claude`. Draft an implementation
+2. **Start** — `backlog task edit TASK-x -s "In Progress" -a @claude`. Read the holder first.
+   If this lane already holds the card, omit `-a`. Draft an implementation
    plan and record it: `backlog task edit TASK-x --plan "1. …"`. Present the plan first when
    approval is expected.
 3. **Work in short loops** — implement a focused slice → run checks → record progress
