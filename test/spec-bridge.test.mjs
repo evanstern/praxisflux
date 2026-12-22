@@ -6,8 +6,12 @@ import { join } from "node:path";
 
 import { parseLinkedTask, findLinkedTasks, verdict, checkBridge, planLinkedTask, planBridge, bridgeGate } from "../spec-bridge/gates/bridge.mjs";
 import { evaluate } from "../lib/gate-runner.mjs";
+import { deriveSpecState } from "../lib/spec-derive.mjs";
+import { spawnSync } from "node:child_process";
 
 // evaluate() prefers CLAUDE_PROJECT_DIR over input.cwd; pin the fixture root explicitly.
+const CLI = new URL("../spec-bridge/gates/cli.mjs", import.meta.url).pathname;
+
 function evalAt(root) {
   const saved = process.env.CLAUDE_PROJECT_DIR;
   process.env.CLAUDE_PROJECT_DIR = root;
@@ -209,10 +213,10 @@ test("plan: a lagging task gets a status move, mirrored phase ACs at post-edit i
     const { commands, skipped } = planBridge(p.root);
     assert.deepEqual(skipped, []);
     assert.deepEqual(commands, [
-      "backlog task edit TASK-1 -s 'In Progress'",
       "backlog task edit TASK-1 --ac 'Spec phase: Setup'",
       "backlog task edit TASK-1 --ac 'Spec phase: Core'",
       "backlog task edit TASK-1 --check-ac 1", // Setup is 1/1; Core (index 2) stays unchecked
+      "backlog task edit TASK-1 -s 'In Progress'",
       "backlog task edit TASK-1 --append-notes 'spec-bridge sync: Setup: 1/1 · Core: 0/1 — status To Do → In Progress'",
     ]);
   } finally { p.done(); }
@@ -272,6 +276,56 @@ test("plan: shell quoting survives apostrophes in phase names and notes", () => 
     p.spec("specs/005-e", { "spec.md": "s", "plan.md": "p", "tasks.md": "## Author's pass\n- [ ] T1 a\n" });
     const { commands } = planBridge(p.root);
     assert.ok(commands.some((c) => c.includes(`--ac 'Spec phase: Author'\\''s pass'`)), commands.join("\n"));
+  } finally { p.done(); }
+});
+
+test("plan: a spec-complete card with unchecked phase criteria checks them, then moves to Done, then notes", () => {
+  const p = project();
+  try {
+    p.task("TASK-7", "In Progress", `Spec: specs/007-g/\n\n${AC(["- [ ] #1 Spec phase: Setup", "- [ ] #2 Spec phase: Core", "- [x] #3 Human criterion"])}`);
+    p.spec("specs/007-g", { "spec.md": "s", "plan.md": "p", "tasks.md": ALL_CHECKED });
+    const { commands, held } = planBridge(p.root);
+    assert.deepEqual(held, []);
+    assert.deepEqual(commands.map((c) => c.split(" ").slice(4, 5)[0]), ["--check-ac", "--check-ac", "-s", "--append-notes"]);
+    assert.match(commands[2], /-s 'Done' --final-summary /);
+  } finally { p.done(); }
+});
+
+test("plan: an open human criterion holds Done, is reported in held, and nothing claims Done", () => {
+  const p = project();
+  try {
+    p.task("TASK-8", "In Progress", `Spec: specs/008-h/\n\n${AC(["- [x] #1 Spec phase: Old", "- [ ] #2 Operator approves", "- [ ] #3 Spec phase: Setup"])}`);
+    p.spec("specs/008-h", { "spec.md": "s", "plan.md": "p", "tasks.md": ALL_CHECKED });
+    const plan = planBridge(p.root);
+    assert.deepEqual(plan.held, [{ id: "TASK-8", open: [{ index: 1, text: "Operator approves" }] }], "post-edit index");
+    assert.ok(!plan.commands.some((c) => / -s |--final-summary|--force|Done/.test(c)), plan.commands.join("\n"));
+    assert.ok(plan.commands.some((c) => c.includes("--check-ac")), "phase edits still planned");
+    assert.match(plan.commands.at(-1), /--append-notes 'spec-bridge sync: Setup: 1\/1 · Core: 1\/1'$/);
+    const [task] = findLinkedTasks(p.root);
+    assert.deepEqual(planLinkedTask(task, deriveSpecState(join(p.root, task.specDir))), plan.commands);
+    const cli = spawnSync("node", [CLI, "plan", p.root], { encoding: "utf8" });
+    assert.match(cli.stderr, /# TASK-8: Done held — open human criteria #1 "Operator approves"/);
+  } finally { p.done(); }
+});
+
+test("plan: a held card with nothing else to change plans nothing; a jira plan is not held", () => {
+  const p = project();
+  try {
+    const acs = [{ index: 1, checked: false, text: "Operator approves" }, { index: 2, checked: true, text: "Spec phase: Setup" }, { index: 3, checked: true, text: "Spec phase: Core" }];
+    p.task("TASK-9", "In Progress", `Spec: specs/009-i/\n\n${AC(acs.map((a) => `- [${a.checked ? "x" : " "}] #${a.index} ${a.text}`))}`);
+    p.spec("specs/009-i", { "spec.md": "s", "plan.md": "p", "tasks.md": ALL_CHECKED });
+    const plan = planBridge(p.root);
+    assert.deepEqual(plan.commands, []);
+    assert.equal(plan.held.length, 1);
+
+    mkdirSync(join(p.root, ".board"), { recursive: true });
+    writeFileSync(join(p.root, ".board", "links.json"), JSON.stringify({
+      schema: 1, provider: "jira", generatedAt: "x",
+      links: [{ id: "TASK-9", status: "In Progress", specDir: "specs/009-i", acs }],
+    }));
+    const jira = planBridge(p.root);
+    assert.equal(jira.held, undefined);
+    assert.equal(jira.intents[0].statusTo, "Done");
   } finally { p.done(); }
 });
 

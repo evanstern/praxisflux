@@ -377,7 +377,7 @@ function parseFrontmatterLabels(fm) {
     return inline ? inline[1].split(",").map(strip).filter(Boolean) : [];
   }
   const items = [];
-  for (const line of fm.slice(fm.indexOf(m[0]) + m[0].length).split("\n")) {
+  for (const line of fm.slice(m.index + m[0].length).split("\n")) {
     if (line.trim() === "") continue; // the blank remainder of the "labels:" line itself
     const li = line.match(/^\s*-\s*(.+?)\s*$/);
     if (!li) break;
