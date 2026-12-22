@@ -28,10 +28,10 @@ node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs plan <root>
 
 It prints, in execution order, the provider's rendered reconciling actions
 (`renderBacklog`/`renderJira` — see `docs/board-verbs.md`) that reconcile every linked task —
-status moves (including honest *backwards* moves after a regenerated `tasks.md`, and
+`Spec phase:` AC add/remove/check/uncheck at correct post-edit indexes, then status moves
+(including honest *backwards* moves after a regenerated `tasks.md`, and
 `Done-eligible → board:final` with a derived final summary, the ONLY path that moves a
-linked task to Done), `Spec phase:` AC add/remove/check/uncheck at correct post-edit
-indexes, and one change-only progress note per touched task. An already-reconciled board
+linked task to Done), then one change-only progress note per touched task. An already-reconciled board
 prints nothing. `plan` never executes anything; running the actions is this skill's job.
 
 1. **Scope** — if the user scoped sync to one task/spec, keep only that task's lines
