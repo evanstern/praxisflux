@@ -3,11 +3,11 @@ id: TASK-0155
 title: >-
   Backlog.md 2.x compatibility: labels parser, sync ordering, claims, paging,
   dead MCP wiring
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-22T19:02:00Z'
-updated_date: '2026-12-22T19:25:00Z'
+updated_date: '2026-12-22T19:51:00Z'
 labels:
   - spec-bridge
   - pdlc
@@ -35,7 +35,7 @@ Bootstrap installs `backlog.md` unpinned, so new hosts already run 2.x and hit t
 - [x] #5 board:list and duplicate-check guidance cannot silently truncate at 50 rows
 - [x] #6 Bootstrap no longer wires the backlog MCP server; on hosts that carry the bootstrap-written local-scope entry it offers removal, and other scopes are left alone
 - [x] #7 The sweep runbook template names --add-label and --remove-label instead of the nonexistent --labels flag on task edit
-- [ ] #8 Behavior on a 1.55.3 host is unchanged except for the removed MCP step and the corrected sync order
+- [x] #8 Behavior on a 1.55.3 host is unchanged except for the removed MCP step and the corrected sync order
 - [x] #9 Wiki re-pinned; marketplace and edited skill versions bumped without a major; gates green
 <!-- AC:END -->
 
@@ -72,4 +72,12 @@ Live verification (orchestrator): executed the emitted sync plan on real 1.55.3 
 Not exercised live: the bootstrap unwire step. It is skill prose; its match rule was checked against real `claude mcp get backlog` output, and nothing was removed.
 
 AC #8 is open for the operator: on 1.55.3, sync now holds Done while a human-authored criterion is unchecked, where it previously set Done. AC #3 requires this, but AC #8 does not list it as an exception.
+
+Operator ruling 2026-12-22: accepted. On 1.55.3, sync also holds Done while a human-authored criterion is unchecked. This is a third exception to AC #8.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+praxisflux 1.5.0 works on Backlog.md 1.55.3 and 2.0.5. The mirror reads 2.x labels again, so paused survives. Sync emits criteria, then status, then note, and holds Done while a human-authored criterion is open (Backlog provider only). Claims read the holder first. List guidance no longer truncates at 50 rows. Bootstrap offers to remove the dead MCP server instead of wiring it. Verified by executing the emitted plan on both real binaries; 1426 tests and all gates pass. The unwire step was not exercised live. Follow-ups: TASK-0156, TASK-0157.
+<!-- SECTION:FINAL_SUMMARY:END -->
