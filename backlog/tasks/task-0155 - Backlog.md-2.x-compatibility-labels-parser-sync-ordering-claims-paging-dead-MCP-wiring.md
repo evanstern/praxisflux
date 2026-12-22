@@ -3,9 +3,11 @@ id: TASK-0155
 title: >-
   Backlog.md 2.x compatibility: labels parser, sync ordering, claims, paging,
   dead MCP wiring
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-22T19:02:00Z'
+updated_date: '2026-12-22T19:12:00Z'
 labels:
   - spec-bridge
   - pdlc
@@ -36,3 +38,20 @@ Bootstrap installs `backlog.md` unpinned, so new hosts already run 2.x and hit t
 - [ ] #8 Behavior on a 1.55.3 host is unchanged except for the removed MCP step and the corrected sync order
 - [ ] #9 Wiki re-pinned; marketplace and edited skill versions bumped without a major; gates green
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Dispatch tier: sonnet. No spec dir: the findings doc plus this plan settle every judgment call.
+
+1. lib/board-mirror.mjs, parseFrontmatterLabels: slice from m.index, not fm.indexOf(m[0]). Add a 2.x-shaped fixture (field_updated_at with nested labels/status/assignee keys, workflow_history with nested status and from keys) to test/board-mirror.test.mjs. Re-vendor lib/ into the plugins.
+2. spec-bridge/gates/bridge.mjs, renderBacklog: emit AC removals, additions, checks, unchecks, then the status move, then the note. Verified on 2.0.5: criteria edits are accepted on a Done card, so backwards moves are safe in this order too. Definition of Done items do not block Done on 2.0.5.
+3. Hold a Done move while a human-authored criterion is open. Backlog provider only: Jira mirror criteria carry no "Spec phase:" prefix, so a provider-neutral rule would hold every Jira card. planIntents and renderJira output stay byte-identical. planBridge adds `held: [{ id, open: [{ index, text }] }]` for the backlog provider. A held card still gets its phase-AC edits; its note carries no status suffix; with no AC changes it plans nothing. planLinkedTask applies the same hold. cli.mjs prints one stderr line per held card. Indexes reported are post-edit.
+4. spec-bridge:sync skill: new order, stop a card's remaining commands on the first failure, report held cards, never pass --force. Allow the lag warning for held cards in the output gate.
+5. docs/board-verbs.md: board:list with --exclude-status and --max-count; board:claim reads the holder first; board:ac-check before board:final; board:init unchanged (TASK-0157 owns it).
+6. pdlc:sweep step 2 claim rule: free card, claim it; card already held by this lane, status-only edit without -a; any other holder, stop and surface. Never pass --take-over.
+7. pdlc:bootstrap: replace the MCP wiring step with an unwire step. Offer removal only for a local-scope entry whose command is `backlog` and args are `mcp start`. Ask first. Leave every other scope alone. Drop the MCP output-gate check that required the server.
+8. List commands that truncate: planted AGENTS.md template, runbook template, this repo's AGENTS.md and README. Replace `--labels` in the runbook template with --add-label / --remove-label. Re-plant this repo.
+9. Versions: marketplace 1.5.0; sync, sweep, bootstrap skill versions. Wiki re-pin.
+10. Orchestrator verifies on real 1.55.3 and 2.0.5 binaries by executing the emitted plan.
+<!-- SECTION:PLAN:END -->
