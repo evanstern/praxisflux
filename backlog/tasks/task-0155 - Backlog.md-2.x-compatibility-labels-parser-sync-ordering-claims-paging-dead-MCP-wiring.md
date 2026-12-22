@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-22T19:02:00Z'
-updated_date: '2026-12-22T19:12:00Z'
+updated_date: '2026-12-22T19:25:00Z'
 labels:
   - spec-bridge
   - pdlc
@@ -28,15 +28,15 @@ Bootstrap installs `backlog.md` unpinned, so new hosts already run 2.x and hit t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A card with a nested labels key under field_updated_at projects its real labels, proven by a 2.x-shaped fixture
-- [ ] #2 The sync plan emits acceptance-criteria commands before the status move and the progress note last; executing it on 2.0.5 moves a spec-complete card to Done in one pass
-- [ ] #3 When a human-authored criterion is unchecked, sync reports it, leaves the card open, writes no note claiming Done, and never passes --force
-- [ ] #4 Claim doctrine reads the holder first; a repeated own claim succeeds, a foreign claim stops, and nothing passes --take-over automatically
-- [ ] #5 board:list and duplicate-check guidance cannot silently truncate at 50 rows
-- [ ] #6 Bootstrap no longer wires the backlog MCP server; on hosts that carry the bootstrap-written local-scope entry it offers removal, and other scopes are left alone
-- [ ] #7 The sweep runbook template names --add-label and --remove-label instead of the nonexistent --labels flag on task edit
+- [x] #1 A card with a nested labels key under field_updated_at projects its real labels, proven by a 2.x-shaped fixture
+- [x] #2 The sync plan emits acceptance-criteria commands before the status move and the progress note last; executing it on 2.0.5 moves a spec-complete card to Done in one pass
+- [x] #3 When a human-authored criterion is unchecked, sync reports it, leaves the card open, writes no note claiming Done, and never passes --force
+- [x] #4 Claim doctrine reads the holder first; a repeated own claim succeeds, a foreign claim stops, and nothing passes --take-over automatically
+- [x] #5 board:list and duplicate-check guidance cannot silently truncate at 50 rows
+- [x] #6 Bootstrap no longer wires the backlog MCP server; on hosts that carry the bootstrap-written local-scope entry it offers removal, and other scopes are left alone
+- [x] #7 The sweep runbook template names --add-label and --remove-label instead of the nonexistent --labels flag on task edit
 - [ ] #8 Behavior on a 1.55.3 host is unchanged except for the removed MCP step and the corrected sync order
-- [ ] #9 Wiki re-pinned; marketplace and edited skill versions bumped without a major; gates green
+- [x] #9 Wiki re-pinned; marketplace and edited skill versions bumped without a major; gates green
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -55,3 +55,21 @@ Dispatch tier: sonnet. No spec dir: the findings doc plus this plan settle every
 9. Versions: marketplace 1.5.0; sync, sweep, bootstrap skill versions. Wiki re-pin.
 10. Orchestrator verifies on real 1.55.3 and 2.0.5 binaries by executing the emitted plan.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Advisor: phase=unscheduled-pre-edit served=claude-fable-5-2 outcome=adopted
+
+Advisor: phase=unscheduled-pre-handback served=claude-fable-5-2 outcome=adopted
+
+Live verification (orchestrator): executed the emitted sync plan on real 1.55.3 and 2.0.5 binaries against four linked cards (spec-complete, open human criterion, backwards move from Done, paused label). Every command exited 0, output was identical on both versions, and a second plan emitted no commands. The paused label reached the mirror on both. On 2.0.5 a status-only edit on a held card succeeds and a foreign claim exits 1. The list and search forms returned all 55 of 55 cards on both.
+
+Not exercised live: the bootstrap unwire step. It is skill prose; its match rule was checked against real `claude mcp get backlog` output, and nothing was removed.
+
+AC #8 is open for the operator: on 1.55.3, sync now holds Done while a human-authored criterion is unchecked, where it previously set Done. AC #3 requires this, but AC #8 does not list it as an exception.
+<!-- SECTION:NOTES:END -->
