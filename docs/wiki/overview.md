@@ -3,8 +3,8 @@ name: overview
 description: What praxisflux is — a Claude Code plugin marketplace on one shared Node chassis whose plugins form a research → teach → build loop composing only through files and gates
 kind: concept
 sources:
-  - README.md@92ccb911d1ae0b1fcb4afbe4abf3e2622e24929e
-  - AGENTS.md@317ad8adb1cb0bb7b930d97573964ba9456514d4
+  - README.md@ad63cb8e42cc4a5d1f127e0d84e2179555227610
+  - AGENTS.md@ae2fb648a334d4015d58182341315a7cd380704a
 ---
 
 # praxisflux — system overview
@@ -67,7 +67,7 @@ invoking root.
 
 ## Operational notes
 
-- Work is tracked in Backlog.md (`backlog task list --plain`); the board is the plan of
+- Work is tracked in Backlog.md (`backlog task list --exclude-status Done --plain --max-count 1000`); the board is the plan of
   record, statuses flow To Do → In Progress → Done, and every unit of committed work is a
   task. Courses are opt-in per project (per-task | per-feature | none); praxisflux's is
   **per-feature**, snapshot-exempt from freshness (`docs/task-courses.md`).

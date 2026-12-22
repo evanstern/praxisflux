@@ -3,8 +3,8 @@ name: pdlc-sweep-history-recent
 description: Newer half of pdlc-sweep-history's release-by-release doctrine record, split off the parent at the 8,000-char cap. Covers 0.47.0 onward — seam reconciliation, background-job mode, two-track landing (superseded by board-edits-ride-the-branch), config-driven tiers, the gate-readable dispatch record, the wave re-ground, pin-format-conditional reconciliation. Receives future releases. Earlier: pdlc-sweep-history-early; current doctrine: pdlc-sweep.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
-  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
+  - pdlc/skills/sweep/SKILL.md@a464d6e3e2472e55070f0682ed902904ee8ef2f7
+  - pdlc/skills/sweep/templates/runbook.md@90d8769ad8d6f47d033f5de14c29abb6323e4309
 size_budget_exempt: append-only release ledger, each entry needed for provenance — over cap and growing — 8494/8000 at TASK-0149; re-splitting into a third chronological child is separable
 ---
 
@@ -126,6 +126,12 @@ Since 1.3.0 (skill 0.28.0, spec 077): the skill names three **advisor checkpoint
 and `implementer-stuck` (an implementer, after two failed attempts at one gate) — each a
 no-op without an `advisor` tool, logged as an `Advisor:` line; the runbook template gains a
 matching Output-gate line. The consult never satisfies an operator checkpoint.
+
+Since 1.5.0 (skill 0.29.0, TASK-0155): step 2 and the runbook read the card's holder before
+claiming (free: claim; this lane's: status-only edit; other: stop; never `--take-over`),
+because Backlog.md 2.x rejects a repeated claim. The runbook also lists open work with
+`--max-count` and names `--add-label`/`--remove-label`. **Superseded:** the `task edit
+--labels` flag, which never existed.
 
 ## Connections
 

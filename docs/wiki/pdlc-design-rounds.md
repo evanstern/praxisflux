@@ -3,7 +3,7 @@ name: pdlc-design-rounds
 description: The pdlc:design-rounds skill — the pre-spec seam for work whose deliverable is unknowable until an operator picks among options; cadence worktree → claim → N rounds of comparable demo artifacts → operator selects → decision record → spec → hand off; the card stays In Progress across rounds and a round is a commit plus a card note, never a status change; spec number and spec-bridge:link deliberately deferred until after the decision.
 kind: component
 sources:
-  - pdlc/skills/design-rounds/SKILL.md@0299f586edb266a633e268e2550641be726b80b2
+  - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
 ---
 
 # pdlc:design-rounds — choose the direction, then spec it
@@ -38,6 +38,10 @@ write them down — constraints discovered in round 3 invalidate rounds 1 and 2)
 **DECIDE** (the selection becomes a tracked decision record), **SPEC AND HAND OFF**.
 
 ## Two deliberate departures from sweep's claim mechanics
+
+The holder rule is shared, not departed from (0.2.1): read the holder first, claim a free
+card, send a status-only edit when this lane already holds it, stop on any other holder, and
+never pass `--take-over`.
 
 Both follow from the same fact — the spec's content is not knowable at claim time:
 

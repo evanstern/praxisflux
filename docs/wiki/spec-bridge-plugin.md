@@ -3,18 +3,18 @@ name: spec-bridge-plugin
 description: The spec-bridge plugin — Backlog.md as the derived kanban view over GitHub Spec Kit specs, with pure one-way derivation (lib/spec-derive.mjs) reading through a working-tree-or-git-ref resolver (lib/spec-source.mjs) so branch-held specs still derive, link/sync skills, a Stop-hook gate blocking status that exceeds spec artifacts, an opt-in phase-level status vocabulary, and an opt-in project-gate check (a ticked tasks.md box cannot outrun a red declared gate) — all judged on the same derivation.
 kind: component
 sources:
-  - spec-bridge/.claude-plugin/plugin.json@8ee22d04239233c6f64acfe47d713724be3eeb92
+  - spec-bridge/.claude-plugin/plugin.json@77372dba1a6692e00c8019c535e90c8dcb849fd7
   - spec-bridge/README.md@f259ebe9b856d2aa6ce913565ea08d54068c4eed
   - spec-bridge/skills/link/SKILL.md@3e2e677a217e71461370173e12d40ceb813efa77
-  - spec-bridge/skills/sync/SKILL.md@a111dfbc008fe424d196ebe77980f4be6d383d97
-  - spec-bridge/gates/bridge.mjs@de7d09699ae8ae79d8e989a36aa230a4540a3857
-  - spec-bridge/gates/cli.mjs@624a5a29583d761fb88a356e5e7ecc4858ef55ca
+  - spec-bridge/skills/sync/SKILL.md@ef619514a6bbcb4e7f3d26992e4f916c051e44d1
+  - spec-bridge/gates/bridge.mjs@6b7d57b9e86811f520a411724ecaacc38d9765ad
+  - spec-bridge/gates/cli.mjs@ad0a389994208c8d46cee899ae3fc12cb7b4ec6c
   - spec-bridge/hooks/hooks.json@88e61de9c8b2108f4e49c0a8c926a84f82023aaa
   - spec-bridge/scripts/gate.sh@2ee62d4c20f77dbef7eb66fe786c736922defef5
   - spec-bridge/scripts/stop.mjs@e0f8574e73ead1f63226f24072dc0aebe1379f6a
   - lib/spec-derive.mjs@80e0bd613342380ec6b037421f519afb97686016
   - lib/spec-source.mjs@b5ee92ad8afd0d5fb1e5158bffcb21d3f6b5388d
-  - lib/board-mirror.mjs@afdbdc774d5fe346c5c1e77f42d0994f4ecd4173
+  - lib/board-mirror.mjs@650333d66234aeeb34385fda777a3bc98978871e
 size_budget_exempt: over cap and growing — 7998/8000 at spec 058 (TASK-104, the
   working-tree/git-ref resolver), then spec 061's project-gate content, now spec 066's opt-in
   dispatch-record check; each is load-bearing for a verdict this note describes and cannot be
@@ -53,15 +53,21 @@ never by hand-editing task files; `gates/bridge.mjs` only reads them.
 
 **Syncing.** The **sync** skill reconciles one way, and its edits are **computed, not
 reasoned**: `cli.mjs plan <root>` prints, in execution order, the exact `backlog task edit`
-commands that reconcile every linked task — status moves (backwards included; `Done-eligible`
-plans `-s Done` with a derived final summary, the only path to Done), `Spec phase:` AC
-removals highest-index-first, additions, check/uncheck at post-edit indexes, and one
-change-only progress note (`Setup: 2/2 · Core: 4/7`) per touched task. Human-authored ACs
+commands that reconcile every linked task, per card in this order: `Spec phase:` AC removals
+highest-index-first, additions, check/uncheck at post-edit indexes; then the status move
+(backwards included; `Done-eligible` plans `-s Done` with a derived final summary, the only
+path to Done); then one change-only progress note (`Setup: 2/2 · Core: 4/7`). Criteria lead
+because Backlog.md 2.x refuses Done while any criterion is unchecked. **The Done hold**
+(1.5.0, Backlog provider only): while a human-authored criterion is open, the plan keeps the
+AC edits but drops the status move and the note's status suffix. `planBridge` returns it in
+`held` (`{ id, open: [{ index, text }] }`, post-edit indexes), the CLI names it on stderr,
+and nothing passes `--force`. Human-authored ACs
 (no `Spec phase:` prefix) are structurally untouchable; verdict-unknown tasks go to stderr,
 never guessed; a reconciled board plans nothing. The planner (`planLinkedTask` / `planBridge`
 in `gates/bridge.mjs`, fed by `parseLinkedTask` — now in `lib/board-mirror.mjs`, re-exported
 here — which also reads the task's AC:BEGIN/END block) stays read-only: plan prints, the skill
-executes and re-verifies.
+executes and re-verifies. It stops a card's remaining commands at the first failure and
+reports held cards, whose lag warning stays.
 
 **The gate.** `gates/bridge.mjs` finds project roots downwards (`findRootsDownwards` +
 `hasChild("backlog")`), parses linked tasks, and compares each task's frontmatter status to

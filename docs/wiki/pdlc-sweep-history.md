@@ -3,8 +3,8 @@ name: pdlc-sweep-history
 description: Entry point and release→child index for the pdlc:sweep skill's doctrine history, split summary-style into pdlc-sweep-history-early (0.12.1–0.42.0) and pdlc-sweep-history-recent (0.47.0 onward, the child that receives new releases). Parent keeps the framing paragraph and a superseded-conventions summary spanning both children. Load when tracing a rule's origin, not for current doctrine — that's pdlc-sweep.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
-  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
+  - pdlc/skills/sweep/SKILL.md@a464d6e3e2472e55070f0682ed902904ee8ef2f7
+  - pdlc/skills/sweep/templates/runbook.md@90d8769ad8d6f47d033f5de14c29abb6323e4309
 ---
 
 # pdlc:sweep — doctrine history

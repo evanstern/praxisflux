@@ -3,8 +3,8 @@ name: pdlc-sweep-handoffs
 description: The two session-portable artifacts a pdlc:sweep hands the next session — the runbook as a lane-boundary contract (whose authority the adopt path verifies before obeying) and templates/lane-handoff.md for resuming mid-lane, whose role-before-content shape is load-bearing after a field case where a tier named as a field was resumed by a session that implemented the lane inline. Split summary-style off pdlc-sweep at the 8,000-char cap.
 kind: note
 sources:
-  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
-  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
+  - pdlc/skills/sweep/SKILL.md@a464d6e3e2472e55070f0682ed902904ee8ef2f7
+  - pdlc/skills/sweep/templates/runbook.md@90d8769ad8d6f47d033f5de14c29abb6323e4309
   - pdlc/skills/sweep/templates/lane-handoff.md@f2f280057b1e3813de60421fd2141d532018e11a
 ---
 
@@ -21,7 +21,8 @@ design surface, not an accident. Two templates carry it, at two different granul
 contract **at a lane boundary**: a fresh session resumes the sweep from it plus the board
 alone. Lanes, per-PR gate lines, concurrency hotspots, operator checkpoints, the
 done-means, and the execution log all live there because none of them survive in a chat
-transcript the next session cannot read.
+transcript the next session cannot read. Its claim doctrine (skill 0.29.0) reads the holder
+before claiming, so a resuming session does not repeat a claim or take one over.
 
 The runbook's Output-gate checklist also asks that each advisor consult left one
 `Advisor: phase=… served=… outcome=…` line on the card (spec 077), or that the host has no

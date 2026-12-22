@@ -3,7 +3,7 @@ name: pdlc-pr-review-sweep
 description: The pdlc:pr-review-sweep skill — works a GitHub pull-request review end to end: read the review and child comments, triage each (fix, pass-not-valid, pass-covered, defer, already-resolved), card fixes and deferrals on the board, run pdlc:sweep over the fixes under the host's standing orders, then reply on each thread; resolves the PR head branch (merged PRs via the PR ref), treats a deferral as a board task not a PR, gates replies as outward-facing.
 kind: component
 sources:
-  - pdlc/skills/pr-review-sweep/SKILL.md@e88cdc84e5babd2e51c7e7e9cc64c8666e4f284a
+  - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
 ---
 
 # pdlc:pr-review-sweep — review comments to triage, tasks, sweep, replies
