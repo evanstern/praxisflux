@@ -5,7 +5,7 @@ plugins on one shared Node chassis. The plugins form a **research → teach → 
 each is independently installable, aware of the others, and composes only through files +
 gates — never by calling each other directly.
 
-> Status: **under construction.** The plan lives in Backlog (`backlog task list --plain`).
+> Status: **under construction.** The plan lives in Backlog (`backlog task list --exclude-status Done --plain --max-count 1000`).
 > Ten plugins are registered in the marketplace — the table below is the catalog. This repo
 > is the unification target for the standalone `research` skills, the `educate` plugin, and
 > the `codebase-to-course` skill.

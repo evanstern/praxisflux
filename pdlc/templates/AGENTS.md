@@ -189,7 +189,7 @@ hand edit silently decouples the pin from the config until someone runs `--check
 Backlog.md is this project's kanban; the board is the plan of record. Statuses flow
 **To Do → In Progress → Done**.
 
-- Start from `backlog task list --plain`; read a task with `backlog task view TASK-x --plain`.
+- Start from `backlog task list --exclude-status Done --plain --max-count 1000`; read a task with `backlog task view TASK-x --plain`.
 - Record plans (`--plan`), progress (`--append-notes`), and tick acceptance criteria
   (`--check-ac <n>`) as they come true; finish with `--final-summary` and `-s Done`.
 - **One task, one PR:** a top-level TASK gets one branch and one PR. Dotted-id subtasks
