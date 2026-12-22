@@ -897,7 +897,10 @@ test("a per-tier fallback reaches both the description and the agent body", () =
   try {
     generate(root, tierOpts({ config }));
     const opus = readFileSync(join(root, agentPath("opus")), "utf8");
-    assert.match(opus, /claude-opus-4-8/, "the fallback ID must reach the def");
+    const fallback = config.tiers.opus.fallback;
+    assert.ok(fallback, "the planted config must declare an opus fallback");
+    const escaped = fallback.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(opus, new RegExp(escaped), "the fallback ID must reach the def");
     assert.match(opus, /actually served/, "the record-what-served rule rides with the fallback");
   } finally { done(); }
 });

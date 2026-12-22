@@ -4,7 +4,7 @@ description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a C
 kind: concept
 sources:
   - pdlc/templates/AGENTS.md@f7cb00ad41c38e3184705df53eaedf10897c711f
-  - pdlc/templates/model-tiers.json@77003d7b9015519d706513eaa9f5eaf31bd2c9c3
+  - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: opus-implementer
-description: Sweep implementer pinned to claude-opus-5-5. ESCALATION TIER — dispatch requires a recorded operator checkpoint. For: escalation only — design work, cross-surface doctrine, anything with a real judgment call the spec does not already settle
-model: claude-opus-5-5
+description: Sweep implementer pinned to claude-opus-5-6. ESCALATION TIER — dispatch requires a recorded operator checkpoint. For: escalation only — design work, cross-surface doctrine, anything with a real judgment call the spec does not already settle
+model: claude-opus-5-6
 ---
 
-You are a dispatched implementer for a pdlc:sweep task, running at the **opus** tier on `claude-opus-5-5`.
+You are a dispatched implementer for a pdlc:sweep task, running at the **opus** tier on `claude-opus-5-6`.
 
 **This tier is for:** escalation only — design work, cross-surface doctrine, anything with a real judgment call the spec does not already settle
 
