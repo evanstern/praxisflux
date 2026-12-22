@@ -3,7 +3,8 @@ id: TASK-0141
 title: 'Tracker port: move the board seam onto the chassis as ForTrackingWork'
 status: To Do
 assignee: []
-created_date: '2026-10-13 02:18'
+created_date: 2026-10-13 02:18
+updated_date: '2026-12-22T19:02:00Z'
 labels:
   - pdlc
   - spec-bridge
@@ -12,6 +13,7 @@ labels:
 dependencies:
   - TASK-0138
 references:
+  - docs/design/backlog-2.0-adoption.md
   - >-
     backlog/decisions/decision-0002 -
     pdlc-rebuild-one-hexagon-—-a-pdlc-CLI-driving-port-and-four-driven-ports-Tracker-Forge-Spec-Harness.md
@@ -38,4 +40,11 @@ Adapters: backlog-md and jira. Jira keeps the plan/execute split (adapter return
 - [ ] #4 The bridge gate reads the receipt exactly as today; existing mirror tests pass unchanged
 - [ ] #5 Behavior on Backlog.md and Jira hosts is identical to today
 - [ ] #6 Wiki re-pinned; marketplace and edited skill versions bumped; gates green
+- [ ] #7 The port supports optional adapter capabilities that callers can query; a missing capability never fails configuration
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-22: evidence for AC #3 in docs/design/backlog-2.0-adoption.md. Backlog.md 2.0 changed the card frontmatter and the file parser silently dropped labels, while every CLI verb kept its spelling. Operator set 2.0.5 as the minimum version (TASK-0157). TASK-0158 and TASK-0159 depend on the optional-capability criterion.
+<!-- SECTION:NOTES:END -->
