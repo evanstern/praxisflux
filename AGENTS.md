@@ -55,7 +55,7 @@ plan of record. Statuses flow **To Do → In Progress → Done**. Per task:
    (`--append-notes`) → tick criteria as they come true (`--check-ac <n>`). **Commit after each
    meaningful slice** (see commit rule below).
 4. **Finalize** — all ACs checked + DoD checked, write `--final-summary`, set `-s "Done"`, and
-   commit. (`backlog instructions task-finalization` is the full checklist.) Courses are
+   commit. (`backlog agent-instructions task-finalization` is the full checklist.) Courses are
    opt-in, not per-task — praxisflux's standing choice is **per-feature**, a course per
    shipped feature on request (`docs/task-courses.md`).
 5. **Scope discipline** — discovered out-of-scope work: stop and ask; never silently expand a
