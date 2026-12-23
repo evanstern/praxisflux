@@ -259,7 +259,7 @@ test("opt-in plan: status targets speak the board's vocabulary", () => {
     p.spec("specs/001-a", { "spec.md": "s", "plan.md": "p", "tasks.md": FINAL_ONLY });
     const { commands, skipped } = planBridge(p.root);
     assert.deepEqual(skipped, []);
-    assert.equal(commands[0], "backlog task edit TASK-1 -s 'Validating'");
+    assert.equal(commands.at(-2), "backlog task edit TASK-1 -s 'Validating'");
     assert.match(commands.at(-1), /status In Progress → Validating/);
   } finally { p.done(); }
 });
@@ -271,7 +271,7 @@ test("opt-in plan: a named review stage is the target for all-checked specs — 
     p.task("TASK-1", "Validating", "Spec: specs/001-a/");
     p.spec("specs/001-a", { "spec.md": "s", "plan.md": "p", "tasks.md": ALL_DONE });
     const { commands } = planBridge(p.root);
-    assert.equal(commands[0], "backlog task edit TASK-1 -s 'In Review'");
+    assert.equal(commands.at(-2), "backlog task edit TASK-1 -s 'In Review'");
     assert.ok(!commands.some((c) => c.includes("--final-summary")), commands.join("\n"));
     // and a board already In Review over an all-checked spec is reconciled on status
     p.task("TASK-2", "In Review", "Spec: specs/001-a/");
@@ -286,7 +286,7 @@ test("opt-in plan: reviewing left at its default still plans '-s Done' with the 
     p.task("TASK-1", "Validating", "Spec: specs/001-a/");
     p.spec("specs/001-a", { "spec.md": "s", "plan.md": "p", "tasks.md": ALL_DONE });
     const { commands } = planBridge(p.root);
-    assert.match(commands[0], /^backlog task edit TASK-1 -s 'Done' --final-summary /);
+    assert.match(commands.at(-2), /^backlog task edit TASK-1 -s 'Done' --final-summary /);
   } finally { p.done(); }
 });
 
@@ -379,10 +379,10 @@ test("no statusVocabulary: plan output is byte-identical to the 3-status contrac
     p.spec("specs/001-a", { "spec.md": "s", "plan.md": "p", "tasks.md": "## Phase 1: Setup\n- [x] T001 a\n\n## Phase 2: Core\n- [ ] T002 b\n" });
     const { commands } = planBridge(p.root);
     assert.deepEqual(commands, [
-      "backlog task edit TASK-1 -s 'In Progress'",
       "backlog task edit TASK-1 --ac 'Spec phase: Setup'",
       "backlog task edit TASK-1 --ac 'Spec phase: Core'",
       "backlog task edit TASK-1 --check-ac 1",
+      "backlog task edit TASK-1 -s 'In Progress'",
       "backlog task edit TASK-1 --append-notes 'spec-bridge sync: Setup: 1/1 · Core: 0/1 — status To Do → In Progress'",
     ]);
   } finally { p.done(); }

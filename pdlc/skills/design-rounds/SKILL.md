@@ -1,6 +1,6 @@
 ---
 name: design-rounds
-version: 0.2.0
+version: 0.2.1
 description: Run operator-in-the-loop design iteration on a board task under PDLC — cut a long-running worktree, claim the card, produce N rounds of comparable demo artifacts, record the operator's selection as a tracked decision, and only then author the spec against the chosen direction so implementation can hand off to a sweep. Use when the work's deliverable is not knowable until someone looks at options: a UI or visual redesign, competing layouts or interaction models, "give me some directions and let me pick", "mock this up a few ways", "iterate with me on the design", or any task where a spec written before the choice would be fiction. Not for implementing an already-chosen design (that is pdlc:sweep) and not for evaluating merged work (pdlc:refactor-triage).
 ---
 
@@ -65,7 +65,10 @@ work proceeded around it.
 2. **This worktree is long-running.** Unlike a sweep lane, it survives many operator
    round-trips and possibly many sessions. Say so on the card, with its path and branch, so
    a later session finds the work instead of starting over.
-3. **Claim commit:** board card → **In Progress**, the card present on the branch, and the
+3. **Claim commit:** read the card's holder first. Claim a free card (`board:claim`). If this
+   lane already holds it, send a status-only edit without `-a`. If any other holder has it,
+   stop and surface it. Never pass `--take-over`. The commit carries the card → **In Progress**,
+   the card present on the branch, and the
    worktree path recorded in the card's notes. Push immediately
    (`git push -u origin <branch>`) so in-flight design work is auditable from any clone.
 

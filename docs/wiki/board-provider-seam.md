@@ -3,10 +3,10 @@ name: board-provider-seam
 description: The board provider seam (specs 052-056) — how spec-bridge's gate reads a board it cannot recompute. A providers registry keyed on requiresSync, the .board/links.json mirror as the single read surface, two status maps with deliberately different shapes, and the MCP-free boundary that puts Jira's projection in a skill rather than lib/.
 kind: component
 sources:
-  - lib/board-mirror.mjs@afdbdc774d5fe346c5c1e77f42d0994f4ecd4173
-  - spec-bridge/gates/bridge.mjs@de7d09699ae8ae79d8e989a36aa230a4540a3857
+  - lib/board-mirror.mjs@650333d66234aeeb34385fda777a3bc98978871e
+  - spec-bridge/gates/bridge.mjs@6b7d57b9e86811f520a411724ecaacc38d9765ad
   - spec-bridge/skills/board-sync/SKILL.md@fc77c826f4605830af54c0cd9761770a3a775f29
-  - docs/board-verbs.md@0de37920471831751ce42ed62dd6a80febca7d59
+  - docs/board-verbs.md@0318f18226a93f720ffed5f573ca7945de7268cb
   - docs/design/board-provider-seam.md@352b1488e4e95b791f99f44fc595b53f649f3b0f
 ---
 
@@ -57,6 +57,21 @@ belongs anywhere:
 
 Registering `jira` is what activates every staleness and missing-mirror path specs 052-053
 had already built. That is the whole diff a new provider needs on the `lib/` side.
+
+## Backlog.md 2.x (1.5.0)
+
+2.x nests a `labels:` key under `field_updated_at:`. `parseFrontmatterLabels` slices from
+the top-level match, so the real labels (including `paused`) still reach the mirror.
+
+The Backlog renderer emits AC edits, then the status move, then the note. A Done move is
+**held** while a human-authored criterion is unchecked (`planBridge`'s `held`). The hold is
+deliberately not provider-neutral: Jira mirror criteria carry no `Spec phase:` prefix, so
+every Jira card would be held. `planIntents` and `renderJira` output is unaffected.
+
+`docs/board-verbs.md`'s Backlog column changed with it: `board:list` filters the final status
+and passes `--max-count` (2.x stops at 50 rows); `board:claim` reads the holder first, sends
+a status-only edit when this lane already holds the card, stops on any other holder, and
+never passes `--take-over`; `board:final` holds while a human criterion is open.
 
 ## The MCP-free boundary
 

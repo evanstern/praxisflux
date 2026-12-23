@@ -38,7 +38,7 @@ aspirational — CI, the pre-commit/pre-push hooks, and a repo Stop hook
 (`scripts/stop-docs.mjs`) all run `scripts/check-docs.mjs` plus the wiki freshness gate, and
 the Stop hook refuses to end a turn while they fail.
 
-The work to build this out is tracked in Backlog (below). Start with `backlog task list --plain`.
+The work to build this out is tracked in Backlog (below). Start with `backlog task list --exclude-status Done --plain --max-count 1000`.
 
 ## How praxisflux uses Backlog.md (the working flow)
 
@@ -46,8 +46,9 @@ Backlog.md **is** praxisflux's todo/kanban. Every unit of committed work is a ta
 plan of record. Statuses flow **To Do → In Progress → Done**. Per task:
 
 1. **Pick** — respect dependencies (only start a task whose deps are `Done`).
-   `backlog task list --plain` → `backlog task view TASK-x --plain`.
-2. **Start** — `backlog task edit TASK-x -s "In Progress" -a @claude`. Draft an implementation
+   `backlog task list --exclude-status Done --plain --max-count 1000` → `backlog task view TASK-x --plain`.
+2. **Start** — `backlog task edit TASK-x -s "In Progress" -a @claude`. Read the holder first.
+   If this lane already holds the card, omit `-a`. Draft an implementation
    plan and record it: `backlog task edit TASK-x --plan "1. …"`. Present the plan first when
    approval is expected.
 3. **Work in short loops** — implement a focused slice → run checks → record progress
@@ -116,7 +117,7 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 </CRITICAL_INSTRUCTION>
 <!-- BACKLOG.MD GUIDELINES END -->
 
-<!-- pdlc:grounding BEGIN v1.4.1 — planted by pdlc:bootstrap; refreshed wholesale on update. Keep project-specific edits OUTSIDE this block. -->
+<!-- pdlc:grounding BEGIN v1.5.0 — planted by pdlc:bootstrap; refreshed wholesale on update. Keep project-specific edits OUTSIDE this block. -->
 # praxis — praxis development lifecycle (PDLC)
 
 This project is developed with the **praxisflux** plugin suite. This block is the always-on
@@ -307,7 +308,7 @@ hand edit silently decouples the pin from the config until someone runs `--check
 Backlog.md is this project's kanban; the board is the plan of record. Statuses flow
 **To Do → In Progress → Done**.
 
-- Start from `backlog task list --plain`; read a task with `backlog task view TASK-x --plain`.
+- Start from `backlog task list --exclude-status Done --plain --max-count 1000`; read a task with `backlog task view TASK-x --plain`.
 - Record plans (`--plan`), progress (`--append-notes`), and tick acceptance criteria
   (`--check-ac <n>`) as they come true; finish with `--final-summary` and `-s Done`.
 - **One task, one PR:** a top-level TASK gets one branch and one PR. Dotted-id subtasks

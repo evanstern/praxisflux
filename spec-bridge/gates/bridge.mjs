@@ -980,23 +980,54 @@ export function planIntents(task, derived, profile = null) {
 
 /**
  * Render one task's intents as the exact `backlog task edit …` command strings — today's
- * literal bytes (spec 053 R5). Order: status move → AC removals → AC additions → check →
- * uncheck → one append-notes. `id` is taken as a parameter rather than read off `intents` so
- * a renderer never has to trust the blob it's handed.
+ * literal bytes (spec 053 R5). Order: AC removals → AC additions → check → uncheck →
+ * status move → one append-notes. Criteria go first because Backlog.md 2.x refuses Done while
+ * any criterion is unchecked; the note goes last because it claims the move. `id` is taken as a
+ * parameter rather than read off `intents` so a renderer never has to trust the blob it's
+ * handed.
  */
 export function renderBacklog(id, intents) {
   const cmds = [];
   const edit = (args) => cmds.push(`backlog task edit ${id} ${args}`);
-  if (intents.statusTo) {
-    if (intents.statusTo === "Done") edit(`-s ${sq("Done")} --final-summary ${sq(intents.finalSummary)}`);
-    else edit(`-s ${sq(intents.statusTo)}`);
-  }
   for (const i of intents.acRemove) edit(`--remove-ac ${i}`);
   for (const text of intents.acAdd) edit(`--ac ${sq(text)}`);
   for (const i of intents.acCheck) edit(`--check-ac ${i}`);
   for (const i of intents.acUncheck) edit(`--uncheck-ac ${i}`);
+  if (intents.statusTo) {
+    if (intents.statusTo === "Done") edit(`-s ${sq("Done")} --final-summary ${sq(intents.finalSummary)}`);
+    else edit(`-s ${sq(intents.statusTo)}`);
+  }
   if (intents.note) edit(`--append-notes ${sq(intents.note)}`);
   return cmds;
+}
+
+/**
+ * The Backlog-provider hold (TASK-0155): Backlog.md 2.x refuses Done while any criterion is
+ * unchecked, and sync never ticks a human-authored one. So a Done move is held while one is
+ * open. Returns `{ intents, held }`: `intents` is a copy with no status move (the phase-AC edits
+ * stay, and the note carries no status suffix); `held` is `{ id, open: [{ index, text }] }` with
+ * post-edit indexes, or null when nothing is held. Never applied to Jira: its mirror criteria
+ * carry no "Spec phase: " prefix, so every Jira card would be held.
+ */
+function holdDone(task, intents) {
+  if (intents.statusTo !== "Done") return { intents, held: null };
+  const removed = new Set(intents.acRemove);
+  const open = (task.acs || [])
+    .filter((a) => !removed.has(a.index))
+    .map((a, i) => ({ ...a, index: i + 1 }))
+    .filter((a) => !a.checked && !a.text.startsWith(PHASE_PREFIX))
+    .map(({ index, text }) => ({ index, text }));
+  if (!open.length) return { intents, held: null };
+  const acChanged = [intents.acRemove, intents.acAdd, intents.acCheck, intents.acUncheck].some((a) => a.length);
+  return {
+    intents: {
+      ...intents,
+      statusTo: null,
+      finalSummary: null,
+      note: acChanged ? intents.note.replace(` — status ${intents.statusFrom} → Done`, "") : null,
+    },
+    held: { id: task.id, open },
+  };
 }
 
 /**
@@ -1070,12 +1101,12 @@ export function renderJira(id, intents, config = {}) {
 }
 
 /**
- * Backward-compatible single-shot planner: `planIntents` then `renderBacklog` in one call.
+ * Backward-compatible single-shot planner: `planIntents`, the Done hold, then `renderBacklog`.
  * Every call site inside this module now goes through the two halves directly; this wrapper
  * exists only because it is still a public, imported symbol (spec 053 AC #9).
  */
 export function planLinkedTask(task, derived, profile = null) {
-  return renderBacklog(task.id, planIntents(task, derived, profile));
+  return renderBacklog(task.id, holdDone(task, planIntents(task, derived, profile)).intents);
 }
 
 /**
@@ -1092,9 +1123,10 @@ function resolvedProvider(root) {
 /**
  * Plan every linked task under <root>, in queue order (spec 053 R5). `skipped` — [{ id,
  * status }] for verdict-unknown tasks (custom status: don't guess) — is returned either way.
- * For the `backlog` provider: `{ commands, skipped }`, today's exact `backlog task edit`
- * strings, byte-identical to before the split (empty `commands` on a reconciled board is
- * still a no-op). For any other provider: `{ intents, skipped, notice }` — the same
+ * For the `backlog` provider: `{ commands, skipped, held }`, the exact `backlog task edit`
+ * strings (empty `commands` on a reconciled board is still a no-op) plus one `held` entry per
+ * card whose Done move an open human criterion holds (see `holdDone`).
+ * For any other provider: `{ intents, skipped, notice }` — the same
  * reconciliation as structured intents, plus a notice that command rendering is
  * provider-specific (spec 055 owns that verb table; guessing it here would mean writing it
  * twice). Read-only like everything in gates/: plan computes edits, it never executes them.
@@ -1109,13 +1141,18 @@ export function planBridge(root) {
     const derived = deriveSpecState(join(root, task.specDir), { requireAnalysis });
     const v = profile ? stageVerdict(task.status, derived.stage, profile) : verdict(task.status, derived.status);
     if (v === "unknown") { skipped.push({ id: task.id, status: task.status }); continue; }
-    perTask.push(planIntents(task, derived, profile));
+    perTask.push({ task, intents: planIntents(task, derived, profile) });
   }
   if (resolvedProvider(root) === "backlog") {
-    return { commands: perTask.flatMap((intents) => renderBacklog(intents.id, intents)), skipped };
+    const results = perTask.map(({ task, intents }) => holdDone(task, intents));
+    return {
+      commands: results.flatMap(({ intents }) => renderBacklog(intents.id, intents)),
+      skipped,
+      held: results.map((r) => r.held).filter(Boolean),
+    };
   }
   return {
-    intents: perTask,
+    intents: perTask.map((p) => p.intents),
     skipped,
     notice:
       "command rendering is provider-specific — \"backlog\" is the only rendered provider today " +

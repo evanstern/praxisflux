@@ -207,7 +207,7 @@ test("gate-runner: an explicit cwd wins over CLAUDE_PROJECT_DIR set to a decoy (
  *
  * The protected files (test/spec-bridge.test.mjs, test/phase-status.test.mjs) already prove
  * the split is byte-faithful — they call planBridge/renderBacklog transitively through
- * planLinkedTask and assert exact command strings, unedited. What they can't show is the
+ * planLinkedTask and assert exact command strings. What they can't show is the
  * split's *shape*: that the ordering decisions (removal order, post-edit indexes) really do
  * live in planIntents rather than in renderBacklog. That's what the first test below checks
  * directly; the second and third cover AC #8 and AC #3. */

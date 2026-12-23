@@ -3,7 +3,7 @@ name: test-suite-catalog-plugins-gates-pdlc
 description: Per-file coverage of pdlc's own gate suites — the plant/tiers surface (test/pdlc.test.mjs, including the planted-block drift gate wired into ci.yml) and the two opt-in PreToolUse hooks (test/root-guard-hook.test.mjs, test/root-guard-scan.test.mjs, test/read-size-gate.test.mjs). Split summary-style from test-suite-catalog-plugins-gates, whose remaining files it still catalogs directly.
 kind: pattern
 sources:
-  - test/pdlc.test.mjs@f603a56b4d7d537fb5abb2b3df658883044e7fa4
+  - test/pdlc.test.mjs@26141d5b350a564592ab474b3d1f140b7490122e
   - test/root-guard-hook.test.mjs@2a0ec478d7117e12034bb80dab01f3627cc826b1
   - test/root-guard-scan.test.mjs@0db8d5c54910d527bd7fb69eb9e910db0b48f45b
   - test/read-size-gate.test.mjs@03a88e04fa3aea9da2e83be73a6355caeaedc2a7

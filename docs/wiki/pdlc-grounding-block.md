@@ -3,7 +3,7 @@ name: pdlc-grounding-block
 description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, the Dispatch: record marker a gate reads, and the consult-only advisor rule.
 kind: concept
 sources:
-  - pdlc/templates/AGENTS.md@f7cb00ad41c38e3184705df53eaedf10897c711f
+  - pdlc/templates/AGENTS.md@cb7f55f82f0489919acd8a0a7d237f50d5dad6b0
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
 ---

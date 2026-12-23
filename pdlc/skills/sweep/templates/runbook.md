@@ -15,7 +15,7 @@ win. Plan-of-record is the board; this file carries only ordering, doctrine, and
 
 1. {{DIRECTION_SOURCES — the synthesis/design docs that produced these tasks}}
 2. {{PROJECT_GATE_DOCS — e.g. the design-reference INDEX with its gate rules}}
-3. `backlog task list --plain` — live state; other sessions move it while you work.
+3. `backlog task list --exclude-status Done --plain --max-count 1000` — live state; other sessions move it while you work.
 4. The task you're about to execute (`backlog task view TASK-<n> --plain`).
 
 ## State when this runbook was written ({{TIMESTAMP}})
@@ -104,7 +104,7 @@ at the end.
 
 - **Hotspots:** {{actual paths concurrent work fights over}}
 - **Paused tasks are not live lanes:** a task labeled `paused` (set/cleared only via
-  `backlog task edit --labels`, provenance in its append-notes) is listed in the state
+  `backlog task edit --add-label` / `--remove-label`, provenance in its append-notes) is listed in the state
   snapshot above and NEVER claimed, rebased, or cleaned — its branches and worktrees
   belong to the pausing operator.
 - **Check the corpus's pin format first:** `migrate-pins.mjs --check` exit 0 means every
@@ -136,6 +136,9 @@ at the end.
   (which does not contain the spec yet — the spec is authored on that branch, after
   the claim). Push immediately (`git push -u origin <branch>` on first
   commit, so in-flight work is auditable from any clone); never force-push a claim.
+- **Read the holder before you claim:** claim a free card. If this lane already holds the
+  card, send a status-only edit without `-a`. If any other holder has it, stop and surface it.
+  Never pass `--take-over`.
 - **A rejected push means you lost the race:** fetch, re-read the board and `specs/`.
   If another session now holds that task or number, STOP the lane and surface it to
   the operator. Unrelated rejection (e.g. a board-notes push) with the task+number

@@ -3,8 +3,8 @@ name: pdlc-sweep
 description: The pdlc:sweep skill — board-sweep orchestrator; authors a dependency-laned, operator-signed-off runbook over board tasks — model tiers pinned to explicit model IDs — then runs each through claim+link → real Spec Kit artifacts → worktree → phase-scoped, turn-hygienic implementation → PR → serial merge → re-ground, under concurrency doctrine (claim-before-work, paused lanes, merge-drift gates, pin-aware reconciliation, honest re-pins) and a per-task spec+plan+tasks-or-escape-line Output gate.
 kind: component
 sources:
-  - pdlc/skills/sweep/SKILL.md@cbb0f3b69911a5ad5746330ace57ca2e1a3040ae
-  - pdlc/skills/sweep/templates/runbook.md@925911d584792cf0ed6732563ca37c21306e90ef
+  - pdlc/skills/sweep/SKILL.md@a464d6e3e2472e55070f0682ed902904ee8ef2f7
+  - pdlc/skills/sweep/templates/runbook.md@90d8769ad8d6f47d033f5de14c29abb6323e4309
 ---
 
 # pdlc:sweep — the board-sweep orchestrator
@@ -36,7 +36,8 @@ Two phases, gate → work → gate:
   stub, **and the `spec-bridge:link` marker against that stub**, so the bridge's Stop
   gate is armed from the first commit rather than after the spec cycle it protects —
   armed late, it is disarmed by exactly the skip it exists to catch; pushed -u
-  immediately, never force-pushed; rejected push = race lost: re-read board/`specs/`,
+  immediately, never force-pushed; holder read first, never `--take-over`; rejected
+  push = race lost: re-read board/`specs/`,
   surface contention, else merge main in and re-push — rebase-ban-safe),
   then the Spec Kit cycle on the claimed branch producing **three named, real
   artifacts** — `spec.md` (requirements mapped to the card's ACs), `plan.md`
@@ -105,8 +106,7 @@ naming `specify init` as the fix.
 `implementer-stuck` — optional consults replacing no operator checkpoint or escalation;
 each logs an `Advisor:` line.
 
-**[[pdlc-sweep-history]] is the release index** — which rule landed when, the field case
-that forced it, the superseded conventions. Re-enumerating it here drifts.
+**[[pdlc-sweep-history]] is the release index**; re-enumerating it here drifts.
 
 **Session-portable handoffs** — [[pdlc-sweep-handoffs]]. Two templates: `runbook.md` is
 the contract at a *lane boundary* (a fresh session resumes from it plus the board alone;

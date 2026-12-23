@@ -377,7 +377,7 @@ function parseFrontmatterLabels(fm) {
     return inline ? inline[1].split(",").map(strip).filter(Boolean) : [];
   }
   const items = [];
-  for (const line of fm.slice(fm.indexOf(m[0]) + m[0].length).split("\n")) {
+  for (const line of fm.slice(m.index + m[0].length).split("\n")) {
     if (line.trim() === "") continue; // the blank remainder of the "labels:" line itself
     const li = line.match(/^\s*-\s*(.+?)\s*$/);
     if (!li) break;
@@ -393,8 +393,7 @@ function parseFrontmatterLabels(fm) {
  * read-only; the plan command needs them to compute reconciling edits. `labels` (spec 055
  * R4) is included ONLY when the task's frontmatter `labels:` list is non-empty — an
  * unlabelled task's return value stays byte-identical to before this field existed (this is
- * load-bearing: test/spec-bridge.test.mjs asserts the exact shape and is frozen — specs
- * 052-055 all state it must pass unmodified).
+ * load-bearing: the return shape is frozen, and test/spec-bridge.test.mjs asserts it).
  */
 export function parseLinkedTask(raw) {
   const text = String(raw ?? "");

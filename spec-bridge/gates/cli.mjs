@@ -11,6 +11,7 @@
 //   node cli.mjs plan <root>       the ordered `backlog task edit` commands that reconcile the
 //                                  board to the derived state (stdout; nothing on a reconciled
 //                                  board). Prints, NEVER executes — the sync skill runs them.
+//                                  A held Done move (open human criterion) is named on stderr.
 import { resolve } from "node:path";
 import { deriveSpecState } from "../lib/spec-derive.mjs";
 import { findRootUpwards, hasAnyChild } from "../lib/project-root.mjs";
@@ -52,7 +53,7 @@ if (cmd === "state") {
   }
   console.log("spec-bridge verify ok: every ticked box's declared project gates are green");
 } else if (cmd === "plan") {
-  const { commands, skipped } = planBridge(target);
+  const { commands, skipped, held = [] } = planBridge(target);
   // Name the vocabulary the board actually speaks: the opted-in phase-level names when
   // .spec-bridge.json carries a statusVocabulary, the 3-status default otherwise.
   const profile = vocabularyProfile(loadBridgeConfig(target));
@@ -61,6 +62,10 @@ if (cmd === "state") {
     : "To Do/In Progress/Done";
   for (const s of skipped)
     console.error(`# ${s.id}: status "${s.status}" is outside ${vocab} — not planned; resolve by hand`);
+  for (const h of held) {
+    const open = h.open.map((a) => `#${a.index} "${a.text}"`).join(", ");
+    console.error(`# ${h.id}: Done held — open human criteria ${open}; tick them or resolve by hand`);
+  }
   for (const c of commands) console.log(c);
 } else {
   console.error(`unknown command: ${cmd}`);

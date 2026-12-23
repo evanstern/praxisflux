@@ -499,6 +499,31 @@ test("projectBacklog: an unlabelled task (labels: [] or the key absent) projects
   }
 });
 
+// TASK-0155: Backlog.md 2.x nests `labels:`/`status:` keys under other frontmatter keys.
+test("projectBacklog: a 2.x card's nested labels key does not hide the real labels", () => {
+  const root = mkdtempSync(join(tmpdir(), "board-mirror-2x-"));
+  try {
+    const tasksDir = join(root, "backlog", "tasks");
+    mkdirSync(tasksDir, { recursive: true });
+    const fm = [
+      "id: TASK-1", "title: L", "status: To Do", "assignee: []",
+      "created_date: '2026-12-22T18:49:20Z'", "updated_date: '2026-12-22T18:49:20Z'",
+      "field_updated_at:", "  status: '2026-12-22T18:49:20.681Z'", "  labels: '2026-12-22T18:49:20.833Z'",
+      "labels:", "  - paused", "dependencies: []", "ordinal: 1000",
+      "workflow_history:", "  - at: '2026-12-22T18:49:20Z'", "    status: To Do",
+      "  - at: '2026-12-22T18:49:21Z'", "    from: To Do", "    status: In Progress",
+    ].join("\n");
+    writeFileSync(join(tasksDir, "task-1 - L.md"), `---\n${fm}\n---\n\nSpec: specs/001-a\n`);
+    const [link] = projectBacklog(root);
+    assert.equal(link.id, "TASK-1");
+    assert.equal(link.status, "To Do");
+    assert.deepEqual(link.labels, ["paused"]);
+    assert.equal(isPausedLink(link), true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 // AC #7 — the paused-lane doctrine works from mirror labels alone: a mirror-only project (no
 // backlog/tasks/ present at all) whose link carries `paused` is excluded from conflict
 // analysis, proving the fix a Jira-only host needs (spec 055 R4).

@@ -125,11 +125,11 @@ test("sweep's Handing off names refactor-triage as the post-sweep review step", 
 
 // Frozen snapshot: catches an accidental byte change to the planted template between
 // deliberate content edits (each of which bumps this hash in the same commit). Last bumped
-// by spec 076 R9 (TASK-0149): the Board doctrine's "Two-track landing" bullet was rewritten.
+// by TASK-0155: the board list command no longer truncates on Backlog.md 2.x.
 test("template content is the frozen snapshot — bump this hash deliberately, in the same commit as the edit", () => {
   assert.equal(
     createHash("sha256").update(TEMPLATE).digest("hex"),
-    "70b8ecb522dd12d1950a50ea49838c3a4218be136945bea8556521361bd39637",
+    "1d70ffec1645dfd81665d4269121ec1cb0db9b0221cff15710c63c60f304f3de",
   );
 });
 

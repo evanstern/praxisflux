@@ -1,6 +1,6 @@
 ---
 name: sweep
-version: 0.28.0
+version: 0.29.0
 description: Orchestrate a multi-task board sweep through the full PDLC — author a dependency-laned runbook from a set of board tasks (or adopt an existing runbook), get operator sign-off on the lanes, then execute every task automatically through spec → link → worktree → delegated implementation → PR → merge → re-ground, parallelizing development across lanes while merging serially, under explicit concurrency doctrine for repos where other agents/sessions are working at the same time. Use when the user wants to "run the sweep", "work through these tasks automatically", "act as orchestrator", "execute the runbook", "run these tasks through the SDLC/PDLC end to end", hands over a wave plan or reorientation synthesis naming several tasks, or asks to parallelize board work "creating PRs along the way" — even if they don't say "sweep".
 ---
 
@@ -180,7 +180,10 @@ one at a time. For **each task**, the loop is the host PDLC's, instantiated:
    starts at the `origin/main` tip, which does **not** contain the spec yet
    (under the background-job / no-main-push execution mode below the worktree lives at
    the harness isolation root `.claude/worktrees/task-<N>` instead); the spec
-   is authored on this branch, after the claim. Make the claim the branch's FIRST
+   is authored on this branch, after the claim. Read the card's holder before you claim it.
+   If the card is free, claim it (`board:claim`). If this lane already holds it, send a
+   status-only edit without `-a`. If any other holder has it, stop and surface it. Never pass
+   `--take-over`. Make the claim the branch's FIRST
    commit — board card → In Progress, the spec number's directory (a stub claims the
    number), **and the link**: run `spec-bridge:link` against that stub so the card
    carries its machine-findable Spec marker from this same commit (a stub spec dir

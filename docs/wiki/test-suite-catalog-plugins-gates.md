@@ -5,11 +5,11 @@ kind: pattern
 sources:
   - test/grounding-wiki.capsules.test.mjs@570dcefe0c658e6aadab35b6ad85cdaf2c549a83
   - test/grounding-wiki.freshness.test.mjs@fe2a9920f00a16fee0800d3dcf7b0360987aee3e
-  - test/phase-status.test.mjs@0df2fb867c06877a8ca9f0639c30d739f8a77192
+  - test/phase-status.test.mjs@cd543610fe093790b994690c5ff3f27a59221be5
   - test/project-gates.test.mjs@8f60358be4033fe8a52d548d50ad82ed4b07bc80
   - test/reorient.test.mjs@06b0e88c0c2dae348eb9939cdd6d38594289db03
   - test/research-gates.test.mjs@7d84d7a64d7dc028000b2fad82dff314178587f7
-  - test/spec-bridge.test.mjs@863d0bc6443c8b920d5d36b9ad2ee4f5e9f0b304
+  - test/spec-bridge.test.mjs@f8c1f65376062ee330b272cc6fa4545de6bdc3d7
   - test/spec-derive.test.mjs@4b35837be935115e4c82c4d60005a730246b81de
   - test/team-review.test.mjs@3a8cab35a4973cfcbc5b56149e09e8ebddf732f7
 ---
@@ -17,10 +17,9 @@ sources:
 # Test suite — per-file coverage catalog (single-plugin output gates)
 
 One half of the plugin catalog, split summary-style from [[test-suite-catalog-plugins]]: the
-suites that prove one plugin's own output gate against its own fixtures, no cross-plugin
-seam involved. pdlc's own gate suites (plant surface, opt-in root-guard hook) split into
+suites that prove one plugin's own output gate against its own fixtures. pdlc's own gate suites (plant surface, opt-in root-guard hook) split into
 [[test-suite-catalog-plugins-gates-pdlc]] (`test/pdlc.test.mjs`, `root-guard-hook.test.mjs`,
-`root-guard-scan.test.mjs`). One bullet per remaining `test/*.test.mjs` file:
+`root-guard-scan.test.mjs`). One bullet per remaining file:
 
 - `test/grounding-wiki.capsules.test.mjs` — the capsule tier (corpus-spec v2): CAPSULES.md
   generation (deterministic, headered, INDEX-ordered, corpusDir-spelling-invariant across
@@ -93,8 +92,9 @@ seam involved. pdlc's own gate suites (plant surface, opt-in root-guard hook) sp
   `validateBranch`, `validateAnalysis`) against a synthetic fixture vault.
 - `test/spec-bridge.test.mjs` — the bridge gate: linked-task parsing (incl. the AC block),
   exceeds/lags/ok verdicts, `checkBridge` blocking, the Stop hook via gate-runner,
-  `strictDone` mode (incl. the analysis-only near-miss warning), and the deterministic
-  `plan` command (status move, Done summary, re-mirror, no-op board, shell quoting).
+  `strictDone` mode (incl. the analysis-only near-miss warning), and the
+  `plan` command (status move, Done summary, re-mirror, no-op board, shell quoting); 1.5.0 adds
+  criteria→status→note order and the Done hold.
 - `test/spec-derive.test.mjs` — pure Spec Kit derivation: lifecycle stages → status,
   per-phase checkbox counts, regenerated `tasks.md` re-deriving fresh, strict-mode
   `analysis.md` requirements, and graceful degradation on malformed files.

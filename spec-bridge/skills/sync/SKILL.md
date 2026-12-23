@@ -1,6 +1,6 @@
 ---
 name: sync
-version: 0.3.0
+version: 0.4.0
 description: Catch the Backlog board up to what the Spec Kit artifacts prove — move each linked task's status, re-mirror phase acceptance criteria from tasks.md, and record progress notes. Use after working a spec, when the user says "sync the board", "update the kanban from the specs", or when the spec-bridge Stop gate warns a task lags its spec.
 ---
 
@@ -28,10 +28,10 @@ node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs plan <root>
 
 It prints, in execution order, the provider's rendered reconciling actions
 (`renderBacklog`/`renderJira` — see `docs/board-verbs.md`) that reconcile every linked task —
-status moves (including honest *backwards* moves after a regenerated `tasks.md`, and
+`Spec phase:` AC add/remove/check/uncheck at correct post-edit indexes, then status moves
+(including honest *backwards* moves after a regenerated `tasks.md`, and
 `Done-eligible → board:final` with a derived final summary, the ONLY path that moves a
-linked task to Done), `Spec phase:` AC add/remove/check/uncheck at correct post-edit
-indexes, and one change-only progress note per touched task. An already-reconciled board
+linked task to Done), then one change-only progress note per touched task. An already-reconciled board
 prints nothing. `plan` never executes anything; running the actions is this skill's job.
 
 1. **Scope** — if the user scoped sync to one task/spec, keep only that task's lines
@@ -39,9 +39,14 @@ prints nothing. `plan` never executes anything; running the actions is this skil
 2. **Sanity-check the actions** — every action must target the linked task id and
    must never name an AC that doesn't start with `Spec phase:` (those are human-authored; the
    planner is built to leave them alone — an action that touches one is a bug, stop and report).
-3. **Execute verbatim, in order** — the order is load-bearing (removals are emitted
-   highest-index-first; check/uncheck indexes assume the removals and additions already ran).
-   Do not reorder, dedupe, or "improve" the commands.
+3. **Execute verbatim, in order** — the order is load-bearing. Each card's commands run as
+   criteria edits, then the status move, then the progress note. Removals are emitted
+   highest-index-first. Check and uncheck indexes assume the removals and additions already ran.
+   Do not reorder, dedupe, or "improve" the commands. When a command fails, stop that card's
+   remaining commands. Report the failure.
+   **Held cards:** `plan` holds a Done move while a human-authored criterion is unchecked. It
+   names each held card and its open criteria on stderr. Report them to the user. Never tick a
+   human-authored criterion. Never pass `--force`.
 4. **Skipped tasks** — `plan` reports tasks with a status outside the board's vocabulary on
    stderr (`# <id>: … not planned`). Don't guess — surface them to the user unchanged.
 5. **Strict mode** (`.spec-bridge.json` has `"strictDone": true`): the derivation demands
@@ -60,9 +65,10 @@ prints nothing. `plan` never executes anything; running the actions is this skil
 ## Output gate
 
 1. `node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs plan <root>` again — must print **nothing** for
-   the tasks you synced (the plan is idempotent; leftover lines mean a command failed).
+   the tasks you synced (the plan is idempotent; leftover lines mean a command failed). A held
+   card still prints its stderr line.
 2. `node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs check <root>` — exit 0, and no `warn:` line may
-   name a task you just synced.
+   name a task you just synced. A held card's lag warning is the one exception.
 3. One-way contract held: `git status` must show no modifications under any spec dir from
    this sync (changes under `backlog/` are the CLI's doing and expected).
 

@@ -3,15 +3,15 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@37d6611a8f861f4e6513abde2cf8a09b0ec23cc4
+  - pdlc/.claude-plugin/plugin.json@0b43c0f4d979eb92daa1d7c01c7d162e61c52b98
   - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
-  - pdlc/skills/bootstrap/SKILL.md@97e0bcee783a2b741e510a9c58311a7d3cc72561
-  - pdlc/skills/design-rounds/SKILL.md@0299f586edb266a633e268e2550641be726b80b2
-  - pdlc/skills/pr-review-sweep/SKILL.md@e88cdc84e5babd2e51c7e7e9cc64c8666e4f284a
+  - pdlc/skills/bootstrap/SKILL.md@28251d1ecdbb559a3b5c86ee050ec4e81c4c8c33
+  - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
+  - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@f7cb00ad41c38e3184705df53eaedf10897c711f
+  - pdlc/templates/AGENTS.md@cb7f55f82f0489919acd8a0a7d237f50d5dad6b0
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
   - pdlc/hooks/README-read-size-gate.md@14ce01ee975e3e5b793906c4d9f50aa4e19810e4
@@ -66,11 +66,11 @@ key of `.claude/model-tiers.json` as **opt-in, never planted by default and neve
 `scripts/tiers.mjs` validates it (`ADVISOR_CHECKPOINTS`, `hostAdvisorModel`, `advisorReport`)
 and warns, exit code unchanged, when no host `advisorModel` is found.
 
-Since 1.4.0 (TASK-0152, bootstrap 0.17.0), when the Backlog.md peer is opted in, bootstrap wires the
-`backlog` MCP server at Claude Code local scope: `claude mcp get backlog` first, then
-`claude mcp add -s local backlog backlog mcp start` if absent; skipped and reported when the
-`claude` CLI is missing. It runs in update mode too, writes only the operator's `~/.claude.json`
-(safe in local-only mode), and the output gate verifies it by command.
+Bootstrap 0.17.0 (1.4.0, TASK-0152) wired the `backlog` MCP server at Claude Code local
+scope. **1.5.0 (TASK-0155, bootstrap 0.18.0) replaced that step**, since Backlog.md 2.x has no
+MCP server. Bootstrap now offers, and only on the operator's yes runs,
+`claude mcp remove backlog -s local`, for an entry that is local-scope with command `backlog`
+and args `mcp start`. Every other scope is left alone, and a missing `claude` CLI is reported.
 
 ## Deterministic core: scripts/plant.mjs
 
