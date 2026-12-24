@@ -1,6 +1,6 @@
 ---
 name: wiki-update
-version: 0.4.1
+version: 0.4.2
 description: Refresh a code-grounded corpus (docs/wiki) in place after code changes — plan the reconciliation (computed re-pins vs review work), re-verify what needs judgment against the actual diff, and re-pin. Use when the user asks to update/refresh/sync the wiki, when the freshness gate fails, or before merging changes that touch files listed in any note's sources.
 ---
 
@@ -44,7 +44,12 @@ Run `node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs plan <repo-root> docs/wiki`.
    unchanged. No config, or the seam unreachable/misconfigured: every note falls back and
    this step is a no-op — proceed straight to the loop.
 3. **For each remaining NEEDS-REVIEW note:**
-   1. Read the note; run `git diff <pin>..HEAD -- <sources>` and READ it.
+   1. Read the note.
+      For each changed source, run `git diff <pinned blob sha> -- <path>` from the repo root.
+      Take the sha and the path from the note's `path@<blob sha>` entry.
+      The command compares the pinned blob with the current file, committed or not.
+      READ every diff.
+      If git cannot diff a source (directory pin, missing blob), read the whole source.
    2. Update the body so every claim matches current source: symbols, defaults, env vars,
       behavior, verbatim snippets, quoted version numbers. Keep the neutral tone; paths +
       symbols, never line numbers. Update `sources:` if code moved or split.

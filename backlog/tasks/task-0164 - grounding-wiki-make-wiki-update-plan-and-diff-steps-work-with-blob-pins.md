@@ -4,10 +4,10 @@ title: 'grounding-wiki: make wiki-update plan and diff steps work with blob pins
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:03Z'
-updated_date: '2026-12-24T18:10:13Z'
+updated_date: '2026-12-24T18:11:38Z'
 field_updated_at:
   status: '2026-12-24T18:09:48.198Z'
-  content: '2026-12-24T18:10:13.903Z'
+  content: '2026-12-24T18:11:38.471Z'
 labels: []
 dependencies: []
 ordinal: 189000
@@ -42,4 +42,6 @@ The wiki-update skill tells the agent to run git diff <pin>..HEAD, which assumes
 
 <!-- SECTION:NOTES:BEGIN -->
 Spec: specs/080-wiki-update-blob-pins
+
+R1 failing run (pre-commit rejects a red commit, so test and fix commit together): planFreshness on a blob-pinned source with uncommitted changes -> 'fatal: bad object f719efd430d52bcfc8566a43b2eb655688d38871'
 <!-- SECTION:NOTES:END -->

@@ -370,3 +370,45 @@ test("fan-out: a source in more than fanoutMax notes warns (default 2); fanout_e
     note({ name: "a3", pin, sources: ["src/a.txt"] }).replace("kind: component\n", "kind: component\nfanout_exempt: shared index\n"));
   assert.deepEqual(fan(validateFreshness(repo, "docs/wiki")), []);
 });
+
+/* ── plan over uncommitted blob-pinned sources (TASK-0164, spec 080) ─── */
+
+/** makeRepo plus one note blob-pinning the committed src/a.txt. */
+function blobRepo(t) {
+  const repo = makeRepo();
+  t.after(() => removeFixtureDir(repo));
+  const sha = git(repo, "rev-parse", "HEAD:src/a.txt");
+  writeFileSync(join(repo, "docs", "wiki", "alpha.md"),
+    `---\nname: alpha\ndescription: test note\nkind: component\nsources:\n  - src/a.txt@${sha}\n---\n\n# alpha\n\nBody.\n`);
+  return repo;
+}
+
+test("plan: a blob-pinned source with uncommitted changes is planned, not a crash", (t) => {
+  const repo = blobRepo(t);
+  writeFileSync(join(repo, "src", "a.txt"), "two\n"); // never added, never committed
+  const { entries, problems } = planFreshness(repo, "docs/wiki");
+  assert.deepEqual(problems, []);
+  assert.equal(entries.length, 1);
+});
+
+test("plan: an uncommitted change plans the same files and class as the committed change", (t) => {
+  const repo = blobRepo(t);
+  writeFileSync(join(repo, "src", "a.txt"), "two\nthree\n");
+  const uncommitted = planFreshness(repo, "docs/wiki").entries[0];
+  git(repo, "add", "src"); git(repo, "commit", "-qm", "c2");
+  const committed = planFreshness(repo, "docs/wiki").entries[0];
+  assert.deepEqual(uncommitted.files, [{ path: "src/a.txt", plus: 2, minus: 1 }]);
+  assert.deepEqual(uncommitted.files, committed.files);
+  assert.equal(uncommitted.cls, committed.cls);
+  assert.equal(uncommitted.reason, committed.reason);
+});
+
+test("plan: stays read-only over uncommitted sources (no new object, index untouched)", (t) => {
+  const repo = blobRepo(t);
+  writeFileSync(join(repo, "src", "a.txt"), "two\n");
+  const objects = git(repo, "count-objects", "-v");
+  const index = readFileSync(join(repo, ".git", "index"));
+  planFreshness(repo, "docs/wiki");
+  assert.equal(git(repo, "count-objects", "-v"), objects);
+  assert.deepEqual(readFileSync(join(repo, ".git", "index")), index);
+});

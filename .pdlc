@@ -1,6 +1,6 @@
 {
   "planted": "pdlc:bootstrap",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "name": "praxis",
   "peers": [
     "backlog"
