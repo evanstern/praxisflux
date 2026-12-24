@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-24T18:06:39.748Z",
+  "generatedAt": "2026-12-24T18:09:48.242Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4202,6 +4202,38 @@
       ],
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0164",
+      "status": "In Progress",
+      "specDir": "specs/080-wiki-update-blob-pins",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "A test reproduces the 'bad object' failure of the plan command with uncommitted pinned sources"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "The plan command reports such notes without a crash"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "skills/wiki-update/SKILL.md describes the change review step in blob-pin terms"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "The comment in test/install-path.test.mjs is confirmed accurate history; no change (reworded 2026-12-24 with operator sign-off through the sweep runbook)"
+        },
+        {
+          "index": 5,
+          "checked": false,
+          "text": "The plugin version is raised and all repo gates pass"
+        }
       ]
     }
   ]
