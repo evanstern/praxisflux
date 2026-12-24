@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, existsSync, rmSync, statSync, lstatSync } from "node:fs";
+import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, existsSync, rmSync, statSync, lstatSync, readdirSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -1400,4 +1400,66 @@ test("pr-review-sweep phase-content anchors: head-branch lookup, standing orders
   assert.match(skill, /Deferral = task, not PR/, "must resolve the ambiguous 'create the PR' for deferrals");
   assert.match(skill, /pull\/<N>\/head/, "merged/squashed PRs are read through the PR ref");
   assert.match(skill, /outward-facing/, "replies must be gated as outward-facing");
+});
+
+// --- TASK-0157: --diff shows what --force would delete; a forced replace keeps outside bytes ---
+
+const runDiff = (root, ...extra) =>
+  spawnSync(process.execPath, [PLANT_CLI, "--root", root, "--diff", ...extra], { encoding: "utf8" });
+const tree = (root) => readdirSync(root, { recursive: true }).sort()
+  .map((f) => (statSync(join(root, f)).isDirectory() ? [f] : [f, readFileSync(join(root, f), "utf8"), statSync(join(root, f)).mtimeMs]));
+const withUserLine = (text, line) => text.replace("## The loop", `## The loop\n\n${line}`);
+
+test("--diff shows user text inside the block as removed, in AGENTS.md and in a legacy CLAUDE.md, writing nothing", () => {
+  const { root, done } = proj();
+  try {
+    const block = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
+    writeFileSync(join(root, "AGENTS.md"), withUserLine(block, "USER RULE IN AGENTS"));
+    writeFileSync(join(root, "CLAUDE.md"), withUserLine(block, "USER RULE IN CLAUDE"));
+    const before = tree(root);
+    const r = runDiff(root);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /^--- a\/on-disk\/AGENTS\.md$/m);
+    assert.match(r.stdout, /^--- a\/on-disk\/CLAUDE\.md$/m);
+    assert.match(r.stdout, /^-USER RULE IN AGENTS$/m);
+    assert.match(r.stdout, /^-USER RULE IN CLAUDE$/m);
+    assert.deepEqual(tree(root), before, "--diff must write nothing under root");
+  } finally { done(); }
+});
+
+test("--diff resolves the recorded name and the given peers, and is empty when nothing would change", () => {
+  const { root, done } = proj();
+  try {
+    execFileSync(process.execPath, [PLANT_CLI, "--root", root, "--name", "other", "--peer", "backlog"], { stdio: "pipe" });
+    assert.equal(runDiff(root, "--peer", "backlog").stdout, "");
+    assert.match(runDiff(root).stdout, /^-<!-- pdlc:peer:backlog BEGIN -->$/m, "omitting a peer shows its block removed");
+    assert.doesNotMatch(runDiff(root).stdout, /^[-+]# /m, "the recorded name is kept");
+  } finally { done(); }
+});
+
+test("three forced replaces leave the bytes outside the markers identical", () => {
+  const { root, done } = proj();
+  try {
+    plant(root, opts({ peers: [] }));
+    const head = "# Mine\n\n\nabove\n\n";
+    const tail = "\n## Below\n\nkeep  \n\n\n";
+    const block = extractBlock(readFileSync(join(root, "AGENTS.md"), "utf8")).block.replace(/\n$/, "");
+    writeFileSync(join(root, "AGENTS.md"), head + block + tail);
+    for (const version of ["10.0.0", "11.0.0", "12.0.0"]) {
+      assert.equal(plant(root, opts({ peers: [], version, force: true })).agentsMd, "replaced");
+      const found = extractBlock(readFileSync(join(root, "AGENTS.md"), "utf8"));
+      assert.equal(found.before, head);
+      assert.equal(found.after, tail);
+    }
+  } finally { done(); }
+});
+
+test("migration keeps the CLAUDE.md bytes around the legacy block, without extra newlines", () => {
+  const { root, done } = proj();
+  try {
+    const block = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
+    writeFileSync(join(root, "CLAUDE.md"), `${block}\n\n## Project\n\n\ntext\n\n`);
+    plant(root, opts({ peers: [], force: true }));
+    assert.equal(readFileSync(join(root, "CLAUDE.md"), "utf8"), `${POINTER}\n\n\n## Project\n\n\ntext\n\n`);
+  } finally { done(); }
 });

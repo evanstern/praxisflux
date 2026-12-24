@@ -9,8 +9,10 @@
 // skill shows the diff and gets consent first. CLAUDE.md is planted as a thin pointer (first
 // line `@AGENTS.md`); Claude Code expands that import, so a Claude Code session loads the same
 // grounding it always has. An already-planted host carrying the old CLAUDE.md-resident block
-// migrates on re-plant — honest drift needing `--force`, never a silent move (R4). Also stamps
-// the `.pdlc` sentinel and gitignores `.handoff/`. Writes nothing in --check mode.
+// migrates on re-plant — honest drift needing `--force` (R4): the old block is REPLACED by a new
+// render in AGENTS.md, so text added inside it is deleted. `--diff` shows that before anyone
+// consents. Also stamps the `.pdlc` sentinel and gitignores `.handoff/`. Writes nothing under
+// root in --check or --diff mode.
 //
 // Absent peers leave a deterministic trace: the sentinel records the known peers NOT opted
 // in under `peersOmitted`, and the CLI prints a one-line stderr notice per omitted peer
@@ -38,8 +40,14 @@
 // checkout of the same project is `unchanged`, never spuriously `drifted`; only --name
 // changes it, and that change surfaces as honest drift (consent + --force).
 //
-//   node plant.mjs --root <dir> [--name <name>] [--peer backlog] [--peer spec-kit] [--peer jira] [--hook root-guard] [--local-only] [--check] [--force]
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// --diff prints a unified diff (`git diff --no-index`) of each on-disk block — AGENTS.md, and a
+// legacy one in CLAUDE.md — against the render the same flags would plant. Empty output means
+// no block differs, or no block exists (said on stderr). It exits 0 either way.
+//
+//   node plant.mjs --root <dir> [--name <name>] [--peer backlog] [--peer spec-kit] [--peer jira] [--hook root-guard] [--local-only] [--check] [--diff] [--force]
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -116,9 +124,9 @@ export function resolveProjectName(root, { name, recorded } = {}) {
 /** Split a CLAUDE.md into { before, block, after }, or null when it has no pdlc markers. */
 export function extractBlock(text) {
   const begin = text.match(BEGIN);
-  const endAt = text.indexOf(END);
-  if (!begin || endAt === -1) return null;
-  const from = text.indexOf(begin[0]);
+  const endAt = begin ? text.indexOf(END, begin.index) : -1;
+  if (endAt === -1) return null;
+  const from = begin.index;
   const to = endAt + END.length;
   return { before: text.slice(0, from), block: text.slice(from, to).trim() + "\n", after: text.slice(to) };
 }
@@ -178,6 +186,71 @@ function wireRootGuard(root) {
   writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + "\n");
 }
 
+const readText = (path) => (existsSync(path) ? readFileSync(path, "utf8") : null);
+
+function assertKnown(peers, hooks) {
+  const unknown = peers.filter((p) => !PEERS.includes(p));
+  if (unknown.length) throw new Error(`unknown peer(s): ${unknown.join(", ")} (known: ${PEERS.join(", ")})`);
+  // Design invariant 2 (board-provider-seam.md): one board, singular. backlog and jira are
+  // both "the board" — opting into both would leave two plans of record.
+  if (peers.includes("backlog") && peers.includes("jira")) {
+    throw new Error("peers backlog and jira are mutually exclusive — one board is the plan of record");
+  }
+  const unknownHooks = hooks.filter((h) => !HOOKS.includes(h));
+  if (unknownHooks.length) throw new Error(`unknown hook(s): ${unknownHooks.join(", ")} (known: ${HOOKS.join(", ")})`);
+}
+
+/** What a plant of `root` would render and where the blocks are now. Reads only; shared by
+ *  plant() and diffGrounding() so both resolve the name, version and peers the same way. */
+function inspect(root, { peers, templatePath, version, name }) {
+  templatePath ??= join(here, "..", "templates", "AGENTS.md");
+  version ??= JSON.parse(readFileSync(join(here, "..", ".claude-plugin", "plugin.json"), "utf8")).version;
+  let existing = null;
+  try { existing = JSON.parse(readFileSync(join(root, SENTINEL), "utf8")); } catch { /* absent or invalid */ }
+  const projectName = resolveProjectName(root, { name, recorded: existing?.name });
+  const expected = renderGrounding(readFileSync(templatePath, "utf8"), { projectName, version, peers });
+  const agentsCurrent = readText(join(root, "AGENTS.md"));
+  const claudeCurrent = readText(join(root, "CLAUDE.md"));
+  // R4: a legacy host planted before spec 074 carries the marked block in CLAUDE.md itself.
+  const agentsFound = agentsCurrent ? extractBlock(agentsCurrent) : null;
+  const legacyBlock = claudeCurrent ? extractBlock(claudeCurrent) : null;
+  return { version, existing, projectName, expected, agentsCurrent, claudeCurrent, agentsFound, legacyBlock };
+}
+
+/** Unified diff of two strings, via git (no dependency). The temp files live outside any root. */
+function unifiedDiff(label, onDisk, render_) {
+  const tmp = mkdtempSync(join(tmpdir(), "pdlc-diff-"));
+  try {
+    for (const [dir, text] of [["on-disk", onDisk], ["new-render", render_]]) {
+      mkdirSync(join(tmp, dir));
+      writeFileSync(join(tmp, dir, label), text);
+    }
+    const r = spawnSync("git", ["-c", "core.autocrlf=false", "diff", "--no-index", "--no-color", "--no-ext-diff",
+      "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "-U3", "--", `on-disk/${label}`, `new-render/${label}`],
+    { cwd: tmp, encoding: "utf8" });
+    if (r.status !== 0 && r.status !== 1) throw new Error(`git diff failed: ${r.error?.message ?? r.stderr}`);
+    return r.stdout;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/**
+ * What `--force` would delete or change: each on-disk block against the new render. A host can
+ * hold a block in AGENTS.md and a legacy one in CLAUDE.md; a forced plant drops both. Writes
+ * nothing under `root`. Returns `{ blocks: <files holding a block>, diff }`.
+ */
+export function diffGrounding(root, { peers = [], templatePath, version, name } = {}) {
+  root = resolve(root);
+  assertKnown(peers, []);
+  const { expected, agentsFound, legacyBlock } = inspect(root, { peers, templatePath, version, name });
+  const found = [["AGENTS.md", agentsFound], ["CLAUDE.md", legacyBlock]].filter(([, b]) => b);
+  return {
+    blocks: found.map(([file]) => file),
+    diff: found.map(([file, b]) => unifiedDiff(file, b.block, expected)).join(""),
+  };
+}
+
 /**
  * Plant (or report on, with check:true) the PDLC grounding in `root`.
  * Returns { mode, agentsMd, claudeMd, gitignore, exclude, pdlcFile, hooks, projectName,
@@ -186,7 +259,7 @@ function wireRootGuard(root) {
  * replaced | unchanged | drifted, same semantics `claudeMd` used to carry. `claudeMd` is now the
  * PLAIN POINTER's state in `<root>/CLAUDE.md` (first line `@AGENTS.md`): created (file absent) |
  * pointer-added (file present, lacked the pointer) | unchanged | migrated (a legacy
- * CLAUDE.md-resident block was moved to AGENTS.md under --force) | drifted (a legacy block is
+ * CLAUDE.md-resident block was removed and a new render planted in AGENTS.md, under --force) | drifted (a legacy block is
  * present and --force was not given — nothing written for the migration; R4). gitignore is
  * `present`|`added` in tracked mode or `skipped` in local-only mode (nothing is ever written to
  * `.gitignore` there — spec 060 R1); exclude is `skipped` in tracked mode (the exclude file is
@@ -203,17 +276,7 @@ function wireRootGuard(root) {
  */
 export function plant(root, { peers = [], hooks = [], check = false, force = false, templatePath, version, name, localOnly = false } = {}) {
   root = resolve(root);
-  templatePath ??= join(here, "..", "templates", "AGENTS.md");
-  version ??= JSON.parse(readFileSync(join(here, "..", ".claude-plugin", "plugin.json"), "utf8")).version;
-  const unknown = peers.filter((p) => !PEERS.includes(p));
-  if (unknown.length) throw new Error(`unknown peer(s): ${unknown.join(", ")} (known: ${PEERS.join(", ")})`);
-  // Design invariant 2 (board-provider-seam.md): one board, singular. backlog and jira are
-  // both "the board" — opting into both would leave two plans of record.
-  if (peers.includes("backlog") && peers.includes("jira")) {
-    throw new Error("peers backlog and jira are mutually exclusive — one board is the plan of record");
-  }
-  const unknownHooks = hooks.filter((h) => !HOOKS.includes(h));
-  if (unknownHooks.length) throw new Error(`unknown hook(s): ${unknownHooks.join(", ")} (known: ${HOOKS.join(", ")})`);
+  assertKnown(peers, hooks);
   // The deterministic absent-peer trace: known peers not opted in, in KNOWN-peer order.
   const peersOmitted = PEERS.filter((p) => !peers.includes(p));
 
@@ -234,25 +297,14 @@ export function plant(root, { peers = [], hooks = [], check = false, force = fal
   }
 
   const sentinelPath = join(root, SENTINEL);
-  let existing = null;
-  try { existing = JSON.parse(readFileSync(sentinelPath, "utf8")); } catch { /* absent or invalid */ }
-  const projectName = resolveProjectName(root, { name, recorded: existing?.name });
-
-  const expected = renderGrounding(readFileSync(templatePath, "utf8"), {
-    projectName, version, peers,
-  });
+  const {
+    version: planted, existing, projectName, expected, agentsCurrent, claudeCurrent, agentsFound, legacyBlock,
+  } = inspect(root, { peers, templatePath, version, name });
   const mode = existsSync(sentinelPath) ? "update" : "fresh";
   const agentsPath = join(root, "AGENTS.md");
   const claudePath = join(root, "CLAUDE.md");
 
-  // R4: a legacy host planted before spec 074 carries the marked block in CLAUDE.md itself —
-  // detect it so the migration path (honest drift, --force to move it) can fire.
-  const claudeCurrent = existsSync(claudePath) ? readFileSync(claudePath, "utf8") : null;
-  const legacyBlock = claudeCurrent ? extractBlock(claudeCurrent) : null;
-
   // --- AGENTS.md: the grounding BLOCK lives here now (R1). ---
-  const agentsCurrent = existsSync(agentsPath) ? readFileSync(agentsPath, "utf8") : null;
-  const agentsFound = agentsCurrent ? extractBlock(agentsCurrent) : null;
 
   let agentsMd, nextAgents;
   if (legacyBlock && !agentsFound) {
@@ -277,7 +329,8 @@ export function plant(root, { peers = [], hooks = [], check = false, force = fal
     agentsMd = "drifted"; // on-disk block ≠ what this version plants; caller must confirm + --force
   } else {
     agentsMd = "replaced";
-    nextAgents = agentsFound.before + expected + agentsFound.after;
+    // `after` still holds the newline that ended the END line, so the render drops its own.
+    nextAgents = agentsFound.before + expected.replace(/\n$/, "") + agentsFound.after;
   }
   if (!check && nextAgents !== undefined) writeFileSync(agentsPath, nextAgents);
 
@@ -288,12 +341,13 @@ export function plant(root, { peers = [], hooks = [], check = false, force = fal
       claudeMd = "drifted"; // migration needs consent; nothing written to either file (R4)
     } else {
       claudeMd = "migrated";
-      // Project text stays in CLAUDE.md, below the pointer — the plant never moves it to
-      // AGENTS.md for the host (plan.md: "a host that wants it there moves it by hand").
-      const before = legacyBlock.before.replace(/\n*$/, "");
-      const after = legacyBlock.after.replace(/^\n*/, "");
-      const rest = [before, after].filter(Boolean).join("\n\n");
-      nextClaude = rest ? `${POINTER}\n\n${rest}\n` : `${POINTER}\n`;
+      // Text outside the markers stays in CLAUDE.md, byte for byte, below the pointer — the
+      // plant never moves it to AGENTS.md for the host. Only the block and the newline that
+      // ended its END line go.
+      const rest = legacyBlock.before + legacyBlock.after.replace(/^\r?\n/, "");
+      if (rest.split("\n", 1)[0] === POINTER) nextClaude = rest;
+      else if (!rest.trim()) nextClaude = `${POINTER}\n`;
+      else nextClaude = `${POINTER}\n${rest.startsWith("\n") ? "" : "\n"}${rest}`;
     }
   } else if (!claudeCurrent) {
     claudeMd = "created";
@@ -315,7 +369,7 @@ export function plant(root, { peers = [], hooks = [], check = false, force = fal
     if (!check && hooksReport === "installed") wireRootGuard(root);
   }
 
-  const desired = { planted: "pdlc:bootstrap", version, name: projectName, peers: [...peers].sort(), peersOmitted, hooks: [...hooks].sort(), localOnly };
+  const desired = { planted: "pdlc:bootstrap", version: planted, name: projectName, peers: [...peers].sort(), peersOmitted, hooks: [...hooks].sort(), localOnly };
   // peersOmitted is derived from peers, so comparing version + peers + name + hooks + localOnly is
   // enough — and tolerating an absent field keeps legacy sentinels (written before `peersOmitted`,
   // `name`, `hooks`, or `localOnly` existed) "unchanged" instead of churning them just to gain the
@@ -357,9 +411,15 @@ if (runAsCli(import.meta.url)) {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i === -1 ? undefined : args[i + 1]; };
   const root = opt("--root");
-  if (!root) { console.error("usage: plant.mjs --root <dir> [--name <name>] [--peer backlog] [--peer spec-kit] [--peer jira] [--hook root-guard] [--local-only] [--check] [--force]"); process.exit(2); }
+  if (!root) { console.error("usage: plant.mjs --root <dir> [--name <name>] [--peer backlog] [--peer spec-kit] [--peer jira] [--hook root-guard] [--local-only] [--check] [--diff] [--force]"); process.exit(2); }
   const peers = args.flatMap((a, i) => (a === "--peer" ? [args[i + 1]] : []));
   const hooks = args.flatMap((a, i) => (a === "--hook" ? [args[i + 1]] : []));
+  if (args.includes("--diff")) {
+    const { blocks, diff } = diffGrounding(root, { peers, name: opt("--name") });
+    if (!blocks.length) console.error("plant: no pdlc:grounding block in AGENTS.md or CLAUDE.md");
+    process.stdout.write(diff);
+    process.exit(0);
+  }
   const check = args.includes("--check");
   const report = plant(root, {
     peers, hooks, check, force: args.includes("--force"), name: opt("--name"),
