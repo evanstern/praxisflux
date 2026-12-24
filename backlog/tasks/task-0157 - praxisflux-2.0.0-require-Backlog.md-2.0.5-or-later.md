@@ -5,11 +5,11 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-22T19:02:00Z'
-updated_date: '2026-12-24T20:21:54Z'
+updated_date: '2026-12-24T21:05:30Z'
 field_updated_at:
   status: '2026-12-24T20:21:54.653Z'
   assignee: '2026-12-24T19:59:01.482Z'
-  content: '2026-12-24T20:21:54.653Z'
+  content: '2026-12-24T21:05:30.751Z'
 labels:
   - pdlc
   - feature
@@ -84,6 +84,14 @@ Live verification on real 1.55.3 and 2.0.5 binaries in disposable repos. The flo
 Not exercised: the bootstrap skill followed end to end by an agent, and the Windows shim path.
 
 Scope addition: docs/orchestration/n8n-pilot/runner.mjs used an init flag that 2.0.5 rejects. Fixed here because this release sets the floor.
+
+Bootstrap trials, 2026-12-24. Round 1 ran the skill end to end on disposable clones of ctrl-forge, akashic, promptworld and tamagotchi (no remotes, scratch HOME). It found that a forced re-plant deleted text added inside a legacy block, that a declined migration still planted instructions that migrate the board, that a tracked config did not prove tracked tasks, that duplicate IDs had no repair path, and that each forced replace added a blank line. All fixed, with plant.mjs --diff added. Round 2 ran promptworld, tamagotchi (declined) and akashic on fresh clones with new agents. The orchestrator checked the files: the promptworld additions survive word for word outside the block, tamagotchi is identical to the original, the akashic backup matches the original. The last wording fixes (9d267ad3) came after round 2 and were reviewed but not run live. All 7 trial agents served claude-sonnet-5-6; their 13 unscheduled advisor consults, all served by claude-fable-5-2, concerned the trials and not this change.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Advisor: phase=unscheduled-pre-fix served=claude-fable-5-2 outcome=adopted
+
+Advisor: phase=unscheduled-pre-fix-handback served=claude-fable-5-2 outcome=adopted
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
