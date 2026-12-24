@@ -8,6 +8,9 @@ sources:
   - scripts/sync-lib.mjs@16abf2cc0d21f6cf2d038538820f3689a8ba1b72
   - lib/toolkit/README.md@7d042029d481b01679cb16efc06d55c5030fb23c
   - lib/structured-offload.mjs@a14602063974196df87b7a02bae272c592821d97
+  - lib/spec-source.mjs@b5ee92ad8afd0d5fb1e5158bffcb21d3f6b5388d
+  - lib/board-mirror.mjs@650333d66234aeeb34385fda777a3bc98978871e
+  - grounding-wiki/scripts/triage-offload.mjs@9592a5ec73fb78973bb8151b27cf7ba8639c2507
 ---
 
 # Chassis
@@ -49,6 +52,10 @@ The module roster in `lib/`:
 - `installer.mjs` — project bootstrap/install helpers ([[installer]])
 - `spec-derive.mjs` — pure Spec Kit `specDir` → derived kanban status, the interpretation
   layer of [[spec-bridge-plugin]]
+- `spec-source.mjs` — read-only resolver for a spec dir: working tree first, then local `HEAD`
+  and pushed `origin/task-*` refs
+- `board-mirror.mjs` — the tracked `.board/links.json` schema, byte-deterministic writer, and
+  `--check`/`--write` CLI ([[board-provider-seam]])
 - `dates.mjs`, `template.mjs`, `handoff.mjs`, `cli.mjs` — small utilities for dates, file
   templating, the inter-plugin handoff transport, and the symlink-safe run-as-CLI guard
   ([[chassis-utilities]])
@@ -77,7 +84,7 @@ The module roster in `lib/`:
 mechanically-checkable work (classification into a closed enum, path lookups) run against
 a local model instead of spending orchestrator context — but only work whose output is
 verifiable against a schema; free-text summaries are permanently out of scope (they'd
-become undetectable corpus rot behind a `verified_against` pin).
+become undetectable corpus rot behind a source pin).
 
 - **Config as data**, beside the model-tier ladder (`.claude/model-tiers.json` — see
   [[pdlc-grounding-block]] for the ladder itself): `.claude/structured-offload.json` with
@@ -94,7 +101,8 @@ become undetectable corpus rot behind a `verified_against` pin).
   decoding (Ollama `format`, OpenAI-compatible `response_format: json_schema`) passes the
   schema to the backend itself, not just the prompt, so the model is structurally
   prevented from returning prose.
-- The seam has no consumers yet — this task ships the mechanism only.
+- One consumer: grounding-wiki's `scripts/triage-offload.mjs`, which asks the local model
+  only to route each wiki-update REVIEW note (`computed-re-pin` or `needs-review`).
 
 ## Connections
 

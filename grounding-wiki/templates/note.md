@@ -3,8 +3,7 @@ name: <kebab-case, matches filename>
 description: <one line — used to decide relevance during recall>
 kind: component | concept | pipeline | pattern
 sources:
-  - <repo-relative path whose change invalidates this note>
-verified_against: <full commit hash>
+  - <repo-relative path whose change invalidates this note>@<blob sha>
 ---
 
 # <Title>

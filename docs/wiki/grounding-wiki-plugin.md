@@ -3,9 +3,9 @@ name: grounding-wiki-plugin
 description: The grounding-wiki plugin — builds and maintains a code-grounded corpus at docs/wiki in a target repo, with notes pinned to blob (content) shas, a git-based freshness gate (scope full or pr, fan-out warning) that also enforces the corpus-spec v2 token budgets (capsule/body size, CAPSULES.md currency), legacy-commit-pin migration, and a generator for the CAPSULES.md capsule rollup.
 kind: component
 sources:
-  - grounding-wiki/.claude-plugin/plugin.json@1d4a9ac3fbc62c49a245dd8ea39793f75c4fc221
-  - grounding-wiki/skills/wiki-build/SKILL.md@24e9b7d8c61359bd041f0be78bb9f64025f1a0ab
-  - grounding-wiki/skills/wiki-update/SKILL.md@2005a96ef8d9c582bc2d633765c27d164c5be8ea
+  - grounding-wiki/.claude-plugin/plugin.json@c4f3260da18b6216806b8f64c29c6629c7a8951f
+  - grounding-wiki/skills/wiki-build/SKILL.md@c947f40a66b649b5b7eaa2892762486a50b72cb7
+  - grounding-wiki/skills/wiki-update/SKILL.md@3c6e932b665f614fbca6932c73513aba5023d2dd
   - grounding-wiki/gates/freshness.mjs@5b448fa91ebb7d138aad7368adc27f3b356b4c3f
   - grounding-wiki/gates/pins.mjs@e59abb1135be305674c6b17b7a0fb92c077c6a0d
   - grounding-wiki/gates/repin-window.mjs@f8313f92a45a1bcd30c5fe7febaa949b69966bc9
@@ -15,7 +15,7 @@ sources:
   - grounding-wiki/scripts/repin.mjs@8dc1739591ca7aeed4bbb4c531472fcd0508841f
   - grounding-wiki/scripts/migrate-pins.mjs@3224291bc2a25b74c9b6e522e0fd0f830202e08e
   - grounding-wiki/scripts/triage-offload.mjs@9592a5ec73fb78973bb8151b27cf7ba8639c2507
-  - grounding-wiki/templates/note.md@e1a8ff2978911cc3b4bddc04b8cbf4c59bcc13a5
+  - grounding-wiki/templates/note.md@a609fca088f1092114c7a8b8b3fffd9137dd9d0c
 ---
 
 # Grounding-wiki plugin

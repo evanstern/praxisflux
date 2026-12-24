@@ -3,10 +3,10 @@ name: explainer-plugin
 description: The explainer plugin — builds cited, house-style HTML explainers (PR explainers, architecture sites, decision briefings, onboarding guides) from wiki-first facts; read-only check suite in gates/, Stop hook keeps built dist/ pages self-contained.
 kind: component
 sources:
-  - explainer/.claude-plugin/plugin.json@e7b19c24108600e269af99356a62017c9e8b45a8
-  - explainer/README.md@6310bbdabfa9fba1d4075ab1d360c82c0deab651
-  - explainer/skills/explainer/SKILL.md@49d3e0a7e0478c06e78577743c14ea982a4bad2b
-  - explainer/agents/fact-gatherer.md@b4af4510fc122f1c1b28430a614ae5026605bb73
+  - explainer/.claude-plugin/plugin.json@e54ba62a6e6fe544f743120d3ea8ec083527f724
+  - explainer/README.md@5585688ba082ad0e3590b9dc81cb0928ba162d42
+  - explainer/skills/explainer/SKILL.md@f042dc487bc2c9bde4c501ec27434a38b0b0b2b8
+  - explainer/agents/fact-gatherer.md@ee03a95205cd3180991285b308427fbfc25e7a1b
   - explainer/agents/fact-checker.md@16bf3f40c757b8fb60c05a098676186d977ef733
   - explainer/gates/check.mjs@34e618e1c7bea32a6afd58a9335061c378c9bd62
   - explainer/gates/explainer.mjs@016b1900b9947ca513314bf304c1d1335ddf30b8
@@ -64,7 +64,7 @@ and migrates only under `--force`, never silently. Pipeline step 0 runs `--check
 
 ## Connections
 
-- [[chassis]] — reached through the committed `lib` symlink (`selfcontained`,
+- [[chassis]] — reached through the vendored `lib/` copy (`selfcontained`,
   `markdown`, `project-root`, `gate-runner`, `template`).
 - [[grounding-wiki-plugin]] — produces the corpus explainer reads first.
 - [[codebase-to-course-plugin]] — the sibling render plugin; separate page shells by design.

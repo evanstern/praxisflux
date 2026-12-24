@@ -3,8 +3,8 @@ name: overview
 description: What praxisflux is — a Claude Code plugin marketplace on one shared Node chassis whose plugins form a research → teach → build loop composing only through files and gates
 kind: concept
 sources:
-  - README.md@7a9370a04654bf1b93861a0b5b4a86587ebdf21a
-  - AGENTS.md@f5316685b1e31184fb14f86a838a3b08bc424d86
+  - README.md@16756754d4b5612c16b84cb68fb522c1eee29a62
+  - AGENTS.md@c84f80b32bf99fea0edc9d67257f5224530ec540
 ---
 
 # praxisflux — system overview

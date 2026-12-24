@@ -3,7 +3,7 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@c2f4aca14a4996a7ff083baab137746f8b1397ae
+  - pdlc/.claude-plugin/plugin.json@532056756a832a5ac5e658af35042a6a364caed1
   - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
   - pdlc/skills/bootstrap/SKILL.md@28251d1ecdbb559a3b5c86ee050ec4e81c4c8c33
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
@@ -11,10 +11,10 @@ sources:
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@cb7f55f82f0489919acd8a0a7d237f50d5dad6b0
+  - pdlc/templates/AGENTS.md@15875f1e2e27064ff65e4653d32a4e2f42837b59
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
-  - pdlc/hooks/README-read-size-gate.md@14ce01ee975e3e5b793906c4d9f50aa4e19810e4
+  - pdlc/hooks/README-read-size-gate.md@1a1f0f6b9190f83721f5dbca58b5518b72cb3119
 size_budget_exempt: over cap and growing — 8047/8000 at TASK-0138; splitting is separable
 ---
 

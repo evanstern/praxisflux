@@ -1,6 +1,6 @@
 ---
 name: wiki-update
-version: 0.4.0
+version: 0.4.1
 description: Refresh a code-grounded corpus (docs/wiki) in place after code changes — plan the reconciliation (computed re-pins vs review work), re-verify what needs judgment against the actual diff, and re-pin. Use when the user asks to update/refresh/sync the wiki, when the freshness gate fails, or before merging changes that touch files listed in any note's sources.
 ---
 
@@ -70,7 +70,7 @@ Structural drift:
 
 Hard rule: **never bump a pin without reading the diff — except through plan's RE-PIN-ONLY
 lines, whose whole point is that the planner proved the diff couldn't invalidate prose.**
-The pin is a claim that the content was verified at that commit; a dishonest pin is worse
+The pin is a claim that the note was verified against that content; a dishonest pin is worse
 than a stale note. The planner is deliberately conservative (anything not provably safe is
 NEEDS-REVIEW), and the code — not the old note text — is ground truth: verify claims you
 keep, not just the ones the diff obviously touched. An offloaded `computed-re-pin` route is

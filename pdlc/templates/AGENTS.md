@@ -19,8 +19,9 @@ grounding-wiki (docs/wiki) ──corpus──▶ codebase-to-course (docs/course
 ## Plugin roles (entry skills)
 
 - **grounding-wiki** — the code-grounded corpus in `docs/wiki/`: per-concept notes pinned to
-  the commit they were verified against. Build once with `/grounding-wiki:wiki-build`; after
-  merging changes that touch files any note lists as sources, run `/grounding-wiki:wiki-update`.
+  the content (blob) sha of each source they describe. Build once with
+  `/grounding-wiki:wiki-build`; after merging changes that touch files any note lists as
+  sources, run `/grounding-wiki:wiki-update`.
 - **codebase-to-course** — interactive single-page HTML course in `docs/course/`, for
   non-technical readers. Reads `docs/wiki/` as its primary input when present.
 - **build** — implements a SPEC handed off through `.handoff/` (`/build:implement`) and
@@ -59,8 +60,8 @@ grounding-wiki (docs/wiki) ──corpus──▶ codebase-to-course (docs/course
   never a diff for its own sake; work too small to give a reviewer a real decision merges
   into the deliverable it serves.
 - **Gates:** a status can never exceed the artifacts that prove it. Enforcement is
-  per-plugin: spec-bridge, educate, research, reorient, and team-review ship Stop hooks;
-  grounding-wiki's freshness gate runs as check scripts and CI, not a hook. When a gate
+  per-plugin: spec-bridge, educate, explainer, research, reorient, and team-review ship Stop
+  hooks; grounding-wiki's freshness gate runs as check scripts and CI, not a hook. When a gate
   blocks, produce the missing artifact — don't argue with the gate or edit derived state
   by hand.
 - **Handoffs:** plugins compose only through files + gates, never by calling each other.

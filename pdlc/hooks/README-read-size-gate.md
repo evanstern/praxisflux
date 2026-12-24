@@ -52,7 +52,7 @@ Default **500 lines**. Overridable, env wins:
 
 `PRAXIS_READ_GATE_OFF=1` disables the gate entirely. **Set it for
 `grounding-wiki:wiki-build`, `grounding-wiki:wiki-update`, and `pdlc:design-rounds` passes.**
-Those skills must read real source to earn an honest `verified_against` pin (wiki-build/
+Those skills must read real source to earn an honest source pin (wiki-build/
 wiki-update) or to read implementation comments deliberately (design-rounds Phase 2) — this
 gate is a nudge for ordinary reads, never a wall in front of grounding.
 
