@@ -158,7 +158,7 @@ Do these steps in order:
 6. Choose the restore point. Git is the restore point only if both of these are true.
    Otherwise, a backup is the restore point.
    - `git ls-files <board config>` prints the path.
-   - `git ls-files --others -- <board dir>` prints nothing.
+   - `git ls-files --others -- <board dir> AGENTS.md CLAUDE.md` prints nothing.
 7. Run `backlog doctor`. It changes no files. If it reports duplicate IDs:
    - With a backup restore point, back up first (step 8).
    - Run `backlog doctor --fix --yes`. It renames the duplicates and does not migrate.

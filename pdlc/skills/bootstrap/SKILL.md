@@ -177,7 +177,8 @@ files, so it needs its own consent (step 4). Every other `backlog` command can m
 2. Choose the restore point. Git is the restore point only if both of these are true.
    Otherwise, a backup is the restore point.
    - `git ls-files <board.config>` prints the path.
-   - `git ls-files --others -- <board dir>` prints nothing. It lists untracked and ignored files.
+   - `git ls-files --others -- <board dir> AGENTS.md CLAUDE.md` prints nothing. It lists
+     untracked and ignored files. An absent file prints nothing.
 3. Check for uncommitted work. If the check prints anything, ask the operator to commit first.
    - Git restore point: run `git status --porcelain`.
    - Backup restore point: run `git status --porcelain --untracked-files=no`. Skip this check
@@ -307,9 +308,8 @@ a real choice with a real default, not a flag you have to already know exists.
    offer. Text outside the markers stays where it is. Text below the `CLAUDE.md` pointer is the
    host's to move into `AGENTS.md`.
 
-   **Local-only mode:** excludes have no effect on a tracked file. If `claudeMd` is
-   `pointer-added` and `git ls-files CLAUDE.md` prints it, ask before planting. After a no, do
-   not plant.
+   **Local-only mode:** excludes have no effect on a tracked file. If the preview would change a
+   file that `git ls-files` prints, ask before planting. After a no, do not plant.
 4. Run the plant for real (same command without `--check`, plus `--force` only after the
    consent above). This writes the AGENTS.md block, ensures CLAUDE.md's pointer (or completes
    the migration), writes the `.pdlc` sentinel (version + resolved name + peer choices), and
@@ -422,8 +422,8 @@ Model IDs date fast, and the config is where they live, so keep them honest:
 5. Report exactly what was **created**, **refreshed**, **skipped** (e.g. `backlog init`
    skipped because the board already existed; migration run or not needed; backlog
    MCP absent, removed, left in place, or not checked), and **left untouched** (everything
-   outside the markers; all user content). In local-only mode, also report a tracked
-   `CLAUDE.md` that this run changed.
+   outside the markers; all user content). In local-only mode, also report each tracked file
+   that this run changed.
 6. Bootstrap leaves the planted files uncommitted. In tracked mode, tell the operator to commit
    them. In local-only mode, git excludes them.
 
