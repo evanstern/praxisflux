@@ -143,7 +143,8 @@ Do these steps in order:
 
 1. Wait until no sweep lane or other session is live on the repo.
 2. Commit all work. A migration cannot be undone except through git.
-3. Check that git tracks the board config. If it does not, back up the board directory.
+3. Check that git tracks the board config. If it does not, do not migrate. Git is the only
+   way back.
 4. The `backlog` binary is machine-wide. After the upgrade, every other Backlog.md project on
    the machine migrates on its first command. Commit those projects first.
 5. Upgrade: `npm i -g backlog.md@latest` or `brew upgrade backlog-md`.

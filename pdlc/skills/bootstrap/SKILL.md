@@ -72,7 +72,7 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
    by attempting the discovery call in the next step, never by a shell command.
 2. **Absent →** tell the user it is an officially supported peer and recommend installing
    or connecting:
-   - Backlog.md (2.0.5 or later): `npm i -g backlog.md@latest` or `brew install backlog-md`
+   - Backlog.md (2.0.5 or later): `npm i -g backlog.md@latest`
    - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`
    - Jira: connect the Atlassian MCP server (host-specific; there is no package to install)
    Offer to wait while they install/connect (re-run detection afterwards); declining is fine
@@ -109,7 +109,9 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
        The planted block already points to `backlog agent-instructions`.
        Without the flag, init adds a block to `CLAUDE.md`, which must stay a pointer.
      - `2.x`: skip init and migration.
-     - `unknown`: show `board.reason` and ask the operator. Never run init.
+     - `unknown`: show `board.reason` and ask the operator to repair the board files. Never run
+       init. After a repair, run step 5 again. If the operator does not repair them, continue
+       without `--peer backlog`.
      - `1.x`: follow **Migrate 1.x board data** below.
    - **Backlog.md — unwire the MCP server.** Backlog.md 2.x removed its MCP server. An earlier
      bootstrap version wired it at local scope. Never wire it again.

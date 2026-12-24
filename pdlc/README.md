@@ -27,9 +27,9 @@ into fixes — triage every comment, card the accepted ones, sweep them, and rep
   installing/connecting them when absent — Backlog.md/Spec Kit by CLI, Jira by MCP tool
   presence, since there is no CLI to detect; when present, asks the user to opt in and, on
   opt-in, runs their init (`backlog init --defaults --no-agent-instructions` / `specify init`,
-  skipping when the board or `.specify/` already exists). Backlog.md must be 2.0.5 or later, and
-  bootstrap asks before it migrates 1.x board data or, for Jira, discovers `cloudId`/`projectKey`/`issueTypeName`
-  and writes `.board.json` (only when absent) — then plants the convention blocks.
+  skipping when the board or `.specify/` already exists) or, for Jira, discovers `cloudId`/`projectKey`/`issueTypeName`
+  and writes `.board.json` (only when absent) — then plants the convention blocks. Backlog.md
+  must be 2.0.5 or later, and bootstrap asks before it migrates 1.x board data.
 
 Deterministic planting lives in `scripts/plant.mjs` (chassis: `lib/installer.mjs`,
 `lib/template.mjs`); the skill supplies the judgment around it. Phase separation holds:
