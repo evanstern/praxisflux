@@ -446,10 +446,10 @@ if (runAsCli(import.meta.url)) {
       console.error(
         drifted
           ? `plant: the planted footprint has DRIFTED from what this version plants — re-run pdlc:bootstrap, ` +
-            `DIFF the block against the new render, get consent, then re-plant with --force ` +
+            `run plant.mjs with --diff to see what --force deletes, get consent, then re-plant with --force ` +
             `(keep project edits OUTSIDE the markers; the block is refreshed wholesale). See docs/releasing.md.`
           : `plant: the planted footprint is out of date — re-run pdlc:bootstrap to plant it (same command ` +
-            `without --check; --force only after diffing a drifted block). See docs/releasing.md.`,
+            `without --check; --force only after running --diff on a drifted block). See docs/releasing.md.`,
       );
       process.exit(1);
     }

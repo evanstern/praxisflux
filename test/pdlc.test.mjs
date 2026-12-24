@@ -515,7 +515,7 @@ test("plant --check: a drifted block FAILS the gate, a clean one passes, and not
     // gates-convention.md: a gate whose output doesn't say what to do is half a gate.
     assert.match(drift.out, /DRIFTED/);
     assert.match(drift.out, /pdlc:bootstrap/, "the fix line must name the skill to re-run");
-    assert.match(drift.out, /DIFF/, "the fix line must say to diff before consenting");
+    assert.match(drift.out, /--diff/, "the fix line must say to diff before consenting");
     assert.match(drift.out, /--force/, "the fix line must name the consent flag");
     assert.match(drift.out, /OUTSIDE the markers/, "the fix line must warn where edits survive");
 

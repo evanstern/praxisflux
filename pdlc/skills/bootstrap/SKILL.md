@@ -64,12 +64,12 @@ heavy lifting is deterministic — `scripts/plant.mjs` on the chassis (`lib/inst
 1. Ask these questions before any init or write: project root, peers, planting mode, and
    root-guard hook. One message may hold all of them.
 2. Check the Backlog.md version.
-3. Repair and migrate 1.x board data, each after consent.
-4. Set up the opted peers.
-5. Plant, then plant the model tiers.
+3. Check for the Backlog.md MCP entry.
+4. Repair and migrate 1.x board data, each after consent.
+5. Set up the opted peers.
+6. Plant, then plant the model tiers.
 
-Ask for migration consent, MCP removal and drift consent when you reach them. MCP removal may
-be asked with the migration question.
+Ask for MCP removal, migration consent and drift consent when you reach them.
 
 ## Peer utilities — Backlog.md, Spec Kit, and Jira
 
@@ -120,30 +120,31 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
      - `none` or `2.x`: continue.
      - `unknown`: show `board.reason` and ask the operator to repair the board files. Never run
        init. After a repair, run step 5 again. Without a repair, **stop**.
-     - `1.x`: follow **Migrate 1.x board data** below, before step 6.
-6. **Set up each opted peer.** Set up Backlog.md first.
+     - `1.x`: do step 6, then follow **Migrate 1.x board data** below, before step 7.
+6. **Unwire the Backlog.md MCP server — only when the backlog peer is opted in.** Backlog.md
+   2.x removed its MCP server. An earlier bootstrap version wired it at local scope. Never wire
+   it again. Removal does not depend on the migration answer.
+   - Run this step in update mode and in
+     `--local-only` mode too.
+   - If `command -v claude` fails, skip and report `backlog MCP: not checked (no claude CLI)`.
+     Never fail bootstrap for this. Other harnesses use this skill.
+   - From `<root>`, run `claude mcp get backlog`. A nonzero exit means nothing is wired.
+   - Do not treat exit 0 as proof of health. `claude mcp get` exits 0 when the server fails
+     to connect.
+   - `claude mcp get` can start `backlog mcp start`. On 2.0.5 that command exits and leaves
+     board data unchanged, so it is safe before a migration decision.
+   - The entry is bootstrap's only when all three match. The scope is local
+     (`Scope: Local config`). The command is `backlog`. The args are `mcp start`.
+   - Leave every other entry alone. Report its scope.
+   - For a matching entry, ask the operator whether to remove it.
+   - Only after a yes, run `claude mcp remove backlog -s local` from `<root>`.
+   - After a no, leave the entry, report it as left in place, and continue.
+7. **Set up each opted peer.** Set up Backlog.md first.
    - **Backlog.md:** when `board.data` is `none`, run `board:init` (`docs/board-verbs.md`).
      From `<root>`, run `backlog init "<project name>" --defaults --no-agent-instructions`.
      The planted block already points to `backlog agent-instructions`. Without the flag, init
      adds the CLI's `BACKLOG.MD GUIDELINES` block to `CLAUDE.md`, which must stay a pointer.
      Otherwise skip init.
-   - **Backlog.md — unwire the MCP server.** Backlog.md 2.x removed its MCP server. An earlier
-     bootstrap version wired it at local scope. Never wire it again.
-     - Run this sub-step when the backlog peer is opted in. Run it in update mode and in
-       `--local-only` mode too.
-     - If `command -v claude` fails, skip and report `backlog MCP: not checked (no claude CLI)`.
-       Never fail bootstrap for this. Other harnesses use this skill.
-     - From `<root>`, run `claude mcp get backlog`. A nonzero exit means nothing is wired.
-     - Do not treat exit 0 as proof of health. `claude mcp get` exits 0 when the server fails
-       to connect.
-     - `claude mcp get` can start `backlog mcp start`. On 2.0.5 that command exits and leaves
-       board data unchanged, so it is safe before a migration decision.
-     - The entry is bootstrap's only when all three match. The scope is local
-       (`Scope: Local config`). The command is `backlog`. The args are `mcp start`.
-     - Leave every other entry alone. Report its scope.
-     - For a matching entry, ask the operator whether to remove it.
-     - Only after a yes, run `claude mcp remove backlog -s local` from `<root>`.
-     - After a no, leave the entry, report it as left in place, and continue.
    - **Spec Kit:** if `<root>/.specify/` already exists, skip. Otherwise check
      `specify init --help` and run its init for **the current directory** with the
      **claude** assistant option (e.g. `specify init --here --ai claude`).
@@ -159,7 +160,7 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
      the operator's file, exactly like `.claude/model-tiers.json`: a re-run must never
      revert a value the operator hand-edited. If `.board.json` already exists, skip and
      report what it already says.
-7. Peer opt-ins decide which convention blocks the planted grounding carries — that wiring
+8. Peer opt-ins decide which convention blocks the planted grounding carries — that wiring
    happens in the plant step via `--peer` flags.
 
 ### Migrate 1.x board data
@@ -186,13 +187,17 @@ files, so it needs its own consent (step 4). Every other `backlog` command can m
 4. Run `backlog doctor`. If it exits 0, continue with step 5. Otherwise:
    1. Show its output.
    2. If it reports no duplicate ID, **stop**.
-   3. Ask to run `backlog doctor --fix --yes`. It renames duplicate IDs. After a no, **stop**.
+   3. Ask to run `backlog doctor --fix --yes`. Say that it renames duplicate IDs. With a git
+      restore point, say in the same question that a commit follows, on which branch
+      (`git branch --show-current`), and whether project rules forbid commits in this checkout.
+      The operator chooses. After a no, **stop**.
    4. With a backup restore point, make a backup first (step 7).
-   5. Run it. Review the renamed files.
+   5. Run it. Review the renamed files. Tell the operator which card kept the old ID and which
+      card was renamed.
    6. With a git restore point, commit the repair on its own.
    7. For each old ID, run `git grep -n -i -w "<old ID>"`. Doctor reports references inside the
       board only. `git grep` skips untracked files.
-   8. Report each match. The operator decides which task each one means.
+   8. Show the matches to the operator now. The operator decides which task each one means.
    9. Run `backlog doctor` again. If it still fails, **stop**. Otherwise continue with step 5.
 5. Ask the operator whether to migrate now. Say all of this:
    - Backlog.md rewrites board data in place.
@@ -203,6 +208,7 @@ files, so it needs its own consent (step 4). Every other `backlog` command can m
    - Every other worktree of this repo needs the migrated data before it runs `backlog`.
    - Ask the operator to confirm that no other session or sweep lane is live.
    - If the project's own rules forbid commits in this checkout, say so. The operator chooses.
+   - A no ends bootstrap, and nothing is planted.
 6. After a no, run no other `backlog` command and **stop**.
 7. With a backup restore point, make the backup:
    - Make a new directory outside the repo. Do not use a temporary directory. A backup made
@@ -295,13 +301,19 @@ a real choice with a real default, not a flag you have to already know exists.
    moved. Text added inside a deleted block is lost. Before `--force`:
    1. Run the same command with `--diff` in place of `--check`. It writes nothing.
    2. Treat every removed line as possible user text.
-   3. Use git history to tell user edits from old template text. Run
-      `git log -S "<line>" -- AGENTS.md CLAUDE.md`, or diff against the commit that planted the
-      block. If you cannot tell, assume user text.
+   3. Use git history to tell user edits from old template text. Never put text from a file
+      into a shell command. Run
+      `git log --format='%h %s' -G'pdlc:grounding BEGIN' -- AGENTS.md CLAUDE.md` to find the
+      commit that planted the block, which is the newest one listed. Compare that commit's block
+      with the block on disk. If you cannot tell, assume user text. If git does not track the file, there is no history. Say
+      so, and show the operator all removed lines.
    4. Show the operator what would be deleted.
-   5. Offer to move user text, word for word, outside the markers. Say which file. Prefer
-      `AGENTS.md`, which every harness reads.
-   6. After a move, run `--diff` again.
+   5. Offer to move user text, word for word, to `AGENTS.md`, which every harness reads. Write
+      it there first, then remove it from the old block. Put it below the END marker. If
+      `AGENTS.md` holds no block or does not exist, write it to `AGENTS.md` anyway. The plant
+      adds the block below it.
+   6. After a move, run `--diff` again. The moved lines must no longer show as removed.
+      `--check` stays `drifted` until `--force`.
    7. Get explicit consent. Then re-run with `--force`.
 
    This skill moves project text only out of a block, and only when the operator accepts the
@@ -312,8 +324,8 @@ a real choice with a real default, not a flag you have to already know exists.
    file that `git ls-files` prints, ask before planting. After a no, do not plant.
 4. Run the plant for real (same command without `--check`, plus `--force` only after the
    consent above). This writes the AGENTS.md block, ensures CLAUDE.md's pointer (or completes
-   the migration), writes the `.pdlc` sentinel (version + resolved name + peer choices), and
-   gitignores `.handoff/` — all idempotent.
+   the migration), writes the `.pdlc` sentinel (version + resolved name + peer choices), and,
+   in tracked mode, adds `.handoff/` to `.gitignore`. All of it is idempotent.
 5. Plant the model-tier config and generate the implementer agent definitions — see
    **Model tiers** below. This is a second planting step with its own files and its own
    drift/consent semantics; `plant.mjs` does not do it.
@@ -410,7 +422,7 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    `.claude/hooks/root-guard-hook.mjs` and `.claude/hooks/shell-scan.mjs` exist, and
    `.claude/settings.json` carries the two `PreToolUse` entries.
 3. **If `backlog` was opted in:** re-run `backlog-floor.mjs --root <root>`. `binary.state` must be
-   `ok`. `board.data` must be `2.x`. `CLAUDE.md` must carry no
+   `ok`. `board.data` must be `2.x`. Neither `AGENTS.md` nor `CLAUDE.md` may carry a
    `<!-- BACKLOG.MD GUIDELINES START -->` block that this run added.
 4. **If `jira` was opted in:** `<root>/.board.json` exists and `validateBoardConfig` (in
    `lib/board-mirror.mjs`) returns no problems for it — read the file and run the
@@ -425,7 +437,9 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    outside the markers; all user content). In local-only mode, also report each tracked file
    that this run changed.
 6. Bootstrap leaves the planted files uncommitted. In tracked mode, tell the operator to commit
-   them. In local-only mode, git excludes them.
+   them. If project rules forbid commits in this checkout, tell the operator to commit from one
+   that allows it. In local-only mode, git excludes the new files. A tracked file that the run
+   changed still shows as modified.
 
 ## Handing off
 

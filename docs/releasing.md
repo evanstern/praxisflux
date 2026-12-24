@@ -162,7 +162,8 @@ Do these steps in order:
 7. Run `backlog doctor`. It changes no files. If it reports duplicate IDs:
    - With a backup restore point, back up first (step 8).
    - Run `backlog doctor --fix --yes`. It renames the duplicates and does not migrate.
-   - Review the renames. With a git restore point, commit the repair on its own.
+   - Review the renames. Note which card kept the old ID and which card was renamed.
+   - With a git restore point, commit the repair on its own.
    - Run `git grep -n -i -w "<old ID>"` for each old ID. Doctor reports references inside the
      board only. Fix the matches that mean the renamed task.
    - Run `backlog doctor` again. It must exit 0.
