@@ -3,7 +3,7 @@ name: pdlc-grounding-block
 description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, the Dispatch: record marker a gate reads, and the consult-only advisor rule.
 kind: concept
 sources:
-  - pdlc/templates/AGENTS.md@cb7f55f82f0489919acd8a0a7d237f50d5dad6b0
+  - pdlc/templates/AGENTS.md@15875f1e2e27064ff65e4653d32a4e2f42837b59
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
 ---
@@ -52,8 +52,8 @@ board edits removes the split instead of carving around it.
 Since 0.14.0 the rules also carry a **corpus-loading** rule — [[grounded-corpus-spec]] v2
 consumption always-on (INDEX-first routing, just-in-time notes, `CAPSULES.md`).
 Since 0.34.0 (bootstrap 0.6.0) the **Gates** rule states ship-reality instead of a blanket
-"plugins ship Stop hooks" overclaim (TASK-60): spec-bridge, educate, research, reorient,
-and team-review ship Stop hooks; grounding-wiki's freshness gate runs as check scripts and
+"plugins ship Stop hooks" overclaim (TASK-60): spec-bridge, educate, explainer, research,
+reorient, and team-review ship Stop hooks; grounding-wiki's freshness gate runs as check scripts and
 CI, not a hook — a bootstrapped host is never told a gate exists that nothing installs.
 
 ## Model tiers — posture in the block, ladder in config

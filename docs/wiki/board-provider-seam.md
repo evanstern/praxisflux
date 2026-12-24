@@ -6,7 +6,7 @@ sources:
   - lib/board-mirror.mjs@650333d66234aeeb34385fda777a3bc98978871e
   - spec-bridge/gates/bridge.mjs@6b7d57b9e86811f520a411724ecaacc38d9765ad
   - spec-bridge/skills/board-sync/SKILL.md@fc77c826f4605830af54c0cd9761770a3a775f29
-  - docs/board-verbs.md@0318f18226a93f720ffed5f573ca7945de7268cb
+  - docs/board-verbs.md@a1d5559e6a8f13dcee53f7abdd46fef810eea571
   - docs/design/board-provider-seam.md@352b1488e4e95b791f99f44fc595b53f649f3b0f
 ---
 
@@ -115,7 +115,7 @@ Executing in the **returned order** is load-bearing: later calls assume earlier 
 > good as the last sync. The gate can prove the mirror is stale; it cannot prove a hand-edited
 > mirror entry is a lie.
 
-The same honesty [[grounding-wiki-plugin]]'s `verified_against` pins carry. What the seam
+The same honesty [[grounding-wiki-plugin]]'s source pins carry. What the seam
 *does* buy is the case it was built for, verified live: a card moved to Done in the Jira UI
 over unchecked `tasks.md` boxes produces a **blocking** finding — while
 `board-mirror --check` exits 0, because the mirror is valid and fresh. The dishonesty is a

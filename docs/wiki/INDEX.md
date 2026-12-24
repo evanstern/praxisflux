@@ -1,12 +1,12 @@
 # praxisflux — grounding wiki index
 
 One line per note. This corpus follows the code dialect of `docs/corpus-spec.md`: every
-note pins `verified_against` to a commit and lists the `sources:` whose change invalidates it.
+note lists the `sources:` whose change invalidates it, each pinned to its content (blob) sha.
 
 ## System
 
 - [[overview]] — what praxisflux is: a plugin marketplace on a shared chassis forming a research → teach → build loop
-- [[grounded-corpus-spec]] — the interchange contract (spec v1): corpus layout, note core, provenance dialects, freshness semantics
+- [[grounded-corpus-spec]] — the interchange contract (spec v2): corpus layout, note core, provenance dialects, freshness semantics
 - [[handoff-protocol]] — how plugins hand work to each other: gitignored `.handoff/` payloads, durable evidence in tracked state
 - [[skill-patterns]] — the shared authoring patterns: phase-separated skills, gate→work→gate shape, planted AGENTS.md, placement models
 - [[gates-convention]] — "status can't exceed proven artifacts": gates/ vs scripts/, lifecycle enforcement, additive Stop hooks

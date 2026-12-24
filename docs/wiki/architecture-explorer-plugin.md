@@ -3,7 +3,7 @@ name: architecture-explorer-plugin
 description: The architecture-explorer plugin — briefed subagents build an interactive multi-level architecture page (Overview map, Intermediate, Technical and System diagrams, request tour, glossary, draw.io export) into a caller-named output folder; checker scripts, a read-only external-load gate in gates/, no Stop hook. Load when changing its skill, references, scripts or gate.
 kind: component
 sources:
-  - architecture-explorer/.claude-plugin/plugin.json@cef495e8516743a8a925e6d4ced60d411d5386f6
+  - architecture-explorer/.claude-plugin/plugin.json@3d375b76000a852f7213ed84144a03b1c23bed0f
   - architecture-explorer/skills/architecture-explorer/SKILL.md@87c5e2050c8b3578759368f1076dc325c348c1f4
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@3145a0395ebe20772b393cbc2ff717f45ab4769f
   - architecture-explorer/skills/architecture-explorer/references/images.md@e8bb503e73477ec513fc501e9b98d6caff66a60f
