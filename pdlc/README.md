@@ -17,9 +17,10 @@ into fixes — triage every comment, card the accepted ones, sweep them, and rep
   transport — inside `<!-- pdlc:grounding BEGIN/END -->` markers, so an existing `AGENTS.md` is
   appended to, never clobbered, and updates refresh the block wholesale (drift is diffed and
   confirmed, never silently overwritten). `CLAUDE.md` is planted as a thin pointer (first line
-  `@AGENTS.md`) so Claude Code expands the import and loads the identical grounding bytes; a
-  host still carrying the pre-074 CLAUDE.md-resident block migrates on re-plant under the same
-  diff-and-confirm consent.
+  `@AGENTS.md`) so Claude Code expands the import and loads the identical grounding bytes. On
+  a host still carrying the pre-074 CLAUDE.md-resident block, a consented re-plant removes that
+  block and plants a new render in `AGENTS.md`, so text added inside it is deleted
+  (`plant.mjs --diff` shows it first).
 - Gitignores `.handoff/` and stamps a `.pdlc` sentinel recording the plugin version and peer
   choices (the marker `installMode` keys fresh vs. update on).
 - Treats **Backlog.md**, **GitHub Spec Kit**, and **Jira** as officially supported peer

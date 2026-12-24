@@ -86,7 +86,11 @@ release's doctrine. This is the upgrade path for those hosts.
 contract itself: the block's home changed from `CLAUDE.md` to `AGENTS.md`. A host still carrying
 the pre-1.0.0 CLAUDE.md-resident block sees this on upgrade as the migration case (R4): re-plant
 reports `claudeMd: "drifted"` and writes nothing until the operator consents with `--force`,
-exactly like any other drifted block — never a silent move.
+exactly like any other drifted block.
+
+> **Warning for hosts planted before 1.0.0.** `--force` does not move the old block. It removes
+> it from `CLAUDE.md` and plants a new render in `AGENTS.md`. Text you added inside the block is
+> deleted. Run `plant.mjs --diff`, and move that text outside the markers before `--force`.
 
 **2.0.0 is a second one-time migration.** See **2.0.0 migration** below.
 
@@ -108,7 +112,9 @@ unnoticed** — until spec 066 re-planted it and wired the check below.
    `plant.mjs --check` first and reports the block as `unchanged` or `drifted`.
 2. `drifted` means the on-disk block differs from what the new version plants — a plugin
    upgrade, user edits inside the markers, or both.
-3. **Diff it** against the new render before agreeing to anything.
+3. **Diff it** against the new render before agreeing to anything:
+   `node <path-to-pdlc>/scripts/plant.mjs --root . --peer <p> --diff`. It writes nothing. Treat
+   every removed line as possible user text, and move it outside the markers first.
 4. Consent, and only then re-plant with **`--force`**. Without `--force` nothing is overwritten
    and `.pdlc` does not advance past the drift.
 
@@ -142,32 +148,42 @@ wire it into its own CI the same way.
 Do these steps in order:
 
 1. Wait until no sweep lane or other session is live on the repo.
-2. Commit all work.
-3. Run `git ls-files <board config>`. If it prints the path, git is your restore point. If it
-   prints nothing, make a backup after step 6. The backup is then your restore point.
-4. The `backlog` binary is machine-wide. After the upgrade, every other Backlog.md project on
+2. Commit all work. If the project's rules forbid commits in this checkout, use one that
+   allows them.
+3. The `backlog` binary is machine-wide. After the upgrade, every other Backlog.md project on
    the machine migrates on its first command. Commit those projects first.
-5. Upgrade: `npm i -g backlog.md@latest` or `brew upgrade backlog-md`.
-6. Run `backlog doctor`. It changes no files. Repair duplicate IDs before you migrate.
-7. Without a git restore point, back up now:
+4. Upgrade: `npm i -g backlog.md@latest` or `brew upgrade backlog-md`.
+5. Find the board directory: `backlog/` or `.backlog/`, beside its `config.yml`. With a root
+   `backlog.config.yml`, its `backlog_directory` key names it.
+6. Choose the restore point. Git is the restore point only if both of these are true.
+   Otherwise, a backup is the restore point.
+   - `git ls-files <board config>` prints the path.
+   - `git ls-files --others -- <board dir>` prints nothing.
+7. Run `backlog doctor`. It changes no files. If it reports duplicate IDs:
+   - With a backup restore point, back up first (step 8).
+   - Run `backlog doctor --fix --yes`. It renames the duplicates and does not migrate.
+   - Review the renames. With a git restore point, commit the repair on its own.
+   - Run `git grep -n -i -w "<old ID>"` for each old ID. Doctor reports references inside the
+     board only. Fix the matches that mean the renamed task.
+   - Run `backlog doctor` again. It must exit 0.
+8. With a backup restore point, back up now:
    - Make a new directory outside the repo. Do not use a temporary directory.
    - Copy into it the board directory and the config file. Keep their relative paths.
-     With a root `backlog.config.yml`, its `backlog_directory` key names the board directory.
    - Copy each `AGENTS.md` and `CLAUDE.md` that git does not track.
    - Run `diff -r` between each original and its copy. It must print nothing.
    - Keep the backup. Never delete it.
-8. Migrate once, in one worktree. Run `backlog task list --plain --max-count 1`. Run no other
+9. Migrate once, in one worktree. Run `backlog task list --plain --max-count 1`. Run no other
    `backlog` command first.
-9. Review the change. A migration can print nothing.
-   - With a git restore point, review `git status` and `git diff`.
-   - With a backup, run `diff -r` against it. `git status` cannot show untracked or excluded
-     changes.
-10. With a git restore point, commit the migration alone. Merge it. Update each other worktree
-    from the default branch before you run `backlog` in it.
+10. Review the change. A migration can print nothing. With a git restore point, review
+    `git status` and `git diff`. With a backup, run `diff -r` against it, because `git status`
+    cannot show untracked or excluded changes. If git tracks the board config, commit the
+    tracked changes alone. Merge them. Update each other worktree from the default branch
+    before you run `backlog` in it.
 11. Remove the Backlog.md MCP entry in each project. From the project root, run
     `claude mcp get backlog`. The entry must be local scope with command `backlog` and args
     `mcp start`. Then run `claude mcp remove backlog -s local`.
-12. Re-run `pdlc:bootstrap`. Diff the drifted block, consent, and re-plant with `--force`.
+12. Re-run `pdlc:bootstrap`. Run `--diff`, rescue any text inside the block, consent, and
+    re-plant with `--force`.
 
 **To restore from a backup,** move the migrated board directory out of the repo. Copy the
 backup's files back to their places. The next 2.x `backlog` command migrates them again.

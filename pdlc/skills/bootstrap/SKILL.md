@@ -26,8 +26,9 @@ universal and honest.
 Everything it plants rides inside `<!-- pdlc:grounding BEGIN/END -->` markers, so it composes
 with an existing `AGENTS.md` (appended, never clobbered) and can be refreshed wholesale on
 update. A host still carrying the pre-074 CLAUDE.md-resident block migrates on re-plant —
-honest drift needing `--force`, never a silent move; project text around the old block stays
-in `CLAUDE.md`, below the new pointer, until someone moves it into `AGENTS.md` by hand. The
+honest drift needing `--force`. The old block is replaced by a new render in `AGENTS.md`, so
+text added inside it is deleted unless it is rescued first (**Plant**, step 3). Text outside
+the markers stays in `CLAUDE.md`, below the new pointer. The
 heavy lifting is deterministic — `scripts/plant.mjs` on the chassis (`lib/installer.mjs` +
 `lib/template.mjs`) — this skill's job is the judgment around it.
 
@@ -41,8 +42,8 @@ heavy lifting is deterministic — `scripts/plant.mjs` on the chassis (`lib/inst
 
 ## Precondition gate
 
-1. **Pick the project root.** Ask the user where (default: the current working directory).
-   Call it `<root>`. It may be empty or an existing project — both are supported.
+1. **Pick the project root.** Ask the user where (default: the current working directory),
+   unless the user already named the project. Call it `<root>`. It may be empty or an existing project — both are supported.
 2. **Detect the mode.** `<root>/.pdlc` exists → **update** (re-bootstrap after a plugin
    upgrade, or changing peer opt-ins; read the file — it records the previous choices).
    Absent → **fresh** (even if the folder already has code and an `AGENTS.md` or `CLAUDE.md`).
@@ -58,6 +59,18 @@ heavy lifting is deterministic — `scripts/plant.mjs` on the chassis (`lib/inst
    "no-git"` rather than fabricate a `.git` dir — and name `git init` as the next step; a
    re-plant afterwards lands the exclude lines for real.
 
+## Order of work
+
+1. Ask these questions before any init or write: project root, peers, planting mode, and
+   root-guard hook. One message may hold all of them.
+2. Check the Backlog.md version.
+3. Repair and migrate 1.x board data, each after consent.
+4. Set up the opted peers.
+5. Plant, then plant the model tiers.
+
+Ask for migration consent, MCP removal and drift consent when you reach them. MCP removal may
+be asked with the migration question.
+
 ## Peer utilities — Backlog.md, Spec Kit, and Jira
 
 Backlog.md (task board), GitHub Spec Kit (spec-driven development), and Jira (task board)
@@ -67,14 +80,15 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
 1. **Detect:** `command -v backlog` and `command -v specify` for the two CLI peers. Jira
    differs **in kind, not degree**: there is no CLI to detect, and telling an operator to
    install a Jira CLI would be telling them to install something that does not exist.
-   Jira's availability is **MCP tool presence** — whether the Atlassian MCP server's tools
-   (`mcp__…__getAccessibleAtlassianResources` etc.) are callable in this session — checked
-   by attempting the discovery call in the next step, never by a shell command.
+   Jira's availability is **MCP tool presence**: the Atlassian MCP server's tools
+   (`mcp__…__getAccessibleAtlassianResources` etc.) are in this session. Do not call a tool or
+   a shell command to detect it.
 2. **Absent →** tell the user it is an officially supported peer and recommend installing
    or connecting:
    - Backlog.md (2.0.5 or later): `npm i -g backlog.md@latest`
    - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`
-   - Jira: connect the Atlassian MCP server (host-specific; there is no package to install)
+   - Jira: connect the Atlassian MCP server (host-specific; there is no package to install).
+     Do not recommend it when the Backlog.md peer is opted in or recorded in `.pdlc`.
    Offer to wait while they install/connect (re-run detection afterwards); declining is fine
    — the grounding is planted without that peer's block and opting in later is one re-run
    away. Either way the outcome is deterministically traced, not left to this conversation:
@@ -83,8 +97,7 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
    stripped `pdlc:peer:<name>` block. Point the user at that trace as the durable record
    of what the grounding does NOT carry.
 3. **Present →** ask whether to opt this project in (one question per peer; in update mode,
-   present the previous choice from `.pdlc` as the default). Ask every peer question before you
-   set up any peer.
+   present the previous choice from `.pdlc` as the default).
 4. **Refuse `backlog` + `jira` together.** They are mutually exclusive — one board, one
    plan of record (design invariant 2: `.board.json`'s `provider` is singular). If the
    operator asks for both, decline and say why, the same message `plant.mjs` throws:
@@ -92,27 +105,28 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
    Ask which one is authoritative for this project instead of silently picking.
 5. **Check Backlog.md — only when the backlog peer is opted in.** A kept choice from `.pdlc`
    counts as opted in. Never run this step for a Jira host or a host without Backlog.md.
-   - Run this step before any write and before any peer's init.
    - Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/backlog-floor.mjs --root <root>`.
    - The script runs only `backlog --version`. It writes nothing.
+   - **Stop** means: end bootstrap, with no init and no plant. The operator re-runs when ready,
+     or drops the peer.
+   - **Drop the peer** means: continue without `--peer backlog`. Warn that planting then strips
+     an existing `pdlc:peer:backlog` block.
    - Read `binary.state` in its JSON output:
      - `ok`: continue.
-     - `absent`: follow step 2.
-     - `below-floor` or `unreadable`: stop bootstrap before any write. Do not plant. Do not init.
-       Show the `upgrade` field and `binary.reason`. Warn that the binary is machine-wide.
-       The operator upgrades and re-runs bootstrap, or declines the peer. After a decline,
-       continue without `--peer backlog`.
-6. **Set up each opted peer.** Set up Backlog.md first.
-   - **Backlog.md — follow `board.data`** from step 5:
-     - `none`: run `board:init` (`docs/board-verbs.md`). From `<root>`, run
-       `backlog init "<project name>" --defaults --no-agent-instructions`.
-       The planted block already points to `backlog agent-instructions`.
-       Without the flag, init adds a block to `CLAUDE.md`, which must stay a pointer.
-     - `2.x`: skip init and migration.
+     - `absent`: follow step 2. A decline there drops the peer.
+     - `below-floor` or `unreadable`: show the `upgrade` field and `binary.reason`. Warn that the
+       binary is machine-wide. Then **stop**.
+   - When `binary.state` is `ok`, read `board.data`:
+     - `none` or `2.x`: continue.
      - `unknown`: show `board.reason` and ask the operator to repair the board files. Never run
-       init. After a repair, run step 5 again. If the operator does not repair them, continue
-       without `--peer backlog`.
-     - `1.x`: follow **Migrate 1.x board data** below.
+       init. After a repair, run step 5 again. Without a repair, **stop**.
+     - `1.x`: follow **Migrate 1.x board data** below, before step 6.
+6. **Set up each opted peer.** Set up Backlog.md first.
+   - **Backlog.md:** when `board.data` is `none`, run `board:init` (`docs/board-verbs.md`).
+     From `<root>`, run `backlog init "<project name>" --defaults --no-agent-instructions`.
+     The planted block already points to `backlog agent-instructions`. Without the flag, init
+     adds the CLI's `BACKLOG.MD GUIDELINES` block to `CLAUDE.md`, which must stay a pointer.
+     Otherwise skip init.
    - **Backlog.md — unwire the MCP server.** Backlog.md 2.x removed its MCP server. An earlier
      bootstrap version wired it at local scope. Never wire it again.
      - Run this sub-step when the backlog peer is opted in. Run it in update mode and in
@@ -129,6 +143,7 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
      - Leave every other entry alone. Report its scope.
      - For a matching entry, ask the operator whether to remove it.
      - Only after a yes, run `claude mcp remove backlog -s local` from `<root>`.
+     - After a no, leave the entry, report it as left in place, and continue.
    - **Spec Kit:** if `<root>/.specify/` already exists, skip. Otherwise check
      `specify init --help` and run its init for **the current directory** with the
      **claude** assistant option (e.g. `specify init --here --ai claude`).
@@ -152,41 +167,55 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
 Backlog.md 2.x migrates 1.x data in place on most commands, and often prints nothing.
 Never run a migrating command before the operator agrees.
 
-These commands are safe before consent: `command -v backlog`, `backlog --version`,
-`backlog doctor`, `backlog --help`, and `claude mcp get backlog`.
-Every other `backlog` command can migrate. `agent-instructions`, `config list`, `init` and
-`task list` do.
+These commands do not migrate: `command -v backlog`, `backlog --version`, `backlog doctor`,
+`backlog doctor --fix`, `backlog --help`, and `claude mcp get backlog`. `doctor --fix` renames
+files, so it needs its own consent (step 4). Every other `backlog` command can migrate.
+`agent-instructions`, `config list`, `init` and `task list` do.
 
-1. Run `git ls-files <board.config>` from `<root>`. If it prints the path, git is the restore
-   point. If it prints nothing, a backup is the restore point.
-2. Check for uncommitted work. If the check prints anything, ask the operator to commit first.
+1. Find the board directory. It is `backlog/` or `.backlog/`, beside its `config.yml`. With a
+   root `backlog.config.yml`, read its `backlog_directory` key.
+2. Choose the restore point. Git is the restore point only if both of these are true.
+   Otherwise, a backup is the restore point.
+   - `git ls-files <board.config>` prints the path.
+   - `git ls-files --others -- <board dir>` prints nothing. It lists untracked and ignored files.
+3. Check for uncommitted work. If the check prints anything, ask the operator to commit first.
    - Git restore point: run `git status --porcelain`.
    - Backup restore point: run `git status --porcelain --untracked-files=no`. Skip this check
      outside a git repo.
-3. Run `backlog doctor`. If it exits nonzero, show its output and stop for the operator.
-4. Explain the change:
+4. Run `backlog doctor`. If it exits 0, continue with step 5. Otherwise:
+   1. Show its output.
+   2. If it reports no duplicate ID, **stop**.
+   3. Ask to run `backlog doctor --fix --yes`. It renames duplicate IDs. After a no, **stop**.
+   4. With a backup restore point, make a backup first (step 7).
+   5. Run it. Review the renamed files.
+   6. With a git restore point, commit the repair on its own.
+   7. For each old ID, run `git grep -n -i -w "<old ID>"`. Doctor reports references inside the
+      board only. `git grep` skips untracked files.
+   8. Report each match. The operator decides which task each one means.
+   9. Run `backlog doctor` again. If it still fails, **stop**. Otherwise continue with step 5.
+5. Ask the operator whether to migrate now. Say all of this:
    - Backlog.md rewrites board data in place.
-   - It refreshes any existing Backlog block in `AGENTS.md` or `CLAUDE.md`.
-   - Only the restore point from step 1 can bring back 1.x data.
+   - It refreshes any `BACKLOG.MD GUIDELINES` block in `AGENTS.md` or `CLAUDE.md`. This is the
+     CLI's own block, not `pdlc:peer:backlog`.
+   - The restore point, and the backup path if it is a backup.
+   - Whether a commit follows, and on which branch (`git branch --show-current`).
    - Every other worktree of this repo needs the migrated data before it runs `backlog`.
-   - No other session or sweep lane may be live.
-5. Ask the operator whether to migrate now.
-6. After a no, run no other `backlog` command. Continue planting. Report that the next
-   `backlog` command will migrate the board.
-7. After a yes with a backup restore point, make the backup first:
-   - Find the board directory. It is `backlog/` or `.backlog/`, beside its `config.yml`.
-     With a root `backlog.config.yml`, read its `backlog_directory` key.
+   - Ask the operator to confirm that no other session or sweep lane is live.
+   - If the project's own rules forbid commits in this checkout, say so. The operator chooses.
+6. After a no, run no other `backlog` command and **stop**.
+7. With a backup restore point, make the backup:
    - Make a new directory outside the repo. Do not use a temporary directory.
    - Copy into it the board directory and the config file. Keep their relative paths.
    - Copy each `AGENTS.md` and `CLAUDE.md` that git does not track.
    - Run `diff -r` between each original and its copy. If it prints anything, do not migrate.
-   - Tell the operator the backup path. Never delete the backup.
+   - Tell the operator the backup path before you migrate. Never delete the backup.
 8. Run `backlog task list --plain --max-count 1`. Run no other `backlog` command first.
 9. Review the change.
    - Git restore point: review `git status` and `git diff`.
    - Backup restore point: run `diff -r` against the backup. `git status` cannot show untracked
      or excluded changes. Run `git diff` too, for tracked files.
-10. Git restore point only: commit the migration on its own.
+10. If git tracks the board config, commit the tracked changes on their own, unless the
+    operator chose otherwise in step 5.
 
 ## Root-guard hook — opt-in enforcement (advanced)
 
@@ -197,7 +226,7 @@ plus rebase/force-push repo-wide (see `pdlc/README.md` for the full policy and t
 divergence). It is the suite's first `PreToolUse` hook, so treat it like a peer opt-in, **not
 a default**:
 
-1. **Offer, do not assume.** Ask whether to install it (default **no** on a fresh host; in
+1. **Offer, do not assume.** Ask whether to install it, with the other first questions (default **no** on a fresh host; in
    update mode, present the previous choice from `.pdlc`'s `hooks` array). A hard blocker
    that forbids ordinary root commits is wrong for any host that has not adopted worktree
    discipline — wiring it by default would break bootstrap's "safe to install anywhere"
@@ -221,7 +250,7 @@ PDLC's files — or even a `.gitignore` line naming them — makes every teammat
 and every fresh clone PDLC-shaped without their consent. Treat this like the root-guard hook:
 a real choice with a real default, not a flag you have to already know exists.
 
-1. **Offer, do not assume.** Ask which this is: **a project we own** (tracked planting —
+1. **Offer, do not assume.** With the other first questions, ask which this is: **a project we own** (tracked planting —
    today's default) or **a repo we are a guest in** (local-only). In update mode, present the
    previous choice recorded in `.pdlc`'s `localOnly` field as the default.
 2. **Recommend from what is observable**, don't just ask blind: a repo whose remote/tracked
@@ -247,8 +276,8 @@ a real choice with a real default, not a flag you have to already know exists.
    at the end), `replaced`, `unchanged`, or `drifted`. `claudeMd` says what would happen to the
    **pointer** in `<root>/CLAUDE.md` — `created` (file absent), `pointer-added` (file present,
    gains `@AGENTS.md` as its new first line, everything else untouched), `unchanged`,
-   `migrated` (a pre-074 host's CLAUDE.md-resident block moves to AGENTS.md — only under
-   `--force`), or `drifted` (that legacy block is present and `--force` was not given — nothing
+   `migrated` (a pre-074 host's CLAUDE.md-resident block is removed and a new render goes into
+   AGENTS.md — only under `--force`), or `drifted` (that legacy block is present and `--force` was not given — nothing
    is written to either file for the migration).
 2. **Project name.** The block's heading never blindly trusts the folder name. The planter
    resolves it (reported as `projectName`): an explicit `--name <name>` wins > the name
@@ -259,17 +288,27 @@ a real choice with a real default, not a flag you have to already know exists.
    differently-named checkout of the same project (a worktree, a renamed clone) reports
    `unchanged`, never spuriously `drifted`; only `--name` changes the name, and that
    change surfaces as honest drift handled per the next step.
-3. **`agentsMd: drifted`** means the on-disk block in AGENTS.md differs from what this plugin
-   version plants — either a plugin upgrade or user edits inside the markers. Diff the block
-   against the rendered template, show the user what would change, and get explicit consent.
-   Carry any project-specific edits **outside** the markers (that's their supported home), then
-   re-run with `--force`. Never silently discard user text. **`claudeMd: drifted`** is a
-   different question — a legacy CLAUDE.md-resident block from before this file split existed.
-   Tell the user re-planting will move that block into AGENTS.md and leave the surrounding
-   CLAUDE.md text, below the new pointer, exactly where it is; get consent, then re-run with
-   `--force`. The project's own orientation prose that ends up below the pointer is the host's
-   to relocate into AGENTS.md by hand if they want non-Claude-Code harnesses to read it too —
-   this skill never moves project text for them.
+3. **Drift.** `agentsMd: drifted` or `claudeMd: drifted` means `--force` deletes an on-disk
+   block and plants a new render in `AGENTS.md`. A legacy `CLAUDE.md` block is removed, not
+   moved. Text added inside a deleted block is lost. Before `--force`:
+   1. Run the same command with `--diff` in place of `--check`. It writes nothing.
+   2. Treat every removed line as possible user text.
+   3. Use git history to tell user edits from old template text. Run
+      `git log -S "<line>" -- AGENTS.md CLAUDE.md`, or diff against the commit that planted the
+      block. If you cannot tell, assume user text.
+   4. Show the operator what would be deleted.
+   5. Offer to move user text, word for word, outside the markers. Say which file. Prefer
+      `AGENTS.md`, which every harness reads.
+   6. After a move, run `--diff` again.
+   7. Get explicit consent. Then re-run with `--force`.
+
+   This skill moves project text only out of a block, and only when the operator accepts the
+   offer. Text outside the markers stays where it is. Text below the `CLAUDE.md` pointer is the
+   host's to move into `AGENTS.md`.
+
+   **Local-only mode:** excludes have no effect on a tracked file. If `claudeMd` is
+   `pointer-added` and `git ls-files CLAUDE.md` prints it, ask before planting. After a no, do
+   not plant.
 4. Run the plant for real (same command without `--check`, plus `--force` only after the
    consent above). This writes the AGENTS.md block, ensures CLAUDE.md's pointer (or completes
    the migration), writes the `.pdlc` sentinel (version + resolved name + peer choices), and
@@ -370,8 +409,8 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    `.claude/hooks/root-guard-hook.mjs` and `.claude/hooks/shell-scan.mjs` exist, and
    `.claude/settings.json` carries the two `PreToolUse` entries.
 3. **If `backlog` was opted in:** re-run `backlog-floor.mjs --root <root>`. `binary.state` must be
-   `ok`. `board.data` must be `2.x`, or `1.x` when the operator declined the migration.
-   `CLAUDE.md` must carry no Backlog.md block that this run added.
+   `ok`. `board.data` must be `2.x`. `CLAUDE.md` must carry no
+   `<!-- BACKLOG.MD GUIDELINES START -->` block that this run added.
 4. **If `jira` was opted in:** `<root>/.board.json` exists and `validateBoardConfig` (in
    `lib/board-mirror.mjs`) returns no problems for it — read the file and run the
    validator, don't assume the write above succeeded. If the resolved provider is a
@@ -380,15 +419,16 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    has any evidence at all — an unsynced `.board/links.json` is not a passing gate, it is an
    absent one.
 5. Report exactly what was **created**, **refreshed**, **skipped** (e.g. `backlog init`
-   skipped because the board already existed; migration run, declined, or not needed; backlog
+   skipped because the board already existed; migration run or not needed; backlog
    MCP absent, removed, left in place, or not checked), and **left untouched** (everything
-   outside the markers; all user content).
+   outside the markers; all user content). In local-only mode, also report a tracked
+   `CLAUDE.md` that this run changed.
+6. Bootstrap leaves the planted files uncommitted. Tell the operator to commit them.
 
 ## Handing off
 
 The project is now grounded; its `AGENTS.md` governs from the next session (`CLAUDE.md`
-points at it, so a Claude Code session loads the identical bytes). If the operator declined
-the Backlog.md migration, say that the next `backlog` command migrates the board. Tell the user
+points at it, so a Claude Code session loads the identical bytes). Tell the user
 what the loop makes possible next — without doing any of it here:
 
 - **Ground the codebase:** `/grounding-wiki:wiki-build` → `docs/wiki/` (do this first on an
