@@ -1,15 +1,25 @@
 ---
 id: TASK-0166
 title: 'spike: praxisflux and per-plugin logos through the ComfyUI connection'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-24T22:35:55Z'
+updated_date: '2026-12-24T22:39:56Z'
+field_updated_at:
+  status: '2026-12-24T22:39:56.003Z'
+  assignee: '2026-12-24T22:39:56.003Z'
+  content: '2026-12-24T22:39:56.003Z'
 labels: []
 dependencies: []
 ordinal: 191000
 workflow_history:
   - at: '2026-12-24T22:35:56Z'
     status: To Do
+  - at: '2026-12-24T22:39:56Z'
+    from: To Do
+    status: In Progress
+    checked: {ac: [1]}
 ---
 
 ## Description
@@ -20,8 +30,14 @@ Explore a logo for praxisflux and one mark for each plugin, as one family that m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The operator picks a concept direction from a written shortlist before any image is generated
+- [x] #1 The operator picks a concept direction from a written shortlist before any image is generated
 - [ ] #2 Concept samples for the chosen direction are generated locally through ComfyUI and kept with their prompts and settings
 - [ ] #3 The spike states whether generated images can serve as final marks, given that artifacts must be self-contained and work in light and dark
 - [ ] #4 The spike recommends the path to final assets and names the follow-up task
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Concept shortlist put to the operator (2026-12-24, in chat): 1 Seal with ring; 2 Ring family; 3 Schematic glyphs; 4 Monogram. Operator chose: Seal with ring — a round seal whose border is the five-segment loop ring, one emblem per plugin in the centre, pressed in vermilion like an ink stamp. Worktree: .worktrees/task-0166, branch task-0166-logo-spike.
+<!-- SECTION:NOTES:END -->
