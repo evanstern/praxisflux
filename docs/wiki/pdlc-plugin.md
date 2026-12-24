@@ -5,10 +5,10 @@ kind: component
 sources:
   - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
   - pdlc/README.md@24207a4c832710220b2fde7163431e60cc923763
-  - pdlc/skills/bootstrap/SKILL.md@e037089da092ae590d732c35588632ac83d259b3
+  - pdlc/skills/bootstrap/SKILL.md@301e8a2a1e70ded12e9f8b37587c86c60c33faee
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
-  - pdlc/scripts/plant.mjs@ecf3f06e8fa2cca37008a62035cd90793e6552e1
+  - pdlc/scripts/plant.mjs@f8862e71c50286925052ec08d1222e31e20b0d41
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/backlog-floor.mjs@1ce4d2f5160e617b136a5d5560d6f797d2368b74
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
