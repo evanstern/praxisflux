@@ -3,7 +3,7 @@ name: pdlc-grounding-block
 description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, the Dispatch: record marker a gate reads, and the consult-only advisor rule.
 kind: concept
 sources:
-  - pdlc/templates/AGENTS.md@eb9a1b51acb90c4bcc2b9d2a554664cc12fd6502
+  - pdlc/templates/AGENTS.md@5791968c39140a1533fb502f3b37122814ab2c11
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
 ---
@@ -45,7 +45,7 @@ session or sweep, and main's board is expected to lag an open branch's. It repla
 the **two-track landing rule** (TASK-85), whose claim-flip carve-out (spec 057) split the
 board and the spec dir across checkouts, which the bridge gate reported.
 
-Since 2.0.0 it also states the Backlog.md 2.0.5 floor, its guide and its Done/claim refusals.
+Since 2.0.0 it also states the Backlog.md 2.0.5 floor, its guide and its Done/claim rules.
 
 ## Corpus-loading and Gates
 

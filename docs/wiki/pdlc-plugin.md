@@ -4,15 +4,15 @@ description: The pdlc plugin — suite-level installer plus the lifecycle's orch
 kind: component
 sources:
   - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
-  - pdlc/README.md@98df911c2153f4e13b74a17c90c012a5c8ee6bd9
-  - pdlc/skills/bootstrap/SKILL.md@5ff3bf6912891c42d66b34e61eb66097968af417
+  - pdlc/README.md@995dacc998e6b8504e964da91b506ad8210bfdc8
+  - pdlc/skills/bootstrap/SKILL.md@ccc1049b4a54ef29167e8383ecf614e90eec3abb
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/backlog-floor.mjs@1ce4d2f5160e617b136a5d5560d6f797d2368b74
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@eb9a1b51acb90c4bcc2b9d2a554664cc12fd6502
+  - pdlc/templates/AGENTS.md@5791968c39140a1533fb502f3b37122814ab2c11
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
   - pdlc/hooks/README-read-size-gate.md@1a1f0f6b9190f83721f5dbca58b5518b72cb3119
@@ -139,7 +139,8 @@ Exit codes follow the binary: 0 ok, 1 below-floor or unreadable, 3 absent, 2 usa
 Below the floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x`
 migrates only after consent: tracked config, clean tree, `backlog doctor`, explain, ask, then
 `backlog task list --plain --max-count 1` and a commit of its own. `unknown` asks, never inits.
-`plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers both.
+`plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers the floor
+script and `plant.mjs`.
 
 ## Local-only planting mode — tracked vs. guest (spec 060)
 

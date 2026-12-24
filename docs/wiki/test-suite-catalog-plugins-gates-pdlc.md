@@ -4,7 +4,7 @@ description: Per-file coverage of pdlc's own gate suites — the plant/tiers sur
 kind: pattern
 sources:
   - test/backlog-floor.test.mjs@a7a06edd979b835ded9f4cc1d3c9ac56cf3ee398
-  - test/pdlc.test.mjs@d4430b6eb90cd1009d1189225cc38bbb4d0e4ef1
+  - test/pdlc.test.mjs@615c856e5ff27d2a46104edeacfcf5f2fcd7570d
   - test/root-guard-hook.test.mjs@2a0ec478d7117e12034bb80dab01f3627cc826b1
   - test/root-guard-scan.test.mjs@0db8d5c54910d527bd7fb69eb9e910db0b48f45b
   - test/read-size-gate.test.mjs@03a88e04fa3aea9da2e83be73a6355caeaedc2a7
