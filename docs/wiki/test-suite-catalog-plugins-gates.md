@@ -31,8 +31,7 @@ suites that prove one plugin's own output gate against its own fixtures. pdlc's 
   `noteSources`/`parseSourcesBlock` — inline `[a, b]` arrays and block lists
   staleness-check identically; missing/renamed source paths block naming note + path)
   against a throwaway git repo, plus the plan loop (`classifyNote` truth table,
-  stamp-only re-pin round-trip through `repin.mjs`, code-diff work orders, read-only planning
-  of uncommitted blob-pinned sources,
+  stamp-only re-pin round-trip through `repin.mjs`, code-diff/uncommitted work orders,
   fresh-corpus silence, repin refusals incl. unknown hashes and notes outside git), plus
   `scope: "pr"` (own drift fails, inherited drift warns, pin-only PRs pass, missing base
   fails closed) and the fan-out warning with `fanout_exempt`.

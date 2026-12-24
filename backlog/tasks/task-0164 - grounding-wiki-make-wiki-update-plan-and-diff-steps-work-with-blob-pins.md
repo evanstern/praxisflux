@@ -4,10 +4,10 @@ title: 'grounding-wiki: make wiki-update plan and diff steps work with blob pins
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:03Z'
-updated_date: '2026-12-24T18:11:38Z'
+updated_date: '2026-12-24T18:14:54Z'
 field_updated_at:
   status: '2026-12-24T18:09:48.198Z'
-  content: '2026-12-24T18:11:38.471Z'
+  content: '2026-12-24T18:14:54.139Z'
 labels: []
 dependencies: []
 ordinal: 189000
@@ -17,6 +17,24 @@ workflow_history:
   - at: '2026-12-24T18:09:48Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-24T18:14:48Z'
+    checked: {ac: [1]}
+  - at: '2026-12-24T18:14:49Z'
+    checked: {ac: [2]}
+  - at: '2026-12-24T18:14:50Z'
+    checked: {ac: [3]}
+  - at: '2026-12-24T18:14:50Z'
+    checked: {ac: [4]}
+  - at: '2026-12-24T18:14:51Z'
+    checked: {ac: [5]}
+  - at: '2026-12-24T18:14:51Z'
+    checked: {ac: [6]}
+  - at: '2026-12-24T18:14:52Z'
+    checked: {ac: [7]}
+  - at: '2026-12-24T18:14:52Z'
+    checked: {ac: [8]}
+  - at: '2026-12-24T18:14:53Z'
+    checked: {ac: [9]}
 ---
 
 ## Description
@@ -27,15 +45,15 @@ The wiki-update skill tells the agent to run git diff <pin>..HEAD, which assumes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A test reproduces the 'bad object' failure of the plan command with uncommitted pinned sources
-- [ ] #2 The plan command reports such notes without a crash
-- [ ] #3 skills/wiki-update/SKILL.md describes the change review step in blob-pin terms
-- [ ] #4 The comment in test/install-path.test.mjs is confirmed accurate history; no change (reworded 2026-12-24 with operator sign-off through the sweep runbook)
-- [ ] #5 The plugin version is raised and all repo gates pass
-- [ ] #6 Spec phase: Reproduce
-- [ ] #7 Spec phase: Fix
-- [ ] #8 Spec phase: Skill prose
-- [ ] #9 Spec phase: Version, wiki and gates
+- [x] #1 A test reproduces the 'bad object' failure of the plan command with uncommitted pinned sources
+- [x] #2 The plan command reports such notes without a crash
+- [x] #3 skills/wiki-update/SKILL.md describes the change review step in blob-pin terms
+- [x] #4 The comment in test/install-path.test.mjs is confirmed accurate history; no change (reworded 2026-12-24 with operator sign-off through the sweep runbook)
+- [x] #5 The plugin version is raised and all repo gates pass
+- [x] #6 Spec phase: Reproduce
+- [x] #7 Spec phase: Fix
+- [x] #8 Spec phase: Skill prose
+- [x] #9 Spec phase: Version, wiki and gates
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -44,4 +62,6 @@ The wiki-update skill tells the agent to run git diff <pin>..HEAD, which assumes
 Spec: specs/080-wiki-update-blob-pins
 
 R1 failing run (pre-commit rejects a red commit, so test and fix commit together): planFreshness on a blob-pinned source with uncommitted changes -> 'fatal: bad object f719efd430d52bcfc8566a43b2eb655688d38871'
+
+Diff mechanism: git diff [--numstat|-U0] <pinned blob> -- <path> (blob vs working-tree file). Chosen as the first plan candidate git accepts: no temp file, writes no object, leaves the index byte-identical (tested), and matches the committed case's counts and lines.
 <!-- SECTION:NOTES:END -->

@@ -14,4 +14,4 @@
 ## Phase 4: Version, wiki and gates
 - [x] T006 Marketplace 1.6.3 and wiki-update skill patch bump (R7)
 - [x] T007 Re-verify and re-pin wiki notes that pin changed files; regenerate CAPSULES.md if needed
-- [ ] T008 All gates in the runbook pass
+- [x] T008 All gates in the runbook pass
