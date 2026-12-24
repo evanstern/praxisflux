@@ -157,22 +157,36 @@ These commands are safe before consent: `command -v backlog`, `backlog --version
 Every other `backlog` command can migrate. `agent-instructions`, `config list`, `init` and
 `task list` do.
 
-1. Run `git ls-files <board.config>` from `<root>`. If it prints nothing, git cannot undo a
-   migration. Say so, and treat the answer as no.
-2. Run `git status --porcelain`. If it prints anything, ask the operator to commit first.
+1. Run `git ls-files <board.config>` from `<root>`. If it prints the path, git is the restore
+   point. If it prints nothing, a backup is the restore point.
+2. Check for uncommitted work. If the check prints anything, ask the operator to commit first.
+   - Git restore point: run `git status --porcelain`.
+   - Backup restore point: run `git status --porcelain --untracked-files=no`. Skip this check
+     outside a git repo.
 3. Run `backlog doctor`. If it exits nonzero, show its output and stop for the operator.
 4. Explain the change:
    - Backlog.md rewrites board data in place.
    - It refreshes any existing Backlog block in `AGENTS.md` or `CLAUDE.md`.
-   - Only git can restore 1.x data.
-   - Every other worktree of this repo needs the committed migration before it runs `backlog`.
+   - Only the restore point from step 1 can bring back 1.x data.
+   - Every other worktree of this repo needs the migrated data before it runs `backlog`.
    - No other session or sweep lane may be live.
 5. Ask the operator whether to migrate now.
-6. After a yes, run `backlog task list --plain --max-count 1`. Run nothing else first.
-7. Review `git status` and `git diff`.
-8. Commit the migration on its own.
-9. After a no, run no other `backlog` command. Continue planting. Report that the next
+6. After a no, run no other `backlog` command. Continue planting. Report that the next
    `backlog` command will migrate the board.
+7. After a yes with a backup restore point, make the backup first:
+   - Find the board directory. It is `backlog/` or `.backlog/`, beside its `config.yml`.
+     With a root `backlog.config.yml`, read its `backlog_directory` key.
+   - Make a new directory outside the repo. Do not use a temporary directory.
+   - Copy into it the board directory and the config file. Keep their relative paths.
+   - Copy each `AGENTS.md` and `CLAUDE.md` that git does not track.
+   - Run `diff -r` between each original and its copy. If it prints anything, do not migrate.
+   - Tell the operator the backup path. Never delete the backup.
+8. Run `backlog task list --plain --max-count 1`. Run no other `backlog` command first.
+9. Review the change.
+   - Git restore point: review `git status` and `git diff`.
+   - Backup restore point: run `diff -r` against the backup. `git status` cannot show untracked
+     or excluded changes. Run `git diff` too, for tracked files.
+10. Git restore point only: commit the migration on its own.
 
 ## Root-guard hook — opt-in enforcement (advanced)
 

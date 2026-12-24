@@ -142,19 +142,32 @@ wire it into its own CI the same way.
 Do these steps in order:
 
 1. Wait until no sweep lane or other session is live on the repo.
-2. Commit all work. A migration cannot be undone except through git.
-3. Check that git tracks the board config. If it does not, do not migrate. Git is the only
-   way back.
+2. Commit all work.
+3. Run `git ls-files <board config>`. If it prints the path, git is your restore point. If it
+   prints nothing, make a backup after step 6. The backup is then your restore point.
 4. The `backlog` binary is machine-wide. After the upgrade, every other Backlog.md project on
    the machine migrates on its first command. Commit those projects first.
 5. Upgrade: `npm i -g backlog.md@latest` or `brew upgrade backlog-md`.
 6. Run `backlog doctor`. It changes no files. Repair duplicate IDs before you migrate.
-7. Migrate once, in one worktree. Run `backlog task list --plain --max-count 1`. Run no other
+7. Without a git restore point, back up now:
+   - Make a new directory outside the repo. Do not use a temporary directory.
+   - Copy into it the board directory and the config file. Keep their relative paths.
+     With a root `backlog.config.yml`, its `backlog_directory` key names the board directory.
+   - Copy each `AGENTS.md` and `CLAUDE.md` that git does not track.
+   - Run `diff -r` between each original and its copy. It must print nothing.
+   - Keep the backup. Never delete it.
+8. Migrate once, in one worktree. Run `backlog task list --plain --max-count 1`. Run no other
    `backlog` command first.
-8. Review `git status` and `git diff`. A migration can print nothing.
-9. Commit the migration alone. Merge it.
-10. Update each other worktree from the default branch before you run `backlog` in it.
+9. Review the change. A migration can print nothing.
+   - With a git restore point, review `git status` and `git diff`.
+   - With a backup, run `diff -r` against it. `git status` cannot show untracked or excluded
+     changes.
+10. With a git restore point, commit the migration alone. Merge it. Update each other worktree
+    from the default branch before you run `backlog` in it.
 11. Remove the Backlog.md MCP entry in each project. From the project root, run
     `claude mcp get backlog`. The entry must be local scope with command `backlog` and args
     `mcp start`. Then run `claude mcp remove backlog -s local`.
 12. Re-run `pdlc:bootstrap`. Diff the drifted block, consent, and re-plant with `--force`.
+
+**To restore from a backup,** move the migrated board directory out of the repo. Copy the
+backup's files back to their places. The next 2.x `backlog` command migrates them again.
