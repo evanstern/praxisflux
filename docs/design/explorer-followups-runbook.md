@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the two board cards win. Plan-of-record is the board;
 this file carries only ordering, doctrine, and the log.
 
-**Status:** signed-off · operator sign-off on lanes: 2026-12-24 (operator, in chat: "Sign off, run it" — covers both merges once CI is green, the TASK-0164 criterion 4 rewording, and dispatch by model parameter)
+**Status:** done (2026-12-24) · was signed-off · operator sign-off on lanes: 2026-12-24 (operator, in chat: "Sign off, run it" — covers both merges once CI is green, the TASK-0164 criterion 4 rewording, and dispatch by model parameter)
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -128,3 +128,5 @@ status is `done`.
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
+| 2026-12-24 | TASK-0163 | #172 | 279ec896 | implementer ~123k tokens, 12 tool uses | spec 079; phases 1-2 in one dispatch (grouped: small prose task); served claude-sonnet-5-6; implementer made 2 unscheduled advisor consults; release v1.6.2 |
+| 2026-12-24 | TASK-0164 | #173 | 061394e3 | implementer ~131k tokens, 17 tool uses | spec 080; phases 1-4 in one dispatch (grouped: small fix); served claude-sonnet-5-6; failing test and fix share a commit (pre-commit rejects red); release v1.6.3 |
