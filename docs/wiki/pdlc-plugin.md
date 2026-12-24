@@ -5,7 +5,7 @@ kind: component
 sources:
   - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
   - pdlc/README.md@24207a4c832710220b2fde7163431e60cc923763
-  - pdlc/skills/bootstrap/SKILL.md@301e8a2a1e70ded12e9f8b37587c86c60c33faee
+  - pdlc/skills/bootstrap/SKILL.md@5c17611cbee6e0044a545c9092cc56b5da7c4a85
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
   - pdlc/scripts/plant.mjs@f8862e71c50286925052ec08d1222e31e20b0d41
@@ -144,8 +144,9 @@ The skill asks root, peers, planting mode and root-guard before any init or writ
 floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x` migrates only
 after consent (`backlog doctor`, with a consented `doctor --fix` for duplicate IDs, then
 `backlog task list --plain --max-count 1`), and a "no" stops bootstrap before any plant. Git
-is the restore point only when the config is tracked and `git ls-files --others` lists
-nothing in the board directory; otherwise a `diff -r`-verified backup outside the repo.
+is the restore point only when the config is tracked and `git ls-files --others` (board
+directory, root `AGENTS.md`, `CLAUDE.md`) lists
+nothing; otherwise a `diff -r`-verified backup outside the repo.
 `unknown` asks, never inits. Drift consent runs `--diff` and rescues user text first.
 `plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers the floor
 script and `plant.mjs`.

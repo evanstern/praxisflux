@@ -7,7 +7,7 @@ sources:
   - .github/workflows/ci.yml@0482f2c435b0269d3bb7bbb8b0e2b382f4cd1299
   - .github/workflows/release.yml@9747846042ffed9c3cc9158ef337619ab93b7c84
   - .githooks/pre-push@57e9ec2981b42d23ecc0c694cd6d464e5deeb127
-  - docs/releasing.md@fee51d229d2a573b97e4c5d904bb383961c27b33
+  - docs/releasing.md@28302ba76883f53038a0eac6f70058cc0fa44c2d
 ---
 
 # Release pipeline
