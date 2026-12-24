@@ -1,17 +1,18 @@
 ---
 name: pdlc-plugin
-description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
+description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md 2.0.5+ with consent-gated migration, Spec Kit, Jira) and two hooks.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@bfa2a4ceca82ee86e2e3ddde782f346ca728d5a8
-  - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
-  - pdlc/skills/bootstrap/SKILL.md@28251d1ecdbb559a3b5c86ee050ec4e81c4c8c33
+  - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
+  - pdlc/README.md@24207a4c832710220b2fde7163431e60cc923763
+  - pdlc/skills/bootstrap/SKILL.md@510282ce774cda0381bfbb683e6b35cab7803136
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
-  - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
+  - pdlc/scripts/plant.mjs@4944755fe9e7a74d56708e0ee638ce2362868190
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
+  - pdlc/scripts/backlog-floor.mjs@1ce4d2f5160e617b136a5d5560d6f797d2368b74
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@15875f1e2e27064ff65e4653d32a4e2f42837b59
+  - pdlc/templates/AGENTS.md@5791968c39140a1533fb502f3b37122814ab2c11
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
   - pdlc/hooks/README-read-size-gate.md@1a1f0f6b9190f83721f5dbca58b5518b72cb3119
@@ -44,8 +45,9 @@ orders, reply on the threads ([[pdlc-pr-review-sweep]]).
 Everything planted rides between `<!-- pdlc:grounding BEGIN/END -->` markers rendered from
 `pdlc/templates/AGENTS.md` into the host's `AGENTS.md` — composing with an existing one,
 refreshed wholesale, drift never overwritten without `--force`; `CLAUDE.md` is a thin
-`@AGENTS.md` pointer so Claude Code loads the same bytes (a legacy CLAUDE.md-resident block
-migrates only under `--force`, never silently). Peer conventions ride nested `pdlc:peer:*`
+`@AGENTS.md` pointer so Claude Code loads the same bytes (a legacy CLAUDE.md-resident block is
+replaced by a new render in AGENTS.md, only under `--force`; text added inside any block is
+deleted by a forced plant, and `--diff` shows it first). Peer conventions ride nested `pdlc:peer:*`
 sub-blocks, stripped unless opted in. [[pdlc-grounding-block]] owns both that mechanism in
 full and what the block *says* (the 101 principles and per-peer mappings, corpus-loading and
 Gates rules, `## Model tiers` and its `Dispatch:` record marker).
@@ -70,7 +72,7 @@ Bootstrap 0.17.0 (1.4.0, TASK-0152) wired the `backlog` MCP server at Claude Cod
 scope. **1.5.0 (TASK-0155, bootstrap 0.18.0) replaced that step**, since Backlog.md 2.x has no
 MCP server. Bootstrap now offers, and only on the operator's yes runs,
 `claude mcp remove backlog -s local`, for an entry that is local-scope with command `backlog`
-and args `mcp start`. Every other scope is left alone, and a missing `claude` CLI is reported.
+and args `mcp start`, before and independent of the migration question. Every other scope is left alone, and a missing `claude` CLI is reported.
 
 ## Deterministic core: scripts/plant.mjs
 
@@ -79,14 +81,17 @@ chassis and `template.mjs`:
 
 ```
 node ${CLAUDE_PLUGIN_ROOT}/scripts/plant.mjs --root <dir> [--name <n>] [--peer <p>]…
-       [--hook root-guard] [--local-only] [--check] [--force]
+       [--hook root-guard] [--local-only] [--check] [--diff] [--force]
 ```
 
 renders the expected block and lands it in `AGENTS.md`, reported as `agentsMd`
 (`created` | `appended` | `replaced` | `unchanged` | `drifted`); `CLAUDE.md`'s pointer state
 is reported separately as `claudeMd` (`created` | `pointer-added` | `unchanged` |
-`migrated` | `drifted` — the last two only for a legacy block, migrated only under
-`--force`). It also gitignores `.handoff/` (the [[handoff-protocol]] transport — tracked or
+`migrated` | `drifted` — the last two only for a legacy block: it is removed and a new
+render planted, only under `--force`; bytes outside the markers are preserved). `--diff`
+(`diffGrounding`, TASK-0157) prints a `git diff --no-index` of each on-disk block against the
+new render, sharing name, version and peer resolution with a real run, writes nothing under
+the root and exits 0. It also gitignores `.handoff/` (the [[handoff-protocol]] transport — tracked or
 local-only, below), and stamps the `.pdlc` sentinel — a JSON record of version + resolved
 name + peer choices + mode that fresh-vs-update keys on. Two load-bearing properties: the
 sentinel never advances past an unconfirmed drifted `agentsMd` or `claudeMd`; `--check`
@@ -94,7 +99,7 @@ writes nothing and exits 1 while planting is pending (the skill's output gate).
 
 Since 0.64.0 (spec 066) that failing path prints its **remedy** on stderr, not just the state
 (`drifted`) — a gate not naming the fix is half a gate ([[gates-convention]]). Two variants,
-since the states need different first steps: a `drifted` footprint must be DIFFED before
+since the states need different first steps: a `drifted` footprint must be diffed (`--diff`) before
 anyone consents to losing it, a merely-behind one just needs the plant run; both name
 `pdlc:bootstrap`, `--force`, `docs/releasing.md`. `--check` stays read-only (every write is
 `!check`-guarded), and this repo now runs it in `ci.yml` — the surface that makes that exit
@@ -120,11 +125,31 @@ Backlog.md, GitHub Spec Kit, and Jira are **officially supported peers**. Backlo
 Spec Kit are detected by CLI (`backlog`, `specify`); Jira differs **in kind** — no CLI to
 detect, so availability means the Atlassian MCP server's tools are present, never
 `command -v`. Absent a CLI peer the skill recommends installation (the plant's trace is the
-durable record); present, it asks opt-in and runs its init (`backlog init` / `specify init
---here`) or, for Jira, resolves `cloudId`/`projectKey` by discovery, skipping if already
+durable record); present, it asks opt-in and runs its init (`backlog init --defaults
+--no-agent-instructions` / `specify init --here`) or, for Jira, resolves `cloudId`/`projectKey` by discovery, skipping if already
 initialized. **Backlog.md and Jira are mutually exclusive** — one board, singular (design
 invariant 2) — so `plant.mjs` throws naming that reason. Opt-ins select which convention
 blocks render, recorded in `.pdlc`; an update re-presents them as defaults.
+
+## Backlog.md version floor (2.0.0, bootstrap 0.19.0, TASK-0157)
+
+Only when the backlog peer is opted in, bootstrap runs `scripts/backlog-floor.mjs` before any
+write. Its sole backlog command is `backlog --version`, compared numerically with
+`MINIMUM_VERSION` (`2.0.5`; a prerelease of it is below). It reports `binary.state`
+(`absent` | `below-floor` | `ok` | `unreadable`) and `board.data` (`none` | `1.x` | `2.x` |
+`unknown`), the latter from the config files alone (`backlog/config.yml`,
+`.backlog/config.yml`, `backlog.config.yml`; a top-level `backlog_data_version:` means 2.x).
+Exit codes follow the binary: 0 ok, 1 below-floor or unreadable, 3 absent, 2 usage.
+The skill asks root, peers, planting mode and root-guard before any init or write. Below the
+floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x` migrates only
+after consent (`backlog doctor`, with a consented `doctor --fix` for duplicate IDs, then
+`backlog task list --plain --max-count 1`), and a "no" stops bootstrap before any plant. Git
+is the restore point only when the config is tracked and `git ls-files --others` (board
+directory, root `AGENTS.md`, `CLAUDE.md`) lists
+nothing; otherwise a `diff -r`-verified backup outside the repo.
+`unknown` asks, never inits. Drift consent runs `--diff` and rescues user text first.
+`plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers the floor
+script and `plant.mjs`.
 
 ## Local-only planting mode — tracked vs. guest (spec 060)
 

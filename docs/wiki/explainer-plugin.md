@@ -3,7 +3,7 @@ name: explainer-plugin
 description: The explainer plugin — builds cited, house-style HTML explainers (PR explainers, architecture sites, decision briefings, onboarding guides) from wiki-first facts; read-only check suite in gates/, Stop hook keeps built dist/ pages self-contained.
 kind: component
 sources:
-  - explainer/.claude-plugin/plugin.json@9b649e589dc66891ac69292b890690b2e7466c6c
+  - explainer/.claude-plugin/plugin.json@5fe000fda809c0cd430704f8fadadc88211ef828
   - explainer/README.md@5585688ba082ad0e3590b9dc81cb0928ba162d42
   - explainer/skills/explainer/SKILL.md@f042dc487bc2c9bde4c501ec27434a38b0b0b2b8
   - explainer/agents/fact-gatherer.md@ee03a95205cd3180991285b308427fbfc25e7a1b

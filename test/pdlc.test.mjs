@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, existsSync, rmSync, statSync, lstatSync } from "node:fs";
+import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, existsSync, rmSync, statSync, lstatSync, readdirSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -125,11 +125,11 @@ test("sweep's Handing off names refactor-triage as the post-sweep review step", 
 
 // Frozen snapshot: catches an accidental byte change to the planted template between
 // deliberate content edits (each of which bumps this hash in the same commit). Last bumped
-// by TASK-0162: blob-pin wording, and explainer joins the Stop-hook list.
+// by TASK-0157: the Backlog.md block states the 2.0.5 floor, its guide and its Done and claim rules.
 test("template content is the frozen snapshot — bump this hash deliberately, in the same commit as the edit", () => {
   assert.equal(
     createHash("sha256").update(TEMPLATE).digest("hex"),
-    "2449ddf67fd53ebe6d5e4b72b399fb3bd86917b6d7c9d1e9c60c0d44a7bc2f81",
+    "2341affa6a5dc3a418d83fd18834e9715916af4a41aad72f451625e093bd0780",
   );
 });
 
@@ -415,7 +415,7 @@ function plantLegacy(root, options) {
   writeFileSync(join(root, "CLAUDE.md"), rendered);
 }
 
-test("migration: a legacy CLAUDE.md-resident block is drifted (not moved) without --force", () => {
+test("migration: a legacy CLAUDE.md-resident block is drifted (not touched) without --force", () => {
   const { root, done } = proj();
   try {
     plantLegacy(root, { peers: [] });
@@ -428,7 +428,7 @@ test("migration: a legacy CLAUDE.md-resident block is drifted (not moved) withou
   } finally { done(); }
 });
 
-test("migration: --force moves the block to AGENTS.md and leaves the pointer + surrounding text in CLAUDE.md", () => {
+test("migration: --force replaces the block with a render in AGENTS.md and leaves the pointer + surrounding text in CLAUDE.md", () => {
   const { root, done } = proj();
   try {
     const legacyBlock = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
@@ -515,7 +515,7 @@ test("plant --check: a drifted block FAILS the gate, a clean one passes, and not
     // gates-convention.md: a gate whose output doesn't say what to do is half a gate.
     assert.match(drift.out, /DRIFTED/);
     assert.match(drift.out, /pdlc:bootstrap/, "the fix line must name the skill to re-run");
-    assert.match(drift.out, /DIFF/, "the fix line must say to diff before consenting");
+    assert.match(drift.out, /--diff/, "the fix line must say to diff before consenting");
     assert.match(drift.out, /--force/, "the fix line must name the consent flag");
     assert.match(drift.out, /OUTSIDE the markers/, "the fix line must warn where edits survive");
 
@@ -1400,4 +1400,80 @@ test("pr-review-sweep phase-content anchors: head-branch lookup, standing orders
   assert.match(skill, /Deferral = task, not PR/, "must resolve the ambiguous 'create the PR' for deferrals");
   assert.match(skill, /pull\/<N>\/head/, "merged/squashed PRs are read through the PR ref");
   assert.match(skill, /outward-facing/, "replies must be gated as outward-facing");
+});
+
+// --- TASK-0157: --diff shows what --force would delete; a forced replace keeps outside bytes ---
+
+const runDiff = (root, ...extra) =>
+  spawnSync(process.execPath, [PLANT_CLI, "--root", root, "--diff", ...extra], { encoding: "utf8" });
+const tree = (root) => readdirSync(root, { recursive: true }).sort()
+  .map((f) => (statSync(join(root, f)).isDirectory() ? [f] : [f, readFileSync(join(root, f), "utf8"), statSync(join(root, f)).mtimeMs]));
+const withUserLine = (text, line) => text.replace("## The loop", `## The loop\n\n${line}`);
+
+test("--diff shows user text inside the block as removed, in AGENTS.md and in a legacy CLAUDE.md, writing nothing", () => {
+  const { root, done } = proj();
+  try {
+    const block = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
+    writeFileSync(join(root, "AGENTS.md"), withUserLine(block, "USER RULE IN AGENTS"));
+    writeFileSync(join(root, "CLAUDE.md"), withUserLine(block, "USER RULE IN CLAUDE"));
+    const before = tree(root);
+    const r = runDiff(root);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /^--- a\/on-disk\/AGENTS\.md$/m);
+    assert.match(r.stdout, /^--- a\/on-disk\/CLAUDE\.md$/m);
+    assert.match(r.stdout, /^-USER RULE IN AGENTS$/m);
+    assert.match(r.stdout, /^-USER RULE IN CLAUDE$/m);
+    assert.deepEqual(tree(root), before, "--diff must write nothing under root");
+  } finally { done(); }
+});
+
+test("--diff resolves the recorded name and the given peers, and is empty when nothing would change", () => {
+  const { root, done } = proj();
+  try {
+    execFileSync(process.execPath, [PLANT_CLI, "--root", root, "--name", "other", "--peer", "backlog"], { stdio: "pipe" });
+    assert.equal(runDiff(root, "--peer", "backlog").stdout, "");
+    assert.match(runDiff(root).stdout, /^-<!-- pdlc:peer:backlog BEGIN -->$/m, "omitting a peer shows its block removed");
+    assert.doesNotMatch(runDiff(root).stdout, /^[-+]# /m, "the recorded name is kept");
+  } finally { done(); }
+});
+
+test("three forced replaces leave the bytes outside the markers identical", () => {
+  const { root, done } = proj();
+  try {
+    plant(root, opts({ peers: [] }));
+    const head = "# Mine\n\n\nabove\n\n";
+    const tail = "\n## Below\n\nkeep  \n\n\n";
+    const block = extractBlock(readFileSync(join(root, "AGENTS.md"), "utf8")).block.replace(/\n$/, "");
+    writeFileSync(join(root, "AGENTS.md"), head + block + tail);
+    for (const version of ["10.0.0", "11.0.0", "12.0.0"]) {
+      assert.equal(plant(root, opts({ peers: [], version, force: true })).agentsMd, "replaced");
+      const found = extractBlock(readFileSync(join(root, "AGENTS.md"), "utf8"));
+      assert.equal(found.before, head);
+      assert.equal(found.after, tail);
+    }
+  } finally { done(); }
+});
+
+test("migration keeps the CLAUDE.md bytes around the legacy block, without extra newlines", () => {
+  const { root, done } = proj();
+  try {
+    const block = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
+    writeFileSync(join(root, "CLAUDE.md"), `${block}\n\n## Project\n\n\ntext\n\n`);
+    plant(root, opts({ peers: [], force: true }));
+    assert.equal(readFileSync(join(root, "CLAUDE.md"), "utf8"), `${POINTER}\n\n\n## Project\n\n\ntext\n\n`);
+  } finally { done(); }
+});
+
+test("--diff delivers a diff larger than a pipe buffer in full", () => {
+  const { root, done } = proj();
+  try {
+    const block = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
+    const added = Array.from({ length: 6000 }, (_, i) => `user rule ${i} ${"x".repeat(40)}`).join("\n");
+    writeFileSync(join(root, "AGENTS.md"), withUserLine(block, `${added}\nLAST USER RULE`));
+    const r = runDiff(root);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(r.stdout.length > 256 * 1024);
+    assert.match(r.stdout, /^-LAST USER RULE$/m);
+    assert.equal(r.stdout.match(/^-user rule /gm).length, 6000);
+  } finally { done(); }
 });

@@ -50,7 +50,7 @@ const newRunId = () => `run-${Date.now().toString(36)}-${Math.random().toString(
 function scratchFixture(fixture) {
   const dir = mkdtempSync(join(tmpdir(), "n8n-pilot-"));
   git(dir, "init", "-q");
-  execFileSync("backlog", ["init", "pilot", "--agent-instructions", "none", "--check-branches", "false"], { cwd: dir });
+  execFileSync("backlog", ["init", "pilot", "--defaults", "--no-agent-instructions", "--check-branches", "false"], { cwd: dir });
   execFileSync("backlog", ["task", "create", "Payments feature", "-d", "Spec: specs/001-pay/", "--plain"], { cwd: dir });
   mkdirSync(join(dir, "specs", "001-pay"), { recursive: true });
   writeFileSync(join(dir, "specs", "001-pay", "spec.md"), "s");

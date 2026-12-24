@@ -11,7 +11,8 @@ on the host's configured provider (`.board.json`'s `provider`, spec 054).
 
 **Invariant (spec 055 R3): no behavior change for a `backlog` host.** Every `backlog` column
 below is the exact command a Backlog.md host runs today — reading this table and following it
-produces byte-identical behavior to reading the skill's old prose directly.
+produces byte-identical behavior to reading the skill's old prose directly. (TASK-0157 later
+raised the floor to Backlog.md 2.0.5, so the `backlog` column describes 2.x behavior.)
 
 The verb set below was derived from the real call sites in the six skills, not invented —
 see `specs/055-board-verb-table/findings/phase-1-call-sites.md` for the full enumeration,
@@ -22,7 +23,7 @@ real instructions, and which real call sites the naive grep missed.
 
 | Verb | Intent | Preconditions | Evidence artifact | `backlog` | `jira` |
 |---|---|---|---|---|---|
-| `board:list` | Enumerate or search open work | Board configured (`.board.json`, or the `backlog` default); a query string for the search form | The printed listing itself (read-only; the caller inspects it in the same turn) | `backlog task list --exclude-status Done --plain --max-count 1000` (enumerate open work; name the board's final status) / `backlog search "<query>" --plain --max-count 1000` (search by title). Backlog.md 2.x stops at 50 rows without `--max-count` | JQL scoped to `projectKey` + open `statusMap` values; add `text ~ "<query>"` for the search form |
+| `board:list` | Enumerate or search open work | Board configured (`.board.json`, or the `backlog` default); a query string for the search form | The printed listing itself (read-only; the caller inspects it in the same turn) | `backlog task list --exclude-status Done --plain --max-count 1000` (enumerate open work; name the board's final status) / `backlog search "<query>" --plain --max-count 1000` (search by title). Backlog.md stops at 50 rows without `--max-count` | JQL scoped to `projectKey` + open `statusMap` values; add `text ~ "<query>"` for the search form |
 | `board:view` | Read one item fully | The id/key exists on the board | The returned item body | `backlog task view <id> --plain` | `getJiraIssue` |
 | `board:create` | Spike a new item | `board:list`/search already ruled out an existing duplicate | The new item's id, printed/returned by the create call | `backlog task create "<title>" -d "<description>"` | **Exactly ONE `createJiraIssue` call, ZERO discovery calls** — `cloudId`/`projectKey`/`issueTypeName` all come from `.board.json` (a missing one is a config error naming the field, not a discovery conversation), and `additional_fields.assignee.id` from `defaultAssignee` (`"self"` resolves via `atlassianUserInfo` **once per session**; an explicit account id skips even that). A spiked card has no `Spec:` marker, so it is **not** mirror content and must **not** trigger a sync — slow spiking is what this row exists to prevent. A display name is **not** an account id: resolve it via `lookupJiraAccountId` first. |
 | `board:link-spec` | Plant or replant the `Spec: <dir>` marker | A spec dir exists under `specs/` | `MARKER` (`bridge.mjs:238`, `/^Spec:\s*(\S+?)\/?\s*$/m`) matches the item's description | Last line of the description at create time, or `task edit <id> -d "..."` preserving existing text and appending the marker when it's missing | Last line of the description, same rule — **outside** the `<!-- spec-phases -->` block (see R2 below) |
@@ -34,7 +35,7 @@ real instructions, and which real call sites the naive grep missed.
 | `board:note` | Append a progress note | The item exists | The new note/comment, timestamped | `task edit <id> --append-notes "<note>"` | `addOrEditJiraIssueComment` |
 | `board:label` | Add or remove a label | For anything but ad-hoc use, the label is one of `docs/task-labels.md`'s vocabulary | The label present/absent in the item's `labels` (mirrored into `.board/links.json`'s `labels: []`) | `task edit <id> --add-label <label>` (one label per invocation; frontmatter `labels:`) | `editJiraIssue`'s `labels` field |
 | `board:sync-mirror` | Refresh `.board/links.json` from the provider | `.board.json` names this provider | `.board/links.json` matches the recomputed projection (backlog), or carries a fresh `observedSha` that is an ancestor of `HEAD` (jira) | `node lib/board-mirror.mjs --check --root <dir>` (deterministic recompute + drift check) | Run the `board:sync` skill (spec 056; MCP-backed, evidentiary — no node-only recompute exists) |
-| `board:init` | Stand up the board for this project (one-time, per peer) | The peer was opted into during `pdlc:bootstrap`'s peer prompt | `backlog/` directory exists (backlog), or `.board.json` exists and `validateBoardConfig` reports no problems (jira) | `backlog init "<project name>"` (skip if `backlog/` already exists) | Discover `cloudId`/`projectKey`/`issueTypeName` (+ assignee default) via the Atlassian MCP tools, confirm with the operator, write `.board.json` (skip if it already exists) |
+| `board:init` | Stand up the board for this project (one-time, per peer) | The peer was opted into during `pdlc:bootstrap`'s peer prompt | `backlog/` directory exists (backlog), or `.board.json` exists and `validateBoardConfig` reports no problems (jira) | `backlog init "<project name>" --defaults --no-agent-instructions` (only when no board exists; `pdlc:bootstrap` decides) | Discover `cloudId`/`projectKey`/`issueTypeName` (+ assignee default) via the Atlassian MCP tools, confirm with the operator, write `.board.json` (skip if it already exists) |
 
 A row with no real evidence artifact is a wish, not a verb (`docs/principles.md` P1) — every
 row above names one. **Dropped from consideration:** `board:plan` (a task's `--plan` field).
@@ -108,7 +109,10 @@ a green check that means less than they think.
 
 ## Preconditions common to every verb
 
-A provider's tooling must be reachable before any verb resolves against it — `backlog
---help` succeeding (Backlog.md CLI installed) or `.board.json` naming a configured provider.
+A provider's tooling must be reachable before any verb resolves against it: a Backlog.md
+2.0.5+ binary with migrated board data, or `.board.json` naming a configured provider.
+`pdlc:bootstrap` checks the binary and the data and runs the migration. On 1.x data, almost any
+`backlog` command migrates it, so do not run one first. `backlog agent-instructions` is the
+CLI's own guide.
 This is a one-time check per skill run, not a per-verb precondition, so it isn't repeated in
 every row above.

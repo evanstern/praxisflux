@@ -1,6 +1,6 @@
 {
   "name": "architecture-explorer",
-  "version": "1.6.3",
+  "version": "2.0.0",
   "description": "Build an interactive architecture explorer from design docs, code, transcripts or an interview: four detail levels, a request tour, a glossary and a draw.io export, built by briefed subagents with a read-only self-contained output gate.",
   "author": {
     "name": "praxisflux maintainers"

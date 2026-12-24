@@ -7,7 +7,7 @@ sources:
   - .github/workflows/ci.yml@0482f2c435b0269d3bb7bbb8b0e2b382f4cd1299
   - .github/workflows/release.yml@9747846042ffed9c3cc9158ef337619ab93b7c84
   - .githooks/pre-push@57e9ec2981b42d23ecc0c694cd6d464e5deeb127
-  - docs/releasing.md@aef2c5bf35de2b06a34f482b5688b2431bf29245
+  - docs/releasing.md@79b0382317e187072676db697cb034a6fa663a47
 ---
 
 # Release pipeline
@@ -33,8 +33,11 @@ silent skip of the increase check). Every SKILL.md carries a `version:` for this
 (patch/minor/major, the skill rule, recipes) lives in `docs/releasing.md`, linked from
 `AGENTS.md` — as does the **re-plant obligation** a bump carries for downstream hosts
 ("Re-planting a downstream project after an upgrade": the `.pdlc`-vs-installed staleness test,
-the bootstrap → `--check` → diff → consent → `--force` sequence, and the rule that project
-edits belong outside the markers because the block refreshes wholesale).
+the bootstrap → `--check` → `--diff` → rescue in-block text → consent → `--force` sequence, and the rule that project
+edits belong outside the markers because the block refreshes wholesale). The same section holds
+the **2.0.0 migration**: the Backlog.md 2.0.5 floor, and the commit-first, migrate-once,
+backup-when-git-cannot-restore, `doctor --fix` and MCP-removal steps for Backlog.md hosts (Jira and board-less hosts
+only re-plant).
 
 ## CI workflow
 

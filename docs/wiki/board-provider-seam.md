@@ -6,7 +6,7 @@ sources:
   - lib/board-mirror.mjs@650333d66234aeeb34385fda777a3bc98978871e
   - spec-bridge/gates/bridge.mjs@6b7d57b9e86811f520a411724ecaacc38d9765ad
   - spec-bridge/skills/board-sync/SKILL.md@fc77c826f4605830af54c0cd9761770a3a775f29
-  - docs/board-verbs.md@a1d5559e6a8f13dcee53f7abdd46fef810eea571
+  - docs/board-verbs.md@5982b45a01569352ec29070e6f3a1790ffffeacc
   - docs/design/board-provider-seam.md@352b1488e4e95b791f99f44fc595b53f649f3b0f
 ---
 
@@ -72,6 +72,12 @@ every Jira card would be held. `planIntents` and `renderJira` output is unaffect
 and passes `--max-count` (2.x stops at 50 rows); `board:claim` reads the holder first, sends
 a status-only edit when this lane already holds the card, stops on any other holder, and
 never passes `--take-over`; `board:final` holds while a human criterion is open.
+
+Since 2.0.0 (TASK-0157) Backlog.md 2.0.5 is the minimum version. `docs/board-verbs.md` makes a
+2.0.5+ binary with migrated board data the common precondition, names
+`backlog agent-instructions` as the CLI's guide, and gives `board:init` as
+`backlog init "<name>" --defaults --no-agent-instructions`. `pdlc:bootstrap` checks the binary
+and data ([[pdlc-plugin]]).
 
 ## The MCP-free boundary
 

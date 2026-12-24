@@ -3,7 +3,7 @@ name: pdlc-refactor-triage
 description: The pdlc:refactor-triage skill — the post-sweep (and periodic) debt evaluator: sweep → refactor-triage → debt tasks → next sweep; four entry modes (range, whole-repo, headless, since-last-triage); team-review is the evaluation engine via its lens (inline pass when absent); a range-only intent-drift pass vs runbook + specs + pinned wiki notes; accept/reject/defer dispositions in a tracked record; accepted findings carded via the `board:create` verb.
 kind: component
 sources:
-  - pdlc/skills/refactor-triage/SKILL.md@bbd20a477d142ee0b09b113667ec87decfd3fb36
+  - pdlc/skills/refactor-triage/SKILL.md@6e010235ccdf2971da6bce24f8a8030b41a0d80a
 ---
 
 # pdlc:refactor-triage — evaluate merged work, card the debt
@@ -24,7 +24,7 @@ Gate → four phases → gate:
 
 - **Precondition gate:** a git repo (findings are file:line against real commits); a
   `backlog/` board — no board means nothing to execute onto, a hard stop naming
-  `pdlc:bootstrap`/`backlog init` as what must run first; range mode requires the range
+  `pdlc:bootstrap` (with the Backlog.md peer) as what must run first; range mode requires the range
   to resolve (`git rev-list --count <from>..<to>`) — an unresolvable range stops, never
   silently falls back to whole-repo — and expects the intent record (sweep runbook under
   `docs/design/`, merged PR specs under `specs/`, pinned `docs/wiki/` notes), degrading

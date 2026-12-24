@@ -104,7 +104,7 @@ This project uses Backlog.md for tasks (plans, acceptance criteria, Q&A), drafts
 - `backlog <command> --help` — Commands and options (record changes via CLI only).
 <!-- BACKLOG.MD GUIDELINES END -->
 
-<!-- pdlc:grounding BEGIN v1.6.3 — planted by pdlc:bootstrap; refreshed wholesale on update. Keep project-specific edits OUTSIDE this block. -->
+<!-- pdlc:grounding BEGIN v2.0.0 — planted by pdlc:bootstrap; refreshed wholesale on update. Keep project-specific edits OUTSIDE this block. -->
 # praxis — praxis development lifecycle (PDLC)
 
 This project is developed with the **praxisflux** plugin suite. This block is the always-on
@@ -296,6 +296,9 @@ hand edit silently decouples the pin from the config until someone runs `--check
 Backlog.md is this project's kanban; the board is the plan of record. Statuses flow
 **To Do → In Progress → Done**.
 
+- Backlog.md 2.0.5 or later is required. `backlog agent-instructions` is the CLI's own guide.
+- Done needs every criterion checked. Never pass `--force`.
+- Do not take over a card another lane holds. Stop and surface it. Never pass `--take-over`.
 - Start from `backlog task list --exclude-status Done --plain --max-count 1000`; read a task with `backlog task view TASK-x --plain`.
 - Record plans (`--plan`), progress (`--append-notes`), and tick acceptance criteria
   (`--check-ac <n>`) as they come true; finish with `--final-summary` and `-s Done`.
