@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-24T17:57:53.364Z",
+  "generatedAt": "2026-12-24T18:01:25.157Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4171,17 +4171,17 @@
       "acs": [
         {
           "index": 1,
-          "checked": false,
+          "checked": true,
           "text": "references/architect-guide.md names non-cloud boundary kinds, with repository, host project and external services as examples"
         },
         {
           "index": 2,
-          "checked": false,
+          "checked": true,
           "text": "The guide tells the architect to propose a boundary set when the sources define none, and to record it as a judgment call in model-summary.md"
         },
         {
           "index": 3,
-          "checked": false,
+          "checked": true,
           "text": "references/data-contract.md states whether boundaries[].contains holds zone ids, component ids, or both"
         },
         {
@@ -4191,7 +4191,7 @@
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Guide and contract"
         },
         {

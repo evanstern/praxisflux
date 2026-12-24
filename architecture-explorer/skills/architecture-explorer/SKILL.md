@@ -1,6 +1,6 @@
 ---
 name: architecture-explorer
-version: 0.1.0
+version: 0.1.1
 description: Build an interactive architecture explorer page from design docs, code, meeting transcripts or an interview. The page has four detail levels (an isometric Overview map, Intermediate and Technical box-and-arrow diagrams, and a System diagram that downloads for draw.io or as PNG), clickable components with per-level details and verified documentation links, an animated "Watch a request" tour, and a searchable glossary. It orchestrates subagents for modeling, writing, diagrams, images, building and verification. Use it when someone wants to explain or present a system's architecture visually to a mixed audience, says "architecture explorer", "explain this architecture interactively", or invokes /architecture-explorer.
 ---
 
@@ -71,7 +71,7 @@ Talk to the user in their language; ask the interview questions in it too. **Eve
 Brief the **architect** (general-purpose agent):
 > Read `${CLAUDE_PLUGIN_ROOT}/skills/architecture-explorer/references/architect-guide.md` and `${CLAUDE_PLUGIN_ROOT}/skills/architecture-explorer/references/data-contract.md`. The sources are listed in `<OUT>/work/intake.md` (copy or summarize each into `<OUT>/work/sources/`). Write `<OUT>/work/model.json` and `<OUT>/work/model-summary.md`. Write nothing outside `<OUT>/work/`. Report counts and anything you could not decide.
 
-**Checkpoint A:** show the user `model-summary.md`: the zones with their components, the main flow, the tour plan and the open questions. Ask them to confirm or correct it. Apply corrections yourself in `model.json` (small ones), or send them back to the architect. Don't start Phase 2 until the user agrees.
+**Checkpoint A:** show the user `model-summary.md`: the zones with their components, the main flow, the tour plan, the boundaries with their judgment calls and the open questions. Ask them to confirm or correct it. Apply corrections yourself in `model.json` (small ones), or send them back to the architect. Don't start Phase 2 until the user agrees.
 
 ## Phase 2: Content, diagrams, docs, tour and images (parallel)
 
