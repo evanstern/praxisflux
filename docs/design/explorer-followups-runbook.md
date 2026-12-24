@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the two board cards win. Plan-of-record is the board;
 this file carries only ordering, doctrine, and the log.
 
-**Status:** draft · operator sign-off on lanes: pending
+**Status:** signed-off · operator sign-off on lanes: 2026-12-24 (operator, in chat: "Sign off, run it" — covers both merges once CI is green, the TASK-0164 criterion 4 rewording, and dispatch by model parameter)
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
