@@ -3,7 +3,7 @@ name: reorient-plugin
 description: The reorient plugin — a corpus-grounded reorientation loop where N parallel evaluators judge research branches under a stated lens against the project's wiki and board, the operator steers between rounds, and one synthesis lands as board moves; proven by an output gate over per-branch analyses and synthesis sections. Runs are session-owned, worktree-first, and target-rooted — records live at the TARGET project's root, wherever the CLI is invoked from (reorient-run-ownership).
 kind: component
 sources:
-  - reorient/.claude-plugin/plugin.json@dd64b48542bac959d6f07256ffbf907d4f57a39f
+  - reorient/.claude-plugin/plugin.json@905bff3ca2c7b44b050be9a7bbca44b0ac63d3a5
   - reorient/skills/reorient/SKILL.md@296cb27760d4d3c777ee3f5487e67ae0ab78cab8
   - reorient/gates/reorient.mjs@d8debce6c7243b9a7b13516a63c4930639519f95
   - reorient/hooks/hooks.json@14f49ae0ca467a65501d1382d8ae798bdb029061

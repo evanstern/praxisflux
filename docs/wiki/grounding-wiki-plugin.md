@@ -3,10 +3,10 @@ name: grounding-wiki-plugin
 description: The grounding-wiki plugin — builds and maintains a code-grounded corpus at docs/wiki in a target repo, with notes pinned to blob (content) shas, a git-based freshness gate (scope full or pr, fan-out warning) that also enforces the corpus-spec v2 token budgets (capsule/body size, CAPSULES.md currency), legacy-commit-pin migration, and a generator for the CAPSULES.md capsule rollup.
 kind: component
 sources:
-  - grounding-wiki/.claude-plugin/plugin.json@bfca85dd41894b5fb9b8cd430f3bcff47513e4cd
+  - grounding-wiki/.claude-plugin/plugin.json@28ed93015188fdf24c977e380d639471a55b47d0
   - grounding-wiki/skills/wiki-build/SKILL.md@c947f40a66b649b5b7eaa2892762486a50b72cb7
-  - grounding-wiki/skills/wiki-update/SKILL.md@3c6e932b665f614fbca6932c73513aba5023d2dd
-  - grounding-wiki/gates/freshness.mjs@5b448fa91ebb7d138aad7368adc27f3b356b4c3f
+  - grounding-wiki/skills/wiki-update/SKILL.md@f45fe46a5cdc74ce253f71ed4df9f438e7f53eef
+  - grounding-wiki/gates/freshness.mjs@b4ef820f249f2e05107b0cc3060f07df875d257e
   - grounding-wiki/gates/pins.mjs@e59abb1135be305674c6b17b7a0fb92c077c6a0d
   - grounding-wiki/gates/repin-window.mjs@f8313f92a45a1bcd30c5fe7febaa949b69966bc9
   - grounding-wiki/gates/capsules.mjs@8e6260051c3bb1eac6dbe8d063fd503b54dd90ec
@@ -55,7 +55,7 @@ then the rest (code read first; paths and symbols, never line numbers), then gen
 (`gates/cli.mjs plan <repo-root> [corpus-dir]`): silence means "wiki fresh, stop"; "not a
 corpus" means offer `wiki-build`; otherwise plan splits the stale set into computed
 bookkeeping and judgment. For a blob-pinned note, plan diffs each stale source's pinned
-blob against its current blob when reachable; an undiffable change (unreachable pin, or a
+blob against the working-tree file (committed or not) when reachable; an undiffable change (unreachable pin, or a
 changed directory, whose "sha" has no single object) goes straight to NEEDS-REVIEW.
 **RE-PIN-ONLY** entries (every changed line a lockstep version stamp, note quotes no semver
 literal) print a runnable `scripts/repin.mjs <note>` line — one-arg blob, `<note> <head>`
@@ -64,7 +64,7 @@ order. Opt-in (`structured-offload.json` present): `scripts/triage-offload.mjs` 
 routes each REVIEW entry through the shared `structured-offload` seam first — ROUTE ONLY,
 never the note's prose — a checked-out `computed-re-pin` re-pins as a RE-PIN-ONLY line,
 everything else falls into the loop unchanged; no config is a no-op. For review notes the
-skill reads the diff (the blob diff above, or `git diff P..HEAD -- <sources>` for legacy),
+skill reads the diff (`git diff <pinned blob> -- <path>`, or `git diff P..HEAD -- <sources>` for legacy),
 updates every claim to match current source, then re-pins — **never bump a pin without
 reading the diff**, except through RE-PIN-ONLY lines or a validated offloaded
 `computed-re-pin`. `scripts/repin.mjs` is the pin loop's one writer: one-arg rewrites every

@@ -4,7 +4,7 @@ description: Per-file coverage of single-plugin output-gate suites — grounding
 kind: pattern
 sources:
   - test/grounding-wiki.capsules.test.mjs@570dcefe0c658e6aadab35b6ad85cdaf2c549a83
-  - test/grounding-wiki.freshness.test.mjs@fe2a9920f00a16fee0800d3dcf7b0360987aee3e
+  - test/grounding-wiki.freshness.test.mjs@01f91f354cc5f2e723a7d39d16479ab8a372f2c5
   - test/phase-status.test.mjs@cd543610fe093790b994690c5ff3f27a59221be5
   - test/project-gates.test.mjs@8f60358be4033fe8a52d548d50ad82ed4b07bc80
   - test/reorient.test.mjs@06b0e88c0c2dae348eb9939cdd6d38594289db03
@@ -31,7 +31,7 @@ suites that prove one plugin's own output gate against its own fixtures. pdlc's 
   `noteSources`/`parseSourcesBlock` — inline `[a, b]` arrays and block lists
   staleness-check identically; missing/renamed source paths block naming note + path)
   against a throwaway git repo, plus the plan loop (`classifyNote` truth table,
-  stamp-only re-pin round-trip through `repin.mjs`, code-diff work orders,
+  stamp-only re-pin round-trip through `repin.mjs`, code-diff/uncommitted work orders,
   fresh-corpus silence, repin refusals incl. unknown hashes and notes outside git), plus
   `scope: "pr"` (own drift fails, inherited drift warns, pin-only PRs pass, missing base
   fails closed) and the fan-out warning with `fanout_exempt`.

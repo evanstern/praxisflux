@@ -298,13 +298,15 @@ export function planFreshness(repoRoot, corpusDir = "docs/wiki") {
         });
         continue;
       }
+      // Pinned blob versus working-tree file. Never name p.curSha: uncommitted content has no
+      // object in the store (git says "bad object"), and plan must not write one.
       const files = changed.map((p) => {
-        const numstat = git(repoRoot, ["diff", "--numstat", p.sha, p.curSha]);
+        const numstat = git(repoRoot, ["diff", "--numstat", p.sha, "--", p.path]);
         const [plus, minus] = numstat ? numstat.split("\t") : ["0", "0"];
         return { path: p.path, plus: +plus || 0, minus: +minus || 0 };
       });
       const changedLines = changed.flatMap((p) =>
-        git(repoRoot, ["diff", "-U0", p.sha, p.curSha])
+        git(repoRoot, ["diff", "-U0", p.sha, "--", p.path])
           .split("\n")
           .filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
           .map((l) => l.slice(1))
