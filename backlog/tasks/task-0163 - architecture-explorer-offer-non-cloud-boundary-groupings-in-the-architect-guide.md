@@ -3,15 +3,22 @@ id: TASK-0163
 title: >-
   architecture-explorer: offer non-cloud boundary groupings in the architect
   guide
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:01Z'
+updated_date: '2026-12-24T17:57:04Z'
+field_updated_at:
+  status: '2026-12-24T17:57:04.902Z'
+  content: '2026-12-24T17:57:04.902Z'
 labels: []
 dependencies: []
 ordinal: 188000
 workflow_history:
   - at: '2026-12-24T17:51:03Z'
     status: To Do
+  - at: '2026-12-24T17:57:04Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -27,3 +34,9 @@ The architect guide lists boundaries only as cloud accounts, VPCs and tenants. F
 - [ ] #3 references/data-contract.md states whether boundaries[].contains holds zone ids, component ids, or both
 - [ ] #4 The plugin version is raised and all repo gates pass
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Spec: specs/079-explorer-boundary-kinds
+<!-- SECTION:NOTES:END -->

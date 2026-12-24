@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-24T16:47:03.496Z",
+  "generatedAt": "2026-12-24T17:57:04.945Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4162,6 +4162,33 @@
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0163",
+      "status": "In Progress",
+      "specDir": "specs/079-explorer-boundary-kinds",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "references/architect-guide.md names non-cloud boundary kinds, with repository, host project and external services as examples"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "The guide tells the architect to propose a boundary set when the sources define none, and to record it as a judgment call in model-summary.md"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "references/data-contract.md states whether boundaries[].contains holds zone ids, component ids, or both"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "The plugin version is raised and all repo gates pass"
+        }
       ]
     }
   ]
