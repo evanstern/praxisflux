@@ -67,7 +67,7 @@ publish.
 | `gates/check.mjs` | The read-only checks `check` runs. Never writes to disk. |
 | `gates/explainer.mjs` | The Stop-hook gate: built `dist/` pages stay self-contained. |
 | `templates/AGENTS.md` | The marked always-on block `plant` lands in a host project's `AGENTS.md` (with a `CLAUDE.md` pointer). |
-| `lib` | Symlink to the shared praxisflux chassis (`selfcontained`, `markdown`, `project-root`, `gate-runner`, `template`). |
+| `lib` | Vendored copy of the shared praxisflux chassis, stamped by `scripts/sync-lib.mjs` (`selfcontained`, `markdown`, `project-root`, `gate-runner`, `template`). |
 | `core/` | Lowest layer of the lookup: patterns, diagrams, profiles, brand, rules, shell. |
 
 Every reference to a bundled file uses `${CLAUDE_PLUGIN_ROOT}`, never `~/`, an
