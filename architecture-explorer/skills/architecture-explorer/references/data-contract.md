@@ -85,7 +85,7 @@ Rules:
 - `zones`: 4 to 8. Each zone is one building on the Overview map. `cell` is its position on an isometric grid: integers, with x and y from 0 to 3. Neighbors in `roads` should sit in adjacent cells, so the roads stay short and don't cross.
 - `components`: every box that appears in any diagram. A component may have `"zone": null` when it belongs to no Overview building (delivery tooling, environments, CI). It still shows in diagrams, the panel and the glossary. Ids are kebab-case and unique across zones, components and actors. `facts` are short claims taken from the sources. Writers use only these facts plus what the sources say, so put every relevant detail here.
 - `status`: `later` = planned after the first version. `tbd` = not decided yet. Both render dashed with a "Later" tag.
-- `boundaries[].contains` holds zone ids, component ids, or both in one array. A zone id means every component of that zone. Put each component in at most one boundary.
+- `boundaries[].contains` holds zone ids, component ids, or both in one array. A zone id means every component of that zone. Put each component in at most one boundary. In the example, `web` and `orders` are zone ids and `cognito` is a component id.
 - `flows[0]` is the main request. It drives the tour and the numbered arrows in the Technical diagram. Number its steps 1..N, in time order.
 - `tourPlan`: 6 to 10 tour steps, in order. `covers` lists the `flows[0]` step numbers each tour step explains; together they cover 1..N exactly once, in order.
   - Diagram agents light an edge in tour step k (`tour: [k]`, 0-based) when it carries a flow step listed in `tourPlan[k].covers`.

@@ -29,7 +29,7 @@ List every input you used in `sources` (short human names such as "design doc v3
 4. **Boundaries:** cloud accounts, VPCs, tenants, "to be decided" boundaries.
    - Use non-cloud boundary kinds too. For a repository-and-tooling subject, use "repository, host project, external services".
    - If the sources define no boundary, propose a boundary set. Base it on where each component lives or runs.
-   - Write the proposal in `model-summary.md` as a judgment call, so the operator confirms it at Checkpoint A.
+   - Write the proposal in `model-summary.md` as a judgment call, so the user confirms it at Checkpoint A.
    - Leave `boundaries` empty only when no boundary would help a reader. Say so in `model-summary.md`.
 5. **Flows:** `flows[0]` = the main user request, end to end, in 8 to 16 numbered steps.
    - Each step has `from`, `to`, a short arrow `label` and a one-line `what`.

@@ -5,7 +5,7 @@ kind: component
 sources:
   - architecture-explorer/.claude-plugin/plugin.json@c0e87368f1d04be419ac7a3208c79f6fc38d7715
   - architecture-explorer/skills/architecture-explorer/SKILL.md@74e2fc7ef8357829fcb9d95ee61587c6c88efde2
-  - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5b3d560d43e14d96a15aa6130b77567ceab25cfb
+  - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
   - architecture-explorer/skills/architecture-explorer/references/images.md@e8bb503e73477ec513fc501e9b98d6caff66a60f
   - architecture-explorer/skills/architecture-explorer/references/site-spec.md@2e3892c723b442efd52556284e56475b74dbc5e0
   - architecture-explorer/skills/architecture-explorer/references/themes.md@1ec2eb05dbecdd2aaa1c85a9939a9f03ef574d4f
