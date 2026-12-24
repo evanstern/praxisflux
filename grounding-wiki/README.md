@@ -1,8 +1,8 @@
 # grounding-wiki
 
 Build and maintain a **code-grounded corpus** for a codebase: `docs/wiki/` of per-concept
-Markdown notes, each pinned to the commit it was verified against (`verified_against:`) and
-to the source paths whose change invalidates it (`sources:`). Format:
+Markdown notes, each listing the source paths whose change invalidates it (`sources:`), with
+each path pinned to its content (blob) sha (`path@<sha>`). Format:
 [`docs/corpus-spec.md`](../docs/corpus-spec.md) (repo-level, shared by all praxisflux plugins).
 
 - **`wiki-build`** — generate the corpus from a codebase (survey → notes → index → gate).

@@ -125,11 +125,11 @@ test("sweep's Handing off names refactor-triage as the post-sweep review step", 
 
 // Frozen snapshot: catches an accidental byte change to the planted template between
 // deliberate content edits (each of which bumps this hash in the same commit). Last bumped
-// by TASK-0155: the board list command no longer truncates on Backlog.md 2.x.
+// by TASK-0162: blob-pin wording, and explainer joins the Stop-hook list.
 test("template content is the frozen snapshot — bump this hash deliberately, in the same commit as the edit", () => {
   assert.equal(
     createHash("sha256").update(TEMPLATE).digest("hex"),
-    "1d70ffec1645dfd81665d4269121ec1cb0db9b0221cff15710c63c60f304f3de",
+    "2449ddf67fd53ebe6d5e4b72b399fb3bd86917b6d7c9d1e9c60c0d44a7bc2f81",
   );
 });
 

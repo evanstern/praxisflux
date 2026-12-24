@@ -103,11 +103,13 @@ is already locked in.
 - **Grounding wiki first.** When `docs/wiki/INDEX.md` exists and the
   where-to-look answer includes the wiki, read `INDEX.md` (and `CAPSULES.md`
   when present) first, then only the notes relevant to this artifact. A
-  note's prose is already verified against the commit in its
-  `verified_against:` pin, so cite the note itself — a `file` source whose
-  `path` is `docs/wiki/<note>.md`. Run
-  `git log --oneline <pin>..HEAD -- <note's sources>`; when it prints
-  anything, the note is stale. For a stale note, verify each fact against
+  note's prose is already verified against its pins, so cite the note itself —
+  a `file` source whose `path` is `docs/wiki/<note>.md`. Each `sources:` entry
+  is `<path>@<blob sha>`; the note is stale when `git hash-object <path>` no
+  longer prints that sha (a directory uses the dir digest in
+  `docs/corpus-spec.md`). A legacy note has a `verified_against:` commit
+  instead; it is stale when
+  `git log --oneline <pin>..HEAD -- <note's sources>` prints anything. For a stale note, verify each fact against
   the current code and cite the code file instead. When `docs/wiki/` is
   absent, skip this source silently — it is optional.
 - **Vault sources** (when "Other" names something that looks like an

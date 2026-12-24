@@ -1,6 +1,6 @@
 ---
 name: codebase-to-course
-version: 0.1.3
+version: 0.1.4
 description: "Turn any codebase into a beautiful, interactive single-page HTML course that teaches how the code works to non-technical people. Use this skill whenever someone wants to create an interactive course, tutorial, or educational walkthrough from a codebase or project. Also trigger when users mention 'turn this into a course,' 'explain this codebase interactively,' 'teach this code,' 'interactive tutorial from code,' 'codebase walkthrough,' 'learn from this codebase,' or 'make a course from this project.' This skill produces a stunning, self-contained HTML file with scroll-based navigation, animated visualizations, embedded quizzes, and code-with-plain-English side-by-side translations."
 ---
 
@@ -57,7 +57,7 @@ The directory-based output is intentional: separating CSS/JS from content means 
 
 Before writing course HTML, deeply understand the codebase. Read all the key files, trace the data flows, identify the "cast of characters" (main components/modules), and map how they communicate. Thoroughness here pays off — the more you understand, the better the course.
 
-**Check for a grounded corpus first.** If the target repo has `docs/wiki/INDEX.md` (a grounded corpus: one interlinked Markdown note per concept, each pinned to the commit it was verified against), make it the **primary analysis input**: read `INDEX.md`, then the notes relevant to the course. The notes are pre-verified and much cheaper than re-deriving the architecture from raw code — fall back to reading source files only for gaps the corpus doesn't cover. While analyzing, track which `[[note]]` names informed each planned module; Phase 2.5 briefs cite them as `grounding:`. Two hard rules:
+**Check for a grounded corpus first.** If the target repo has `docs/wiki/INDEX.md` (a grounded corpus: one interlinked Markdown note per concept, each pinned to the content of the sources it describes), make it the **primary analysis input**: read `INDEX.md`, then the notes relevant to the course. The notes are pre-verified and much cheaper than re-deriving the architecture from raw code — fall back to reading source files only for gaps the corpus doesn't cover. While analyzing, track which `[[note]]` names informed each planned module; Phase 2.5 briefs cite them as `grounding:`. Two hard rules:
 
 - **Never write into the wiki notes.** Anything the course needs to record lives in the course's own files (briefs are the sidecar). If a note looks wrong or stale, tell the user so the corpus's own update process can fix it — don't patch notes ad hoc.
 - **A corpus is optional.** No `docs/wiki/INDEX.md` → everything proceeds exactly as written below, from raw code alone.

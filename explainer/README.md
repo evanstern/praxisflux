@@ -78,8 +78,7 @@ absolute path, or a cwd-relative one.
 When the host project has a grounding-wiki corpus (`docs/wiki/INDEX.md`), the
 fact-gatherer reads it before code and cites notes as `file` sources. The
 fact-checker checks wiki-cited facts against the code the note lists. The
-`wiki.fresh` check warns when a cited note's sources changed after its
-`verified_against` pin. A project without a wiki loses nothing.
+`wiki.fresh` check warns when a cited note's sources changed after its pin. A project without a wiki loses nothing.
 
 Tests live at the repo root in `test/explainer/`.
 

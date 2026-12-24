@@ -4,7 +4,7 @@
   "owner": {
     "name": "praxisflux maintainers"
   },
-  "version": "1.6.0",
+  "version": "1.6.1",
   "plugins": [
     {
       "name": "educate",
@@ -56,7 +56,7 @@
     {
       "name": "grounding-wiki",
       "source": "./grounding-wiki",
-      "description": "Build and maintain a code-grounded corpus (docs/wiki) for a codebase: per-concept notes pinned to commits, a freshness gate, and an in-place update loop.",
+      "description": "Build and maintain a code-grounded corpus (docs/wiki) for a codebase: per-concept notes pinned to source content (blob) shas, a freshness gate, and an in-place update loop.",
       "category": "productivity",
       "tags": [
         "wiki",

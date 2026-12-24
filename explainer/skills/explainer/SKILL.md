@@ -1,6 +1,6 @@
 ---
 name: explainer
-version: 0.1.1
+version: 0.1.2
 description: "Use when coordinating the explainer pipeline end to end — interview, fact gathering, outline approval, page writing, build, check and publish — for /explain and /explain-answer. Use when the user wants to build or update a cited, house-style explainer artifact from a codebase or design docs."
 allowed-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep", "Task", "ToolSearch", "AskUserQuestion", "Artifact", "Skill"]
 ---
@@ -68,7 +68,7 @@ usage error (e.g. no `dist/` yet), `3` nothing failed but `fact.checker` is
 still pending (you haven't dispatched it, or haven't re-run `check` since).
 
 `wiki.fresh` warns when a cited `docs/wiki/` note is stale against its
-`verified_against` pin. It never blocks. Re-verify the facts citing that note,
+pins. It never blocks. Re-verify the facts citing that note,
 or suggest `/grounding-wiki:wiki-update` in the final report.
 
 A Stop hook blocks the session from ending while any built page under an

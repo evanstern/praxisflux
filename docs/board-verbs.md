@@ -85,7 +85,7 @@ an identity): a reordered block renumbers.
 > good as the last sync. The gate can prove the mirror is stale; it cannot prove a
 > hand-edited mirror entry is a lie.
 
-This is the same honesty `docs/wiki/`'s `verified_against` doctrine carries. Stating it is a
+This is the same honesty `docs/wiki/`'s pin doctrine carries. Stating it is a
 requirement, not a caveat: an operator who believes the gate is stronger than it is will trust
 a green check that means less than they think.
 
