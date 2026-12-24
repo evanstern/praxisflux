@@ -1,9 +1,15 @@
 ---
 id: TASK-0157
 title: 'praxisflux 2.0.0: require Backlog.md 2.0.5 or later'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-22T19:02:00Z'
+updated_date: '2026-12-24T19:59:01Z'
+field_updated_at:
+  status: '2026-12-24T19:59:01.482Z'
+  assignee: '2026-12-24T19:59:01.482Z'
+  content: '2026-12-24T19:59:01.482Z'
 labels:
   - pdlc
   - feature
@@ -16,6 +22,10 @@ references:
 priority: high
 type: feature
 ordinal: 183000
+workflow_history:
+  - at: '2026-12-24T19:59:01Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -34,3 +44,19 @@ Operator decision 2026-12-22: Backlog.md 2.0.5 is the minimum version, and this 
 - [ ] #6 A Jira host needs no backlog binary and gets no version check
 - [ ] #7 Marketplace version is 2.0.0 through sync-version.mjs; edited skill versions bumped; wiki re-pinned; gates green
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Dispatch tier: sonnet. No spec dir: docs/design/backlog-2.0-adoption.md plus this plan settle every judgment call.
+
+Evidence from 2.0.5 in disposable repos, 2026-12-24. On a 1.x board, only `--version`, `doctor` and `--help` leave files unchanged. `agent-instructions`, `config list`, `init` and `task list` migrate data. `init --defaults` appends a block to a CLAUDE.md pointer file; `init --defaults --no-agent-instructions` writes only `backlog/`. A 1.x board has no `backlog_data_version` in its config.
+
+1. Add pdlc/scripts/backlog-floor.mjs. It runs only `backlog --version`, compares it with 2.0.5 numerically, and reads the config file to classify board data as none, 1.x or 2.x. It prints JSON and exits nonzero below the floor or when the binary is absent. It never runs a migrating command. Add tests with a stub binary.
+2. Bootstrap skill: run the check only when the Backlog.md peer is opted in. Below the floor, stop before any write and give the upgrade command. On 1.x data, require a clean tree, run `backlog doctor`, ask, and migrate only after a yes. Run init with `--defaults --no-agent-instructions`.
+3. plant.mjs and the gates stay free of the backlog binary, so Jira hosts see no check.
+4. Planted Backlog.md block and docs/board-verbs.md: 2.x behavior, minimum version, `backlog agent-instructions`.
+5. docs/releasing.md: 2.0.0 migration section for downstream hosts.
+6. Release 2.0.0 through sync-version.mjs, skill bumps, re-plant this repo, wiki re-ground.
+7. Live check on real 2.0.5: fresh host, 1.x host, Jira host.
+<!-- SECTION:PLAN:END -->
