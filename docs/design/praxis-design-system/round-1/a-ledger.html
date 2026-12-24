@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>praxis design system — A · Ledger</title>
+<style>
+/* ---------------------------------------------------------------
+   TOKENS — the only place a literal colour appears.
+   Light: paper and ink. Dark: ink-black desk, lamp-lit paper tones.
+   --------------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --px-bg: #EFE8D6;
+  --px-surface: #F8F3E6;
+  --px-sunk: #E5DCC6;
+  --px-ink: #1F1A14;
+  --px-ink-muted: #5C5245;
+  --px-line: #C9BEA4;
+  --px-line-strong: #8C8068;
+  --px-accent: #A3301C;
+  --px-accent-ink: #FBF6EA;
+  --px-accent-bg: #F3DDD2;
+  --px-focus: #2456A6;
+  --px-good: #2F5E3A;
+  --px-good-bg: #DDE6CF;
+  --px-caution: #7A5200;
+  --px-caution-bg: #F2E2B4;
+  --px-bad: #86173A;
+  --px-bad-bg: #F1D9DB;
+  --px-later: #57567A;
+  --px-later-bg: #E4E1E6;
+  --px-series-1: #2B5F8C;
+  --px-series-2: #B0561A;
+  --px-series-3: #3F7A5A;
+  --px-series-4: #7D4A8C;
+  --px-series-5: #7F701A;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --px-bg: #16130F;
+    --px-surface: #1F1B15;
+    --px-sunk: #100E0B;
+    --px-ink: #EBE2CF;
+    --px-ink-muted: #A99E88;
+    --px-line: #3A342A;
+    --px-line-strong: #6E6453;
+    --px-accent: #E8694A;
+    --px-accent-ink: #1A0E0A;
+    --px-accent-bg: #3A1D15;
+    --px-focus: #8AB4F8;
+    --px-good: #8FC29A;
+    --px-good-bg: #1C2A1E;
+    --px-caution: #E0B45A;
+    --px-caution-bg: #2E2511;
+    --px-bad: #F08A99;
+    --px-bad-bg: #35181D;
+    --px-later: #ABA8CF;
+    --px-later-bg: #232230;
+    --px-series-1: #6FA3D6;
+    --px-series-2: #E09A55;
+    --px-series-3: #6FBF95;
+    --px-series-4: #BE8AD0;
+    --px-series-5: #CFC060;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --px-bg: #16130F;
+  --px-surface: #1F1B15;
+  --px-sunk: #100E0B;
+  --px-ink: #EBE2CF;
+  --px-ink-muted: #A99E88;
+  --px-line: #3A342A;
+  --px-line-strong: #6E6453;
+  --px-accent: #E8694A;
+  --px-accent-ink: #1A0E0A;
+  --px-accent-bg: #3A1D15;
+  --px-focus: #8AB4F8;
+  --px-good: #8FC29A;
+  --px-good-bg: #1C2A1E;
+  --px-caution: #E0B45A;
+  --px-caution-bg: #2E2511;
+  --px-bad: #F08A99;
+  --px-bad-bg: #35181D;
+  --px-later: #ABA8CF;
+  --px-later-bg: #232230;
+  --px-series-1: #6FA3D6;
+  --px-series-2: #E09A55;
+  --px-series-3: #6FBF95;
+  --px-series-4: #BE8AD0;
+  --px-series-5: #CFC060;
+}
+:root {
+  --px-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --px-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --px-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --px-text-display: 3.5rem;
+  --px-text-heading: 1.75rem;
+  --px-text-title: 1.1875rem;
+  --px-text-body: 1rem;
+  --px-text-small: 0.8125rem;
+  --px-text-mono: 0.8125rem;
+
+  --px-space-1: 0.25rem;
+  --px-space-2: 0.5rem;
+  --px-space-3: 0.75rem;
+  --px-space-4: 1rem;
+  --px-space-5: 1.5rem;
+  --px-space-6: 2rem;
+  --px-space-7: 3rem;
+  --px-space-8: 4.5rem;
+
+  --px-radius-1: 2px;
+  --px-radius-2: 4px;
+  --px-radius-pill: 999px;
+
+  --px-rule: 1px solid var(--px-line);
+}
+
+/* ---------------------------------------------------------------
+   BASE
+   --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--px-bg);
+  color: var(--px-ink);
+  font-family: var(--px-font-ui);
+  font-size: var(--px-text-body);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--px-accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd, pre { font-family: var(--px-font-mono); font-size: var(--px-text-mono); }
+button, input { font: inherit; color: inherit; }
+:focus-visible, .is-focus {
+  outline: 2px solid var(--px-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .seg button, .topbar a { transition: background-color 120ms ease, border-color 120ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+.eyebrow {
+  font-family: var(--px-font-display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--px-ink-muted);
+}
+.eyebrow--accent { color: var(--px-accent); }
+.serif { font-family: var(--px-font-display); }
+.mono { font-family: var(--px-font-mono); font-size: var(--px-text-mono); }
+.muted { color: var(--px-ink-muted); }
+
+/* ---------------------------------------------------------------
+   PAGE FRAME — a ledger sheet: margin column, double ruling, rows
+   --------------------------------------------------------------- */
+.sheet { max-width: 1280px; margin: 0 auto; padding: 0 var(--px-space-6) var(--px-space-8); }
+.row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  border-bottom: var(--px-rule);
+}
+.row > .margin {
+  padding: var(--px-space-7) var(--px-space-5) var(--px-space-7) 0;
+}
+.row > .entry {
+  border-left: 3px double var(--px-accent);
+  padding: var(--px-space-7) 0 var(--px-space-7) var(--px-space-6);
+  min-width: 0;
+}
+.margin .folio { display: block; margin-bottom: var(--px-space-1); }
+.margin h2 {
+  font-family: var(--px-font-display);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+.margin .note {
+  margin-top: var(--px-space-3);
+  font-family: var(--px-font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--px-ink-muted);
+}
+
+/* Masthead */
+.masthead .entry { padding-top: var(--px-space-8); padding-bottom: var(--px-space-7); }
+.masthead .margin { padding-top: var(--px-space-8); }
+.wordmark-line { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--px-space-5); flex-wrap: wrap; }
+.wordmark {
+  font-family: var(--px-font-display);
+  font-weight: 600;
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.stamp {
+  display: inline-block;
+  font-family: var(--px-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--px-accent);
+  border: 2px solid var(--px-accent);
+  border-radius: var(--px-radius-1);
+  padding: var(--px-space-2) var(--px-space-3);
+  transform: rotate(-3deg);
+  text-align: left;
+  margin-bottom: var(--px-space-2);
+}
+.stamp b { display: block; font-size: 1.125rem; letter-spacing: 0.04em; }
+.tagline {
+  font-family: var(--px-font-display);
+  font-style: italic;
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  margin-top: var(--px-space-5);
+  max-width: 30ch;
+}
+.claims { margin-top: var(--px-space-6); border-top: 1px solid var(--px-ink); max-width: 52rem; }
+.claims > div {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--px-space-4);
+  padding: var(--px-space-3) 0; border-bottom: var(--px-rule);
+}
+.claims dd { font-family: var(--px-font-display); font-size: 1.0625rem; line-height: 1.5; }
+
+/* Shared plate — a framed slice of a product */
+.plate { background: var(--px-surface); border: 1px solid var(--px-line-strong); border-radius: var(--px-radius-2); }
+.plate-pad { padding: var(--px-space-6); }
+.subhead {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--px-space-4);
+  border-bottom: 1px solid var(--px-ink); padding-bottom: var(--px-space-2); margin: var(--px-space-7) 0 var(--px-space-4);
+}
+.subhead:first-child { margin-top: 0; }
+.subhead h3 { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-title); }
+.subhead span { font-size: var(--px-text-small); color: var(--px-ink-muted); }
+
+/* ---------------------------------------------------------------
+   TOKENS SECTION
+   --------------------------------------------------------------- */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--px-space-6); }
+.swatches li {
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--px-space-3);
+  padding: var(--px-space-2) 0; border-bottom: var(--px-rule);
+}
+.swatches .sw { width: 2.5rem; height: 2.5rem; border: 1px solid var(--px-line-strong); border-radius: var(--px-radius-1); }
+.swatches .name { font-family: var(--px-font-mono); font-size: var(--px-text-mono); display: block; overflow-wrap: anywhere; }
+.swatches .role { font-size: var(--px-text-small); color: var(--px-ink-muted); display: block; }
+.swatches .hex { font-family: var(--px-font-mono); font-size: var(--px-text-mono); text-align: right; }
+.swatches .ratio { display: block; font-size: 0.75rem; color: var(--px-ink-muted); }
+
+.specimen > div {
+  display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 20rem); gap: var(--px-space-5); align-items: baseline;
+  padding: var(--px-space-4) 0; border-bottom: var(--px-rule);
+}
+.specimen .meta { font-family: var(--px-font-mono); font-size: 0.75rem; color: var(--px-ink-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.sp-display { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-display); line-height: 1; letter-spacing: -0.02em; }
+.sp-heading { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-heading); line-height: 1.2; }
+.sp-body { font-size: var(--px-text-body); max-width: 60ch; }
+.sp-small { font-size: var(--px-text-small); color: var(--px-ink-muted); }
+.sp-mono { font-family: var(--px-font-mono); font-size: var(--px-text-mono); }
+
+.scales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--px-space-7); }
+.space-scale li { display: grid; grid-template-columns: 7.5rem 3.5rem minmax(0, 1fr); align-items: center; padding: var(--px-space-1) 0; border-bottom: var(--px-rule); }
+.space-scale .bar { height: 0.75rem; background: var(--px-ink); border-radius: 1px; }
+.radius-scale { display: flex; gap: var(--px-space-5); flex-wrap: wrap; }
+.radius-scale .box { width: 5.5rem; height: 3.5rem; border: 1.5px solid var(--px-ink); background: var(--px-surface); margin-bottom: var(--px-space-2); }
+.radius-scale span { display: block; }
+
+/* ---------------------------------------------------------------
+   EXPLAINER SURFACE
+   --------------------------------------------------------------- */
+.topbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-5);
+  background: var(--px-surface); border-bottom: 1px solid var(--px-ink);
+  padding: 0 var(--px-space-6); min-height: 3.25rem;
+  border-radius: var(--px-radius-2) var(--px-radius-2) 0 0;
+}
+.topbar .title { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-title); white-space: nowrap; }
+.topbar nav { overflow-x: auto; }
+.topbar ul { display: flex; gap: var(--px-space-5); }
+.topbar a {
+  display: block; padding: 0.9rem 0 0.8rem; white-space: nowrap;
+  color: var(--px-ink-muted); text-decoration: none; font-size: 0.9375rem;
+  border-bottom: 2px solid transparent;
+}
+.topbar a:hover { color: var(--px-ink); }
+.topbar a[aria-current] { color: var(--px-ink); font-weight: 600; border-bottom-color: var(--px-accent); }
+.ex-body h3 { font-family: var(--px-font-display); font-weight: 600; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.015em; margin-top: var(--px-space-1); }
+.ex-body .lede { font-family: var(--px-font-display); font-size: 1.1875rem; line-height: 1.5; max-width: 58ch; margin-top: var(--px-space-3); }
+.ex-body > * + * { margin-top: var(--px-space-6); }
+.ex-body > .eyebrow + h3, .ex-body > h3 + .lede { margin-top: var(--px-space-2); }
+
+.callout {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--px-space-4);
+  border-top: 1px solid var(--px-line-strong); border-bottom: 1px solid var(--px-line-strong);
+  border-left: 4px solid var(--px-ink-muted);
+  background: var(--px-bg);
+  padding: var(--px-space-3) var(--px-space-4);
+}
+.callout .kind { font-family: var(--px-font-display); font-variant-caps: all-small-caps; letter-spacing: 0.07em; font-size: 1rem; color: var(--px-ink-muted); }
+.callout p { max-width: 68ch; }
+.callout--caution { background: var(--px-caution-bg); border-left-color: var(--px-caution); }
+.callout--caution .kind { color: var(--px-caution); }
+.callout--good { background: var(--px-good-bg); border-left-color: var(--px-good); }
+.callout--good .kind { color: var(--px-good); }
+.callout + .callout { margin-top: var(--px-space-3); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--px-ink); border-bottom: var(--px-rule); }
+.stats > div { padding: var(--px-space-4) var(--px-space-5); border-left: var(--px-rule); }
+.stats > div:first-child { border-left: 0; padding-left: 0; }
+.stats dd { font-family: var(--px-font-display); font-size: 3rem; line-height: 1; font-weight: 600; }
+.stats dt { margin-top: var(--px-space-2); font-size: 0.9375rem; color: var(--px-ink-muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--px-space-5); }
+.card { border: var(--px-rule); border-top: 2px solid var(--px-ink); background: var(--px-bg); padding: var(--px-space-4); border-radius: 0 0 var(--px-radius-1) var(--px-radius-1); }
+.card h4 { font-family: var(--px-font-display); font-size: var(--px-text-title); font-weight: 600; }
+.card p { margin-top: var(--px-space-2); font-size: 0.9375rem; }
+.card a { display: inline-block; margin-top: var(--px-space-3); font-size: 0.9375rem; }
+
+.code { background: var(--px-sunk); border: var(--px-rule); border-radius: var(--px-radius-1); }
+.code pre { margin: 0; padding: var(--px-space-4); overflow-x: auto; line-height: 1.7; }
+.code .prompt { color: var(--px-ink-muted); user-select: none; }
+.code .ok { color: var(--px-good); }
+.code .receipt {
+  display: flex; justify-content: space-between; gap: var(--px-space-4); flex-wrap: wrap;
+  border-top: 1px dashed var(--px-line-strong); padding: var(--px-space-2) var(--px-space-4);
+  font-family: var(--px-font-mono); font-size: 0.75rem; color: var(--px-ink-muted);
+}
+
+/* ---------------------------------------------------------------
+   ARCHITECTURE-EXPLORER SURFACE
+   --------------------------------------------------------------- */
+.band {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-4); flex-wrap: wrap;
+  padding: var(--px-space-3) var(--px-space-5); border-bottom: 1px solid var(--px-ink);
+}
+.band .id { display: flex; align-items: center; gap: var(--px-space-3); }
+.band .name { font-family: var(--px-font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.01em; }
+.pill {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  font-size: var(--px-text-small); font-weight: 600; line-height: 1;
+  padding: 0.3rem 0.6rem; border-radius: var(--px-radius-pill);
+  border: 1px solid currentColor;
+}
+.pill--draft { color: var(--px-caution); background: var(--px-caution-bg); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--px-ink); border-radius: var(--px-radius-1); overflow: hidden; }
+.seg button {
+  appearance: none; background: transparent; border: 0; border-left: var(--px-rule);
+  padding: 0.4rem 0.85rem; font-size: 0.875rem; cursor: pointer; color: var(--px-ink);
+}
+.seg button:first-child { border-left: 0; }
+.seg button:hover { background: var(--px-sunk); }
+.seg button[aria-pressed="true"] { background: var(--px-ink); color: var(--px-bg); font-weight: 600; }
+.seg button:focus-visible { outline-offset: -3px; }
+
+.explorer { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; }
+.canvas { padding: var(--px-space-4); min-width: 0; }
+.scroll-x { overflow-x: auto; }
+.diagram { display: block; width: 100%; min-width: 640px; height: auto; }
+
+.dg-text { font-family: var(--px-font-ui); font-size: 13px; fill: var(--px-ink); }
+.dg-name { font-size: 14px; font-weight: 600; }
+.dg-mono { font-family: var(--px-font-mono); font-size: 13px; }
+.dg-muted { fill: var(--px-ink-muted); }
+.dg-group { fill: var(--px-bg); stroke: var(--px-line-strong); stroke-width: 1; }
+.dg-group-label { font-family: var(--px-font-display); font-size: 16px; font-weight: 600; fill: var(--px-ink); }
+.dg-box { fill: var(--px-surface); stroke: var(--px-ink); stroke-width: 1.25; }
+.dg-lit { fill: var(--px-accent-bg); stroke: var(--px-accent); stroke-width: 2.5; }
+.dg-lit-tab { fill: var(--px-accent); }
+.dg-lit-tab-text { fill: var(--px-accent-ink); font-family: var(--px-font-ui); font-size: 13px; font-weight: 600; }
+.dg-sel { fill: var(--px-surface); stroke: var(--px-ink); stroke-width: 2.5; }
+.dg-sel-ring { fill: none; stroke: var(--px-ink); stroke-width: 1; }
+.dg-later { fill: var(--px-later-bg); stroke: var(--px-later); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.dg-later-text { fill: var(--px-later); }
+.dg-edge { fill: none; stroke: var(--px-ink); stroke-width: 1.25; }
+.dg-edge-later { fill: none; stroke: var(--px-later); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.dg-head { fill: var(--px-ink); }
+.dg-badge { fill: var(--px-ink); }
+.dg-badge-text { fill: var(--px-bg); font-family: var(--px-font-mono); font-size: 13px; font-weight: 600; }
+.dg-badge-lit { fill: var(--px-accent); }
+.dg-badge-lit-text { fill: var(--px-accent-ink); }
+.dg-halo { stroke: var(--px-bg); stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+
+.tour {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--px-space-4); align-items: end;
+  margin-top: var(--px-space-4); padding: var(--px-space-4);
+  border: 1px solid var(--px-accent); border-left-width: 4px; background: var(--px-bg); border-radius: var(--px-radius-1);
+}
+.tour h4 { font-family: var(--px-font-display); font-size: var(--px-text-title); font-weight: 600; margin-top: var(--px-space-1); }
+.tour p { margin-top: var(--px-space-1); max-width: 56ch; }
+.tour .ticks { display: flex; gap: 4px; margin-top: var(--px-space-3); }
+.tour .ticks i { width: 1.5rem; height: 3px; background: var(--px-line-strong); }
+.tour .ticks i.on { background: var(--px-accent); }
+.tour .actions { display: flex; gap: var(--px-space-2); }
+
+.details { border-left: 1px solid var(--px-line-strong); padding: var(--px-space-5); background: var(--px-bg); border-radius: 0 0 var(--px-radius-2) 0; }
+.details h4 { font-family: var(--px-font-mono); font-size: 1.125rem; font-weight: 600; margin-top: var(--px-space-1); }
+.details p { margin-top: var(--px-space-3); font-size: 0.9375rem; }
+.ledger { margin-top: var(--px-space-4); border-top: 1px solid var(--px-ink); }
+.ledger > div { display: flex; justify-content: space-between; gap: var(--px-space-3); padding: var(--px-space-2) 0; border-bottom: var(--px-rule); font-size: var(--px-text-small); }
+.ledger dt { color: var(--px-ink-muted); }
+.ledger dd { font-family: var(--px-font-mono); text-align: right; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------
+   BUTTONS, CHIPS, FORM
+   --------------------------------------------------------------- */
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.25rem; padding: 0.4rem 1rem; cursor: pointer;
+  font-family: var(--px-font-ui); font-size: 0.9375rem; font-weight: 600; line-height: 1.2;
+  border-radius: var(--px-radius-1); border: 1px solid var(--px-ink);
+  background: transparent; color: var(--px-ink);
+}
+.btn:hover { background: var(--px-sunk); }
+.btn--primary { background: var(--px-ink); color: var(--px-bg); }
+.btn--primary:hover { background: var(--px-accent); border-color: var(--px-accent); color: var(--px-accent-ink); }
+.btn[disabled] { cursor: not-allowed; background: var(--px-sunk); color: var(--px-ink-muted); border: 1px dashed var(--px-line-strong); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  font-family: var(--px-font-mono); font-size: var(--px-text-mono); line-height: 1;
+  padding: 0.35rem 0.6rem; border-radius: var(--px-radius-1); border: 1px solid currentColor;
+}
+.chip::before { content: ""; width: 0.55em; height: 0.55em; background: currentColor; flex: none; }
+.chip--good { color: var(--px-good); background: var(--px-good-bg); }
+.chip--good::before { border-radius: 50%; }
+.chip--caution { color: var(--px-caution); background: var(--px-caution-bg); }
+.chip--caution::before { transform: rotate(45deg); }
+.chip--bad { color: var(--px-bad); background: var(--px-bad-bg); }
+.chip--later { color: var(--px-later); background: var(--px-later-bg); border-style: dashed; }
+.chip--later::before { background: transparent; border: 1px dashed currentColor; border-radius: 50%; }
+
+.field { display: grid; gap: var(--px-space-1); }
+.field label { font-size: var(--px-text-small); color: var(--px-ink-muted); }
+.input {
+  min-height: 2.25rem; padding: 0.35rem 0.6rem; width: 15rem; max-width: 100%;
+  font-family: var(--px-font-mono); font-size: var(--px-text-mono);
+  background: var(--px-surface); color: var(--px-ink);
+  border: 1px solid var(--px-ink); border-radius: var(--px-radius-1);
+}
+
+/* ---------------------------------------------------------------
+   COURSE SURFACE
+   --------------------------------------------------------------- */
+.progress { border-bottom: 1px solid var(--px-ink); padding: var(--px-space-3) var(--px-space-6); display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-5); flex-wrap: wrap; }
+.progress ol { display: flex; align-items: center; }
+.progress li { display: flex; align-items: center; }
+.progress li + li::before { content: ""; width: 1.75rem; height: 1px; background: var(--px-line-strong); }
+.progress .n {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.875rem; height: 1.875rem; border-radius: 50%;
+  font-family: var(--px-font-mono); font-size: var(--px-text-mono); font-weight: 600;
+  border: 1px solid var(--px-line-strong); color: var(--px-ink-muted); background: var(--px-surface);
+}
+.progress .done .n { background: var(--px-ink); border-color: var(--px-ink); color: var(--px-bg); }
+.progress .done + li::before, .progress .done + .done::before { background: var(--px-ink); }
+.progress .now .n { background: var(--px-accent); border-color: var(--px-accent); color: var(--px-accent-ink); width: 2.25rem; height: 2.25rem; font-size: 0.9375rem; }
+.module-head { max-width: 46rem; }
+.module-head h3 { font-family: var(--px-font-display); font-weight: 600; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin-top: var(--px-space-2); }
+.module-head p { font-family: var(--px-font-display); font-style: italic; font-size: 1.25rem; line-height: 1.45; margin-top: var(--px-space-4); color: var(--px-ink-muted); }
+
+.quiz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--px-space-5); margin-top: var(--px-space-6); }
+.quiz { border: var(--px-rule); border-top: 2px solid var(--px-ink); background: var(--px-bg); padding: var(--px-space-4); display: flex; flex-direction: column; }
+.quiz .state { display: flex; justify-content: space-between; align-items: baseline; gap: var(--px-space-2); }
+.quiz .q { font-family: var(--px-font-display); font-size: 1.125rem; line-height: 1.35; font-weight: 600; margin: var(--px-space-2) 0 var(--px-space-4); }
+.quiz ol { display: grid; gap: var(--px-space-2); }
+.answer {
+  display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--px-space-2);
+  width: 100%; text-align: left; cursor: pointer;
+  padding: 0.6rem 0.75rem; min-height: 2.75rem; font-size: 0.9375rem;
+  background: var(--px-surface); color: var(--px-ink);
+  border: 1px solid var(--px-line-strong); border-radius: var(--px-radius-1);
+}
+.answer .key { font-family: var(--px-font-mono); font-size: var(--px-text-mono); color: var(--px-ink-muted); }
+.answer .mark { font-family: var(--px-font-mono); font-size: var(--px-text-small); font-weight: 600; }
+.answer:hover { border-color: var(--px-ink); }
+.answer.is-correct { background: var(--px-good-bg); border: 2px solid var(--px-good); color: var(--px-good); font-weight: 600; }
+.answer.is-wrong { background: var(--px-bad-bg); border: 2px solid var(--px-bad); color: var(--px-bad); font-weight: 600; }
+.answer.is-correct .key, .answer.is-wrong .key { color: inherit; }
+.answer.is-key { border: 1px dashed var(--px-good); }
+.answer.is-key .mark { color: var(--px-good); }
+.answer[disabled] { cursor: default; }
+.quiz .feedback { margin-top: var(--px-space-3); padding-top: var(--px-space-3); border-top: var(--px-rule); font-size: 0.9375rem; }
+.quiz .feedback.good b { color: var(--px-good); }
+.quiz .feedback.bad b { color: var(--px-bad); }
+
+.translate { display: grid; grid-template-columns: minmax(0, 2fr) 3rem minmax(0, 3fr); margin-top: var(--px-space-6); border: 1px solid var(--px-line-strong); border-radius: var(--px-radius-1); }
+.translate > div { padding: var(--px-space-4) var(--px-space-5); }
+.translate .from { background: var(--px-sunk); }
+.translate .from code { display: block; font-size: 1.5rem; margin-top: var(--px-space-1); }
+.translate .arrow { display: flex; align-items: center; justify-content: center; padding: 0; background: var(--px-sunk); border-right: 3px double var(--px-accent); }
+.translate .arrow svg { width: 1.5rem; height: 1.5rem; }
+.tr-arrow { fill: none; stroke: var(--px-accent); stroke-width: 1.75; }
+.translate .to p { font-family: var(--px-font-display); font-size: 1.375rem; line-height: 1.35; margin-top: var(--px-space-1); }
+
+/* ---------------------------------------------------------------
+   RESEARCH BRIEFING SURFACE
+   --------------------------------------------------------------- */
+.verdict { border-bottom: 1px solid var(--px-ink); padding-bottom: var(--px-space-6); }
+.verdict p { font-family: var(--px-font-display); font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 34ch; margin-top: var(--px-space-2); }
+.verdict p strong { font-weight: 600; }
+.verdict p span { color: var(--px-ink-muted); }
+.brief-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--px-space-6); margin-top: var(--px-space-6); align-items: start; }
+.caption { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-title); margin-bottom: var(--px-space-3); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.table th, .table td { text-align: left; padding: var(--px-space-3) var(--px-space-3) var(--px-space-3) 0; border-bottom: var(--px-rule); vertical-align: baseline; }
+.table thead th { font-family: var(--px-font-display); font-variant-caps: all-small-caps; letter-spacing: 0.07em; font-size: 1rem; font-weight: 400; color: var(--px-ink-muted); border-bottom: 1px solid var(--px-ink); border-top: 1px solid var(--px-ink); padding-top: var(--px-space-2); padding-bottom: var(--px-space-2); }
+.table tbody th { font-weight: 600; }
+.table thead th.num { font-family: var(--px-font-display); font-size: 1rem; }
+.table .num { text-align: right; font-family: var(--px-font-mono); font-size: var(--px-text-mono); white-space: nowrap; padding-right: var(--px-space-5); }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 1px solid var(--px-ink); }
+.fig-note { font-size: var(--px-text-small); color: var(--px-ink-muted); margin-top: var(--px-space-2); }
+.chart { display: block; width: 100%; min-width: 450px; height: auto; }
+.ch-text { font-family: var(--px-font-ui); font-size: 13px; fill: var(--px-ink); }
+.ch-muted { fill: var(--px-ink-muted); }
+.ch-val { font-family: var(--px-font-mono); font-weight: 600; }
+.ch-grid { stroke: var(--px-line); stroke-width: 1; }
+.ch-axis { stroke: var(--px-ink); stroke-width: 1.25; }
+.ch-s1 { fill: var(--px-series-1); }
+.ch-s2 { fill: var(--px-series-2); }
+.ch-s3 { fill: var(--px-series-3); }
+.ch-s4 { fill: var(--px-series-4); }
+.ch-s5 { fill: var(--px-series-5); }
+.callouts { margin-top: var(--px-space-6); }
+
+/* ---------------------------------------------------------------
+   STATES STRIP
+   --------------------------------------------------------------- */
+.states { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: var(--px-space-6) var(--px-space-6); align-items: start; }
+.states .group > .eyebrow { display: block; margin-bottom: var(--px-space-3); }
+.states .set { display: flex; flex-wrap: wrap; gap: var(--px-space-3); align-items: center; }
+
+/* Theme toggle — fixed so it is reachable from any section */
+.theme-toggle {
+  position: fixed; right: var(--px-space-4); bottom: var(--px-space-4); z-index: 5;
+  display: inline-flex; align-items: center; gap: var(--px-space-2);
+  min-height: 2.25rem; padding: 0.35rem 0.8rem; cursor: pointer;
+  font-family: var(--px-font-ui); font-size: 0.875rem; font-weight: 600;
+  background: var(--px-surface); color: var(--px-ink);
+  border: 1px solid var(--px-ink); border-radius: var(--px-radius-pill);
+}
+.theme-toggle svg { width: 1rem; height: 1rem; }
+.tt-ring { fill: none; stroke: var(--px-ink); stroke-width: 1.5; }
+.tt-half { fill: var(--px-ink); }
+
+/* ---------------------------------------------------------------
+   NARROW
+   --------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row > .margin { padding: var(--px-space-6) 0 var(--px-space-3); }
+  .row > .entry { border-left: 0; border-top: 3px double var(--px-accent); padding: var(--px-space-5) 0 var(--px-space-7); }
+  .masthead .margin { padding-top: var(--px-space-6); }
+  .masthead .entry { padding-top: var(--px-space-5); }
+  .explorer { grid-template-columns: minmax(0, 1fr); }
+  .details { border-left: 0; border-top: 1px solid var(--px-line-strong); border-radius: 0 0 var(--px-radius-2) var(--px-radius-2); }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quiz-grid, .brief-grid, .scales { grid-template-columns: minmax(0, 1fr); }
+  .states { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .sheet { padding: 0 var(--px-space-4) var(--px-space-8); }
+  .plate-pad { padding: var(--px-space-4); }
+  .swatches, .cards, .states { grid-template-columns: minmax(0, 1fr); }
+  .specimen > div { grid-template-columns: minmax(0, 1fr); gap: var(--px-space-2); }
+  .sp-display { font-size: 2.5rem; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 0; padding: var(--px-space-2) var(--px-space-4) 0; }
+  .topbar nav { width: 100%; }
+  .topbar a { padding: 0.5rem 0; }
+  .stats > div { padding: var(--px-space-3); }
+  .stats dd { font-size: 2.25rem; }
+  .stats dt { font-size: var(--px-text-small); }
+  .callout { grid-template-columns: minmax(0, 1fr); gap: var(--px-space-1); }
+  .tour { grid-template-columns: minmax(0, 1fr); }
+  .progress { padding: var(--px-space-3) var(--px-space-4); }
+  .progress li + li::before { width: 0.75rem; }
+  .translate { grid-template-columns: minmax(0, 1fr); }
+  .translate .arrow { padding: var(--px-space-2); border-right: 0; border-bottom: 3px double var(--px-accent); }
+  .translate .arrow svg { transform: rotate(90deg); }
+  .claims > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .space-scale li { grid-template-columns: 7.5rem 3rem minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle class="tt-ring" cx="8" cy="8" r="6.25"/><path class="tt-half" d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg>
+  <span id="theme-label">Dark</span>
+</button>
+
+<div class="sheet">
+
+<!-- 1 · MASTHEAD -->
+<header class="row masthead">
+  <div class="margin">
+    <span class="eyebrow eyebrow--accent folio">Direction A</span>
+    <h2>Ledger</h2>
+    <p class="note">Round 1 specimen for the praxis design system. TASK-0165.</p>
+  </div>
+  <div class="entry">
+    <div class="wordmark-line">
+      <h1 class="wordmark">praxis</h1>
+      <div class="stamp" aria-hidden="true"><b>exit 0</b>47 notes fresh</div>
+    </div>
+    <p class="tagline">A status can never exceed the artifacts that prove it.</p>
+    <dl class="claims">
+      <div><dt class="eyebrow">Thesis</dt><dd>Praxis is a record-keeping discipline, so the system looks like a well-kept ledger: paper and ink, ruled rows, and evidence stamped in.</dd></div>
+      <div><dt class="eyebrow">Risk</dt><dd>Serif-and-paper warmth can read as a document rather than a tool, so diagrams and dense UI must stay crisp.</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- 2 · TOKENS -->
+<section class="row" id="tokens">
+  <div class="margin">
+    <span class="eyebrow folio">§ 2</span>
+    <h2>Tokens</h2>
+    <p class="note">Hex values are read from the page as it renders. Switch the theme and they change with it.</p>
+  </div>
+  <div class="entry">
+    <div class="subhead"><h3>Colour</h3><span>Name, role, hex in the current mode, contrast on <code>--px-bg</code></span></div>
+    <ul class="swatches" id="swatches"></ul>
+
+    <div class="subhead"><h3>Type</h3><span>System stacks only</span></div>
+    <div class="specimen">
+      <div><span class="eyebrow">Display</span><span class="sp-display">Proved, then said</span><span class="meta">--px-font-display · 3.5rem / 56px · 600<br>"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif</span></div>
+      <div><span class="eyebrow">Heading</span><span class="sp-heading">Gates judge the board on the branch</span><span class="meta">--px-font-display · 1.75rem / 28px · 600<br>same serif stack</span></div>
+      <div><span class="eyebrow">Body</span><span class="sp-body">When a gate blocks, produce the missing artifact. The board is the plan of record, and each status on it points at a file that proves it.</span><span class="meta">--px-font-ui · 1rem / 16px · 400 · 1.55<br>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</span></div>
+      <div><span class="eyebrow">Small</span><span class="sp-small">Last checked against pinned sources, 24 December 2026.</span><span class="meta">--px-font-ui · 0.8125rem / 13px · 400<br>floor is 12px</span></div>
+      <div><span class="eyebrow">Mono</span><span class="sp-mono">exit 2 · sha 9f3c1ab · 47 note(s)</span><span class="meta">--px-font-mono · 0.8125rem / 13px<br>ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace</span></div>
+    </div>
+
+    <div class="subhead"><h3>Space and radius</h3><span>Eight steps; three radii, all small</span></div>
+    <div class="scales">
+      <ul class="space-scale mono">
+        <li><span>--px-space-1</span><span class="muted">4</span><span class="bar" style="width:0.25rem"></span></li>
+        <li><span>--px-space-2</span><span class="muted">8</span><span class="bar" style="width:0.5rem"></span></li>
+        <li><span>--px-space-3</span><span class="muted">12</span><span class="bar" style="width:0.75rem"></span></li>
+        <li><span>--px-space-4</span><span class="muted">16</span><span class="bar" style="width:1rem"></span></li>
+        <li><span>--px-space-5</span><span class="muted">24</span><span class="bar" style="width:1.5rem"></span></li>
+        <li><span>--px-space-6</span><span class="muted">32</span><span class="bar" style="width:2rem"></span></li>
+        <li><span>--px-space-7</span><span class="muted">48</span><span class="bar" style="width:3rem"></span></li>
+        <li><span>--px-space-8</span><span class="muted">72</span><span class="bar" style="width:4.5rem"></span></li>
+      </ul>
+      <div class="radius-scale mono">
+        <div><div class="box" style="border-radius:var(--px-radius-1)"></div><span>--px-radius-1</span><span class="muted">2px · controls</span></div>
+        <div><div class="box" style="border-radius:var(--px-radius-2)"></div><span>--px-radius-2</span><span class="muted">4px · plates</span></div>
+        <div><div class="box" style="border-radius:var(--px-radius-pill)"></div><span>--px-radius-pill</span><span class="muted">999px · pills</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · EXPLAINER -->
+<section class="row" id="explainer">
+  <div class="margin">
+    <span class="eyebrow folio">§ 3</span>
+    <h2>Explainer surface</h2>
+    <p class="note">Reading pages. Serif carries the argument; rules carry the structure.</p>
+  </div>
+  <div class="entry">
+    <div class="plate">
+      <div class="topbar">
+        <span class="title">How gates work</span>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#explainer" aria-current="page">Overview</a></li>
+            <li><a href="#explainer">Stop hooks</a></li>
+            <li><a href="#explainer">CI</a></li>
+            <li><a href="#explainer">Sources</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="plate-pad ex-body">
+        <p class="eyebrow eyebrow--accent">Architecture site</p>
+        <h3>Overview</h3>
+        <p class="lede">Gates make dishonest status expensive on your machine and impossible in CI.</p>
+
+        <div class="callout callout--caution" role="note">
+          <span class="kind">Caution</span>
+          <p>A risk, gotcha, or easy-to-miss precondition worth flagging before the reader acts.</p>
+        </div>
+
+        <dl class="stats">
+          <div><dd>9</dd><dt>Repos routed</dt></div>
+          <div><dd>42</dd><dt>Tokens defined</dt></div>
+          <div><dd>6</dd><dt>Stages gated</dt></div>
+        </dl>
+
+        <div class="cards">
+          <article class="card"><h4>Walkthrough</h4><p>A call, its result, and who handles it next.</p><a href="#explainer">Follow the call</a></article>
+          <article class="card"><h4>Reference</h4><p>Every gate, its exit codes, and where it runs.</p><a href="#explainer">Look up a gate</a></article>
+          <article class="card"><h4>Decision</h4><p>Why Stop hooks advise and CI enforces.</p><a href="#explainer">Read the reasoning</a></article>
+        </div>
+
+        <div class="code">
+          <pre><code><span class="prompt">$ </span>node grounding-wiki/gates/cli.mjs freshness . docs/wiki
+<span class="ok">OK: 47 note(s) fresh against their pinned sources.</span></code></pre>
+          <div class="receipt"><span>exit 0</span><span>47 checked · 0 stale</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · ARCHITECTURE EXPLORER -->
+<section class="row" id="explorer">
+  <div class="margin">
+    <span class="eyebrow folio">§ 4</span>
+    <h2>Architecture-explorer surface</h2>
+    <p class="note">A drafted plate. Ink lines on paper; the accent marks only the step the tour is on.</p>
+  </div>
+  <div class="entry">
+    <div class="plate">
+      <div class="band">
+        <div class="id"><span class="name">praxisflux</span><span class="pill pill--draft">Draft</span></div>
+        <div class="seg" role="group" aria-label="Detail level">
+          <button type="button" aria-pressed="false">Overview</button>
+          <button type="button" aria-pressed="false">Intermediate</button>
+          <button type="button" aria-pressed="true">Technical</button>
+          <button type="button" aria-pressed="false">System</button>
+        </div>
+      </div>
+      <div class="explorer">
+        <div class="canvas">
+          <div class="scroll-x">
+          <svg class="diagram" viewBox="0 0 680 392" role="img" aria-labelledby="dg-title dg-desc">
+            <title id="dg-title">Gates, technical level</title>
+            <desc id="dg-desc">Claude Code sends a Stop event to Stop hooks, which call gate-runner, which checks each plugin gate. pdlc ports is planned for later.</desc>
+
+            <!-- group -->
+            <rect class="dg-group" x="238" y="24" width="294" height="344" rx="3"/>
+            <text class="dg-group-label" x="254" y="50">Gates</text>
+
+            <!-- source -->
+            <rect class="dg-box" x="12" y="72" width="112" height="56" rx="2"/>
+            <text class="dg-text dg-name" x="68" y="96" text-anchor="middle">Claude Code</text>
+            <text class="dg-text dg-muted" x="68" y="114" text-anchor="middle">ends a turn</text>
+
+            <!-- edge 10 -->
+            <path class="dg-edge" d="M124 100H254"/>
+            <path class="dg-head" d="M262 100l-10-5v10z"/>
+            <circle class="dg-badge dg-badge-lit" cx="146" cy="100" r="12"/>
+            <text class="dg-badge-text dg-badge-lit-text" x="146" y="104.5" text-anchor="middle">10</text>
+            <text class="dg-text dg-halo" x="164" y="90">Stop event</text>
+
+            <!-- Stop hooks — lit -->
+            <rect class="dg-lit" x="262" y="72" width="150" height="56" rx="2"/>
+            <rect class="dg-lit-tab" x="262" y="54" width="62" height="19"/>
+            <text class="dg-lit-tab-text" x="293" y="68" text-anchor="middle">Step 5</text>
+            <text class="dg-text dg-name" x="337" y="96" text-anchor="middle">Stop hooks</text>
+            <text class="dg-text dg-muted" x="337" y="114" text-anchor="middle">one per plugin</text>
+
+            <!-- edge 11 -->
+            <path class="dg-edge" d="M337 128V176"/>
+            <path class="dg-head" d="M337 184l-5-10h10z"/>
+            <circle class="dg-badge" cx="337" cy="152" r="12"/>
+            <text class="dg-badge-text" x="337" y="156.5" text-anchor="middle">11</text>
+            <text class="dg-text dg-mono" x="356" y="156.5">runStopHook(gates)</text>
+
+            <!-- gate-runner — selected -->
+            <rect class="dg-sel-ring" x="256" y="178" width="162" height="68" rx="4"/>
+            <rect class="dg-sel" x="262" y="184" width="150" height="56" rx="2"/>
+            <text class="dg-text dg-name dg-mono" x="337" y="208" text-anchor="middle">gate-runner</text>
+            <text class="dg-text dg-muted" x="337" y="226" text-anchor="middle">shared harness</text>
+
+            <!-- edge 12 -->
+            <path class="dg-edge" d="M337 246V288"/>
+            <path class="dg-head" d="M337 296l-5-10h10z"/>
+            <circle class="dg-badge" cx="337" cy="267" r="12"/>
+            <text class="dg-badge-text" x="337" y="271.5" text-anchor="middle">12</text>
+            <text class="dg-text dg-mono" x="356" y="271.5">check(root)</text>
+
+            <!-- Plugin gates -->
+            <rect class="dg-box" x="262" y="296" width="150" height="56" rx="2"/>
+            <text class="dg-text dg-name" x="337" y="320" text-anchor="middle">Plugin gates</text>
+            <text class="dg-text dg-muted" x="337" y="338" text-anchor="middle">exit 0 or exit 2</text>
+
+            <!-- later -->
+            <path class="dg-edge-later" d="M418 212H560"/>
+            <rect class="dg-later" x="560" y="184" width="108" height="56" rx="2"/>
+            <text class="dg-text dg-name dg-later-text" x="614" y="208" text-anchor="middle">pdlc ports</text>
+            <text class="dg-text dg-later-text" x="614" y="226" text-anchor="middle">Later</text>
+
+            <!-- legend -->
+            <text class="dg-text dg-muted" x="12" y="262">Key</text>
+            <rect class="dg-lit" x="13" y="275" width="22" height="14" rx="1"/>
+            <text class="dg-text" x="46" y="287">Lit by the tour</text>
+            <rect class="dg-sel-ring" x="12" y="300" width="24" height="18" rx="2"/>
+            <rect class="dg-sel" x="15" y="303" width="18" height="12" rx="1"/>
+            <text class="dg-text" x="46" y="314">Selected</text>
+            <rect class="dg-later" x="13" y="330" width="22" height="14" rx="1"/>
+            <text class="dg-text" x="46" y="342">Later</text>
+          </svg>
+          </div>
+
+          <div class="tour" role="region" aria-label="Tour">
+            <div>
+              <span class="eyebrow eyebrow--accent">Step 5 of 7</span>
+              <h4>The Stop hook fires.</h4>
+              <p>Claude Code ends a turn and runs each plugin's Stop hook.</p>
+              <div class="ticks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="button">Back</button>
+              <button class="btn btn--primary" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="details" aria-label="Details">
+          <span class="eyebrow">Selected component</span>
+          <h4>gate-runner</h4>
+          <p>The shared harness every Stop hook calls. Exit 0 allows the turn to end; exit 2 blocks it.</p>
+          <dl class="ledger">
+            <div><dt>Called by</dt><dd>Stop hooks</dd></div>
+            <div><dt>Calls</dt><dd>check(root)</dd></div>
+            <div><dt>Exit 0</dt><dd>turn ends</dd></div>
+            <div><dt>Exit 2</dt><dd>turn blocked</dd></div>
+            <div><dt>Ships in</dt><dd>lib/</dd></div>
+          </dl>
+          <p><a href="#explorer">Open the gate-runner note</a></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · COURSE -->
+<section class="row" id="course">
+  <div class="margin">
+    <span class="eyebrow folio">§ 5</span>
+    <h2>Course surface</h2>
+    <p class="note">For readers who do not write code. Larger type, one idea per block, answers marked the way a teacher marks them.</p>
+  </div>
+  <div class="entry">
+    <div class="plate">
+      <nav class="progress" aria-label="Course progress">
+        <span class="eyebrow">Module 3 of 6</span>
+        <ol>
+          <li class="done"><span class="n" aria-label="Module 1, complete">1</span></li>
+          <li class="done"><span class="n" aria-label="Module 2, complete">2</span></li>
+          <li class="now"><span class="n" aria-current="step" aria-label="Module 3, current">3</span></li>
+          <li><span class="n" aria-label="Module 4">4</span></li>
+          <li><span class="n" aria-label="Module 5">5</span></li>
+          <li><span class="n" aria-label="Module 6">6</span></li>
+        </ol>
+      </nav>
+      <div class="plate-pad">
+        <header class="module-head">
+          <span class="eyebrow eyebrow--accent">Module 3</span>
+          <h3>Gates — The Inspector Who Can't Be Sweet-Talked</h3>
+          <p>How a tiny, stubborn script stops Claude from saying "done" when it isn't</p>
+        </header>
+
+        <div class="quiz-grid">
+          <article class="quiz">
+            <div class="state"><span class="eyebrow">Unanswered</span></div>
+            <p class="q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+            <ol>
+              <li><button class="answer" type="button"><span class="key">A</span><span>Blocks the turn</span><span class="mark"></span></button></li>
+              <li><button class="answer" type="button"><span class="key">B</span><span>Marks it Done</span><span class="mark"></span></button></li>
+              <li><button class="answer" type="button"><span class="key">C</span><span>Asks the author to confirm</span><span class="mark"></span></button></li>
+            </ol>
+            <p class="feedback muted">Choose one answer.</p>
+          </article>
+
+          <article class="quiz">
+            <div class="state"><span class="eyebrow">Answered correctly</span></div>
+            <p class="q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+            <ol>
+              <li><button class="answer is-correct" type="button" disabled><span class="key">A</span><span>Blocks the turn</span><span class="mark">Correct</span></button></li>
+              <li><button class="answer" type="button" disabled><span class="key">B</span><span>Marks it Done</span><span class="mark"></span></button></li>
+              <li><button class="answer" type="button" disabled><span class="key">C</span><span>Asks the author to confirm</span><span class="mark"></span></button></li>
+            </ol>
+            <p class="feedback good"><b>Correct.</b> The gate exits 2, and the turn stays open until the boxes are ticked.</p>
+          </article>
+
+          <article class="quiz">
+            <div class="state"><span class="eyebrow">Answered wrongly</span></div>
+            <p class="q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+            <ol>
+              <li><button class="answer is-key" type="button" disabled><span class="key">A</span><span>Blocks the turn</span><span class="mark">Answer</span></button></li>
+              <li><button class="answer is-wrong" type="button" disabled><span class="key">B</span><span>Marks it Done</span><span class="mark">Wrong</span></button></li>
+              <li><button class="answer" type="button" disabled><span class="key">C</span><span>Asks the author to confirm</span><span class="mark"></span></button></li>
+            </ol>
+            <p class="feedback bad"><b>Not this one.</b> A gate never raises a status. It blocks the turn.</p>
+          </article>
+        </div>
+
+        <div class="translate">
+          <div class="from"><span class="eyebrow">The code says</span><code>exit 2</code></div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tr-arrow" d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+          <div class="to"><span class="eyebrow">In plain words</span><p>The gate refuses to let the turn end.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RESEARCH BRIEFING -->
+<section class="row" id="research">
+  <div class="margin">
+    <span class="eyebrow folio">§ 6</span>
+    <h2>Research briefing surface</h2>
+    <p class="note">Verdict first, then the figures that carry it. Tables are ruled, never boxed.</p>
+  </div>
+  <div class="entry">
+    <div class="plate plate-pad">
+      <div class="verdict">
+        <span class="eyebrow eyebrow--accent">Verdict</span>
+        <p><strong>Don't add retrieval infrastructure.</strong> <span>Formalize the tier structure the wiki already half-has, and change the consumption protocol.</span></p>
+      </div>
+
+      <div class="brief-grid">
+        <div>
+          <h3 class="caption">Three tiers, three budgets</h3>
+          <div class="scroll-x">
+          <table class="table">
+            <thead><tr><th scope="col">Tier</th><th scope="col" class="num">Budget</th><th scope="col">Loaded when</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">INDEX line</th><td class="num">about 160 chars</td><td>always</td></tr>
+              <tr><th scope="row">Capsule</th><td class="num">500 chars</td><td>whole-corpus orientation</td></tr>
+              <tr><th scope="row">Note body</th><td class="num">8,000 chars</td><td>just-in-time</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="fig-note">Budgets are per note. Source: grounding-wiki tier rules.</p>
+        </div>
+
+        <figure>
+          <h3 class="caption">Context loaded per session type</h3>
+          <div class="scroll-x">
+          <svg class="chart" viewBox="0 0 480 296" role="img" aria-labelledby="ch-title ch-desc">
+            <title id="ch-title">Characters loaded, in thousands, by session type</title>
+            <desc id="ch-desc">Orient 24, Spec 18, Build 33, Review 27, Re-ground 12.</desc>
+            <path class="ch-grid" d="M62 178H470M62 124H470M62 70H470M62 16H470"/>
+            <text class="ch-text ch-muted" x="54" y="236" text-anchor="end">0</text>
+            <text class="ch-text ch-muted" x="54" y="182" text-anchor="end">10</text>
+            <text class="ch-text ch-muted" x="54" y="128" text-anchor="end">20</text>
+            <text class="ch-text ch-muted" x="54" y="74" text-anchor="end">30</text>
+            <text class="ch-text ch-muted" x="54" y="20" text-anchor="end">40</text>
+
+            <rect class="ch-s1" x="78.800" y="102.400" width="48" height="129.600"/>
+            <rect class="ch-s2" x="160.400" y="134.800" width="48" height="97.200"/>
+            <rect class="ch-s3" x="242" y="53.800" width="48" height="178.200"/>
+            <rect class="ch-s4" x="323.600" y="86.200" width="48" height="145.800"/>
+            <rect class="ch-s5" x="405.200" y="167.200" width="48" height="64.800"/>
+
+            <text class="ch-text ch-val" x="102.800" y="96" text-anchor="middle">24</text>
+            <text class="ch-text ch-val" x="184.400" y="128.500" text-anchor="middle">18</text>
+            <text class="ch-text ch-val" x="266" y="47.500" text-anchor="middle">33</text>
+            <text class="ch-text ch-val" x="347.600" y="80" text-anchor="middle">27</text>
+            <text class="ch-text ch-val" x="429.200" y="161" text-anchor="middle">12</text>
+
+            <path class="ch-axis" d="M62 232H470"/>
+            <text class="ch-text" x="102.800" y="252" text-anchor="middle">Orient</text>
+            <text class="ch-text" x="184.400" y="252" text-anchor="middle">Spec</text>
+            <text class="ch-text" x="266" y="252" text-anchor="middle">Build</text>
+            <text class="ch-text" x="347.600" y="252" text-anchor="middle">Review</text>
+            <text class="ch-text" x="429.200" y="252" text-anchor="middle">Re-ground</text>
+
+            <text class="ch-text ch-muted" x="266" y="284" text-anchor="middle">Session type</text>
+            <text class="ch-text ch-muted" transform="translate(16 124) rotate(-90)" text-anchor="middle">Characters loaded (thousands)</text>
+          </svg>
+          </div>
+          <figcaption class="fig-note">Illustrative figures for this specimen. Series colours 1 to 5, left to right.</figcaption>
+        </figure>
+      </div>
+
+      <div class="callouts">
+        <div class="callout" role="note"><span class="kind">Note</span><p>The wiki already keeps an INDEX line and a note body for every concept.</p></div>
+        <div class="callout callout--caution" role="note"><span class="kind">Warning</span><p>A capsule over 500 chars breaks the whole-corpus budget.</p></div>
+        <div class="callout callout--good" role="note"><span class="kind">Settled</span><p>No new infrastructure. The change is a protocol and one generated file.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · STATES -->
+<section class="row" id="states">
+  <div class="margin">
+    <span class="eyebrow folio">§ 7</span>
+    <h2>States strip</h2>
+    <p class="note">Each status carries a shape as well as a colour.</p>
+  </div>
+  <div class="entry">
+    <div class="plate plate-pad states">
+      <div class="group">
+        <span class="eyebrow">Buttons</span>
+        <div class="set">
+          <button class="btn btn--primary" type="button">Run the gate</button>
+          <button class="btn" type="button">View receipt</button>
+          <button class="btn" type="button" disabled>Merge</button>
+        </div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Link</span>
+        <div class="set"><a href="#states">Read the gate contract</a></div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Focused control</span>
+        <div class="field">
+          <label for="demo-input">Corpus path</label>
+          <input class="input is-focus" id="demo-input" type="text" value="docs/wiki">
+        </div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Status</span>
+        <div class="set">
+          <span class="chip chip--good">fresh</span>
+          <span class="chip chip--caution">stale</span>
+          <span class="chip chip--bad">blocked</span>
+          <span class="chip chip--later">to be decided</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var TOKENS = [
+    ['--px-bg', 'Page paper'],
+    ['--px-surface', 'Plates, controls'],
+    ['--px-sunk', 'Code, wells'],
+    ['--px-ink', 'Text, rules, primary fill'],
+    ['--px-ink-muted', 'Secondary text'],
+    ['--px-line', 'Hairline rules'],
+    ['--px-line-strong', 'Frames, dividers'],
+    ['--px-accent', 'Stamp, links, lit step'],
+    ['--px-accent-ink', 'Text on accent'],
+    ['--px-accent-bg', 'Lit fill'],
+    ['--px-focus', 'Focus ring'],
+    ['--px-good', 'Status: good'],
+    ['--px-good-bg', 'Good ground'],
+    ['--px-caution', 'Status: caution'],
+    ['--px-caution-bg', 'Caution ground'],
+    ['--px-bad', 'Status: bad'],
+    ['--px-bad-bg', 'Bad ground'],
+    ['--px-later', 'Later, to be decided'],
+    ['--px-later-bg', 'Later ground'],
+    ['--px-series-1', 'Series 1'],
+    ['--px-series-2', 'Series 2'],
+    ['--px-series-3', 'Series 3'],
+    ['--px-series-4', 'Series 4'],
+    ['--px-series-5', 'Series 5']
+  ];
+  function lum(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) {
+      v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function ratio(a, b) {
+    var x = lum(a), y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function effective() {
+    return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
+  }
+  function render() {
+    var cs = getComputedStyle(root);
+    var bg = cs.getPropertyValue('--px-bg').trim().toUpperCase();
+    var list = document.getElementById('swatches');
+    list.textContent = '';
+    TOKENS.forEach(function (t) {
+      var hex = cs.getPropertyValue(t[0]).trim().toUpperCase();
+      var li = document.createElement('li');
+      li.setAttribute('data-token', t[0]);
+      var chip = document.createElement('span'); chip.className = 'sw'; chip.style.background = 'var(' + t[0] + ')';
+      var mid = document.createElement('span');
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = t[0];
+      var role = document.createElement('span'); role.className = 'role'; role.textContent = t[1];
+      mid.appendChild(name); mid.appendChild(role);
+      var right = document.createElement('span'); right.className = 'hex'; right.textContent = hex;
+      var r = document.createElement('span'); r.className = 'ratio';
+      r.textContent = t[0] === '--px-bg' ? 'ground' : ratio(hex, bg).toFixed(1) + ':1';
+      right.appendChild(r);
+      li.appendChild(chip); li.appendChild(mid); li.appendChild(right);
+      list.appendChild(li);
+    });
+    document.getElementById('theme-label').textContent = effective() === 'dark' ? 'Light' : 'Dark';
+  }
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    root.setAttribute('data-theme', effective() === 'dark' ? 'light' : 'dark');
+    render();
+  });
+  if (mq.addEventListener) { mq.addEventListener('change', render); }
+  render();
+})();
+</script>
+</body>
+</html>

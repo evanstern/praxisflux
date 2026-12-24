@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-24T21:40:50Z'
+updated_date: '2026-12-24T22:00:06Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-24T21:40:50.082Z'
+  content: '2026-12-24T22:00:06.709Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -38,4 +38,10 @@ The operator wants a praxis design system (requested 2026-12-24). The scope is o
 <!-- SECTION:NOTES:BEGIN -->
 Scope (operator, 2026-12-24, in chat): "Whole suite" — one design system for every page-building plugin: explainer, architecture-explorer, codebase-to-course, research vault-artifact.
 Long-running design worktree: .worktrees/task-0165, branch task-0165-praxis-design-system. Run through pdlc:design-rounds. No spec number is claimed until the operator has selected a direction.
+
+Round 1 (2026-12-24): three comparable options in docs/design/praxis-design-system/round-1/, built to BRIEF.md (binding constraints C1-C7; same seven sections and the same shipped copy in each). Each renders with 1 request and 0 console errors in light and dark (orchestrator check).
+- A · Ledger (a-ledger.html): paper and ink, system serif headings, one vermilion accent, hairline rules. Risk: reads as a document, not a tool. Lowest text contrast 5.34:1.
+- B · Chassis (b-chassis.html): cool slate, mono micro-labels, cobalt with an amber signal, schematic diagrams. Risk: generic developer-tool look; contradicts codebase-to-course's ban on cold whites and blues. Lowest 5.51:1.
+- C · Loop (c-loop.html): five stage hues (ground, plan, build, gate, teach) that double as series colours; rounded, friendly. Risk: hues compete with status colours; dark-mode filled bands are very bright; the rounded font is not shown in Chromium. Lowest 4.71:1.
+Asked of the operator: pick one direction, or name a hybrid. Open policy questions are listed in BRIEF.md under 'Conflicts the design must settle'.
 <!-- SECTION:NOTES:END -->
