@@ -415,43 +415,44 @@ if (runAsCli(import.meta.url)) {
   const peers = args.flatMap((a, i) => (a === "--peer" ? [args[i + 1]] : []));
   const hooks = args.flatMap((a, i) => (a === "--hook" ? [args[i + 1]] : []));
   if (args.includes("--diff")) {
+    // No process.exit here: a piped stdout can be asynchronous, and exit would cut the diff short.
     const { blocks, diff } = diffGrounding(root, { peers, name: opt("--name") });
     if (!blocks.length) console.error("plant: no pdlc:grounding block in AGENTS.md or CLAUDE.md");
     process.stdout.write(diff);
-    process.exit(0);
+  } else {
+    const check = args.includes("--check");
+    const report = plant(root, {
+      peers, hooks, check, force: args.includes("--force"), name: opt("--name"),
+      localOnly: args.includes("--local-only"),
+    });
+    for (const p of report.peersOmitted) {
+      console.error(`plant: peer "${p}" omitted — pdlc:peer:${p} block stripped (recorded in ${SENTINEL} peersOmitted)`);
+    }
+    console.log(JSON.stringify(report, null, 2));
+    // gitignore is "skipped" (never pending) in local-only mode; exclude is "skipped" (never
+    // pending) in tracked mode. "no-git" is honest degradation, not convergence — it stays
+    // pending until a real `git init` lets the exclude lines actually land (R6).
+    const pending = report.agentsMd !== "unchanged" || report.claudeMd !== "unchanged" || report.pdlcFile !== "unchanged"
+      || report.gitignore === "added" || report.hooks === "installed"
+      || report.exclude === "added" || report.exclude === "no-git"
+      || report.modeSwitch === "drifted";
+    // --check: nonzero when planting would change something. A gate whose output doesn't say
+    // what to do is half a gate (docs/wiki/gates-convention.md), and the JSON report alone
+    // names the STATE (`drifted`) without naming the remedy — so print the fix on the failing
+    // path. `drifted` and a merely-behind footprint take different first steps: the former must
+    // be diffed before anyone consents to losing it, the latter just needs the plant to run.
+    if (check && pending) {
+      const drifted = report.agentsMd === "drifted" || report.claudeMd === "drifted" || report.modeSwitch === "drifted";
+      console.error(
+        drifted
+          ? `plant: the planted footprint has DRIFTED from what this version plants — re-run pdlc:bootstrap, ` +
+            `DIFF the block against the new render, get consent, then re-plant with --force ` +
+            `(keep project edits OUTSIDE the markers; the block is refreshed wholesale). See docs/releasing.md.`
+          : `plant: the planted footprint is out of date — re-run pdlc:bootstrap to plant it (same command ` +
+            `without --check; --force only after diffing a drifted block). See docs/releasing.md.`,
+      );
+      process.exit(1);
+    }
+    if (report.missing.length) process.exit(1);
   }
-  const check = args.includes("--check");
-  const report = plant(root, {
-    peers, hooks, check, force: args.includes("--force"), name: opt("--name"),
-    localOnly: args.includes("--local-only"),
-  });
-  for (const p of report.peersOmitted) {
-    console.error(`plant: peer "${p}" omitted — pdlc:peer:${p} block stripped (recorded in ${SENTINEL} peersOmitted)`);
-  }
-  console.log(JSON.stringify(report, null, 2));
-  // gitignore is "skipped" (never pending) in local-only mode; exclude is "skipped" (never
-  // pending) in tracked mode. "no-git" is honest degradation, not convergence — it stays
-  // pending until a real `git init` lets the exclude lines actually land (R6).
-  const pending = report.agentsMd !== "unchanged" || report.claudeMd !== "unchanged" || report.pdlcFile !== "unchanged"
-    || report.gitignore === "added" || report.hooks === "installed"
-    || report.exclude === "added" || report.exclude === "no-git"
-    || report.modeSwitch === "drifted";
-  // --check: nonzero when planting would change something. A gate whose output doesn't say
-  // what to do is half a gate (docs/wiki/gates-convention.md), and the JSON report alone
-  // names the STATE (`drifted`) without naming the remedy — so print the fix on the failing
-  // path. `drifted` and a merely-behind footprint take different first steps: the former must
-  // be diffed before anyone consents to losing it, the latter just needs the plant to run.
-  if (check && pending) {
-    const drifted = report.agentsMd === "drifted" || report.claudeMd === "drifted" || report.modeSwitch === "drifted";
-    console.error(
-      drifted
-        ? `plant: the planted footprint has DRIFTED from what this version plants — re-run pdlc:bootstrap, ` +
-          `DIFF the block against the new render, get consent, then re-plant with --force ` +
-          `(keep project edits OUTSIDE the markers; the block is refreshed wholesale). See docs/releasing.md.`
-        : `plant: the planted footprint is out of date — re-run pdlc:bootstrap to plant it (same command ` +
-          `without --check; --force only after diffing a drifted block). See docs/releasing.md.`,
-    );
-    process.exit(1);
-  }
-  if (report.missing.length) process.exit(1);
 }

@@ -167,7 +167,8 @@ Do these steps in order:
      board only. Fix the matches that mean the renamed task.
    - Run `backlog doctor` again. It must exit 0.
 8. With a backup restore point, back up now:
-   - Make a new directory outside the repo. Do not use a temporary directory.
+   - Make a new directory outside the repo. Do not use a temporary directory. A backup made
+     before a duplicate repair does not count here.
    - Copy into it the board directory and the config file. Keep their relative paths.
    - Copy each `AGENTS.md` and `CLAUDE.md` that git does not track.
    - Run `diff -r` between each original and its copy. It must print nothing.

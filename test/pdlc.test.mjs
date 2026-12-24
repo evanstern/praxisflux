@@ -415,7 +415,7 @@ function plantLegacy(root, options) {
   writeFileSync(join(root, "CLAUDE.md"), rendered);
 }
 
-test("migration: a legacy CLAUDE.md-resident block is drifted (not moved) without --force", () => {
+test("migration: a legacy CLAUDE.md-resident block is drifted (not touched) without --force", () => {
   const { root, done } = proj();
   try {
     plantLegacy(root, { peers: [] });
@@ -428,7 +428,7 @@ test("migration: a legacy CLAUDE.md-resident block is drifted (not moved) withou
   } finally { done(); }
 });
 
-test("migration: --force moves the block to AGENTS.md and leaves the pointer + surrounding text in CLAUDE.md", () => {
+test("migration: --force replaces the block with a render in AGENTS.md and leaves the pointer + surrounding text in CLAUDE.md", () => {
   const { root, done } = proj();
   try {
     const legacyBlock = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
@@ -1461,5 +1461,19 @@ test("migration keeps the CLAUDE.md bytes around the legacy block, without extra
     writeFileSync(join(root, "CLAUDE.md"), `${block}\n\n## Project\n\n\ntext\n\n`);
     plant(root, opts({ peers: [], force: true }));
     assert.equal(readFileSync(join(root, "CLAUDE.md"), "utf8"), `${POINTER}\n\n\n## Project\n\n\ntext\n\n`);
+  } finally { done(); }
+});
+
+test("--diff delivers a diff larger than a pipe buffer in full", () => {
+  const { root, done } = proj();
+  try {
+    const block = renderGrounding(TEMPLATE, { projectName: basename(root), version: "9.9.9", peers: [] });
+    const added = Array.from({ length: 6000 }, (_, i) => `user rule ${i} ${"x".repeat(40)}`).join("\n");
+    writeFileSync(join(root, "AGENTS.md"), withUserLine(block, `${added}\nLAST USER RULE`));
+    const r = runDiff(root);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(r.stdout.length > 256 * 1024);
+    assert.match(r.stdout, /^-LAST USER RULE$/m);
+    assert.equal(r.stdout.match(/^-user rule /gm).length, 6000);
   } finally { done(); }
 });

@@ -197,14 +197,15 @@ files, so it needs its own consent (step 4). Every other `backlog` command can m
    - Backlog.md rewrites board data in place.
    - It refreshes any `BACKLOG.MD GUIDELINES` block in `AGENTS.md` or `CLAUDE.md`. This is the
      CLI's own block, not `pdlc:peer:backlog`.
-   - The restore point, and the backup path if it is a backup.
+   - The restore point. For a backup, name the directory you will make in step 7.
    - Whether a commit follows, and on which branch (`git branch --show-current`).
    - Every other worktree of this repo needs the migrated data before it runs `backlog`.
    - Ask the operator to confirm that no other session or sweep lane is live.
    - If the project's own rules forbid commits in this checkout, say so. The operator chooses.
 6. After a no, run no other `backlog` command and **stop**.
 7. With a backup restore point, make the backup:
-   - Make a new directory outside the repo. Do not use a temporary directory.
+   - Make a new directory outside the repo. Do not use a temporary directory. A backup made
+     before a repair (step 4) does not count here.
    - Copy into it the board directory and the config file. Keep their relative paths.
    - Copy each `AGENTS.md` and `CLAUDE.md` that git does not track.
    - Run `diff -r` between each original and its copy. If it prints anything, do not migrate.
@@ -226,8 +227,8 @@ plus rebase/force-push repo-wide (see `pdlc/README.md` for the full policy and t
 divergence). It is the suite's first `PreToolUse` hook, so treat it like a peer opt-in, **not
 a default**:
 
-1. **Offer, do not assume.** Ask whether to install it, with the other first questions (default **no** on a fresh host; in
-   update mode, present the previous choice from `.pdlc`'s `hooks` array). A hard blocker
+1. **Offer, do not assume.** Ask whether to install it, with the other first questions
+   (default **no** on a fresh host; in update mode, present the previous choice from `.pdlc`'s `hooks` array). A hard blocker
    that forbids ordinary root commits is wrong for any host that has not adopted worktree
    discipline — wiring it by default would break bootstrap's "safe to install anywhere"
    property.
@@ -250,8 +251,8 @@ PDLC's files — or even a `.gitignore` line naming them — makes every teammat
 and every fresh clone PDLC-shaped without their consent. Treat this like the root-guard hook:
 a real choice with a real default, not a flag you have to already know exists.
 
-1. **Offer, do not assume.** With the other first questions, ask which this is: **a project we own** (tracked planting —
-   today's default) or **a repo we are a guest in** (local-only). In update mode, present the
+1. **Offer, do not assume.** With the other first questions, ask which this is:
+   **a project we own** (tracked planting — today's default) or **a repo we are a guest in** (local-only). In update mode, present the
    previous choice recorded in `.pdlc`'s `localOnly` field as the default.
 2. **Recommend from what is observable**, don't just ask blind: a repo whose remote/tracked
    tree shows no prior PDLC adoption (no `.pdlc`, no `pdlc:grounding` marker in a tracked
@@ -374,8 +375,8 @@ Model IDs date fast, and the config is where they live, so keep them honest:
 **Refresh path — two doors, don't confuse them:**
 
 - **The planted doctrine** (the posture and the mechanism) changes by re-running
-  `pdlc:bootstrap`: the block drifts → diff → consent → re-plant with `--force`, the same path
-  every other block change takes.
+  `pdlc:bootstrap`: the block drifts, then **Plant** step 3 applies (`--diff`, rescue user text,
+  consent, `--force`), the same path every other block change takes.
 - **A live pin** (which model a tier resolves to, or which tiers exist at all) changes by
   editing `.claude/model-tiers.json` and re-running `tiers.mjs` — a plain tracked file
   **outside every marker**, no drift, no `--force`. Superseding a model is a one-line config
@@ -423,7 +424,8 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    MCP absent, removed, left in place, or not checked), and **left untouched** (everything
    outside the markers; all user content). In local-only mode, also report a tracked
    `CLAUDE.md` that this run changed.
-6. Bootstrap leaves the planted files uncommitted. Tell the operator to commit them.
+6. Bootstrap leaves the planted files uncommitted. In tracked mode, tell the operator to commit
+   them. In local-only mode, git excludes them.
 
 ## Handing off
 
