@@ -9,4 +9,4 @@
 ## Phase 2: Version, wiki and gates
 - [x] T005 Skill version 0.1.1; marketplace version 1.6.2 through scripts/sync-version.mjs (R5)
 - [x] T006 Re-verify and re-pin wiki notes that pin changed files; regenerate CAPSULES.md if needed
-- [ ] T007 All gates in the runbook pass
+- [x] T007 All gates in the runbook pass

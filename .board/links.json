@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-24T18:01:25.157Z",
+  "generatedAt": "2026-12-24T18:02:22.806Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4186,7 +4186,7 @@
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "The plugin version is raised and all repo gates pass"
         },
         {
@@ -4196,7 +4196,7 @@
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Version, wiki and gates"
         }
       ]

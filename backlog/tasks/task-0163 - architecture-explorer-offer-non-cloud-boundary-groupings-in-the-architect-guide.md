@@ -6,10 +6,10 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:01Z'
-updated_date: '2026-12-24T18:01:25Z'
+updated_date: '2026-12-24T18:02:22Z'
 field_updated_at:
   status: '2026-12-24T17:57:04.902Z'
-  content: '2026-12-24T18:01:25.110Z'
+  content: '2026-12-24T18:02:22.718Z'
 labels: []
 dependencies: []
 ordinal: 188000
@@ -27,6 +27,10 @@ workflow_history:
     checked: {ac: [3]}
   - at: '2026-12-24T18:00:51Z'
     checked: {ac: [5]}
+  - at: '2026-12-24T18:02:22Z'
+    checked: {ac: [4]}
+  - at: '2026-12-24T18:02:22Z'
+    checked: {ac: [6]}
 ---
 
 ## Description
@@ -40,9 +44,9 @@ The architect guide lists boundaries only as cloud accounts, VPCs and tenants. F
 - [x] #1 references/architect-guide.md names non-cloud boundary kinds, with repository, host project and external services as examples
 - [x] #2 The guide tells the architect to propose a boundary set when the sources define none, and to record it as a judgment call in model-summary.md
 - [x] #3 references/data-contract.md states whether boundaries[].contains holds zone ids, component ids, or both
-- [ ] #4 The plugin version is raised and all repo gates pass
+- [x] #4 The plugin version is raised and all repo gates pass
 - [x] #5 Spec phase: Guide and contract
-- [ ] #6 Spec phase: Version, wiki and gates
+- [x] #6 Spec phase: Version, wiki and gates
 <!-- AC:END -->
 
 ## Implementation Notes
