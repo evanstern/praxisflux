@@ -5,7 +5,7 @@ kind: component
 sources:
   - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
   - pdlc/README.md@995dacc998e6b8504e964da91b506ad8210bfdc8
-  - pdlc/skills/bootstrap/SKILL.md@ccc1049b4a54ef29167e8383ecf614e90eec3abb
+  - pdlc/skills/bootstrap/SKILL.md@2f0209c70f38266a767057aaa6f3569da5a5eacc
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
@@ -137,8 +137,10 @@ write. Its sole backlog command is `backlog --version`, compared numerically wit
 `.backlog/config.yml`, `backlog.config.yml`; a top-level `backlog_data_version:` means 2.x).
 Exit codes follow the binary: 0 ok, 1 below-floor or unreadable, 3 absent, 2 usage.
 Below the floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x`
-migrates only after consent: tracked config, clean tree, `backlog doctor`, explain, ask, then
-`backlog task list --plain --max-count 1` and a commit of its own. `unknown` asks, never inits.
+migrates only after consent: clean tree, `backlog doctor`, explain, ask, then
+`backlog task list --plain --max-count 1`. The restore point is git (commit the migration on its
+own) or, when git does not track the config, a `diff -r`-verified backup outside the repo,
+reviewed by diffing and never deleted. `unknown` asks, never inits.
 `plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers the floor
 script and `plant.mjs`.
 
