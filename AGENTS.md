@@ -297,7 +297,8 @@ Backlog.md is this project's kanban; the board is the plan of record. Statuses f
 **To Do → In Progress → Done**.
 
 - Backlog.md 2.0.5 or later is required. `backlog agent-instructions` is the CLI's own guide.
-- Backlog.md refuses `-s Done` while a criterion is unchecked, and refuses a claim on a held card.
+- Done needs every criterion checked. Never pass `--force`.
+- Do not take over a card another lane holds. Stop and surface it. Never pass `--take-over`.
 - Start from `backlog task list --exclude-status Done --plain --max-count 1000`; read a task with `backlog task view TASK-x --plain`.
 - Record plans (`--plan`), progress (`--append-notes`), and tick acceptance criteria
   (`--check-ac <n>`) as they come true; finish with `--final-summary` and `-s Done`.

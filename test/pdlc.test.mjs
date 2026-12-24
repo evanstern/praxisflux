@@ -125,11 +125,11 @@ test("sweep's Handing off names refactor-triage as the post-sweep review step", 
 
 // Frozen snapshot: catches an accidental byte change to the planted template between
 // deliberate content edits (each of which bumps this hash in the same commit). Last bumped
-// by TASK-0157: the Backlog.md block states the 2.0.5 floor, its guide and its two refusals.
+// by TASK-0157: the Backlog.md block states the 2.0.5 floor, its guide and its Done and claim rules.
 test("template content is the frozen snapshot — bump this hash deliberately, in the same commit as the edit", () => {
   assert.equal(
     createHash("sha256").update(TEMPLATE).digest("hex"),
-    "ed510818187eba7be55412739ddbb1298a1369fdefca1255275f473c452c6557",
+    "2341affa6a5dc3a418d83fd18834e9715916af4a41aad72f451625e093bd0780",
   );
 });
 
