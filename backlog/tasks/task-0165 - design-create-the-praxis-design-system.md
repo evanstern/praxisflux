@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-24T22:35:02Z'
+updated_date: '2026-12-24T22:49:57Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-24T22:35:02.989Z'
+  content: '2026-12-24T22:49:57.604Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -46,4 +46,6 @@ Round 1 (2026-12-24): three comparable options in docs/design/praxis-design-syst
 Asked of the operator: pick one direction, or name a hybrid. Open policy questions are listed in BRIEF.md under 'Conflicts the design must settle'.
 
 Round 1 feedback (operator, 2026-12-24, in chat): no single option chosen; a hybrid named. Keep Chassis' background and lines (grey tones, the dotted grid behind the explorer diagram, its explorer surface). Keep Ledger's spacing and typography, and its colours subject to re-tuning on grey. Keep Loop's loop icon as the mark and stage indicator. Rejected: Ledger's off-white paper background ('graytones are the easiest on the eyes and least distracting'). Round 2 builds this as option D; see docs/design/praxis-design-system/round-2/BRIEF.md.
+
+Round 2 (2026-12-24): one option, D · Hybrid (docs/design/praxis-design-system/round-2/d-hybrid.html), built from the operator's round 1 feedback: Ledger type and spacing, Chassis grey ground, lines and dotted grid, Loop ring as mark and stage indicator. Carries a Ground switch (Neutral grey / Cool slate), four palettes. Lit = accent, selected = ink with corner handles. Lowest declared text contrast 4.98:1. Known issues: the fixed switch bar covers part of the swatch grid; the bad status colour sits close to the vermilion accent. Asked of the operator: accept D or name changes, and pick a ground.
 <!-- SECTION:NOTES:END -->
