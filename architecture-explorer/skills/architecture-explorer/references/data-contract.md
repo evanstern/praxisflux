@@ -60,7 +60,7 @@ Text values are plain strings in English. Never put HTML in them; the site escap
   ],
   "actors": [{ "id": "user", "name": "Store clerk" }],
   "boundaries": [
-    { "id": "acct-main", "name": "Our AWS account", "kind": "acct | tbd", "contains": ["web", "orders"] }
+    { "id": "acct-main", "name": "Our AWS account", "kind": "acct | tbd", "contains": ["web", "orders", "cognito"] }
   ],
   "flows": [
     {
@@ -85,6 +85,7 @@ Rules:
 - `zones`: 4 to 8. Each zone is one building on the Overview map. `cell` is its position on an isometric grid: integers, with x and y from 0 to 3. Neighbors in `roads` should sit in adjacent cells, so the roads stay short and don't cross.
 - `components`: every box that appears in any diagram. A component may have `"zone": null` when it belongs to no Overview building (delivery tooling, environments, CI). It still shows in diagrams, the panel and the glossary. Ids are kebab-case and unique across zones, components and actors. `facts` are short claims taken from the sources. Writers use only these facts plus what the sources say, so put every relevant detail here.
 - `status`: `later` = planned after the first version. `tbd` = not decided yet. Both render dashed with a "Later" tag.
+- `boundaries[].contains` holds zone ids, component ids, or both in one array. A zone id means every component of that zone. Put each component in at most one boundary. In the example, `web` and `orders` are zone ids and `cognito` is a component id.
 - `flows[0]` is the main request. It drives the tour and the numbered arrows in the Technical diagram. Number its steps 1..N, in time order.
 - `tourPlan`: 6 to 10 tour steps, in order. `covers` lists the `flows[0]` step numbers each tour step explains; together they cover 1..N exactly once, in order.
   - Diagram agents light an edge in tour step k (`tour: [k]`, 0-based) when it carries a flow step listed in `tourPlan[k].covers`.
@@ -184,7 +185,7 @@ Every component already gets a glossary card built from its `name`, `svc` and `t
 
 Groups:
 - `node` makes the group title clickable; it opens that node's panel.
-- `kind: "acct"` draws a heavy dashed account boundary. `kind: "tbd"` draws a grey dashed "boundary to be decided".
+- `kind: "acct"` draws a heavy dashed boundary. Use it for any decided boundary: an account, a repository, a host project. `kind: "tbd"` draws a grey dashed "boundary to be decided".
 - `end: true` right-aligns the title. Use it when an arrow enters the group's top-left corner.
 
 Boxes:
@@ -205,7 +206,7 @@ Edges:
 Levels:
 - `i` = Intermediate.
 - `t` = Technical: numbered steps, plus security and delivery groups.
-- `s` = System: a static, draw.io-style picture with account boundaries and no numbers or tour.
+- `s` = System: a static, draw.io-style picture with boundaries and no numbers or tour.
 
 The Overview level (`b`) has no diagram file. It is the isometric map of `model.zones` and `model.roads`.
 

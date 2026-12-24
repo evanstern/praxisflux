@@ -3,9 +3,9 @@ name: architecture-explorer-plugin
 description: The architecture-explorer plugin — briefed subagents build an interactive multi-level architecture page (Overview map, Intermediate, Technical and System diagrams, request tour, glossary, draw.io export) into a caller-named output folder; checker scripts, a read-only external-load gate in gates/, no Stop hook. Load when changing its skill, references, scripts or gate.
 kind: component
 sources:
-  - architecture-explorer/.claude-plugin/plugin.json@3d375b76000a852f7213ed84144a03b1c23bed0f
-  - architecture-explorer/skills/architecture-explorer/SKILL.md@87c5e2050c8b3578759368f1076dc325c348c1f4
-  - architecture-explorer/skills/architecture-explorer/references/data-contract.md@3145a0395ebe20772b393cbc2ff717f45ab4769f
+  - architecture-explorer/.claude-plugin/plugin.json@c0e87368f1d04be419ac7a3208c79f6fc38d7715
+  - architecture-explorer/skills/architecture-explorer/SKILL.md@74e2fc7ef8357829fcb9d95ee61587c6c88efde2
+  - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
   - architecture-explorer/skills/architecture-explorer/references/images.md@e8bb503e73477ec513fc501e9b98d6caff66a60f
   - architecture-explorer/skills/architecture-explorer/references/site-spec.md@2e3892c723b442efd52556284e56475b74dbc5e0
   - architecture-explorer/skills/architecture-explorer/references/themes.md@1ec2eb05dbecdd2aaa1c85a9939a9f03ef574d4f
@@ -22,7 +22,7 @@ sources:
 # architecture-explorer plugin
 
 The `architecture-explorer` plugin (lockstep with the marketplace version; skill at its own
-`version: 0.1.0`) builds one **interactive architecture page** for a mixed audience from
+`version: 0.1.1`) builds one **interactive architecture page** for a mixed audience from
 design documents, code, transcripts or an interview. The page has an isometric Overview
 map, Intermediate, Technical and System diagrams, per-node details with documentation
 links, a "Watch a request" tour, a glossary and a draw.io export. The placement model is

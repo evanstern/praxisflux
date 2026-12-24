@@ -10,7 +10,7 @@ The bar for done: **no element overlaps another, every label is readable, and ev
 |---|---|---|---|
 | `i` Intermediate | How the parts connect | 15 to 25: the main components per zone | Edge labels in plain words. No numbers. |
 | `t` Technical | How a request flows, exactly | 25 to 45: add stores, hooks, policies, security, delivery | Numbered edges `n` = `flows[0]` steps. Security/operations group. Delivery/environments group. `later` items. |
-| `s` System | A static picture to download into draw.io | 25 to 40: every deployed piece | Account boundaries (`kind: "acct"`) and undecided boundaries (`kind: "tbd"`). A legend. No numbers, no tour. Must fit the page width. |
+| `s` System | A static picture to download into draw.io | 25 to 40: every deployed piece | Decided boundaries (`kind: "acct"`) and undecided boundaries (`kind: "tbd"`). A legend. No numbers, no tour. Must fit the page width. |
 
 Use the same names at every level. A box's `node` must exist in the model; boxes for the same component at different levels point at the same node.
 
@@ -30,7 +30,7 @@ Use the same names at every level. A box's `node` must exist in the model; boxes
   - **Keep the top 60px of a group free of boxes**, or 40px when it has no subtitle.
   - A "Later" tag sticks out 10px above a box, so a `later` box needs 70px.
 - Leave at least 20px between a group's border and its boxes, and 30 to 50px between groups. Arrows run in those gaps.
-- Groups nest (an account boundary around zones) or sit apart. **Never let two groups partly overlap.**
+- Groups nest (a boundary around zones) or sit apart. **Never let two groups partly overlap.**
 - When an arrow must enter a group near its top-left corner, set `end: true` so the title moves to the right.
 
 ## Boxes
@@ -71,7 +71,8 @@ Use the same names at every level. A box's `node` must exist in the model; boxes
 
 ## System level specifics
 
-- Draw an account boundary around everything deployed in the main account. Draw other accounts and undecided boundaries as separate `acct`/`tbd` groups.
+- Draw a `kind: "acct"` group around everything in the main boundary: an account, a repository or a host project.
+- Draw each other boundary as a separate `acct` or `tbd` group.
 - Show external SaaS and vendor systems in their own group on the right.
 - Add a legend in a free corner: a `later` sample box and a dashed sample edge, both with `legend: true`.
 - Keep it complete but calm: one box per deployed piece, fewer labels than `t`, and no step numbers.
