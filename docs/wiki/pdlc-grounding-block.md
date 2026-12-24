@@ -19,10 +19,10 @@ Everything planted rides between `<!-- pdlc:grounding BEGIN/END -->` markers ren
 `pdlc/templates/AGENTS.md` — one decision buying three behaviors:
 
 - **Compose with an existing `AGENTS.md`** — appended, never clobbered (a legacy `CLAUDE.md`
-  block migrates only under `--force`).
+  block is replaced by a new render, only under `--force`).
 - **Refresh wholesale on update** — the block is boilerplate; user edits belong *outside* the markers.
 - **Honest drift handling** — a block differing from the render reports `drifted` and is
-  never overwritten without `--force`; the skill diffs and gets consent.
+  never overwritten without `--force`; the skill runs `--diff`, rescues user text, and asks.
 
 Peer conventions are nested `pdlc:peer:backlog`/`pdlc:peer:spec-kit`/`pdlc:peer:jira`
 sub-blocks, stripped at render time unless opted in.
@@ -42,8 +42,7 @@ notes, AC ticks, dispatch lines, and Done flip all land as commits on that task'
 and merge with its PR — never as a separate commit on the default branch. Edits not tied
 to one task (new cards, triage, sweep logs) still batch into one `board: sync` commit per
 session or sweep, and main's board is expected to lag an open branch's. It replaced
-the **two-track landing rule** (TASK-85), whose claim-flip carve-out (spec 057) split the
-board and the spec dir across checkouts, which the bridge gate reported.
+the **two-track landing rule** (TASK-85, spec 057 carve-out).
 
 Since 2.0.0 it also states the Backlog.md 2.0.5 floor, its guide and its Done/claim rules.
 

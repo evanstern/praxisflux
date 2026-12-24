@@ -4,11 +4,11 @@ description: The pdlc plugin — suite-level installer plus the lifecycle's orch
 kind: component
 sources:
   - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
-  - pdlc/README.md@995dacc998e6b8504e964da91b506ad8210bfdc8
-  - pdlc/skills/bootstrap/SKILL.md@2f0209c70f38266a767057aaa6f3569da5a5eacc
+  - pdlc/README.md@24207a4c832710220b2fde7163431e60cc923763
+  - pdlc/skills/bootstrap/SKILL.md@e037089da092ae590d732c35588632ac83d259b3
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
-  - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
+  - pdlc/scripts/plant.mjs@ecf3f06e8fa2cca37008a62035cd90793e6552e1
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/backlog-floor.mjs@1ce4d2f5160e617b136a5d5560d6f797d2368b74
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
@@ -45,8 +45,9 @@ orders, reply on the threads ([[pdlc-pr-review-sweep]]).
 Everything planted rides between `<!-- pdlc:grounding BEGIN/END -->` markers rendered from
 `pdlc/templates/AGENTS.md` into the host's `AGENTS.md` — composing with an existing one,
 refreshed wholesale, drift never overwritten without `--force`; `CLAUDE.md` is a thin
-`@AGENTS.md` pointer so Claude Code loads the same bytes (a legacy CLAUDE.md-resident block
-migrates only under `--force`, never silently). Peer conventions ride nested `pdlc:peer:*`
+`@AGENTS.md` pointer so Claude Code loads the same bytes (a legacy CLAUDE.md-resident block is
+replaced by a new render in AGENTS.md, only under `--force`; text added inside any block is
+deleted by a forced plant, and `--diff` shows it first). Peer conventions ride nested `pdlc:peer:*`
 sub-blocks, stripped unless opted in. [[pdlc-grounding-block]] owns both that mechanism in
 full and what the block *says* (the 101 principles and per-peer mappings, corpus-loading and
 Gates rules, `## Model tiers` and its `Dispatch:` record marker).
@@ -80,14 +81,17 @@ chassis and `template.mjs`:
 
 ```
 node ${CLAUDE_PLUGIN_ROOT}/scripts/plant.mjs --root <dir> [--name <n>] [--peer <p>]…
-       [--hook root-guard] [--local-only] [--check] [--force]
+       [--hook root-guard] [--local-only] [--check] [--diff] [--force]
 ```
 
 renders the expected block and lands it in `AGENTS.md`, reported as `agentsMd`
 (`created` | `appended` | `replaced` | `unchanged` | `drifted`); `CLAUDE.md`'s pointer state
 is reported separately as `claudeMd` (`created` | `pointer-added` | `unchanged` |
-`migrated` | `drifted` — the last two only for a legacy block, migrated only under
-`--force`). It also gitignores `.handoff/` (the [[handoff-protocol]] transport — tracked or
+`migrated` | `drifted` — the last two only for a legacy block: it is removed and a new
+render planted, only under `--force`; bytes outside the markers are preserved). `--diff`
+(`diffGrounding`, TASK-0157) prints a `git diff --no-index` of each on-disk block against the
+new render, sharing name, version and peer resolution with a real run, writes nothing under
+the root and exits 0. It also gitignores `.handoff/` (the [[handoff-protocol]] transport — tracked or
 local-only, below), and stamps the `.pdlc` sentinel — a JSON record of version + resolved
 name + peer choices + mode that fresh-vs-update keys on. Two load-bearing properties: the
 sentinel never advances past an unconfirmed drifted `agentsMd` or `claudeMd`; `--check`
@@ -136,11 +140,13 @@ write. Its sole backlog command is `backlog --version`, compared numerically wit
 `unknown`), the latter from the config files alone (`backlog/config.yml`,
 `.backlog/config.yml`, `backlog.config.yml`; a top-level `backlog_data_version:` means 2.x).
 Exit codes follow the binary: 0 ok, 1 below-floor or unreadable, 3 absent, 2 usage.
-Below the floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x`
-migrates only after consent: clean tree, `backlog doctor`, explain, ask, then
-`backlog task list --plain --max-count 1`. The restore point is git (commit the migration on its
-own) or, when git does not track the config, a `diff -r`-verified backup outside the repo,
-reviewed by diffing and never deleted. `unknown` asks, never inits.
+The skill asks root, peers, planting mode and root-guard before any init or write. Below the
+floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x` migrates only
+after consent (`backlog doctor`, with a consented `doctor --fix` for duplicate IDs, then
+`backlog task list --plain --max-count 1`), and a "no" stops bootstrap before any plant. Git
+is the restore point only when the config is tracked and `git ls-files --others` lists
+nothing in the board directory; otherwise a `diff -r`-verified backup outside the repo.
+`unknown` asks, never inits. Drift consent runs `--diff` and rescues user text first.
 `plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers the floor
 script and `plant.mjs`.
 
