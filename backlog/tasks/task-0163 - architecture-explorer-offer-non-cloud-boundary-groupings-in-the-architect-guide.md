@@ -6,10 +6,10 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:01Z'
-updated_date: '2026-12-24T17:57:04Z'
+updated_date: '2026-12-24T17:57:53Z'
 field_updated_at:
   status: '2026-12-24T17:57:04.902Z'
-  content: '2026-12-24T17:57:04.902Z'
+  content: '2026-12-24T17:57:53.319Z'
 labels: []
 dependencies: []
 ordinal: 188000
@@ -33,6 +33,8 @@ The architect guide lists boundaries only as cloud accounts, VPCs and tenants. F
 - [ ] #2 The guide tells the architect to propose a boundary set when the sources define none, and to record it as a judgment call in model-summary.md
 - [ ] #3 references/data-contract.md states whether boundaries[].contains holds zone ids, component ids, or both
 - [ ] #4 The plugin version is raised and all repo gates pass
+- [ ] #5 Spec phase: Guide and contract
+- [ ] #6 Spec phase: Version, wiki and gates
 <!-- AC:END -->
 
 ## Implementation Notes
