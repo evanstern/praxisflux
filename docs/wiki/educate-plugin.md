@@ -3,7 +3,7 @@ name: educate-plugin
 description: Socratic learning-project plugin — plants a project AGENTS.md (with a CLAUDE.md pointer), orchestrates the lesson lifecycle, hands SPECs to build, and gates "done" on artifacts via a Stop hook.
 kind: component
 sources:
-  - educate/.claude-plugin/plugin.json@12b7e7afb23c4e5502ce0f5731f370810f4d2b57
+  - educate/.claude-plugin/plugin.json@136b0da935f521d6f347400c70b1871284c1ce95
   - educate/skills/start/SKILL.md@bf1bd56d768e0dc2384d2790d2071a1bc674fac5
   - educate/skills/lesson/SKILL.md@4288c0c92250a65b8ce962f60cc9e3537bc5cde6
   - educate/gates/dod.mjs@93d2523443d6b20cecd09712596128f3c2792922

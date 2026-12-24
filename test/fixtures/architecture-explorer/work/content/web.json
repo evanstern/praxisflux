@@ -1,0 +1,23 @@
+{
+  "zone": {
+    "id": "web",
+    "tag": "The screens.",
+    "lv": {
+      "b": "Web zone overview.",
+      "i": "Web zone intermediate.",
+      "t": "Web zone technical."
+    }
+  },
+  "components": [
+    {
+      "id": "web-app",
+      "name": "Web app",
+      "tag": "Screens and chat.",
+      "lv": {
+        "b": "Web app overview.",
+        "i": "Web app intermediate.",
+        "t": "Web app technical."
+      }
+    }
+  ]
+}

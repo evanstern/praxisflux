@@ -4,7 +4,7 @@
   "owner": {
     "name": "praxisflux maintainers"
   },
-  "version": "1.5.0",
+  "version": "1.6.0",
   "plugins": [
     {
       "name": "educate",
@@ -114,6 +114,13 @@
       "name": "explainer",
       "source": "./explainer",
       "description": "Build cited, house-style HTML explainers (PR explainers, architecture sites, decision briefings, onboarding guides) from facts grounded in code and docs/wiki, with checks that block a broken publish.",
+      "category": "productivity",
+      "tags": []
+    },
+    {
+      "name": "architecture-explorer",
+      "source": "./architecture-explorer",
+      "description": "Build an interactive architecture explorer from design docs, code, transcripts or an interview: four detail levels, a request tour, a glossary and a draw.io export, built by briefed subagents with a read-only self-contained output gate.",
       "category": "productivity",
       "tags": []
     }

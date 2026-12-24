@@ -1,0 +1,7 @@
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg"></svg>`;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const help = new URL('https://docs.example.com/guide');
+}

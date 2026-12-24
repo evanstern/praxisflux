@@ -1,0 +1,30 @@
+{
+  "system": {
+    "id": "system",
+    "name": "Harbor",
+    "tagline": "Drafts requirements"
+  },
+  "sources": [
+    "design doc v3"
+  ],
+  "zones": [
+    {
+      "id": "web",
+      "name": "Web app",
+      "sub": "Next.js",
+      "cell": [
+        0,
+        0
+      ]
+    }
+  ],
+  "roads": [],
+  "components": [
+    {
+      "id": "web-app",
+      "zone": "web",
+      "name": "Web app"
+    }
+  ],
+  "flows": []
+}

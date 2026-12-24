@@ -45,6 +45,7 @@ note pins `verified_against` to a commit and lists the `sources:` whose change i
 - [[pdlc-pr-review-sweep]] — the PR-review skill: read a review and its comments, triage (fix / pass / covered / defer / already-resolved), card the work, sweep the fixes under host standing orders, then reply on the threads; head-branch and merged-PR resolution, deferral = task not PR, replies gated as outward-facing
 - [[team-review-plugin]] — lead-plus-subagent architecture review of a caller-supplied codebase; read-only, proven by an output gate over run records at the invoking root
 - [[explainer-plugin]] — cited, house-style HTML explainers built from wiki-first facts; read-only check suite in gates/, Stop hook keeps dist/ pages self-contained
+- [[architecture-explorer-plugin]] — interactive multi-level architecture page built by briefed subagents into a caller-named folder; read-only external-load gate, no Stop hook
 - [[reorient-plugin]] — corpus-grounded reorientation loop: N evaluator subagents under a stated lens, operator-steered rounds, cross-grounded analyses, one synthesis landing as board moves
 - [[reorient-run-ownership]] — worktree-first, session-owned reorient runs: shared-primary-checkout refusal with the recorded --shared-checkout override, owner + heartbeat on the manifest, owner-scoped Stop nag, stale-orphan notices, run-id-keyed synthesis targets, explicit takeover
 

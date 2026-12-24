@@ -3,16 +3,17 @@ name: overview
 description: What praxisflux is — a Claude Code plugin marketplace on one shared Node chassis whose plugins form a research → teach → build loop composing only through files and gates
 kind: concept
 sources:
-  - README.md@ad63cb8e42cc4a5d1f127e0d84e2179555227610
-  - AGENTS.md@02026b3f050f90eff3683f7c7c50979e4d7fcb00
+  - README.md@7a9370a04654bf1b93861a0b5b4a86587ebdf21a
+  - AGENTS.md@f5316685b1e31184fb14f86a838a3b08bc424d86
 ---
 
 # praxisflux — system overview
 
 praxisflux is a Claude Code **plugin marketplace** that unifies composable knowledge-work
-plugins on one shared, zero-dependency Node chassis (`lib/`). Ten plugins are registered
+plugins on one shared, zero-dependency Node chassis (`lib/`). Eleven plugins are registered
 in `.claude-plugin/marketplace.json`: `research`, `grounding-wiki`, `educate`, `build`,
-`codebase-to-course`, `spec-bridge`, `pdlc`, `team-review`, `reorient`, `explainer`. Each is
+`codebase-to-course`, `spec-bridge`, `pdlc`, `team-review`, `reorient`, `explainer`,
+`architecture-explorer`. Each is
 independently installable, but plugins never call each other — they compose only
 through files and gates.
 
@@ -46,6 +47,7 @@ grounding-wiki ────┘             (teach)          (implement)         
   any caller-named codebase, read-only by doctrine, proven by an output gate (report
   sections + resolving citations + target untouched).
 - [[explainer-plugin]] renders cited HTML explainers.
+- [[architecture-explorer-plugin]] builds an interactive architecture page.
 
 Knowledge interchange rides one contract, the grounded corpus ([[grounded-corpus-spec]]);
 work interchange one transport, the handoff protocol ([[handoff-protocol]]).
@@ -61,9 +63,8 @@ invoking root.
 - [[chassis]] — the shared plumbing each plugin reaches via its own vendored `lib/`.
 - [[skill-patterns]] — the authoring conventions that make the plugins look alike.
 - [[gates-convention]] — how gates keep each status backed by proven artifacts.
-- [[build-and-release]] — how the marketplace and self-contained plugin packages are made,
-  and the CI consumption surface: other repos run the gates via the composite action or
-  the `@praxisflux/gates` npm package (`docs/consuming-gates.md` has both invocations).
+- [[build-and-release]] — how the marketplace and self-contained plugin packages are made
+  (other repos run the gates through [[gates-consumption-surface]]).
 
 ## Operational notes
 
@@ -93,7 +94,7 @@ invoking root.
   special access) and platform support is an explicit recorded decision: macOS/Linux
   supported, native Windows out of scope (Stop-hook shims are bash; WSL works). The install
   path is CI-proven end to end (`test/install-path.test.mjs`), incl. a simulated
-  symlink-unaware marketplace archive across all ten plugins.
+  symlink-unaware marketplace archive across all eleven plugins.
 - The flow also runs under external orchestration with humans only at the approval seam:
   `docs/headless-runner.md` (the agent-node recipe) and `docs/orchestration/` (the n8n
   pilot — workflow, host runner, run log, findings).
@@ -119,5 +120,5 @@ invoking root.
   (the composite action / `@praxisflux/gates`, see [[gates-consumption-surface]]) is
   authoritative. The exception is [[pdlc-plugin]]'s **opt-in** `PreToolUse` hooks, which
   hard-block a tool call — off by default. Enforcement surface per plugin: Stop hook
-  (research, educate, spec-bridge — plus a CI gate — team-review, reorient), CLI/CI gate
-  only (grounding-wiki, codebase-to-course), skill-only (build; pdlc — plus those hooks).
+  (research, educate, spec-bridge — plus a CI gate — team-review, reorient, explainer), CLI/CI gate
+  only (grounding-wiki, codebase-to-course), skill-only (build, architecture-explorer; pdlc — plus those hooks).

@@ -6,7 +6,7 @@ each is independently installable, aware of the others, and composes only throug
 gates — never by calling each other directly.
 
 > Status: **under construction.** The plan lives in Backlog (`backlog task list --exclude-status Done --plain --max-count 1000`).
-> Ten plugins are registered in the marketplace — the table below is the catalog. This repo
+> Eleven plugins are registered in the marketplace — the table below is the catalog. This repo
 > is the unification target for the standalone `research` skills, the `educate` plugin, and
 > the `codebase-to-course` skill.
 
@@ -33,6 +33,7 @@ by default, so the advisory-local / authoritative-CI split holds everywhere it i
 | **team-review** | Lead-engineer-plus-team architecture review via parallel subagents: one consolidated, evidence-backed report, proven by a read-only output gate (sections + resolving citations + target untouched). | Stop hook (advisory): in-flight run gate. | **Caller-supplied target** — reviews a repo the caller names; state stays at the invoking root. |
 | **reorient** | Corpus-grounded reorientation loop: N parallel evaluator subagents judge research branches under a stated lens against the project's wiki and board, the operator steers between rounds, evaluators cross-ground, and one synthesis lands as board moves — proven by an output gate (per-branch analyses + merged synthesis). | Stop hook (advisory): in-flight run gate. | **Runs on the project it reorients** — run state at the invoking root; vault/wiki/board grounding auto-detected, each optional. |
 | **explainer** | Build cited, house-style HTML explainers — PR explainers, architecture sites, decision briefings, onboarding guides — from an interview, gathered facts (grounding wiki first when `docs/wiki/` exists), an approved outline, and parallel page-writers; a read-only check suite (`gates/check.mjs`) plus an independent fact-checker blocks a broken publish, and `/explain-answer` answers artifact comment threads from the same facts. | Stop hook (advisory): built `dist/` pages stay self-contained. | **Favored home** — artifacts live in `docs/explainers/<name>/`; `plant` lands a marked `AGENTS.md` block (with a `CLAUDE.md` pointer). |
+| **architecture-explorer** | Build an interactive architecture explorer for a mixed audience from design docs, code, transcripts or an interview: an isometric Overview map, Intermediate, Technical and System diagrams (System downloads for draw.io or as PNG), a "Watch a request" tour and a glossary. After intake, briefed subagents work through six phases: model (confirmed by the user), content/diagrams/links/tour/images, site and glossary, verification, up to three fix rounds, and delivery (local folder, optionally a claude.ai artifact). Illustrations come from a local ComfyUI server, Codex CLI, the OpenAI or Gemini image APIs, another local tool, or plain SVG icons. | Skill-only: no Stop hook. The skill runs a read-only output gate (`gates/cli.mjs`) that fails a built site loading anything from an external host. | **Caller-supplied target** — reads the sources the caller names and writes only inside the caller-named output folder. |
 
 ## The loop
 
@@ -130,6 +131,7 @@ special access.
 /plugin install team-review@praxisflux
 /plugin install reorient@praxisflux
 /plugin install explainer@praxisflux
+/plugin install architecture-explorer@praxisflux
 ```
 
 Each plugin is independently installable — take only the legs of the loop you need. Each
