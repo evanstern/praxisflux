@@ -3,7 +3,7 @@ name: pdlc-grounding-block
 description: What pdlc:bootstrap actually plants into a host AGENTS.md (with a CLAUDE.md pointer) — the marked-block mechanism (compose, refresh wholesale, honest drift), the 101 principles and their per-peer mappings, the corpus-loading and Gates rules, and the model-tier section whose ladder lives in .claude/model-tiers.json while the block carries the dispatch obligation, its refused knowledge-shaped exemption, the Dispatch: record marker a gate reads, and the consult-only advisor rule.
 kind: concept
 sources:
-  - pdlc/templates/AGENTS.md@15875f1e2e27064ff65e4653d32a4e2f42837b59
+  - pdlc/templates/AGENTS.md@eb9a1b51acb90c4bcc2b9d2a554664cc12fd6502
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
 ---
@@ -41,11 +41,11 @@ peer block's landing rule is **board edits ride the task's own branch**: a task'
 notes, AC ticks, dispatch lines, and Done flip all land as commits on that task's branch
 and merge with its PR — never as a separate commit on the default branch. Edits not tied
 to one task (new cards, triage, sweep logs) still batch into one `board: sync` commit per
-session or sweep, and main's board is expected to lag an open branch's. This replaces the
-earlier **two-track landing rule** (TASK-85, since bootstrap 0.8.0), whose carve-out for
-the claim flip (spec 057) split the board and the spec dir across checkouts — exactly what
-the bridge gate reported; folding the claim flip onto the branch with the rest of a task's
-board edits removes the split instead of carving around it.
+session or sweep, and main's board is expected to lag an open branch's. It replaced
+the **two-track landing rule** (TASK-85), whose claim-flip carve-out (spec 057) split the
+board and the spec dir across checkouts, which the bridge gate reported.
+
+Since 2.0.0 it also states the Backlog.md 2.0.5 floor, its guide and its Done/claim refusals.
 
 ## Corpus-loading and Gates
 

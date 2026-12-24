@@ -1,17 +1,18 @@
 ---
 name: pdlc-plugin
-description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md, Spec Kit, Jira), and can plant two opt-in PreToolUse hooks; the four lifecycle skills have their own notes.
+description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md 2.0.5+ with consent-gated migration, Spec Kit, Jira) and two hooks.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@bfa2a4ceca82ee86e2e3ddde782f346ca728d5a8
-  - pdlc/README.md@c5031686841d818e29b97e4643b02c57bd883d39
-  - pdlc/skills/bootstrap/SKILL.md@28251d1ecdbb559a3b5c86ee050ec4e81c4c8c33
+  - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
+  - pdlc/README.md@98df911c2153f4e13b74a17c90c012a5c8ee6bd9
+  - pdlc/skills/bootstrap/SKILL.md@5ff3bf6912891c42d66b34e61eb66097968af417
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
   - pdlc/scripts/plant.mjs@c761bf0a5b79f01c48b9b0afc4c5da3f51617126
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
+  - pdlc/scripts/backlog-floor.mjs@1ce4d2f5160e617b136a5d5560d6f797d2368b74
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
-  - pdlc/templates/AGENTS.md@15875f1e2e27064ff65e4653d32a4e2f42837b59
+  - pdlc/templates/AGENTS.md@eb9a1b51acb90c4bcc2b9d2a554664cc12fd6502
   - pdlc/templates/model-tiers.json@91a10f95852df97840edc593fb354a9e1286d16c
   - pdlc/hooks/read-size-gate.mjs@83cb5fa6a14ae4103bd8d47805aab38109cc849c
   - pdlc/hooks/README-read-size-gate.md@1a1f0f6b9190f83721f5dbca58b5518b72cb3119
@@ -120,11 +121,25 @@ Backlog.md, GitHub Spec Kit, and Jira are **officially supported peers**. Backlo
 Spec Kit are detected by CLI (`backlog`, `specify`); Jira differs **in kind** — no CLI to
 detect, so availability means the Atlassian MCP server's tools are present, never
 `command -v`. Absent a CLI peer the skill recommends installation (the plant's trace is the
-durable record); present, it asks opt-in and runs its init (`backlog init` / `specify init
---here`) or, for Jira, resolves `cloudId`/`projectKey` by discovery, skipping if already
+durable record); present, it asks opt-in and runs its init (`backlog init --defaults
+--no-agent-instructions` / `specify init --here`) or, for Jira, resolves `cloudId`/`projectKey` by discovery, skipping if already
 initialized. **Backlog.md and Jira are mutually exclusive** — one board, singular (design
 invariant 2) — so `plant.mjs` throws naming that reason. Opt-ins select which convention
 blocks render, recorded in `.pdlc`; an update re-presents them as defaults.
+
+## Backlog.md version floor (2.0.0, bootstrap 0.19.0, TASK-0157)
+
+Only when the backlog peer is opted in, bootstrap runs `scripts/backlog-floor.mjs` before any
+write. Its sole backlog command is `backlog --version`, compared numerically with
+`MINIMUM_VERSION` (`2.0.5`; a prerelease of it is below). It reports `binary.state`
+(`absent` | `below-floor` | `ok` | `unreadable`) and `board.data` (`none` | `1.x` | `2.x` |
+`unknown`), the latter from the config files alone (`backlog/config.yml`,
+`.backlog/config.yml`, `backlog.config.yml`; a top-level `backlog_data_version:` means 2.x).
+Exit codes follow the binary: 0 ok, 1 below-floor or unreadable, 3 absent, 2 usage.
+Below the floor bootstrap stops. `none` gets the init above (no `CLAUDE.md` block). `1.x`
+migrates only after consent: tracked config, clean tree, `backlog doctor`, explain, ask, then
+`backlog task list --plain --max-count 1` and a commit of its own. `unknown` asks, never inits.
+`plant.mjs` and the gates never call `backlog`; `test/backlog-floor.test.mjs` covers both.
 
 ## Local-only planting mode — tracked vs. guest (spec 060)
 

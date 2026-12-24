@@ -1,9 +1,10 @@
 ---
 name: test-suite-catalog-plugins-gates-pdlc
-description: Per-file coverage of pdlc's own gate suites — the plant/tiers surface (test/pdlc.test.mjs, including the planted-block drift gate wired into ci.yml) and the two opt-in PreToolUse hooks (test/root-guard-hook.test.mjs, test/root-guard-scan.test.mjs, test/read-size-gate.test.mjs). Split summary-style from test-suite-catalog-plugins-gates, whose remaining files it still catalogs directly.
+description: Per-file coverage of pdlc's own gate suites — the plant/tiers surface (test/pdlc.test.mjs, including the planted-block drift gate wired into ci.yml) the Backlog.md version floor (test/backlog-floor.test.mjs), and the two opt-in PreToolUse hooks (test/root-guard-hook.test.mjs, test/root-guard-scan.test.mjs, test/read-size-gate.test.mjs). Split summary-style from test-suite-catalog-plugins-gates, whose remaining files it still catalogs directly.
 kind: pattern
 sources:
-  - test/pdlc.test.mjs@e942dc39cacebd4eed84e96f2a71a6674744ac66
+  - test/backlog-floor.test.mjs@a7a06edd979b835ded9f4cc1d3c9ac56cf3ee398
+  - test/pdlc.test.mjs@d4430b6eb90cd1009d1189225cc38bbb4d0e4ef1
   - test/root-guard-hook.test.mjs@2a0ec478d7117e12034bb80dab01f3627cc826b1
   - test/root-guard-scan.test.mjs@0db8d5c54910d527bd7fb69eb9e910db0b48f45b
   - test/read-size-gate.test.mjs@03a88e04fa3aea9da2e83be73a6355caeaedc2a7
@@ -16,6 +17,9 @@ note's single largest and fastest-growing file (specs 047/048/051/054/060/066 ha
 added to it), and its sibling hook suites test features `pdlc.test.mjs` itself plants.
 One bullet per `test/*.test.mjs` file:
 
+- `test/backlog-floor.test.mjs` — `pdlc/scripts/backlog-floor.mjs` (TASK-0157) against stub
+  `backlog` scripts on a reduced PATH: binary and board-data states, version ordering, only
+  `--version` run, no file changed, `plant.mjs` needing no `backlog`.
 - `test/pdlc.test.mjs` — pdlc's plant surface (`pdlc/scripts/plant.mjs`): plugin
   registration + bootstrap SKILL frontmatter (spec 047); template markers carrying the 101
   principles (`docs/principles.md`); `renderGrounding` token substitution, non-opted peer
