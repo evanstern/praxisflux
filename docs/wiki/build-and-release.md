@@ -11,7 +11,7 @@ sources:
   - scripts/check-docs.mjs@655f58bb2848805d4045187a7df822d576c667fd
   - scripts/stop-docs.mjs@cd495cb1db7914d8acc779f05435af0d4a4217fd
   - .claude/settings.json@0c79587ada2088d326c3da3ac4ccfe9c8dcca53d
-  - .claude-plugin/marketplace.json@ba6d6d905beefcbcb8d3615c37e1401e18d08f37
+  - .claude-plugin/marketplace.json@ca48a618ef4b6b98ef70376b743f0b0a5c23c598
   - .githooks/pre-commit@20f6d6e5d2471aa0640d8c6eccfbe238e60b473d
 ---
 
@@ -102,7 +102,8 @@ mode re-stamps every consumer; `--check` (via `driftReport`) exits 1 on any byte
   cross-plugin lookup.
 - Packages [[research-plugin]], [[educate-plugin]], [[build-plugin]],
   [[codebase-to-course-plugin]], [[grounding-wiki-plugin]], [[spec-bridge-plugin]],
-  [[pdlc-plugin]], and [[team-review-plugin]], as registered in the marketplace file.
+  [[pdlc-plugin]], [[team-review-plugin]], [[reorient-plugin]], [[explainer-plugin]], and
+  [[architecture-explorer-plugin]], as registered in the marketplace file.
 - The stamped theme regions originate in the HTML base described in [[chassis-utilities]];
   the tooltip regions come from the [[toolkit]].
 - Split summary-style per `docs/corpus-spec.md` v2: [[dist-packaging]] carries the

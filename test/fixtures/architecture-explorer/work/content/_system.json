@@ -1,0 +1,13 @@
+{
+  "zone": {
+    "id": "system",
+    "name": "Harbor",
+    "tag": "The whole system.",
+    "lv": {
+      "b": "Harbor overview.",
+      "i": "Harbor intermediate.",
+      "t": "Harbor technical."
+    }
+  },
+  "components": []
+}

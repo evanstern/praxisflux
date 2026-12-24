@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-08T04:18:03.432Z",
+  "generatedAt": "2026-12-24T06:42:47.896Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4092,6 +4092,76 @@
         "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5",
         "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5",
         "tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5"
+      ]
+    },
+    {
+      "id": "TASK-0161",
+      "status": "Done",
+      "specDir": "specs/078-architecture-explorer",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "The plugin lives at <repo-root>/architecture-explorer/ and is listed in .claude-plugin/marketplace.json in version lockstep."
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "No shipped file names the source organization or its systems, palette or internal tools."
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "The skill detects a local ComfyUI server and offers it as an image provider; the reference file states the check and the background-removal step."
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "The built site passes the output gate the spec selects for decision 2, and the gate runs from the plugin's gates/ directory without writing to disk."
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Tests for the plugin's scripts run from the repo test/ directory and pass under node --test."
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "README.md, AGENTS.md and docs/wiki describe the new plugin, and scripts/check-docs.mjs passes."
+        },
+        {
+          "index": 7,
+          "checked": true,
+          "text": "The marketplace version is bumped per docs/releasing.md and the skill carries its own version."
+        },
+        {
+          "index": 8,
+          "checked": true,
+          "text": "Spec phase: Plugin and de-brand"
+        },
+        {
+          "index": 9,
+          "checked": true,
+          "text": "Spec phase: Decisions"
+        },
+        {
+          "index": 10,
+          "checked": true,
+          "text": "Spec phase: Tests"
+        },
+        {
+          "index": 11,
+          "checked": true,
+          "text": "Spec phase: Docs and version"
+        }
+      ],
+      "labels": [
+        "plugin",
+        "architecture-explorer"
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }
   ]
