@@ -5,7 +5,7 @@ kind: component
 sources:
   - grounding-wiki/.claude-plugin/plugin.json@c4f3260da18b6216806b8f64c29c6629c7a8951f
   - grounding-wiki/skills/wiki-build/SKILL.md@c947f40a66b649b5b7eaa2892762486a50b72cb7
-  - grounding-wiki/skills/wiki-update/SKILL.md@2005a96ef8d9c582bc2d633765c27d164c5be8ea
+  - grounding-wiki/skills/wiki-update/SKILL.md@3c6e932b665f614fbca6932c73513aba5023d2dd
   - grounding-wiki/gates/freshness.mjs@5b448fa91ebb7d138aad7368adc27f3b356b4c3f
   - grounding-wiki/gates/pins.mjs@e59abb1135be305674c6b17b7a0fb92c077c6a0d
   - grounding-wiki/gates/repin-window.mjs@f8313f92a45a1bcd30c5fe7febaa949b69966bc9

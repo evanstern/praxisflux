@@ -4,7 +4,7 @@ description: The explainer plugin — builds cited, house-style HTML explainers 
 kind: component
 sources:
   - explainer/.claude-plugin/plugin.json@e54ba62a6e6fe544f743120d3ea8ec083527f724
-  - explainer/README.md@2e22249073b69ea0297509576b57e28d3edfb768
+  - explainer/README.md@5585688ba082ad0e3590b9dc81cb0928ba162d42
   - explainer/skills/explainer/SKILL.md@f042dc487bc2c9bde4c501ec27434a38b0b0b2b8
   - explainer/agents/fact-gatherer.md@ee03a95205cd3180991285b308427fbfc25e7a1b
   - explainer/agents/fact-checker.md@16bf3f40c757b8fb60c05a098676186d977ef733
@@ -64,7 +64,7 @@ and migrates only under `--force`, never silently. Pipeline step 0 runs `--check
 
 ## Connections
 
-- [[chassis]] — reached through the committed `lib` symlink (`selfcontained`,
+- [[chassis]] — reached through the vendored `lib/` copy (`selfcontained`,
   `markdown`, `project-root`, `gate-runner`, `template`).
 - [[grounding-wiki-plugin]] — produces the corpus explainer reads first.
 - [[codebase-to-course-plugin]] — the sibling render plugin; separate page shells by design.

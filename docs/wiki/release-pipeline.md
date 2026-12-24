@@ -4,7 +4,7 @@ description: The merge-to-main release mechanics, split from [[build-and-release
 kind: pipeline
 sources:
   - scripts/check-version-bump.mjs@2d5f7e82925a95a79ecba374788bc77b54e3232d
-  - .github/workflows/ci.yml@975b64fea3d83903157049728732b062c59d660b
+  - .github/workflows/ci.yml@0482f2c435b0269d3bb7bbb8b0e2b382f4cd1299
   - .github/workflows/release.yml@9747846042ffed9c3cc9158ef337619ab93b7c84
   - .githooks/pre-push@57e9ec2981b42d23ecc0c694cd6d464e5deeb127
   - docs/releasing.md@aef2c5bf35de2b06a34f482b5688b2431bf29245
@@ -52,8 +52,8 @@ nondeterministic test, which is how the TASK-0130 flake blocked PR #144 with the
 step passing. The suite still gates every PR, once, through that gate.
 
 A second job, `install-path`, runs `test/install-path.test.mjs` on its own: the marketplace
-install simulation that copies each hook-shipping plugin with its `lib` symlink dereferenced
-and spawns its Stop hook end-to-end — the file also runs inside the suite the `tests` gate
+install simulation that copies each hook-shipping plugin (its `lib/` is a real vendored
+directory, see [[chassis]]) and spawns its Stop hook end-to-end — the file also runs inside the suite the `tests` gate
 executes, but the separate job keeps the install-path signal its own visible check.
 
 The two self-check steps landed with spec 057, which moved them out of `node --test`: they
