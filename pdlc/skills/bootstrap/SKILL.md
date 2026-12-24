@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-version: 0.18.0
+version: 0.19.0
 description: Bootstrap a NEW or EXISTING project folder for the praxis development lifecycle (PDLC), OR update an already-bootstrapped one after a plugin upgrade. Use when the user wants to set up praxisflux in a project, says "bootstrap this project for praxis/PDLC", "init the praxis lifecycle here", "wire this repo for grounding-wiki/spec-bridge/codebase-to-course", or asks how to get a folder ready for the plugin suite. Plants the always-on PDLC grounding (AGENTS.md block, with a CLAUDE.md pointer so Claude Code loads the same bytes), gitignores the .handoff/ transport, and handles the officially supported peer utilities — Backlog.md, GitHub Spec Kit, and Jira (mutually exclusive with Backlog.md) — recommending installation/connection when absent and offering opt-in (running their inits, or discovering Jira's site coordinates) when present. Also offers local-only planting mode (--local-only) for a repo the operator is a guest in, not a project we own — PDLC's footprint lands in .git/info/exclude instead of tracked files.
 ---
 
@@ -72,7 +72,7 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
    by attempting the discovery call in the next step, never by a shell command.
 2. **Absent →** tell the user it is an officially supported peer and recommend installing
    or connecting:
-   - Backlog.md: `npm i -g backlog.md`
+   - Backlog.md (2.0.5 or later): `npm i -g backlog.md@latest` or `brew install backlog-md`
    - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`
    - Jira: connect the Atlassian MCP server (host-specific; there is no package to install)
    Offer to wait while they install/connect (re-run detection afterwards); declining is fine
@@ -83,12 +83,34 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
    stripped `pdlc:peer:<name>` block. Point the user at that trace as the durable record
    of what the grounding does NOT carry.
 3. **Present →** ask whether to opt this project in (one question per peer; in update mode,
-   present the previous choice from `.pdlc` as the default). Opting in means bootstrap does
-   the setup:
-   - **Backlog.md:** if `<root>/backlog/` already exists, skip (already initialized).
-     Otherwise run `board:init` (`docs/board-verbs.md`): on a Backlog.md host that's
-     `backlog init "<project name>"` from `<root>`; it may prompt — accept defaults unless
-     the user directs otherwise.
+   present the previous choice from `.pdlc` as the default). Ask every peer question before you
+   set up any peer.
+4. **Refuse `backlog` + `jira` together.** They are mutually exclusive — one board, one
+   plan of record (design invariant 2: `.board.json`'s `provider` is singular). If the
+   operator asks for both, decline and say why, the same message `plant.mjs` throws:
+   *"peers backlog and jira are mutually exclusive — one board is the plan of record."*
+   Ask which one is authoritative for this project instead of silently picking.
+5. **Check Backlog.md — only when the backlog peer is opted in.** A kept choice from `.pdlc`
+   counts as opted in. Never run this step for a Jira host or a host without Backlog.md.
+   - Run this step before any write and before any peer's init.
+   - Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/backlog-floor.mjs --root <root>`.
+   - The script runs only `backlog --version`. It writes nothing.
+   - Read `binary.state` in its JSON output:
+     - `ok`: continue.
+     - `absent`: follow step 2.
+     - `below-floor` or `unreadable`: stop bootstrap before any write. Do not plant. Do not init.
+       Show the `upgrade` field and `binary.reason`. Warn that the binary is machine-wide.
+       The operator upgrades and re-runs bootstrap, or declines the peer. After a decline,
+       continue without `--peer backlog`.
+6. **Set up each opted peer.** Set up Backlog.md first.
+   - **Backlog.md — follow `board.data`** from step 5:
+     - `none`: run `board:init` (`docs/board-verbs.md`). From `<root>`, run
+       `backlog init "<project name>" --defaults --no-agent-instructions`.
+       The planted block already points to `backlog agent-instructions`.
+       Without the flag, init adds a block to `CLAUDE.md`, which must stay a pointer.
+     - `2.x`: skip init and migration.
+     - `unknown`: show `board.reason` and ask the operator. Never run init.
+     - `1.x`: follow **Migrate 1.x board data** below.
    - **Backlog.md — unwire the MCP server.** Backlog.md 2.x removed its MCP server. An earlier
      bootstrap version wired it at local scope. Never wire it again.
      - Run this sub-step when the backlog peer is opted in. Run it in update mode and in
@@ -98,6 +120,8 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
      - From `<root>`, run `claude mcp get backlog`. A nonzero exit means nothing is wired.
      - Do not treat exit 0 as proof of health. `claude mcp get` exits 0 when the server fails
        to connect.
+     - `claude mcp get` can start `backlog mcp start`. On 2.0.5 that command exits and leaves
+       board data unchanged, so it is safe before a migration decision.
      - The entry is bootstrap's only when all three match. The scope is local
        (`Scope: Local config`). The command is `backlog`. The args are `mcp start`.
      - Leave every other entry alone. Report its scope.
@@ -118,13 +142,35 @@ Backlog.md and Spec Kit; Jira is a board in its own right. Handle each:
      the operator's file, exactly like `.claude/model-tiers.json`: a re-run must never
      revert a value the operator hand-edited. If `.board.json` already exists, skip and
      report what it already says.
-4. **Refuse `backlog` + `jira` together.** They are mutually exclusive — one board, one
-   plan of record (design invariant 2: `.board.json`'s `provider` is singular). If the
-   operator asks for both, decline and say why, the same message `plant.mjs` throws:
-   *"peers backlog and jira are mutually exclusive — one board is the plan of record."*
-   Ask which one is authoritative for this project instead of silently picking.
-5. Peer opt-ins decide which convention blocks the planted grounding carries — that wiring
+7. Peer opt-ins decide which convention blocks the planted grounding carries — that wiring
    happens in the plant step via `--peer` flags.
+
+### Migrate 1.x board data
+
+Backlog.md 2.x migrates 1.x data in place on most commands, and often prints nothing.
+Never run a migrating command before the operator agrees.
+
+These commands are safe before consent: `command -v backlog`, `backlog --version`,
+`backlog doctor`, `backlog --help`, and `claude mcp get backlog`.
+Every other `backlog` command can migrate. `agent-instructions`, `config list`, `init` and
+`task list` do.
+
+1. Run `git ls-files <board.config>` from `<root>`. If it prints nothing, git cannot undo a
+   migration. Say so, and treat the answer as no.
+2. Run `git status --porcelain`. If it prints anything, ask the operator to commit first.
+3. Run `backlog doctor`. If it exits nonzero, show its output and stop for the operator.
+4. Explain the change:
+   - Backlog.md rewrites board data in place.
+   - It refreshes any existing Backlog block in `AGENTS.md` or `CLAUDE.md`.
+   - Only git can restore 1.x data.
+   - Every other worktree of this repo needs the committed migration before it runs `backlog`.
+   - No other session or sweep lane may be live.
+5. Ask the operator whether to migrate now.
+6. After a yes, run `backlog task list --plain --max-count 1`. Run nothing else first.
+7. Review `git status` and `git diff`.
+8. Commit the migration on its own.
+9. After a no, run no other `backlog` command. Continue planting. Report that the next
+   `backlog` command will migrate the board.
 
 ## Root-guard hook — opt-in enforcement (advanced)
 
@@ -307,22 +353,26 @@ Model IDs date fast, and the config is where they live, so keep them honest:
    root-guard hook was opted in, `.pdlc`'s `hooks` lists `root-guard`, both
    `.claude/hooks/root-guard-hook.mjs` and `.claude/hooks/shell-scan.mjs` exist, and
    `.claude/settings.json` carries the two `PreToolUse` entries.
-3. **If `jira` was opted in:** `<root>/.board.json` exists and `validateBoardConfig` (in
+3. **If `backlog` was opted in:** re-run `backlog-floor.mjs --root <root>`. `binary.state` must be
+   `ok`. `board.data` must be `2.x`, or `1.x` when the operator declined the migration.
+   `CLAUDE.md` must carry no Backlog.md block that this run added.
+4. **If `jira` was opted in:** `<root>/.board.json` exists and `validateBoardConfig` (in
    `lib/board-mirror.mjs`) returns no problems for it — read the file and run the
    validator, don't assume the write above succeeded. If the resolved provider is a
    `requiresSync` provider (jira is; see `providers` in `lib/board-mirror.mjs`), state a
    reminder to the operator that `board:sync` must run at least once before the bridge gate
    has any evidence at all — an unsynced `.board/links.json` is not a passing gate, it is an
    absent one.
-4. Report exactly what was **created**, **refreshed**, **skipped** (e.g. `backlog init`
-   skipped because `backlog/` existed; backlog MCP absent, removed, left in place, or
-   not checked), and **left untouched** (everything outside the
-   markers; all user content).
+5. Report exactly what was **created**, **refreshed**, **skipped** (e.g. `backlog init`
+   skipped because the board already existed; migration run, declined, or not needed; backlog
+   MCP absent, removed, left in place, or not checked), and **left untouched** (everything
+   outside the markers; all user content).
 
 ## Handing off
 
 The project is now grounded; its `AGENTS.md` governs from the next session (`CLAUDE.md`
-points at it, so a Claude Code session loads the identical bytes). Tell the user
+points at it, so a Claude Code session loads the identical bytes). If the operator declined
+the Backlog.md migration, say that the next `backlog` command migrates the board. Tell the user
 what the loop makes possible next — without doing any of it here:
 
 - **Ground the codebase:** `/grounding-wiki:wiki-build` → `docs/wiki/` (do this first on an

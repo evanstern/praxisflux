@@ -1,6 +1,6 @@
 ---
 name: refactor-triage
-version: 0.4.0
+version: 0.4.1
 description: Evaluate a body of merged work — a post-sweep commit range or the whole repo — for tech debt and intent drift, triage every finding with the operator (accept / reject / defer, rationale recorded), and execute accepted findings onto the Backlog board as cited, labeled, immediately sweepable debt tasks. Use when the user wants to "triage the merged work", "evaluate for tech debt", "card the debt", run a "post-sweep review" or "refactor triage", asks what debt or drift a sweep left behind, or a harness invokes it headless with a scope plus a declared triage policy. Orchestrates team-review:team-review as the evaluation engine when installed (inline eval pass when absent); team-review itself is unchanged.
 ---
 
@@ -35,7 +35,7 @@ rationale, written so the next run never re-litigates a decision already made.
 1. **A git repo.** Findings are evidence-backed — file:line against real commits — and
    range mode diffs real history. Not a repo → stop.
 2. **A `backlog/` board.** No board → nothing to execute accepted findings onto: STOP and
-   name what must run first (`pdlc:bootstrap` with the Backlog.md peer, or `backlog init`).
+   name what must run first (`pdlc:bootstrap` with the Backlog.md peer).
    Evaluating without a board to card onto produces status no artifact can carry.
 3. **Range mode:** the range must resolve — verify with git
    (`git rev-list --count <from>..<to>`) before proceeding; an unresolvable range is a

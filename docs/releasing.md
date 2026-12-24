@@ -88,6 +88,8 @@ the pre-1.0.0 CLAUDE.md-resident block sees this on upgrade as the migration cas
 reports `claudeMd: "drifted"` and writes nothing until the operator consents with `--force`,
 exactly like any other drifted block — never a silent move.
 
+**2.0.0 is a second one-time migration.** See **2.0.0 migration** below.
+
 **The staleness test.** `.pdlc` in the project root stamps the version that planted the block,
 and the block's own BEGIN marker repeats it:
 
@@ -129,3 +131,29 @@ node <path-to-pdlc>/scripts/plant.mjs --root . --peer backlog --check
 Pass the same peer set `.pdlc` records — a different set strips or adds block sections, which
 reads as drift. This repo runs exactly that in `.github/workflows/ci.yml`; a downstream host can
 wire it into its own CI the same way.
+
+### 2.0.0 migration
+
+**2.0.0 requires Backlog.md 2.0.5 or later.** 2.x migrates 1.x board data in place.
+
+**Who is affected.** Only Backlog.md hosts. Jira hosts and hosts with no board only re-plant
+(see the sequence below).
+
+Do these steps in order:
+
+1. Wait until no sweep lane or other session is live on the repo.
+2. Commit all work. A migration cannot be undone except through git.
+3. Check that git tracks the board config. If it does not, back up the board directory.
+4. The `backlog` binary is machine-wide. After the upgrade, every other Backlog.md project on
+   the machine migrates on its first command. Commit those projects first.
+5. Upgrade: `npm i -g backlog.md@latest` or `brew upgrade backlog-md`.
+6. Run `backlog doctor`. It changes no files. Repair duplicate IDs before you migrate.
+7. Migrate once, in one worktree. Run `backlog task list --plain --max-count 1`. Run no other
+   `backlog` command first.
+8. Review `git status` and `git diff`. A migration can print nothing.
+9. Commit the migration alone. Merge it.
+10. Update each other worktree from the default branch before you run `backlog` in it.
+11. Remove the Backlog.md MCP entry in each project. From the project root, run
+    `claude mcp get backlog`. The entry must be local scope with command `backlog` and args
+    `mcp start`. Then run `claude mcp remove backlog -s local`.
+12. Re-run `pdlc:bootstrap`. Diff the drifted block, consent, and re-plant with `--force`.
