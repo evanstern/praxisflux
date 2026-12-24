@@ -5,10 +5,10 @@ kind: component
 sources:
   - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
   - pdlc/README.md@24207a4c832710220b2fde7163431e60cc923763
-  - pdlc/skills/bootstrap/SKILL.md@5c17611cbee6e0044a545c9092cc56b5da7c4a85
+  - pdlc/skills/bootstrap/SKILL.md@510282ce774cda0381bfbb683e6b35cab7803136
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7
   - pdlc/skills/pr-review-sweep/SKILL.md@e08f66e3637e991dc5cc2748e973268397a67540
-  - pdlc/scripts/plant.mjs@f8862e71c50286925052ec08d1222e31e20b0d41
+  - pdlc/scripts/plant.mjs@4944755fe9e7a74d56708e0ee638ce2362868190
   - pdlc/scripts/tiers.mjs@2fc36684d61f762f94495f0e816339006894bb69
   - pdlc/scripts/backlog-floor.mjs@1ce4d2f5160e617b136a5d5560d6f797d2368b74
   - pdlc/scripts/pdlc.mjs@61304cb3783513e7c38cbd25ad260bb9990987e2
@@ -72,7 +72,7 @@ Bootstrap 0.17.0 (1.4.0, TASK-0152) wired the `backlog` MCP server at Claude Cod
 scope. **1.5.0 (TASK-0155, bootstrap 0.18.0) replaced that step**, since Backlog.md 2.x has no
 MCP server. Bootstrap now offers, and only on the operator's yes runs,
 `claude mcp remove backlog -s local`, for an entry that is local-scope with command `backlog`
-and args `mcp start`. Every other scope is left alone, and a missing `claude` CLI is reported.
+and args `mcp start`, before and independent of the migration question. Every other scope is left alone, and a missing `claude` CLI is reported.
 
 ## Deterministic core: scripts/plant.mjs
 
@@ -99,7 +99,7 @@ writes nothing and exits 1 while planting is pending (the skill's output gate).
 
 Since 0.64.0 (spec 066) that failing path prints its **remedy** on stderr, not just the state
 (`drifted`) — a gate not naming the fix is half a gate ([[gates-convention]]). Two variants,
-since the states need different first steps: a `drifted` footprint must be DIFFED before
+since the states need different first steps: a `drifted` footprint must be diffed (`--diff`) before
 anyone consents to losing it, a merely-behind one just needs the plant run; both name
 `pdlc:bootstrap`, `--force`, `docs/releasing.md`. `--check` stays read-only (every write is
 `!check`-guarded), and this repo now runs it in `ci.yml` — the surface that makes that exit
