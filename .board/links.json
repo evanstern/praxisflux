@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-24T18:16:17.731Z",
+  "generatedAt": "2026-12-24T18:18:04.277Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4206,7 +4206,7 @@
     },
     {
       "id": "TASK-0164",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/080-wiki-update-blob-pins",
       "acs": [
         {
@@ -4254,6 +4254,9 @@
           "checked": true,
           "text": "Spec phase: Version, wiki and gates"
         }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }
   ]
