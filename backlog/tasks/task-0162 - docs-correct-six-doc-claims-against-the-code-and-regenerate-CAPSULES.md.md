@@ -1,12 +1,13 @@
 ---
 id: TASK-0162
 title: 'docs: correct six doc claims against the code and regenerate CAPSULES.md'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-24T16:29:12Z'
-updated_date: '2026-12-24T16:42:53Z'
+updated_date: '2026-12-24T16:47:03Z'
 field_updated_at:
-  content: '2026-12-24T16:42:53.776Z'
+  content: '2026-12-24T16:47:03.449Z'
+  status: '2026-12-24T16:47:03.449Z'
 labels: []
 dependencies: []
 ordinal: 187000
@@ -31,6 +32,9 @@ workflow_history:
     checked: {ac: [8]}
   - at: '2026-12-24T16:42:53Z'
     checked: {ac: [9]}
+  - at: '2026-12-24T16:47:03Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -58,4 +62,14 @@ Six statements in the docs disagree with the code. Correct each statement to mat
 Corrected README (five pdlc skills), INDEX spec v2, blob-pin wording across docs/plugin text/templates, explainer in the Stop-hook lists, chassis note (roster, offload consumer), bumped 1.6.1, re-pinned, regenerated CAPSULES.md.
 
 Also corrected the plugin lib/ symlink claims (explainer note and README, release-pipeline note, INDEX line, ci.yml comment) and one pin sentence in wiki-update (0.4.1).
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Orchestrator review 2026-12-24: read the full diff; re-ran node --test (1441 pass, 0 fail), check-docs, sync-version --check (1.6.1), wiki freshness (47 fresh), spec-bridge check, check-version-bump (1.6.0 to 1.6.1), migrate-pins --check. All pass.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Corrected seven groups of doc claims to match the code: pdlc has five skills; corpus spec is v2; notes use blob pins; explainer ships a Stop hook (template and planted block); structured-offload has one consumer; the chassis roster lists spec-source and board-mirror; plugin lib/ folders are vendored copies, not symlinks. Regenerated CAPSULES.md. Version 1.6.1.
+<!-- SECTION:FINAL_SUMMARY:END -->
