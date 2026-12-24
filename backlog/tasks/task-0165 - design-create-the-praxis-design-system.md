@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-24T22:00:06Z'
+updated_date: '2026-12-24T22:35:02Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-24T22:00:06.709Z'
+  content: '2026-12-24T22:35:02.989Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -44,4 +44,6 @@ Round 1 (2026-12-24): three comparable options in docs/design/praxis-design-syst
 - B · Chassis (b-chassis.html): cool slate, mono micro-labels, cobalt with an amber signal, schematic diagrams. Risk: generic developer-tool look; contradicts codebase-to-course's ban on cold whites and blues. Lowest 5.51:1.
 - C · Loop (c-loop.html): five stage hues (ground, plan, build, gate, teach) that double as series colours; rounded, friendly. Risk: hues compete with status colours; dark-mode filled bands are very bright; the rounded font is not shown in Chromium. Lowest 4.71:1.
 Asked of the operator: pick one direction, or name a hybrid. Open policy questions are listed in BRIEF.md under 'Conflicts the design must settle'.
+
+Round 1 feedback (operator, 2026-12-24, in chat): no single option chosen; a hybrid named. Keep Chassis' background and lines (grey tones, the dotted grid behind the explorer diagram, its explorer surface). Keep Ledger's spacing and typography, and its colours subject to re-tuning on grey. Keep Loop's loop icon as the mark and stage indicator. Rejected: Ledger's off-white paper background ('graytones are the easiest on the eyes and least distracting'). Round 2 builds this as option D; see docs/design/praxis-design-system/round-2/BRIEF.md.
 <!-- SECTION:NOTES:END -->
