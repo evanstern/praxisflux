@@ -1,12 +1,12 @@
 ---
+labels:
+  - team-review
+  - architecture
 id: doc-1
 title: Team review 2026-07-23 — praxisflux vs its own tenets
 type: other
 created_date: '2026-07-23 17:25'
 updated_date: '2026-07-23 17:26'
-tags:
-  - team-review
-  - architecture
 ---
 # praxisflux — team review
 
