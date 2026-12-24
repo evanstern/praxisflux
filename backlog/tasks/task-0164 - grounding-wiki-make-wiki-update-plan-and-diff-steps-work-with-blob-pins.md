@@ -4,10 +4,10 @@ title: 'grounding-wiki: make wiki-update plan and diff steps work with blob pins
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:03Z'
-updated_date: '2026-12-24T18:09:48Z'
+updated_date: '2026-12-24T18:10:13Z'
 field_updated_at:
   status: '2026-12-24T18:09:48.198Z'
-  content: '2026-12-24T18:09:48.198Z'
+  content: '2026-12-24T18:10:13.903Z'
 labels: []
 dependencies: []
 ordinal: 189000
@@ -32,6 +32,10 @@ The wiki-update skill tells the agent to run git diff <pin>..HEAD, which assumes
 - [ ] #3 skills/wiki-update/SKILL.md describes the change review step in blob-pin terms
 - [ ] #4 The comment in test/install-path.test.mjs is confirmed accurate history; no change (reworded 2026-12-24 with operator sign-off through the sweep runbook)
 - [ ] #5 The plugin version is raised and all repo gates pass
+- [ ] #6 Spec phase: Reproduce
+- [ ] #7 Spec phase: Fix
+- [ ] #8 Spec phase: Skill prose
+- [ ] #9 Spec phase: Version, wiki and gates
 <!-- AC:END -->
 
 ## Implementation Notes

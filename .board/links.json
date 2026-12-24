@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-24T18:09:48.242Z",
+  "generatedAt": "2026-12-24T18:10:13.949Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4233,6 +4233,26 @@
           "index": 5,
           "checked": false,
           "text": "The plugin version is raised and all repo gates pass"
+        },
+        {
+          "index": 6,
+          "checked": false,
+          "text": "Spec phase: Reproduce"
+        },
+        {
+          "index": 7,
+          "checked": false,
+          "text": "Spec phase: Fix"
+        },
+        {
+          "index": 8,
+          "checked": false,
+          "text": "Spec phase: Skill prose"
+        },
+        {
+          "index": 9,
+          "checked": false,
+          "text": "Spec phase: Version, wiki and gates"
         }
       ]
     }
