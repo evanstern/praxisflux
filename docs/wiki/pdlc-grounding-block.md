@@ -54,7 +54,7 @@ consumption always-on (INDEX-first routing, just-in-time notes, `CAPSULES.md`).
 Since 0.34.0 (bootstrap 0.6.0) the **Gates** rule states ship-reality instead of a blanket
 "plugins ship Stop hooks" overclaim (TASK-60): spec-bridge, educate, explainer, research,
 reorient, and team-review ship Stop hooks; grounding-wiki's freshness gate runs as check scripts and
-CI, not a hook — a bootstrapped host is never told a gate exists that nothing installs.
+CI, not a hook — a host is never told a gate exists that nothing installs.
 
 ## Model tiers — posture in the block, ladder in config
 
