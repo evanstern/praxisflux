@@ -17,6 +17,7 @@ Constraints:
 - Take every color from a token in `themes.md`.
 - Follow the role table in `themes.md` for every element.
 - Write no literal color outside the token blocks.
+- The export code is the one exception: it writes the light values (`drawio-export.md`).
 - Write four token blocks, in this order:
   1. `:root` with the light values;
   2. `@media (prefers-color-scheme: dark)` with `:root` and the dark values;
@@ -95,6 +96,7 @@ Remember the level in `localStorage` (key `ax-level`), with Technical as the def
 ## Overview level (isometric map)
 
 - Use a 1480×950 viewBox. A zone at grid cell (gx, gy) sits at `x = 630 + (gx − gy)·350`, `y = 255 + (gx + gy − 1)·170`.
+- Widen the viewBox when a tile or its label falls outside it.
 - Draw `roads` first: thick `--card` lines with a dashed `--line-strong` center line between zone centers.
 - **Zone tile:**
   - an isometric diamond (`polygon`), half-width 0.54·size and half-height 0.29·size, under the zone's image (`img/<img>.webp`, or `.svg` in icon mode), with size 240;
@@ -117,7 +119,7 @@ Remember the level in `localStorage` (key `ax-level`), with Technical as the def
   - A group with a `node` makes its title a button that opens that node.
 - **Boxes:** a rounded rect (rx 12) with a `--card` fill and a 1px `--line-strong` stroke.
   - Title 16px weight 800, subtitle 13px weight 600 `--muted`, both centered.
-  - **Wrap text by measured width** (canvas `measureText` with the page font), at the box width minus 28px.
+  - **Wrap text by measured width** (canvas `measureText` with the page font), at the box width minus 28px. If one word is wider than that, break it after a hyphen, a slash or a dot.
   - `db`: add a curved cap line near the top. `actor`: a pill with an `--ink` fill and `--bg` text.
   - `later`: `--later-bg` fill, dashed `--later` stroke, with a small "Later" tag above its top-right corner. Legend boxes get no tag. The tag's `rect.ltag` sits inside the box `g`, but its "Later" `<text class="ltagt">` is drawn in a layer after all boxes (outside the `g`), so the text-fit check only measures the box's own text.
   - Hover and focus thicken the stroke.
@@ -157,7 +159,9 @@ Deep links:
 
 ## Tour ("Watch a request")
 
-- Start: close the drawer, return to the system root on Overview, scroll the stage into view.
+- Start: close the drawer and keep the current level.
+- On Start, return the Overview map to the system root.
+- On Start, scroll the stage into view.
 - The tour box floats fixed at the bottom center of the window (max 780px wide), and the body gets extra bottom padding while it is open.
 - It shows:
   - "Step k of N", plus "Arrows 3, 4" on Technical;
@@ -174,8 +178,11 @@ Deep links:
   - every other edge and label fades to 20% opacity.
 - **Lit box or tile:** `--callout-bg` fill, 2.5px `--accent` stroke, and a tab that reads "Step k".
 - Fill the tab with `--accent`. Write its text in `--accent-ink`.
-- Draw each tab in `#tourlayer`, above its box or tile.
+- Draw each tab in `#tourlayer`.
+- Center a box tab on the top edge of its box. A higher tab covers the group subtitle.
+- Draw a tile tab just above the tile art.
 - Fill a lit step badge with `--accent`. Write its number in `--accent-ink`.
+- A lit actor pill takes the lit fill. Write its text in `--ink`.
 - A lit and selected box keeps the lit fill. It takes the `--ink` stroke and the corner handles.
 - Each step opens the `focus` node in the panel without opening the drawer.
 - **Auto-play** advances every 4.2 seconds and stops on steps with a callout.

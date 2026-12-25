@@ -23,3 +23,24 @@ loaded from a `file://` URL.
 
 The deck's nav buttons cover the slide footer's right-hand text (the page number, and the key hint
 on slide 1). The deck from `origin/main` does the same at this viewport.
+
+## architecture-explorer (spec 083)
+
+A site built to the updated `references/site-spec.md` and `references/themes.md`. The `data.js`
+and `img/` files come from an earlier run on this repo. The site was loaded from a `file://` URL
+at a 1280x800 viewport. Each PNG shows the Intermediate level at tour step 2.
+
+| Page | Scheme | External requests | Console errors |
+|---|---|---|---|
+| explorer | light | 0 | 0 |
+| explorer | dark | 0 | 0 |
+
+The site gate passes. `scripts/shoot.mjs` reports 0 visual errors, 0 console errors and
+0 theme errors at 1440x900 and 1920x1080.
+
+### Known limits
+
+- The images predate this task and keep their blue and yellow palette.
+- On a narrow stage, diagram text renders under 12px. The minimum diagram widths cause this.
+- A zone with nine children renders its Overview labels under 12px at 1280 wide.
+
