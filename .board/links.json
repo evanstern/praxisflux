@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T04:19:31.865Z",
+  "generatedAt": "2026-12-25T08:49:02.240Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4306,6 +4306,28 @@
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0167",
+      "status": "In Progress",
+      "specDir": "specs/082-explainer-design-adoption",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "Every --ex-* token in neutral.css takes its value from the suite palette, in light and dark"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "A built explainer page shows the suite type, the mark and the stamp line, with one request and no console error"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
