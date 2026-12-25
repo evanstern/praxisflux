@@ -15,7 +15,7 @@
 
 ## Phase 3: Proof and release
 
-- [ ] T008 Build a fixture page; load it in light and dark; one request, no console error; save both screenshots
-- [ ] T009 Update `docs/skill-patterns.md` §8 "Adoption status" and the explainer docs that name the old palette
-- [ ] T010 Re-verify and re-pin the wiki notes that pin changed files; regenerate `CAPSULES.md` if the gate asks
-- [ ] T011 Set the marketplace version to 2.2.0 and raise each edited skill's `version:`; all repo gates pass
+- [x] T008 Build a fixture page; load it in light and dark; one request, no console error; save both screenshots
+- [x] T009 Update `docs/skill-patterns.md` §8 "Adoption status" and the explainer docs that name the old palette
+- [x] T010 Re-verify and re-pin the wiki notes that pin changed files; regenerate `CAPSULES.md` if the gate asks
+- [x] T011 Set the marketplace version to 2.2.0 and raise each edited skill's `version:`; all repo gates pass
