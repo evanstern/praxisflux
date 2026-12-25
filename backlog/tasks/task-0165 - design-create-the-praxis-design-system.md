@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-24T22:49:57Z'
+updated_date: '2026-12-25T02:57:26Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-24T22:49:57.604Z'
+  content: '2026-12-25T02:57:26.097Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -18,6 +18,8 @@ workflow_history:
     from: To Do
     status: In Progress
     checked: {ac: [1]}
+  - at: '2026-12-25T02:57:26Z'
+    checked: {ac: [2]}
 ---
 
 ## Description
@@ -29,7 +31,7 @@ The operator wants a praxis design system (requested 2026-12-24). The scope is o
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The operator's scope choice is recorded on this card: explainer first, or the whole suite
-- [ ] #2 Design rounds produce comparable options, and the operator's selection is recorded as a decision
+- [x] #2 Design rounds produce comparable options, and the operator's selection is recorded as a decision
 - [ ] #3 A spec is written against the selected direction
 <!-- AC:END -->
 
@@ -48,4 +50,6 @@ Asked of the operator: pick one direction, or name a hybrid. Open policy questio
 Round 1 feedback (operator, 2026-12-24, in chat): no single option chosen; a hybrid named. Keep Chassis' background and lines (grey tones, the dotted grid behind the explorer diagram, its explorer surface). Keep Ledger's spacing and typography, and its colours subject to re-tuning on grey. Keep Loop's loop icon as the mark and stage indicator. Rejected: Ledger's off-white paper background ('graytones are the easiest on the eyes and least distracting'). Round 2 builds this as option D; see docs/design/praxis-design-system/round-2/BRIEF.md.
 
 Round 2 (2026-12-24): one option, D · Hybrid (docs/design/praxis-design-system/round-2/d-hybrid.html), built from the operator's round 1 feedback: Ledger type and spacing, Chassis grey ground, lines and dotted grid, Loop ring as mark and stage indicator. Carries a Ground switch (Neutral grey / Cool slate), four palettes. Lit = accent, selected = ink with corner handles. Lowest declared text contrast 4.98:1. Known issues: the fixed switch bar covers part of the swatch grid; the bad status colour sits close to the vermilion accent. Asked of the operator: accept D or name changes, and pick a ground.
+
+Decision (operator, 2026-12-24, in chat: "Yes, neutral grey"): option D hybrid on the Neutral grey ground is the praxis design direction. Record: docs/decisions/task-0165-praxis-design-system.md. Reference file: docs/design/praxis-design-system/round-2/d-hybrid.html. Next: claim a spec number and write the spec against the record.
 <!-- SECTION:NOTES:END -->
