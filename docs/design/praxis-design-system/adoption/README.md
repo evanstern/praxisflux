@@ -63,3 +63,24 @@ The site gate passes. `scripts/shoot.mjs` reports 0 visual errors, 0 console err
 - On a narrow stage, diagram text renders under 12px. The minimum diagram widths cause this.
 - A zone with nine children renders its Overview labels under 12px at 1280 wide.
 
+## Course (spec 084)
+
+- **Fixture:** a course built from `codebase-to-course/skills/codebase-to-course/references/`. The
+  modules are copies of `docs/course/modules/`. The build ran in a scratch folder.
+- **Contact sheet:** `course-light.png` and `course-dark.png` each show six 1280x720 views at half
+  size: hero, group chat, code translation, answered quiz, flow animation and end of page.
+
+| Page | Scheme | Requests | Console errors | Elements with font-size under 12px |
+|---|---|---|---|---|
+| course | light | 3 (`index.html`, `styles.css`, `main.js`) | 0 | none |
+| course | dark | 3 (`index.html`, `styles.css`, `main.js`) | 0 | none |
+
+The course gate passed.
+
+Known defects in the fixture modules, which this task does not edit:
+
+- Some code blocks carry literal colours from the old theme. `#6C7086` reaches 3.74:1 on the code ground.
+- Some text carries an inline actor colour or accent colour. It reaches 3.3:1 to 4.4:1.
+
+The large module number is a decorative watermark at 15% opacity. It does not reach 4.5:1.
+

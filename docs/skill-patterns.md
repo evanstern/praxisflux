@@ -192,9 +192,7 @@ decision and its rejected options are in
 
 **Adoption status.** The educate deck template and research `vault-artifact` pages use the suite
 palette. explainer has adopted it. architecture-explorer sites use it too (spec 083).
-codebase-to-course has **not** adopted it yet. TASK-0169 does that.
-Until then, codebase-to-course keeps its warm palette and its documented Google Fonts exception;
-TASK-0169 removes the exception.
+codebase-to-course has adopted the suite (TASK-0169). Its course loads no external host.
 
 Toolkit snippets are written against the token names only, so they inherit whichever palette the
 consuming page defines. HTML page *shells* remain per-plugin — the earlier decision

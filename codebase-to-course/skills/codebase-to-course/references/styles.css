@@ -3,56 +3,64 @@
    chrome v2 — inline translation engine (comments-on-top)
    (no version header = v1, the retired side-by-side renderer)
    Copy this file verbatim into the course output directory.
-   Never regenerate it — customize only via :root overrides
-   in _base.html (accent color only).
+   Never regenerate it and never override its colours: the palette
+   is the praxis suite palette, the same for every course.
    ============================================================= */
-
-/* ── GOOGLE FONTS (loaded via _base.html <head>) ───────────────
-   Bricolage Grotesque · DM Sans · JetBrains Mono
-   ──────────────────────────────────────────────────────────── */
 
 /* ── DESIGN TOKENS ─────────────────────────────────────────── */
 :root {
   color-scheme: light;
 
   /* BACKGROUNDS */
-  --color-bg:             #FAF7F2;
-  --color-bg-warm:        #F5F0E8;
-  --color-bg-code:        #1E1E2E;
-  --color-text:           #2C2A28;
-  --color-text-secondary: #6B6560;
-  --color-text-muted:     #9E9790;
-  --color-border:         #E5DFD6;
-  --color-border-light:   #EEEBE5;
-  --color-surface:        #FFFFFF;
-  --color-surface-warm:   #FDF9F3;
-  --nav-bg:               rgba(250,247,242,0.92);
+  --color-bg:             #E9E9E9;
+  --color-bg-warm:        #DEDEDE;
+  --color-text:           #1B1B1B;
+  --color-text-secondary: #4F4F4F;
+  --color-text-muted:     #4F4F4F;
+  --color-border:         #C4C4C4;
+  --color-border-light:   #C4C4C4;
+  --color-surface:        #F5F5F5;
+  --color-surface-warm:   #DEDEDE;
+  --nav-bg:               rgba(233,233,233,0.92);
 
-  /* ACCENT — overridden per course in _base.html */
-  --color-accent:         #D94F30;
-  --color-accent-hover:   #C4432A;
-  --color-accent-light:   #FDEEE9;
-  --color-accent-muted:   #E8836C;
+  /* ACCENT — one accent for every course */
+  --color-accent:         #A8321A;
+  --color-accent-ink:     #FFFFFF;  /* text on an accent ground */
+  --color-accent-light:   #F1DAD3;
+  --color-accent-hover:   color-mix(in srgb, var(--color-accent) 85%, var(--color-text));
+  --color-accent-muted:   color-mix(in srgb, var(--color-accent) 60%, var(--color-bg));
 
   /* SEMANTIC */
-  --color-success:        #2D8B55;
-  --color-success-light:  #E8F5EE;
-  --color-error:          #C93B3B;
-  --color-error-light:    #FDE8E8;
-  --color-info:           #2A7B9B;
-  --color-info-light:     #E4F2F7;
+  --color-success:        #1F5F33;
+  --color-success-light:  #D8E8D8;
+  --color-error:          #8A1546;
+  --color-error-light:    #F2D9E0;
+  --color-info:           #4F4F4F;
+  --color-info-light:     #DEDEDE;
 
-  /* ACTOR COLORS */
-  --color-actor-1:        #D94F30;
-  --color-actor-2:        #2A7B9B;
-  --color-actor-3:        #7B6DAA;
-  --color-actor-4:        #D4A843;
-  --color-actor-5:        #2D8B55;
+  /* ACTOR COLORS — graphics only (dots, borders, fills), never text */
+  --color-actor-1:        #2F5F8A;
+  --color-actor-2:        #A86A0C;
+  --color-actor-3:        #23786A;
+  --color-actor-4:        #7B4F96;
+  --color-actor-5:        #5C7420;
 
-  /* FONTS */
-  --font-display: 'Bricolage Grotesque', Georgia, serif;
-  --font-body:    'DM Sans', -apple-system, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  /* CODE — the code block is dark in both themes, so these have no dark override */
+  --color-bg-code:        #151515;
+  --color-text-code:      #E8E8E8;
+  --color-code-keyword:   #B0AED2;
+  --color-code-string:    #86C794;
+  --color-code-function:  #6FA3D6;
+  --color-code-comment:   #ABABAB;
+  --color-code-number:    #F07A5C;
+  --color-code-property:  #E2B55A;
+  --color-code-operator:  #58BFAA;
+  --color-code-tag:       #F28AB0;
+
+  /* FONTS — the suite stacks; nothing is loaded */
+  --font-display: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:    system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:    ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 
   /* TYPE SCALE */
   --text-xs:   0.75rem;
@@ -97,11 +105,11 @@
   --radius-lg:   16px;
   --radius-full: 9999px;
 
-  /* SHADOWS (warm-tinted, never pure black) */
-  --shadow-sm: 0 1px 2px rgba(44,42,40,0.05);
-  --shadow-md: 0 4px 12px rgba(44,42,40,0.08);
-  --shadow-lg: 0 8px 24px rgba(44,42,40,0.10);
-  --shadow-xl: 0 16px 48px rgba(44,42,40,0.12);
+  /* SHADOWS */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
 
   /* EASING */
   --ease-out:    cubic-bezier(0.16,1,0.3,1);
@@ -116,33 +124,39 @@
 
 /* ── DARK THEME ─────────────────────────────────────────────────
    Applied via data-theme="dark" on <html> (set by the pre-paint
-   script in _base.html + toggled by main.js). Warm charcoal, never
-   cold gray. Per-course accents carry over; the light tints
-   (accent/semantic *-light) are re-derived against the dark surface
-   with color-mix so any accent palette works in both themes.
+   script in _base.html + toggled by main.js). The values are the
+   suite dark set. The accent mixes in :root follow these values.
    ──────────────────────────────────────────────────────────── */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:             #171412;
-  --color-bg-warm:        #1E1A16;
-  --color-text:           #EDE6DC;
-  --color-text-secondary: #B3AA9F;
-  --color-text-muted:     #857C72;
-  --color-border:         #3B352E;
-  --color-border-light:   #2E2925;
-  --color-surface:        #221E1B;
-  --color-surface-warm:   #272220;
-  --nav-bg:               rgba(23,20,18,0.92);
+  --color-bg:             #1C1C1C;
+  --color-bg-warm:        #151515;
+  --color-text:           #E8E8E8;
+  --color-text-secondary: #ABABAB;
+  --color-text-muted:     #ABABAB;
+  --color-border:         #3B3B3B;
+  --color-border-light:   #3B3B3B;
+  --color-surface:        #252525;
+  --color-surface-warm:   #151515;
+  --nav-bg:               rgba(28,28,28,0.92);
 
-  --color-accent-light:   color-mix(in srgb, var(--color-accent) 22%, #221E1B);
+  --color-accent:         #F07A5C;
+  --color-accent-ink:     #1F0D08;
+  --color-accent-light:   #40221A;
 
-  --color-success:        #4CAF78;
-  --color-success-light:  color-mix(in srgb, #4CAF78 20%, #221E1B);
-  --color-error:          #E06868;
-  --color-error-light:    color-mix(in srgb, #E06868 20%, #221E1B);
-  --color-info:           #5AA9C9;
-  --color-info-light:     color-mix(in srgb, #5AA9C9 20%, #221E1B);
+  --color-success:        #86C794;
+  --color-success-light:  #1D2E21;
+  --color-error:          #F28AB0;
+  --color-error-light:    #3A1A28;
+  --color-info:           #ABABAB;
+  --color-info-light:     #151515;
+
+  --color-actor-1:        #6FA3D6;
+  --color-actor-2:        #DDA44C;
+  --color-actor-3:        #58BFAA;
+  --color-actor-4:        #BE8AD0;
+  --color-actor-5:        #A6BF57;
 
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.30);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.40);
@@ -156,7 +170,7 @@
    --ink/--accent/…) drop into a course page unchanged. Aliases
    resolve through the course tokens above, so they flip with dark
    mode automatically. Names are the shared contract (praxisflux
-   docs/skill-patterns.md §8); VALUES stay the course's own. ──── */
+   docs/skill-patterns.md §8); values come from the tokens above. ── */
 :root {
   --bg:     var(--color-bg);
   --card:   var(--color-surface);
@@ -213,17 +227,17 @@ pre, code {
 .translation-code::-webkit-scrollbar,
 pre::-webkit-scrollbar { display: none; }
 
-/* Catppuccin-inspired syntax highlighting */
-.code-keyword  { color: #CBA6F7; }
-.code-string   { color: #A6E3A1; }
-.code-function { color: #89B4FA; }
-.code-comment  { color: #6C7086; }
-.code-number   { color: #FAB387; }
-.code-property { color: #F9E2AF; }
-.code-operator { color: #94E2D5; }
-.code-tag      { color: #F38BA8; }
-.code-attr     { color: #F9E2AF; }
-.code-value    { color: #A6E3A1; }
+/* Syntax highlighting — suite dark colours on the dark code ground */
+.code-keyword  { color: var(--color-code-keyword); }
+.code-string   { color: var(--color-code-string); }
+.code-function { color: var(--color-code-function); }
+.code-comment  { color: var(--color-code-comment); }
+.code-number   { color: var(--color-code-number); }
+.code-property { color: var(--color-code-property); }
+.code-operator { color: var(--color-code-operator); }
+.code-tag      { color: var(--color-code-tag); }
+.code-attr     { color: var(--color-code-property); }
+.code-value    { color: var(--color-code-string); }
 .code-line     { display: block; }
 
 /* ── NAV ────────────────────────────────────────────────────── */
@@ -290,7 +304,7 @@ pre::-webkit-scrollbar { display: none; }
   left: 50%;
   transform: translateX(-50%);
   background: var(--color-bg-code);
-  color: #CDD6F4;
+  color: var(--color-text-code);
   font-family: var(--font-body);
   font-size: var(--text-xs);
   white-space: nowrap;
@@ -397,7 +411,6 @@ pre::-webkit-scrollbar { display: none; }
 .toc-num {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  opacity: 0.6;
   flex-shrink: 0;
 }
 
@@ -548,7 +561,7 @@ p:last-child { margin-bottom: 0; }
 
 .translation-code {
   background: var(--color-bg-code);
-  color: #CDD6F4;
+  color: var(--color-text-code);
   padding: var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -594,7 +607,7 @@ p:last-child { margin-bottom: 0; }
    interleaved as comment lines above their code lines, plus a
    per-block show/hide toggle. Sized so ~100 mono characters fit per
    line on desktop — the panel breaks out of the 800px content column
-   (100 ch × ~8.4px at 14px JetBrains Mono + padding ≈ 920px). */
+   (100 ch × ~8.4px at 14px monospace + padding ≈ 920px). */
 .translation-inline { display: none; }
 
 .translation-block.inlined {
@@ -614,7 +627,7 @@ p:last-child { margin-bottom: 0; }
 .translation-block.inlined .translation-inline {
   display: block;
   background: var(--color-bg-code);
-  color: #CDD6F4;
+  color: var(--color-text-code);
   padding: var(--space-5) var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -648,13 +661,13 @@ p:last-child { margin-bottom: 0; }
   font-size: var(--text-xs);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
-  border: 1px solid rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.06);
-  color: #CDD6F4;
+  border: 1px solid color-mix(in srgb, var(--color-text-code) 18%, transparent);
+  background: color-mix(in srgb, var(--color-text-code) 6%, transparent);
+  color: var(--color-text-code);
   cursor: pointer;
   transition: border-color var(--duration-fast), background var(--duration-fast);
 }
-.ti-toggle:hover { border-color: var(--color-accent-muted); background: rgba(255,255,255,0.10); }
+.ti-toggle:hover { border-color: var(--color-accent-muted); background: color-mix(in srgb, var(--color-text-code) 10%, transparent); }
 
 .translation-inline.notes-hidden .tl-inline { display: none; }
 
@@ -663,20 +676,20 @@ p:last-child { margin-bottom: 0; }
   /* Mono + inherited size, so the JS-applied `ch` indent lines up
      exactly with the code line below at every breakpoint. */
   font-family: var(--font-mono);
-  color: #9399B2;
+  color: var(--color-code-comment);
   padding: var(--space-2) 0 var(--space-1);
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid color-mix(in srgb, var(--color-text-code) 6%, transparent);
   margin-top: var(--space-2);
 }
 .tl-inline:first-child { border-top: none; margin-top: 0; padding-top: 0; }
 .tl-inline::before {
   content: '// ';
-  color: #6C7086;
+  color: var(--color-code-comment);
   font-family: var(--font-mono);
 }
 /* Glossary terms stay visible against the dark code background */
-.tl-inline .term { border-bottom-color: #89B4FA; }
-.tl-inline .term:hover, .tl-inline .term.active { color: #89B4FA; }
+.tl-inline .term { border-bottom-color: var(--color-code-function); }
+.tl-inline .term:hover, .tl-inline .term.active { color: var(--color-code-function); }
 
 /* ── QUIZ ───────────────────────────────────────────────────── */
 .quiz-container {
@@ -717,6 +730,7 @@ p:last-child { margin-bottom: 0; }
   text-align: left;
   font-family: var(--font-body);
   font-size: var(--text-base);
+  color: var(--color-text); /* a disabled button otherwise takes the faint UA grey */
   transition: border-color var(--duration-fast), background var(--duration-fast);
 }
 .quiz-option:hover:not(:disabled) { border-color: var(--color-accent-muted); }
@@ -771,7 +785,7 @@ p:last-child { margin-bottom: 0; }
 }
 .quiz-check-btn {
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   margin-right: var(--space-3);
 }
 .quiz-check-btn:hover { background: var(--color-accent-hover); transform: translateY(-1px); }
@@ -812,7 +826,7 @@ p:last-child { margin-bottom: 0; }
 .dnd-chip {
   padding: var(--space-2) var(--space-4);
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -849,7 +863,7 @@ p:last-child { margin-bottom: 0; }
 .touch-ghost {
   padding: var(--space-2) var(--space-4);
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -881,6 +895,8 @@ p:last-child { margin-bottom: 0; }
   animation: fadeSlideUp 0.3s var(--ease-out);
 }
 
+/* Module HTML sets the actor colour inline. The initial sits on a surface
+   disc, so the actor colour is a ring; the sender name is plain text. */
 .chat-avatar {
   width: 36px; height: 36px;
   border-radius: 50%;
@@ -890,7 +906,8 @@ p:last-child { margin-bottom: 0; }
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: white;
+  color: var(--color-text);
+  background-image: radial-gradient(circle closest-side, var(--color-surface) 0 80%, transparent 84%) !important;
   flex-shrink: 0;
 }
 
@@ -902,6 +919,7 @@ p:last-child { margin-bottom: 0; }
 }
 
 .chat-sender {
+  color: var(--color-text) !important; /* beats the inline actor colour */
   display: block;
   font-size: var(--text-xs);
   font-weight: 700;
@@ -1117,7 +1135,7 @@ p:last-child { margin-bottom: 0; }
 }
 .layer-tab.active {
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   border-color: var(--color-accent);
 }
 .layer-viewport {
@@ -1159,13 +1177,13 @@ p:last-child { margin-bottom: 0; }
   cursor: pointer;
   transition: background var(--duration-fast);
 }
-.bug-line:hover { background: rgba(255,255,255,0.05); }
-.bug-line.correct  { background: rgba(45,139,85,0.2); }
-.bug-line.incorrect{ background: rgba(201,59,59,0.2); }
+.bug-line:hover { background: color-mix(in srgb, var(--color-text-code) 5%, transparent); }
+.bug-line.correct  { background: color-mix(in srgb, var(--color-code-string) 20%, transparent); }
+.bug-line.incorrect{ background: color-mix(in srgb, var(--color-code-tag) 20%, transparent); }
 .line-num {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  color: #6C7086;
+  color: var(--color-code-comment);
   min-width: 1.5em;
   text-align: right;
   user-select: none;
@@ -1173,7 +1191,7 @@ p:last-child { margin-bottom: 0; }
 .bug-line code {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  color: #CDD6F4;
+  color: var(--color-text-code);
 }
 .bug-feedback {
   max-height: 0;
@@ -1265,7 +1283,7 @@ p:last-child { margin-bottom: 0; }
   width: 40px; height: 40px;
   border-radius: 50%;
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   font-family: var(--font-display);
   font-weight: 700;
   display: flex;
@@ -1301,7 +1319,7 @@ p:last-child { margin-bottom: 0; }
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   background: var(--color-bg-code);
-  color: #CBA6F7;
+  color: var(--color-code-keyword);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
   white-space: nowrap;
@@ -1323,7 +1341,7 @@ p:last-child { margin-bottom: 0; }
 .term-tooltip {
   position: fixed;
   background: var(--color-bg-code);
-  color: #CDD6F4;
+  color: var(--color-text-code);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
@@ -1424,7 +1442,7 @@ p:last-child { margin-bottom: 0; }
   width: 32px; height: 32px;
   border-radius: 50%;
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -1451,10 +1469,10 @@ p:last-child { margin-bottom: 0; }
 .btn:hover { border-color: var(--color-accent-muted); color: var(--color-accent); }
 .btn-primary {
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   border-color: var(--color-accent);
 }
-.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: white; }
+.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-ink); }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
@@ -1503,4 +1521,43 @@ p:last-child { margin-bottom: 0; }
   20%  { opacity: 1; }
   80%  { opacity: 1; }
   to   { left: var(--packet-to-x);   top: var(--packet-to-y);   opacity: 0; }
+}
+
+/* ── MARK AND STAMP ─────────────────────────────────────────────
+   The two marked regions are stamped from praxisflux lib/html/base.html
+   (scripts/sync-shared.mjs). Do not edit them here.
+   ──────────────────────────────────────────────────────────── */
+/* praxisflux:mark-css:start */
+  .ring{display:block;flex:none;width:24px;height:24px}
+  .ring .arc{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:16 84}
+  .ring .a1{stroke-dashoffset:8}
+  .ring .a2{stroke-dashoffset:-12}
+  .ring .a3{stroke-dashoffset:-32}
+  .ring .a4{stroke-dashoffset:-52}
+  .ring .a5{stroke-dashoffset:-72}
+  /* a stage: the named segment is thick ink, the others are quiet */
+  :is(.ring--ground,.ring--plan,.ring--build,.ring--gate,.ring--teach) .arc{stroke:var(--line-strong)}
+  .ring--ground .a1,.ring--plan .a2,.ring--build .a3,.ring--gate .a4,.ring--teach .a5{
+    stroke:var(--ink);stroke-width:6}
+  /* the suite mark: all segments thick, the gate segment in the accent */
+  .ring--mark .arc{stroke-width:6}
+  .ring--mark .a4{stroke:var(--accent)}
+/* praxisflux:mark-css:end */
+
+/* praxisflux:stamp-css:start */
+  .stamp-line{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--mono);
+    font-size:.75rem;line-height:1.4;color:var(--muted)}
+  .stamp-line .ring{width:16px;height:16px}
+/* praxisflux:stamp-css:end */
+
+/* Course mapping and placement for the stamp line. */
+.stamp-line {
+  --ink: var(--color-text);
+  --line-strong: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --muted: var(--color-text-secondary);
+  --mono: var(--font-mono);
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  scroll-snap-align: end;
 }

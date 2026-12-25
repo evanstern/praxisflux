@@ -23,7 +23,7 @@ Trimming, simplifying, or "cleaning up" code snippets from the codebase. The lea
 A translation block whose code stops mid-structure — opened `(`/`[`/`{` never closed, or a stray leading `}` from a mid-function cut — reads as *broken* to anyone who knows code. Never end an excerpt mid-structure. Skip material from **within** the block instead: a `// … <short note on what's skipped> …` comment code-line (with its own paired `.tl` note) where the elided code was, and keep every closing bracket. `validate.mjs` enforces this — `build.sh` and the course gate both fail on unbalanced blocks. `node validate.mjs --fix modules/*.html` mechanically appends missing closers (plus paired notes); truly fragmentary pseudo-code can opt out with `data-validate="off"` on the block, but reserve that for pseudo-code, never real source.
 
 ### Stale Chrome (Check the Version Stamp)
-`styles.css` and `main.js` open with a version stamp (`chrome v2 — inline translation engine (comments-on-top)`). A vendored copy with **no** stamp is v1 — the retired side-by-side renderer — and will silently ignore the inline contract. Never treat an existing course's chrome as the template; the plugin's `references/` is the only legitimate source. The check is automatic now: `build.sh` and the course gate fail unstamped or version-mixed chrome, and when `CLAUDE_PLUGIN_ROOT` (or `C2C_REFERENCES`) is set, `build.sh` refreshes the chrome from `references/` before every build. **Upgrade recipe for an existing course:** copy `styles.css`, `main.js`, `build.sh`, and `validate.mjs` from `references/` over the course directory, run `bash build.sh` (validates every translation block, then reassembles `index.html`), fix anything flagged, and re-run the course gate.
+`styles.css` and `main.js` open with a version stamp (`chrome v2 — inline translation engine (comments-on-top)`). A vendored copy with **no** stamp is v1 — the retired side-by-side renderer — and will silently ignore the inline contract. Never treat an existing course's chrome as the template; the plugin's `references/` is the only legitimate source. The check is automatic now: `build.sh` and the course gate fail unstamped or version-mixed chrome, and when `CLAUDE_PLUGIN_ROOT` (or `C2C_REFERENCES`) is set, `build.sh` refreshes the chrome from `references/` before every build. **Upgrade recipe for an existing course:** copy `styles.css`, `main.js`, `build.sh`, and `validate.mjs` from `references/` over the course directory. Remove the Google Fonts links and the accent `<style>` block from its `_base.html`. Then run `bash build.sh` (validates every translation block, then reassembles `index.html`), fix anything flagged, and re-run the course gate.
 
 ### Quiz Questions That Test Memory
 Asking "What does API stand for?" or "Which file handles X?" — those test recall, not understanding. Every quiz question should present a new scenario the learner hasn't seen and ask them to *apply* what they learned.
@@ -37,5 +37,16 @@ Trying to write all modules in one pass causes later modules to be thin and rush
 ### Missing Interactive Elements
 A module with only text and code blocks, no interactivity. Every module needs at least one of: quiz, data flow animation, group chat, architecture diagram, drag-and-drop. These aren't decorations — they're how non-technical learners actually process information.
 
-### Hardcoded Light-Only Colors (Breaks Dark Mode)
-The design system ships with a dark theme (`:root[data-theme="dark"]` in `styles.css`; toggle + system detection handled by `main.js`). It works by overriding tokens — so it only works if module HTML uses tokens. Never write inline styles with hardcoded light-only values like `background: #FFF`, `color: #2C2A28`, or pastel hexes; use `var(--color-surface)`, `var(--color-text)`, `var(--color-accent-light)`, etc. If you need a tint of an accent or semantic color, use `color-mix(in srgb, var(--color-accent) 15%, transparent)` rather than a baked-in pastel hex. Verify every module in both themes before calling it done (the nav has a 🌙/☀️ toggle).
+### Literal Colours (Break a Theme)
+`styles.css` has a light theme and a dark theme. Each theme overrides the tokens.
+- Take every colour in module HTML from a token.
+- Do not write a hex value or a named colour in a `style` attribute.
+- Use `var(--color-text-code)` for plain text in a code block.
+- For a tint, use `color-mix(in srgb, var(--color-accent) 15%, transparent)`.
+- Check every module in both themes. The nav has the theme toggle.
+
+### Actor Colour as Text
+Actor colours are for graphics. They are not safe as text colours.
+- Do not set `color` to `var(--color-actor-N)`.
+- Write the actor name in `var(--color-text)`.
+- Put the actor colour on a dot, a border or an avatar ring.

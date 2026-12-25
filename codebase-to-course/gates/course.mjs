@@ -1,17 +1,16 @@
 // course.mjs — read-only output gate for a built codebase-to-course course (SKILL.md Phase 4).
 //
-// Checks the assembled index.html: it exists, is self-contained (lib/selfcontained.mjs;
-// Google Fonts is the ONE allowed external host), nav dots match module count, every module
-// carries >=1 quiz and >=1 code translation block, the course as a whole has >=1 group
-// chat and >=1 flow animation, every translation block honors the pairing + bracket-balance
-// contracts, and the vendored chrome carries the current version stamp.
+// Checks the assembled index.html: it exists, is self-contained (lib/selfcontained.mjs; no
+// external host is allowed), nav dots match module count, every module carries >=1 quiz and
+// >=1 code translation block, the course as a whole has >=1 group chat and >=1 flow
+// animation, every translation block honors the pairing + bracket-balance contracts, and the
+// vendored chrome carries the current version stamp.
 // Never writes to disk (gates/ contract).
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { checkHtml } from "../lib/selfcontained.mjs";
 import { checkTranslationBlocks, checkChrome } from "../skills/codebase-to-course/references/validate.mjs";
 
-const GOOGLE_FONTS = /https?:\/\/(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^'")\s>]*/gi;
 // Any of these container classes counts as a quiz (multiple-choice, drag-and-drop,
 // spot-the-bug, scenario — per SKILL.md "any quiz type counts").
 const QUIZ_CLASSES = ["quiz-container", "dnd-container", "bug-challenge", "scenario-block"];
@@ -28,8 +27,7 @@ export function validateCourse(courseDir) {
   }
   const html = readFileSync(indexPath, "utf8");
 
-  // Self-contained, with Google Fonts masked out first — it is the one allowed external.
-  const sc = checkHtml(html.replaceAll(GOOGLE_FONTS, "allowed-google-fonts"));
+  const sc = checkHtml(html);
   fails.push(...sc.fails); // sc.warns are artifact-page guidance (data table etc.) — not course concerns
 
   const moduleChunks = html.split(/<section[^>]+class="module[\s"]/).slice(1);

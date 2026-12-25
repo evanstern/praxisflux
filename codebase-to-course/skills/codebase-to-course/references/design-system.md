@@ -1,6 +1,8 @@
 # Design System Reference
 
-Complete CSS design tokens for the course. Copy this entire `:root` block into the course HTML and adapt the accent color to suit the project's personality.
+These are the design tokens of the course. `references/styles.css` holds them. Do not copy them into module HTML. Do not change them for a course.
+
+The course uses the praxis design system. The suite rules are in `lib/toolkit/praxis-design.md` in the plugin.
 
 ## Table of Contents
 1. [Color Palette](#color-palette)
@@ -17,68 +19,118 @@ Complete CSS design tokens for the course. Copy this entire `:root` block into t
 
 ## Color Palette
 
+One palette serves every course. The ground is Neutral grey. There is one accent.
+
 ```css
 :root {
-  /* --- BACKGROUNDS --- */
-  --color-bg:             #FAF7F2;       /* warm off-white, like aged paper */
-  --color-bg-warm:        #F5F0E8;       /* slightly warmer for alternating modules */
-  --color-bg-code:        #1E1E2E;       /* deep indigo-charcoal for code blocks */
-  --color-text:           #2C2A28;       /* dark charcoal, easy on eyes */
-  --color-text-secondary: #6B6560;       /* warm gray for secondary text */
-  --color-text-muted:     #9E9790;       /* muted for timestamps, labels */
-  --color-border:         #E5DFD6;       /* subtle warm border */
-  --color-border-light:   #EEEBE5;       /* even lighter border */
-  --color-surface:        #FFFFFF;       /* card surfaces */
-  --color-surface-warm:   #FDF9F3;       /* warm card surface */
+  /* BACKGROUNDS */
+  --color-bg:             #E9E9E9;
+  --color-bg-warm:        #DEDEDE;
+  --color-text:           #1B1B1B;
+  --color-text-secondary: #4F4F4F;
+  --color-text-muted:     #4F4F4F;
+  --color-border:         #C4C4C4;
+  --color-border-light:   #C4C4C4;
+  --color-surface:        #F5F5F5;
+  --color-surface-warm:   #DEDEDE;
+  --nav-bg:               rgba(233,233,233,0.92);
 
-  /* --- ACCENT (adapt per project — pick ONE bold color) ---
-     Default: vermillion. Alternatives: coral (#E06B56), teal (#2A7B9B),
-     amber (#D4A843), forest (#2D8B55). Avoid purple gradients. */
-  --color-accent:         #D94F30;
-  --color-accent-hover:   #C4432A;
-  --color-accent-light:   #FDEEE9;
-  --color-accent-muted:   #E8836C;
+  /* ACCENT — one accent for every course */
+  --color-accent:         #A8321A;
+  --color-accent-ink:     #FFFFFF;  /* text on an accent ground */
+  --color-accent-light:   #F1DAD3;
+  --color-accent-hover:   color-mix(in srgb, var(--color-accent) 85%, var(--color-text));
+  --color-accent-muted:   color-mix(in srgb, var(--color-accent) 60%, var(--color-bg));
 
-  /* --- SEMANTIC --- */
-  --color-success:        #2D8B55;
-  --color-success-light:  #E8F5EE;
-  --color-error:          #C93B3B;
-  --color-error-light:    #FDE8E8;
-  --color-info:           #2A7B9B;
-  --color-info-light:     #E4F2F7;
+  /* SEMANTIC */
+  --color-success:        #1F5F33;
+  --color-success-light:  #D8E8D8;
+  --color-error:          #8A1546;
+  --color-error-light:    #F2D9E0;
+  --color-info:           #4F4F4F;
+  --color-info-light:     #DEDEDE;
 
-  /* --- ACTOR COLORS (assign to main components) ---
-     Each major "character" in the codebase gets a distinct color
-     for chat bubbles, diagrams, and highlights */
-  --color-actor-1:        #D94F30;       /* vermillion */
-  --color-actor-2:        #2A7B9B;       /* teal */
-  --color-actor-3:        #7B6DAA;       /* muted plum */
-  --color-actor-4:        #D4A843;       /* golden */
-  --color-actor-5:        #2D8B55;       /* forest */
+  /* ACTOR COLORS — graphics only (dots, borders, fills), never text */
+  --color-actor-1:        #2F5F8A;
+  --color-actor-2:        #A86A0C;
+  --color-actor-3:        #23786A;
+  --color-actor-4:        #7B4F96;
+  --color-actor-5:        #5C7420;
+
+  /* CODE — the code block is dark in both themes, so these have no dark override */
+  --color-bg-code:        #151515;
+  --color-text-code:      #E8E8E8;
+  --color-code-keyword:   #B0AED2;
+  --color-code-string:    #86C794;
+  --color-code-function:  #6FA3D6;
+  --color-code-comment:   #ABABAB;
+  --color-code-number:    #F07A5C;
+  --color-code-property:  #E2B55A;
+  --color-code-operator:  #58BFAA;
+  --color-code-tag:       #F28AB0;
 }
 ```
 
 **Rules:**
-- Even-numbered modules use `--color-bg`, odd-numbered use `--color-bg-warm` (alternating backgrounds create visual rhythm)
-- Actor colors should be visually distinct from each other and from the accent
-- Code blocks always use `--color-bg-code` with light text
+- Take every colour from a token.
+- Alternate the module backgrounds between `--color-bg` and `--color-bg-warm`.
+- Use an actor colour for graphics only: a dot, a border or a fill.
+- Write actor names and other text in `--color-text`.
+- Give every status a text label.
 
 ---
 
 ## Dark Mode (built into the prebuilt assets)
 
-`styles.css` ships a complete dark theme under `:root[data-theme="dark"]` — warm charcoal (#171412 base), never cold gray. `main.js` injects a 🌙/☀️ toggle into the nav, defaults to the OS preference, persists explicit choices in `localStorage` (`course-theme`), and `_base.html` sets `data-theme` before first paint so there's no flash. **None of this needs authoring or customization per course.**
+`styles.css` holds the dark theme under `:root[data-theme="dark"]`. The values are the suite dark set.
 
-What module authors must know:
-- Dark mode works by **overriding tokens**, so module HTML must only ever color things with tokens (`var(--color-surface)`, `var(--color-text-secondary)`, `var(--color-accent-light)`, …). A hardcoded `#FFF` or pastel hex will glare in dark mode.
-- The per-course accent (`--color-accent` etc. in `_base.html`) carries into dark mode unchanged; the light tint `--color-accent-light` and the semantic `*-light` tints are automatically re-derived against the dark surface via `color-mix`, so any accent palette works in both themes.
-- Need a custom tint in inline styles? Use `color-mix(in srgb, var(--color-accent) 15%, transparent)` — never a baked-in pastel hex.
-- Actor colors and `--color-bg-code` are shared across both themes by design.
-- `styles.css` also ships the **praxisflux shared token schema** as aliases (`--ink`, `--muted`,
-  `--accent`, `--line`, `--chip`, `--callout-bg`, …) mapped onto the course tokens. Snippets
-  written against the shared names — e.g. praxisflux `lib/toolkit` modules — drop in unchanged and
-  automatically pick up the course palette in both themes. Course-native modules should keep
-  using the `--color-*` tokens; the aliases are the interop surface, not a second palette.
+```css
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg:             #1C1C1C;
+  --color-bg-warm:        #151515;
+  --color-text:           #E8E8E8;
+  --color-text-secondary: #ABABAB;
+  --color-text-muted:     #ABABAB;
+  --color-border:         #3B3B3B;
+  --color-border-light:   #3B3B3B;
+  --color-surface:        #252525;
+  --color-surface-warm:   #151515;
+  --nav-bg:               rgba(28,28,28,0.92);
+
+  --color-accent:         #F07A5C;
+  --color-accent-ink:     #1F0D08;
+  --color-accent-light:   #40221A;
+
+  --color-success:        #86C794;
+  --color-success-light:  #1D2E21;
+  --color-error:          #F28AB0;
+  --color-error-light:    #3A1A28;
+  --color-info:           #ABABAB;
+  --color-info-light:     #151515;
+
+  --color-actor-1:        #6FA3D6;
+  --color-actor-2:        #DDA44C;
+  --color-actor-3:        #58BFAA;
+  --color-actor-4:        #BE8AD0;
+  --color-actor-5:        #A6BF57;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.30);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.40);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.50);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.60);
+}
+```
+
+`main.js` adds a theme toggle to the nav. The OS preference sets the first theme. The toggle wins. The choice persists in `localStorage` (`course-theme`). `_base.html` sets the theme before first paint. Do not author any of this per course.
+
+**Rules for module authors:**
+- Color everything with tokens. A literal colour breaks one of the two themes.
+- For a custom tint, use `color-mix(in srgb, var(--color-accent) 15%, transparent)`.
+- Use `--color-bg-code` and `--color-text-code` for code. Both are the same in both themes.
+
+`styles.css` also gives the shared praxisflux token names (`--ink`, `--muted`, `--accent`, `--line`, `--chip`, `--callout-bg`) as aliases of the course tokens. Toolkit snippets can use them. Course modules use the `--color-*` names.
 
 ## Table of Contents (built into the prebuilt assets)
 
@@ -90,13 +142,10 @@ What module authors must know:
 
 ```css
 :root {
-  /* --- FONTS ---
-     Display: bold, geometric, personality-driven. NOT Inter/Roboto/Arial.
-     Body: readable with character. NOT system fonts.
-     Mono: developer-friendly with clear character distinction. */
-  --font-display:  'Bricolage Grotesque', Georgia, serif;
-  --font-body:     'DM Sans', -apple-system, sans-serif;
-  --font-mono:     'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  /* FONTS — the suite stacks; nothing is loaded */
+  --font-display: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:    system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:    ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 
   /* --- TYPE SCALE (1.25 ratio) --- */
   --text-xs:   0.75rem;    /* 12px — labels, badges */
@@ -118,12 +167,7 @@ What module authors must know:
 }
 ```
 
-**Google Fonts link (put in `<head>`):**
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-```
+The fonts are system stacks. Do not load a font. Set no text below 12px.
 
 **Rules:**
 - Module numbers: `--text-6xl`, font-display, weight 800, `--color-accent` with 15% opacity
@@ -182,14 +226,14 @@ What module authors must know:
 
 ```css
 :root {
-  --shadow-sm:  0 1px 2px rgba(44, 42, 40, 0.05);
-  --shadow-md:  0 4px 12px rgba(44, 42, 40, 0.08);
-  --shadow-lg:  0 8px 24px rgba(44, 42, 40, 0.1);
-  --shadow-xl:  0 16px 48px rgba(44, 42, 40, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
 }
 ```
 
-Use warm-tinted RGBA (44, 42, 40) — never pure black shadows.
+Shadows are black. The dark theme raises the alpha values.
 
 ---
 
@@ -366,12 +410,12 @@ document.addEventListener('keydown', (e) => {
   border-radius: var(--radius-full);
 }
 
-/* Subtle atmospheric background */
+/* Subtle accent wash on the ground */
 body {
   background: var(--color-bg);
   background-image: radial-gradient(
     ellipse at 20% 50%,
-    rgba(217, 79, 48, 0.03) 0%,
+    color-mix(in srgb, var(--color-accent) 3%, transparent) 0%,
     transparent 50%
   );
 }
@@ -406,19 +450,19 @@ Code snippets must be **exact copies** from the real codebase — never modified
 
 ---
 
-## Syntax Highlighting (Catppuccin-inspired)
+## Syntax Highlighting
 
-For code blocks on the dark `--color-bg-code` background:
+The code block is dark in both themes: ground `#151515`, text `#E8E8E8`. The syntax colours are the suite dark set.
 
 ```css
-.code-keyword  { color: #CBA6F7; }  /* purple — if, else, return, function */
-.code-string   { color: #A6E3A1; }  /* green — "strings" */
-.code-function { color: #89B4FA; }  /* blue — function names */
-.code-comment  { color: #6C7086; }  /* muted gray — // comments */
-.code-number   { color: #FAB387; }  /* peach — numbers */
-.code-property { color: #F9E2AF; }  /* yellow — object keys */
-.code-operator { color: #94E2D5; }  /* teal — =, =>, +, etc. */
-.code-tag      { color: #F38BA8; }  /* pink — HTML tags */
-.code-attr     { color: #F9E2AF; }  /* yellow — HTML attributes */
-.code-value    { color: #A6E3A1; }  /* green — attribute values */
+.code-keyword  { color: var(--color-code-keyword); }  /* if, else, return, function */
+.code-string   { color: var(--color-code-string); }  /* "strings" */
+.code-function { color: var(--color-code-function); }  /* function names */
+.code-comment  { color: var(--color-code-comment); }  /* // comments */
+.code-number   { color: var(--color-code-number); }  /* numbers */
+.code-property { color: var(--color-code-property); }  /* object keys */
+.code-operator { color: var(--color-code-operator); }  /* =, =>, + */
+.code-tag      { color: var(--color-code-tag); }  /* HTML tags */
+.code-attr     { color: var(--color-code-property); }  /* HTML attributes */
+.code-value    { color: var(--color-code-string); }  /* attribute values */
 ```

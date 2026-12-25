@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T09:30:03.870Z",
+  "generatedAt": "2026-12-25T09:37:32.357Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4382,6 +4382,52 @@
         },
         {
           "index": 6,
+          "checked": true,
+          "text": "Spec phase: Proof and release"
+        }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0169",
+      "status": "Done",
+      "specDir": "specs/084-course-design-adoption",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "The course template loads no external host, and its gate fails a page that loads one"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "A built course shows the suite type and ground in light and dark, with one request and no console error"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: Template and gate"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Stylesheet"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Mark, stamp and rules text"
+        },
+        {
+          "index": 7,
           "checked": true,
           "text": "Spec phase: Proof and release"
         }

@@ -3,18 +3,18 @@ name: codebase-to-course-plugin
 description: Plugin that turns any codebase into a self-contained single-page interactive HTML course for non-technical learners, with a corpus-aware analysis phase and an output gate.
 kind: component
 sources:
-  - codebase-to-course/.claude-plugin/plugin.json@e0fa1fcc300f18f83b37f6c48205e03eb3ea9c0f
-  - codebase-to-course/README.md@d3c6b19cf8cd9c225923ba57b882af6b2a4df28a
-  - codebase-to-course/skills/codebase-to-course/SKILL.md@34d765dc5547d1e21de1e38840e9112e60162529
+  - codebase-to-course/.claude-plugin/plugin.json@ef5439cf9ac939e061d9ed74a6b846550173af5a
+  - codebase-to-course/README.md@454d6192252acbeba4b2406192c7a8bbf5b86130
+  - codebase-to-course/skills/codebase-to-course/SKILL.md@6fc215b4e95c0f2be4906fa89162d1e77e5faeb2
   - codebase-to-course/skills/codebase-to-course/references/content-philosophy.md@7013652806b1add8b7fdb3d2c1681f3d9a159fe4
-  - codebase-to-course/skills/codebase-to-course/references/design-system.md@91294fdd4bb7e0b6f7ed927c6f6814df62c0f46b
-  - codebase-to-course/skills/codebase-to-course/references/gotchas.md@6279565eda5f5268a1b7d12a8eee044d295eb587
-  - codebase-to-course/skills/codebase-to-course/references/interactive-elements.md@cc202b8757aee33d5ce899bd703c2a2780883586
+  - codebase-to-course/skills/codebase-to-course/references/design-system.md@5a17b8c8ec9c30938786e9f7259dd40631a0bf6c
+  - codebase-to-course/skills/codebase-to-course/references/gotchas.md@3bb91ce8eb7a5bfcc063d42f555a343f9ebd47af
+  - codebase-to-course/skills/codebase-to-course/references/interactive-elements.md@d584d61a92d79ff130cb1b17959f34d807b00655
   - codebase-to-course/skills/codebase-to-course/references/module-brief-template.md@06f320a6cf4d6ae0542bf1f6417951cf5a1b9a68
   - codebase-to-course/skills/codebase-to-course/references/main.js@9678966e48e230dbb78741f655d4710e53f34c55
-  - codebase-to-course/skills/codebase-to-course/references/build.sh@333fadee18c2b589d4075bcfd57f2d90288f5f8f
+  - codebase-to-course/skills/codebase-to-course/references/build.sh@f327964a4d1380fac4ca1db534009e615617950a
   - codebase-to-course/skills/codebase-to-course/references/validate.mjs@82f7ba42eda95264857498432a6a24a16f2cda5a
-  - codebase-to-course/gates/course.mjs@ffcf3a60cc79d296214f6920242d561a48134a82
+  - codebase-to-course/gates/course.mjs@54d1ba26f70e4cccd392e39e374da84e79454c0d
   - codebase-to-course/gates/cli.mjs@30c94030abec19d2eb16ccd750e1f492e7492fd1
 ---
 
@@ -48,8 +48,10 @@ corpus at `docs/wiki/`), user override allowed. Five files — `styles.css`, `ma
 never regenerated; that invariant is the skill's core, and copies must come **from the
 plugin's `references/` only, never from another course directory** (an existing course is a
 snapshot of whatever chrome generation built it, not a template). `_base.html` gets exactly
-three substitutions (title, `ACCENT_*` palette, `NAV_DOTS`). Modules are bare
-`<section class="module">` files in `modules/`; `build.sh` assembles `index.html`.
+two substitutions (title, `NAV_DOTS`). Modules are bare
+`<section class="module">` files in `modules/`; `build.sh` assembles `index.html` and
+fills the stamp line in `_footer.html` with the plugin version from the manifest beside the
+references (no reachable manifest: the plugin name alone).
 `references/main.js` is the complete JS engine — quizzes, drag-and-drop, group chat and flow
 animations, glossary tooltips, dark mode (`course-theme` in localStorage), and a self-built
 table of contents — auto-initializing off class names and `data-*` attributes.
@@ -75,12 +77,13 @@ absorbed into a neighbor's chunk. `--fix` auto-closes blocks that only miss clos
 verbatim code snippets, aggressive glossary tooltips, and quizzes that test application under
 a coverage rule (only already-taught terms). `references/gotchas.md` is the failure
 checklist (tooltip clipping, `scroll-snap-type: y proximity` not `mandatory`, token-only
-colors so dark mode works). `references/design-system.md` defines the warm token palette and
-also ships the praxisflux shared token schema as aliases so toolkit snippets drop in unchanged.
+colors so dark mode works). `references/design-system.md` documents the praxis suite palette
+(one Neutral grey ground, one accent, system font stacks; rules in `lib/toolkit/praxis-design.md`)
+and also ships the praxisflux shared token schema as aliases so toolkit snippets drop in unchanged.
 
 **Output gate.** `gates/course.mjs` exposes `validateCourse(courseDir)`, read-only: fails if
-`index.html` is missing; runs `checkHtml` from `lib/selfcontained.mjs` with Google Fonts URLs
-masked out (the one allowed external host); requires nav-dot count == module count; per
+`index.html` is missing; runs `checkHtml` from `lib/selfcontained.mjs` with no allowed
+external host; requires nav-dot count == module count; per
 module, at least one quiz (any of `quiz-container`, `dnd-container`, `bug-challenge`,
 `scenario-block`) and one `.translation-block`; and course-wide at least one `.chat-window`
 and one `.flow-animation`. It also imports `checkTranslationBlocks` and `checkChrome` from
@@ -100,13 +103,13 @@ and rebuilding until it passes.
   `lib/toolkit/pedagogy.md` cited by content-philosophy); the skill's phase structure
   follows [[skill-patterns]].
 - Its single-file interactive output is a sibling deliverable to [[educate-plugin]] decks,
-  which face the stricter no-external-hosts rule.
+  which face the same no-external-hosts rule.
 
 ## Operational notes
 
 - Gate CLI exit codes: 0 pass, 1 gate failure (issues listed), 2 usage error.
-- Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) is the single allowed external
-  dependency; everything else must be inline.
+- A course loads no external host. An older course whose `_base.html` still links Google Fonts
+  fails the gate until the links are removed.
 - `briefs/` may be deleted after assembly; `index.html` is generated — never hand-written.
 - `validate.mjs`'s run-as-CLI entry realpaths both `import.meta.url` and `process.argv[1]`
   before comparing (inline, since a planted copy can't import the chassis) — through a

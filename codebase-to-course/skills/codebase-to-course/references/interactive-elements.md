@@ -66,7 +66,7 @@ The most important teaching element. Shows real code from the project on the lef
 }
 .translation-code {
   background: var(--color-bg-code);
-  color: #CDD6F4;
+  color: var(--color-text-code);
   padding: var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -175,7 +175,7 @@ For testing understanding with instant feedback. Each question has options, one 
 .quiz-option.selected .quiz-option-radio {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  box-shadow: inset 0 0 0 3px white;
+  box-shadow: inset 0 0 0 3px var(--color-surface);
 }
 .quiz-feedback {
   max-height: 0; overflow: hidden; opacity: 0;
@@ -296,7 +296,7 @@ iMessage/WeChat-style chat showing components "talking" to each other. Messages 
     <div class="chat-message" data-msg="0" data-sender="actor-a" style="display:none">
       <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
       <div class="chat-bubble">
-        <span class="chat-sender" style="color: var(--color-actor-1)">Actor A</span>
+        <span class="chat-sender">Actor A</span>
         <p>Hey Background, I need the data for this item.</p>
       </div>
     </div>
@@ -383,7 +383,7 @@ Step-by-step visualization of data moving between components. User clicks "Next 
 **CSS for active actor glow:**
 ```css
 .flow-actor.active {
-  box-shadow: 0 0 0 3px var(--color-accent), 0 0 20px rgba(217, 79, 48, 0.2);
+  box-shadow: 0 0 0 3px var(--color-accent-light), 0 0 20px color-mix(in srgb, var(--color-accent) 15%, transparent);
   transform: scale(1.05);
   transition: all var(--duration-normal) var(--ease-out);
 }
@@ -532,7 +532,7 @@ Same HTML/CSS/JS pattern as Multiple-Choice Quizzes, but with longer scenario de
 ```
 
 **Variants:**
-- `callout-accent`: vermillion left border, light accent background (for CS insights)
+- `callout-accent`: accent left border, light accent background (for CS insights)
 - `callout-info`: teal left border, light info background (for "good to know")
 - `callout-warning`: red left border, light error background (for common mistakes)
 
@@ -578,7 +578,8 @@ Grid of cards highlighting engineering patterns, tech stack components, or key c
 
 Courses prefer these HTML/CSS patterns over SVG (they inherit tokens, wrap, and theme for
 free). If a figure genuinely needs hand-drawn inline SVG, follow the shared SVG rules —
-praxisflux `lib/toolkit/svg-diagrams.md` (`<tspan>` not `<b>`, literal colors in SVG attrs).
+praxisflux `lib/toolkit/svg-diagrams.md` (`<tspan>` not `<b>`). Color SVG shapes with CSS classes that use tokens.
+Do not put `var()` in an SVG presentation attribute.
 
 **Horizontal flow (desktop):**
 ```html
@@ -631,7 +632,7 @@ For annotating config files, permissions, or settings:
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   background: var(--color-bg-code);
-  color: #CBA6F7;
+  color: var(--color-code-keyword);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
   white-space: nowrap;
@@ -817,7 +818,7 @@ For sequences that would otherwise be a numbered paragraph list. Visual, scannab
 .step-num {
   width: 32px; height: 32px; border-radius: 50%;
   background: var(--color-accent);
-  color: white; font-weight: 700;
+  color: var(--color-accent-ink); font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display);
   flex-shrink: 0;

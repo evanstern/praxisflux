@@ -3,7 +3,7 @@ name: skill-patterns
 description: The shared authoring patterns for praxisflux plugins — phase-separated skills, the gate→work→gate skill shape, planted AGENTS.md, placement models, shared-vs-per-plugin split, and the new-plugin checklist
 kind: pattern
 sources:
-  - docs/skill-patterns.md@706134be74544f0e571c2ecf024ac4a782ed21c8
+  - docs/skill-patterns.md@3d21e9519b3373abf521352174e1c8053271dcec
   - scripts/new-plugin.mjs@e75ec6764c387af57902a6a2044acb2f123d988f
 ---
 
@@ -48,8 +48,8 @@ suite palette defined in the `praxisflux:tokens` region of `lib/html/base.html` 
 page-building plugin's default; page shells stay per-plugin. A project brand (explainer) and a
 custom theme (architecture-explorer) stay possible; type is system font stacks; `--series-*`
 colours are for graphics only. explainer has adopted the suite (TASK-0167). architecture-explorer
-sites use the palette (spec 083). codebase-to-course has not adopted it yet (TASK-0169); the
-course keeps its warm palette and Google Fonts exception until TASK-0169.
+sites use the palette (spec 083). codebase-to-course has adopted it too (TASK-0169); its course
+loads no external host.
 
 **Versioned course chrome (plugin-owned toolkit citizen).** A second kind of shared visual
 machinery doesn't fit the copy-into-every-plugin model: chrome that is heavy,
