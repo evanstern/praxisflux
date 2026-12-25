@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the decision record and spec 081 win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** signed-off (operator, 2026-12-25, in chat, answering "Do you sign off the lanes in the design adoption runbook?": "Sign off, run it")
+**Status:** signed-off (operator, 2026-12-25, in chat, answering "Do you sign off the lanes in the design adoption runbook?": "Sign off, run it") · **done 2026-12-25**: all three tasks Done by merged PRs; gates green on main at a9f5439d; no sweep worktree left
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -174,4 +174,4 @@ worktree. This file's log is complete and its status is `done`.
 |------|------|----|-------|---------------------------|-------|
 | 2026-12-25 | TASK-0167 | #177 | merged 5acfacfd, release v2.2.0 published (operator: "Merge PR 177") | 3 sonnet dispatches, ~390k tokens | phases 1–3 done; CI green; branch at 2.2.0 |
 | 2026-12-25 | TASK-0168 | #178 | merged 09be4b84, release v2.3.0 published (operator: "Merge PR 178") | 2 sonnet dispatches, ~326k tokens | phases 1–3 done; open: diagram text under 12px at 1280 wide |
-| 2026-12-25 | TASK-0169 | #179 | pending the operator's word; main merged in, at 2.4.0 | 2 sonnet dispatches, ~343k tokens | phases 1–4 done; open: per-course accent removed (spec 084 R4), old courses fail the new gate |
+| 2026-12-25 | TASK-0169 | #179 | merged a9f5439d, release v2.4.0 (operator: "Merge PR 179") | 2 sonnet dispatches, ~343k tokens | phases 1–4 done; open: per-course accent removed (spec 084 R4), old courses fail the new gate |
