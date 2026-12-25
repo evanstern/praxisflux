@@ -15,9 +15,9 @@ three. It adds no new distribution mechanism (C6).
    light `:root`, dark `@media`, `[data-theme="dark"]`, `[data-theme="light"]`.
 2. **Base styles.** Edit the rules below the region for R3. Replace any literal colour with
    a token.
-3. **Mark and stamp.** Add the `praxisflux:mark` and `praxisflux:stamp` regions to
-   `base.html`. Copy the ring geometry from the reference file. Give segments CSS classes for
-   stroke colour (C5). Add both regions to the `SYNCS` entry for `base.html` and to the
+3. **Mark and stamp.** Add the `praxisflux:mark-css`, `praxisflux:mark`,
+   `praxisflux:stamp-css` and `praxisflux:stamp` regions to `base.html`. Copy the ring geometry from the reference file. Give segments CSS classes for
+   stroke colour (C5). Add the regions to the `SYNCS` entry for `base.html` and to the
    educate deck template.
 4. **Toolkit module.** Write `lib/toolkit/praxis-design.md`. Follow the toolkit rules in
    `docs/skill-patterns.md` §8: optional enhancer, one-line fallback in each referencing skill.

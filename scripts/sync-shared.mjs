@@ -22,7 +22,9 @@ const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const SYNCS = [
   { source: "lib/html/base.html",
-    regions: ["praxisflux:tokens", "praxisflux:theme"],
+    regions: ["praxisflux:tokens", "praxisflux:theme",
+      // The mark sits inside the stamp markup, so it precedes the stamp here and in consumers.
+      "praxisflux:mark-css", "praxisflux:mark", "praxisflux:stamp-css", "praxisflux:stamp"],
     consumers: ["educate/templates/.template/deck.html"] },
   { source: "lib/toolkit/tooltip.md",
     regions: ["praxisflux:tooltip-css", "praxisflux:tooltip-js"],

@@ -27,6 +27,7 @@ The convention in brief:
 | `code-translation.md` | Code ↔ plain-English translation (rules + zero-JS comments-on-top panel) | shipped |
 | `quiz-patterns.md` | Quiz design (coverage rule, application-not-memory) + zero-JS reveal quiz | shipped |
 | `diagrams.md` | HTML/CSS flow + annotated file-tree diagram idioms | shipped |
+| `praxis-design.md` | praxis design system usage rules: tokens, accent, status, series colours, the ring mark and the stamp line | shipped |
 
 ## Plugin-owned versioned chrome (indexed here, lives with its owner)
 

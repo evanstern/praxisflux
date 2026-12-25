@@ -75,11 +75,12 @@ so the hue is never the only signal.
   `--focus` ring on every focusable control, sets no text below 12px, and turns off motion
   under `prefers-reduced-motion: reduce`. It carries no literal colour outside the tokens
   region.
-- **R4 — Mark and stamp.** `lib/html/base.html` carries two marked regions:
-  `praxisflux:mark` (the five-segment ring as inline SVG, coloured by CSS classes, not by
-  `var()` in presentation attributes) and `praxisflux:stamp` (one footer line: the ring, then
-  "Made with praxis · `<plugin>` `<version>`"). `scripts/sync-shared.mjs` stamps both into the
-  educate deck template.
+- **R4 — Mark and stamp.** `lib/html/base.html` carries four marked regions:
+  `praxisflux:mark-css` and `praxisflux:mark` (the five-segment ring as inline SVG, coloured
+  by CSS classes, not by `var()` in presentation attributes), and `praxisflux:stamp-css` and
+  `praxisflux:stamp` (one footer line: the ring, then "Made with praxis · `<plugin>`
+  `<version>`"). The `praxisflux:mark` markup sits inside the `praxisflux:stamp` markup.
+  `scripts/sync-shared.mjs` stamps all four into the educate deck template.
 - **R5 — Usage rules.** A toolkit module `lib/toolkit/praxis-design.md` states the rules a
   page author needs: one accent; accent marks links and the lit tour step; selection uses
   ink with corner handles; status always carries a text label; the ring shows a stage by

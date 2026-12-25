@@ -6,9 +6,9 @@
 - [x] T003 test/design-tokens.test.mjs: contrast pairs in both modes; no URL in the region (R6)
 
 ## Phase 2: Mark, stamp and usage rules
-- [ ] T004 lib/html/base.html: praxisflux:mark and praxisflux:stamp regions; ring coloured by CSS classes (R4)
-- [ ] T005 scripts/sync-shared.mjs and educate/templates/.template/deck.html: stamp the two new regions (R4)
-- [ ] T006 lib/toolkit/praxis-design.md: usage rules, with the reference file named (R5)
+- [x] T004 lib/html/base.html: praxisflux:mark-css, praxisflux:mark, praxisflux:stamp-css and praxisflux:stamp regions; ring coloured by CSS classes (R4)
+- [x] T005 scripts/sync-shared.mjs and educate/templates/.template/deck.html: stamp the four new regions (R4)
+- [x] T006 lib/toolkit/praxis-design.md: usage rules, with the reference file named (R5)
 
 ## Phase 3: Consumers
 - [ ] T007 Run sync-shared and sync-lib; make the educate and research tests and gates pass (R7)

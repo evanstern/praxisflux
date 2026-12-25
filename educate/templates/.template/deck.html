@@ -149,6 +149,31 @@
 .tip-pop.show{opacity:1;transform:translateY(0)}
 @media print{ .tip-pop{display:none} }
   /* praxisflux:tooltip-css:end */
+  /* The mark and the stamp line, STAMPED from lib/html/base.html (scripts/sync-shared.mjs;
+     never hand-edit inside the markers). */
+  /* praxisflux:mark-css:start */
+  .ring{display:block;flex:none;width:24px;height:24px}
+  .ring .arc{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:16 84}
+  .ring .a1{stroke-dashoffset:8}
+  .ring .a2{stroke-dashoffset:-12}
+  .ring .a3{stroke-dashoffset:-32}
+  .ring .a4{stroke-dashoffset:-52}
+  .ring .a5{stroke-dashoffset:-72}
+  /* a stage: the named segment is thick ink, the others are quiet */
+  :is(.ring--ground,.ring--plan,.ring--build,.ring--gate,.ring--teach) .arc{stroke:var(--line-strong)}
+  .ring--ground .a1,.ring--plan .a2,.ring--build .a3,.ring--gate .a4,.ring--teach .a5{
+    stroke:var(--ink);stroke-width:6}
+  /* the suite mark: all segments thick, the gate segment in the accent */
+  .ring--mark .arc{stroke-width:6}
+  .ring--mark .a4{stroke:var(--accent)}
+  /* praxisflux:mark-css:end */
+  /* praxisflux:stamp-css:start */
+  .stamp-line{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--mono);
+    font-size:.75rem;line-height:1.4;color:var(--muted)}
+  .stamp-line .ring{width:16px;height:16px}
+  /* praxisflux:stamp-css:end */
+  /* deck-only: space the stamp on the closing slide */
+  .slide .stamp-line{margin-top:40px}
   @media print{
     body{display:block;background:#fff;overflow:visible}
     .deck{width:100%;aspect-ratio:auto}
@@ -234,6 +259,21 @@
     <p class="kicker">Up next</p>
     <h1>Lesson NNN+1</h1>
     <p class="lead">One-line teaser for the next lesson.</p>
+  <!-- The stamp line ends the deck: keep it on the closing slide. Replace <plugin> and <version>. -->
+  <!-- praxisflux:stamp:start -->
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · &lt;plugin&gt; &lt;version&gt;</span>
+  </footer>
+  <!-- praxisflux:stamp:end -->
     <div class="footer"><span>Topic · fin</span><span></span></div>
   </section>
 
