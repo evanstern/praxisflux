@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T04:19:31.865Z",
+  "generatedAt": "2026-12-25T08:50:18.203Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4306,6 +4306,28 @@
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0169",
+      "status": "In Progress",
+      "specDir": "specs/084-course-design-adoption",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "The course template loads no external host, and its gate fails a page that loads one"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "A built course shows the suite type and ground in light and dark, with one request and no console error"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
