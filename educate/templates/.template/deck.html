@@ -37,9 +37,9 @@
   /* Design tokens — the shared praxisflux contract, STAMPED from lib/html/base.html between the
      praxisflux:tokens markers (scripts/sync-shared.mjs keeps them in sync; drift fails the test
      suite — never hand-edit inside the markers). Chrome is token-driven so the deck is
-     theme-aware: dark follows the OS AND the ◐ toggle. NOTE: hand-drawn SVG fills use literal
-     colors (var() doesn't resolve in SVG attrs) — pick colors that read on both themes, or
-     give the figure its own contrasting panel. */
+     theme-aware: dark follows the OS AND the ◐ toggle. Take every colour from a token. Colour
+     hand-drawn SVG shapes with CSS classes (var() doesn't resolve in SVG attrs), as the sample
+     diagram does. */
   /* praxisflux:tokens:start */
   /* ---- design tokens (light) ---- */
   :root{
@@ -86,19 +86,16 @@
     --series-1:#2F5F8A; --series-2:#A86A0C; --series-3:#23786A; --series-4:#7B4F96; --series-5:#5C7420;
   }
   /* praxisflux:tokens:end */
-  /* deck-only tokens (outside the shared schema): the stage the 16:9 card sits on,
-     and deck-sized tooltip text (slides are read from across a room) */
-  :root{ --stage:#e7ebf1; --tip-size:19px }
-  @media (prefers-color-scheme: dark){ :root{ --stage:#0e141b } }
-  :root[data-theme="dark"]{ --stage:#0e141b }
-  :root[data-theme="light"]{ --stage:#e7ebf1 }
+  /* deck-only token (outside the shared schema): deck-sized tooltip text
+     (slides are read from across a room) */
+  :root{ --tip-size:19px }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:var(--stage);font-family:var(--sans);color:var(--ink);
+  body{background:var(--chip);font-family:var(--sans);color:var(--ink);
     display:flex;align-items:center;justify-content:center;overflow:hidden}
   .deck{width:min(97vw,1320px);aspect-ratio:16/9;position:relative}
   .slide{position:absolute;inset:0;background:var(--card);border-radius:18px;
-    box-shadow:0 18px 50px rgba(20,30,50,.16);padding:40px 52px 56px;display:none;
+    border:1px solid var(--line);padding:40px 52px 56px;display:none;
     flex-direction:column;overflow:hidden}
   .slide.active{display:flex}
   .kicker{font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
@@ -126,6 +123,12 @@
   svg{width:100%;height:auto;display:block}
   .figure{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
   .figure svg{max-height:100%}
+  /* diagram classes: var() resolves in CSS, not in SVG presentation attributes */
+  .figure .box{fill:var(--bg);stroke:var(--series-1);stroke-width:2}
+  .figure .box.alt{stroke:var(--series-3)}
+  .figure .label{fill:var(--ink);font-family:var(--sans)}
+  .figure .edge{stroke:var(--muted);stroke-width:3}
+  .figure .head{fill:var(--muted)}
   .footer{position:absolute;left:52px;right:52px;bottom:16px;display:flex;
     justify-content:space-between;align-items:center;font-size:16px;color:var(--muted)}
   .footer .pageno{font-variant-numeric:tabular-nums}
@@ -133,7 +136,7 @@
     border-radius:0 0 0 18px;transition:width .25s ease}
   .nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;z-index:10}
   .nav button{font-family:var(--sans);font-size:17px;border:1px solid var(--line);
-    background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+    background:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink)}
   .nav button:hover{background:var(--chip)}
   .title-wrap{display:flex;flex-direction:column;justify-content:center;height:100%}
   .small{font-size:24px}
@@ -175,10 +178,10 @@
   /* deck-only: space the stamp on the closing slide */
   .slide .stamp-line{margin-top:40px}
   @media print{
-    body{display:block;background:#fff;overflow:visible}
+    body{display:block;background:transparent;overflow:visible}
     .deck{width:100%;aspect-ratio:auto}
-    .slide{display:flex;position:relative;page-break-after:always;box-shadow:none;
-      border:1px solid var(--line);margin-bottom:18px;height:96vh}
+    .slide{display:flex;position:relative;page-break-after:always;
+      margin-bottom:18px;height:96vh}
     .nav{display:none}
   }
 </style>
@@ -216,16 +219,16 @@
     <h2>Put the diagram on its own slide</h2>
     <div class="figure">
       <svg viewBox="0 0 800 300" role="img" aria-label="example diagram">
-        <rect x="40" y="110" width="200" height="80" rx="12" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/>
-        <text x="140" y="158" text-anchor="middle" font-size="26" fill="#1b2733" font-family="sans-serif">Input</text>
-        <line x1="240" y1="150" x2="320" y2="150" stroke="#5a6776" stroke-width="3" marker-end="url(#a)"/>
-        <rect x="320" y="110" width="200" height="80" rx="12" fill="#eefaf7" stroke="#0e9488" stroke-width="2"/>
-        <text x="420" y="158" text-anchor="middle" font-size="26" fill="#1b2733" font-family="sans-serif">Process</text>
-        <line x1="520" y1="150" x2="600" y2="150" stroke="#5a6776" stroke-width="3" marker-end="url(#a)"/>
-        <rect x="600" y="110" width="160" height="80" rx="12" fill="#f5f5ff" stroke="#4f46e5" stroke-width="2"/>
-        <text x="680" y="158" text-anchor="middle" font-size="26" fill="#1b2733" font-family="sans-serif">Output</text>
+        <rect class="box" x="40" y="110" width="200" height="80" rx="12"/>
+        <text class="label" x="140" y="158" text-anchor="middle" font-size="26">Input</text>
+        <line class="edge" x1="240" y1="150" x2="320" y2="150" marker-end="url(#a)"/>
+        <rect class="box alt" x="320" y="110" width="200" height="80" rx="12"/>
+        <text class="label" x="420" y="158" text-anchor="middle" font-size="26">Process</text>
+        <line class="edge" x1="520" y1="150" x2="600" y2="150" marker-end="url(#a)"/>
+        <rect class="box" x="600" y="110" width="160" height="80" rx="12"/>
+        <text class="label" x="680" y="158" text-anchor="middle" font-size="26">Output</text>
         <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#5a6776"/></marker></defs>
+          <path class="head" d="M0,0 L8,3 L0,6 Z"/></marker></defs>
       </svg>
     </div>
     <div class="footer"><span>Topic · diagram</span><span></span></div>
@@ -234,7 +237,7 @@
   <!-- 4 JARGON TOOLTIP (example: ? badge + data-tip; works on HTML or SVG) -->
   <section class="slide">
     <p class="kicker">Glossing a term</p>
-    <h2>Hover the <span data-tip="Put the full definition here. The popover follows the cursor, stays in-bounds, works on SVG too, and is hidden when printing.">term&#160;<span style="display:inline-block;background:var(--accent2);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:19px;font-weight:700">?</span></span> for a definition</h2>
+    <h2>Hover the <span data-tip="Put the full definition here. The popover follows the cursor, stays in-bounds, works on SVG too, and is hidden when printing.">term&#160;<span style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:19px;font-weight:700">?</span></span> for a definition</h2>
     <div class="fill">
       <p class="lead">Any element with a <code>data-tip</code> attribute gets a styled tooltip. Mark the target with a visible <b>?</b> badge so the reader knows where to hover.</p>
     </div>

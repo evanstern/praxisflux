@@ -14,9 +14,14 @@ is to make that argument *seen*.
    praxisflux foundation — design tokens, a light+dark theme contract (with an on-page toggle), a reset,
    and an auditable data-table component, all self-contained. Copy its `<style>`/toggle rather than
    re-deriving them; educate's deck template uses the same contract. Then layer the briefing on top.
+   Take every colour from the suite tokens (`--bg`, `--card`, `--ink`, `--muted`, `--line`,
+   `--accent`, the status pairs, `--series-1` … `--series-5`). The usage rules are in
+   `${CLAUDE_PLUGIN_ROOT}/lib/toolkit/praxis-design.md`. If that module is missing, keep the
+   tokens from `base.html` and give every status a text label.
 1. **Load the design guidance first.** Invoke the `artifact-design` skill before writing the page,
    and the `dataviz` skill before writing any chart. They calibrate treatment and give you an
-   accessible, theme-aware chart system. Don't freehand a design when those exist.
+   accessible, theme-aware chart system. Don't freehand a design when those exist. Use the suite
+   tokens in place of their palettes. Use `--series-*` for bars, lines and fills, never for text.
 2. **Lead with the verdict.** The analysis already reached a conclusion — put it up front, then let
    the charts justify it. Don't make the reader reverse-engineer the answer. (This is the briefing
    form of the shared praxisflux pedagogy — `${CLAUDE_PLUGIN_ROOT}/lib/toolkit/pedagogy.md`: one idea
@@ -26,12 +31,14 @@ is to make that argument *seen*.
    auditable; the artifact gate warns if a substantial page has none.
 4. **Self-contained — hard requirement.** The Artifact CSP blocks all external hosts: no CDN
    scripts, webfonts, or remote images. Inline all CSS/JS; draw charts with inline SVG or Canvas;
-   embed images as data URIs; use system/mono font stacks (a linked webfont fails silently). The
+   embed images as data URIs; use the `--serif`, `--sans` and `--mono` stacks (a linked webfont
+   fails silently). The
    artifact gate checks this. For inline-SVG authoring pitfalls (`<tspan>` not `<b>`, `var()`
    doesn't resolve in SVG attrs), see `${CLAUDE_PLUGIN_ROOT}/lib/toolkit/svg-diagrams.md`.
-5. **Theme-aware.** Palette as CSS custom properties; redefine tokens under
-   `@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"|"light"]` so the viewer's
-   toggle wins in both directions. Give both themes real care.
+   Colour SVG shapes with CSS classes that read the tokens.
+5. **Theme-aware.** Keep the four token blocks of `base.html`: light `:root`,
+   `@media (prefers-color-scheme: dark)`, and `:root[data-theme="dark"|"light"]`, so the viewer's
+   toggle wins in both directions. Check both themes.
 6. **Charts get the same craft as type.** Faint gridlines, `tabular-nums` on aligned figures,
    emphasized endpoints/reference lines, a legend, axis titles. Wide content scrolls inside its own
    `overflow-x:auto` container so the page body never scrolls sideways.
