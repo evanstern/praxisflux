@@ -2,9 +2,9 @@
 
 ## Phase 1: Tokens
 
-- [ ] T001 Rewrite every value in `explainer/core/brand/neutral.css` from the R1 table, light and dark
-- [ ] T002 Add `test/explainer/suite-brand.test.mjs`: values match the suite region; contrast pairs pass (R2)
-- [ ] T003 Update `explainer/core/brand/tokens.json` comments only where they describe the old palette
+- [x] T001 Rewrite every value in `explainer/core/brand/neutral.css` from the R1 table, light and dark
+- [x] T002 Add `test/explainer/suite-brand.test.mjs`: values match the suite region; contrast pairs pass (R2)
+- [x] T003 Update `explainer/core/brand/tokens.json` comments only where they describe the old palette
 
 ## Phase 2: Shell
 
