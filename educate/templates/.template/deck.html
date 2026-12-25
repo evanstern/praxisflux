@@ -37,59 +37,70 @@
   /* Design tokens — the shared praxisflux contract, STAMPED from lib/html/base.html between the
      praxisflux:tokens markers (scripts/sync-shared.mjs keeps them in sync; drift fails the test
      suite — never hand-edit inside the markers). Chrome is token-driven so the deck is
-     theme-aware: dark follows the OS AND the ◐ toggle. NOTE: hand-drawn SVG fills use literal
-     colors (var() doesn't resolve in SVG attrs) — pick colors that read on both themes, or
-     give the figure its own contrasting panel. */
+     theme-aware: dark follows the OS AND the ◐ toggle. Take every colour from a token. Colour
+     hand-drawn SVG shapes with CSS classes (var() doesn't resolve in SVG attrs), as the sample
+     diagram does. */
   /* praxisflux:tokens:start */
   /* ---- design tokens (light) ---- */
   :root{
-    --bg:#f4f6f9; --card:#ffffff; --ink:#1b2733; --muted:#5a6776;
-    --accent:#4f46e5; --accent2:#0e9488; --warn:#b4530a;
-    --line:#dde3ea; --chip:#f3f5f8;
-    --callout-bg:#f5f5ff; --warn-bg:#fff6ee; --ok-bg:#eefaf7;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --bg:#E9E9E9; --card:#F5F5F5; --chip:#DEDEDE; --ink:#1B1B1B; --muted:#4F4F4F;
+    --line:#C4C4C4; --line-strong:#757575; --dot:#ABABAB;
+    --accent:#A8321A; --accent-ink:#FFFFFF; --callout-bg:#F1DAD3; --focus:#1F5FBF;
+    --good:#1F5F33; --ok-bg:#D8E8D8; --warn:#754B00; --warn-bg:#F0E2BE;
+    --bad:#8A1546; --bad-bg:#F2D9E0; --later:#50506C; --later-bg:#E0E0E8;
+    --accent2:#1F5F33;
+    --series-1:#2F5F8A; --series-2:#A86A0C; --series-3:#23786A; --series-4:#7B4F96; --series-5:#5C7420;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   }
   /* ---- dark tokens: follow the OS by default ... ---- */
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0e141b; --card:#161d26; --ink:#e7ecf2; --muted:#9aa7b5;
-      --accent:#8b83ff; --accent2:#3ac9b8; --warn:#e8903f;
-      --line:#28323e; --chip:#1d2630;
-      --callout-bg:#1b1d38; --warn-bg:#33220f; --ok-bg:#0f2a27;
+      --bg:#1C1C1C; --card:#252525; --chip:#151515; --ink:#E8E8E8; --muted:#ABABAB;
+      --line:#3B3B3B; --line-strong:#787878; --dot:#4A4A4A;
+      --accent:#F07A5C; --accent-ink:#1F0D08; --callout-bg:#40221A; --focus:#8AB4F8;
+      --good:#86C794; --ok-bg:#1D2E21; --warn:#E2B55A; --warn-bg:#33290F;
+      --bad:#F28AB0; --bad-bg:#3A1A28; --later:#B0AED2; --later-bg:#29293A;
+      --accent2:#86C794;
+      --series-1:#6FA3D6; --series-2:#DDA44C; --series-3:#58BFAA; --series-4:#BE8AD0; --series-5:#A6BF57;
     }
   }
   /* ... and the on-page toggle wins in either direction. */
   :root[data-theme="dark"]{
-    --bg:#0e141b; --card:#161d26; --ink:#e7ecf2; --muted:#9aa7b5;
-    --accent:#8b83ff; --accent2:#3ac9b8; --warn:#e8903f;
-    --line:#28323e; --chip:#1d2630;
-    --callout-bg:#1b1d38; --warn-bg:#33220f; --ok-bg:#0f2a27;
+    --bg:#1C1C1C; --card:#252525; --chip:#151515; --ink:#E8E8E8; --muted:#ABABAB;
+    --line:#3B3B3B; --line-strong:#787878; --dot:#4A4A4A;
+    --accent:#F07A5C; --accent-ink:#1F0D08; --callout-bg:#40221A; --focus:#8AB4F8;
+    --good:#86C794; --ok-bg:#1D2E21; --warn:#E2B55A; --warn-bg:#33290F;
+    --bad:#F28AB0; --bad-bg:#3A1A28; --later:#B0AED2; --later-bg:#29293A;
+    --accent2:#86C794;
+    --series-1:#6FA3D6; --series-2:#DDA44C; --series-3:#58BFAA; --series-4:#BE8AD0; --series-5:#A6BF57;
   }
   :root[data-theme="light"]{
-    --bg:#f4f6f9; --card:#ffffff; --ink:#1b2733; --muted:#5a6776;
-    --accent:#4f46e5; --accent2:#0e9488; --warn:#b4530a;
-    --line:#dde3ea; --chip:#f3f5f8;
-    --callout-bg:#f5f5ff; --warn-bg:#fff6ee; --ok-bg:#eefaf7;
+    --bg:#E9E9E9; --card:#F5F5F5; --chip:#DEDEDE; --ink:#1B1B1B; --muted:#4F4F4F;
+    --line:#C4C4C4; --line-strong:#757575; --dot:#ABABAB;
+    --accent:#A8321A; --accent-ink:#FFFFFF; --callout-bg:#F1DAD3; --focus:#1F5FBF;
+    --good:#1F5F33; --ok-bg:#D8E8D8; --warn:#754B00; --warn-bg:#F0E2BE;
+    --bad:#8A1546; --bad-bg:#F2D9E0; --later:#50506C; --later-bg:#E0E0E8;
+    --accent2:#1F5F33;
+    --series-1:#2F5F8A; --series-2:#A86A0C; --series-3:#23786A; --series-4:#7B4F96; --series-5:#5C7420;
   }
   /* praxisflux:tokens:end */
-  /* deck-only tokens (outside the shared schema): the stage the 16:9 card sits on,
-     and deck-sized tooltip text (slides are read from across a room) */
-  :root{ --stage:#e7ebf1; --tip-size:19px }
-  @media (prefers-color-scheme: dark){ :root{ --stage:#0e141b } }
-  :root[data-theme="dark"]{ --stage:#0e141b }
-  :root[data-theme="light"]{ --stage:#e7ebf1 }
+  /* deck-only token (outside the shared schema): deck-sized tooltip text
+     (slides are read from across a room) */
+  :root{ --tip-size:19px }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:var(--stage);font-family:var(--sans);color:var(--ink);
+  body{background:var(--chip);font-family:var(--sans);color:var(--ink);
     display:flex;align-items:center;justify-content:center;overflow:hidden}
   .deck{width:min(97vw,1320px);aspect-ratio:16/9;position:relative}
   .slide{position:absolute;inset:0;background:var(--card);border-radius:18px;
-    box-shadow:0 18px 50px rgba(20,30,50,.16);padding:40px 52px 56px;display:none;
+    border:1px solid var(--line);padding:40px 52px 56px;display:none;
     flex-direction:column;overflow:hidden}
   .slide.active{display:flex}
   .kicker{font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
     color:var(--accent);margin:0 0 14px}
+  h1,h2,h3{font-family:var(--serif)}
   h1{font-size:66px;line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
   h2{font-size:48px;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
   p,li{font-size:30px;line-height:1.45;color:var(--ink)}
@@ -113,6 +124,12 @@
   svg{width:100%;height:auto;display:block}
   .figure{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
   .figure svg{max-height:100%}
+  /* diagram classes: var() resolves in CSS, not in SVG presentation attributes */
+  .figure .box{fill:var(--bg);stroke:var(--series-1);stroke-width:2}
+  .figure .box.alt{stroke:var(--series-3)}
+  .figure .label{fill:var(--ink);font-family:var(--sans)}
+  .figure .edge{stroke:var(--muted);stroke-width:3}
+  .figure .head{fill:var(--muted)}
   .footer{position:absolute;left:52px;right:52px;bottom:16px;display:flex;
     justify-content:space-between;align-items:center;font-size:16px;color:var(--muted)}
   .footer .pageno{font-variant-numeric:tabular-nums}
@@ -120,7 +137,7 @@
     border-radius:0 0 0 18px;transition:width .25s ease}
   .nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;z-index:10}
   .nav button{font-family:var(--sans);font-size:17px;border:1px solid var(--line);
-    background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+    background:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink)}
   .nav button:hover{background:var(--chip)}
   .title-wrap{display:flex;flex-direction:column;justify-content:center;height:100%}
   .small{font-size:24px}
@@ -136,11 +153,36 @@
 .tip-pop.show{opacity:1;transform:translateY(0)}
 @media print{ .tip-pop{display:none} }
   /* praxisflux:tooltip-css:end */
+  /* The mark and the stamp line, STAMPED from lib/html/base.html (scripts/sync-shared.mjs;
+     never hand-edit inside the markers). */
+  /* praxisflux:mark-css:start */
+  .ring{display:block;flex:none;width:24px;height:24px}
+  .ring .arc{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:16 84}
+  .ring .a1{stroke-dashoffset:8}
+  .ring .a2{stroke-dashoffset:-12}
+  .ring .a3{stroke-dashoffset:-32}
+  .ring .a4{stroke-dashoffset:-52}
+  .ring .a5{stroke-dashoffset:-72}
+  /* a stage: the named segment is thick ink, the others are quiet */
+  :is(.ring--ground,.ring--plan,.ring--build,.ring--gate,.ring--teach) .arc{stroke:var(--line-strong)}
+  .ring--ground .a1,.ring--plan .a2,.ring--build .a3,.ring--gate .a4,.ring--teach .a5{
+    stroke:var(--ink);stroke-width:6}
+  /* the suite mark: all segments thick, the gate segment in the accent */
+  .ring--mark .arc{stroke-width:6}
+  .ring--mark .a4{stroke:var(--accent)}
+  /* praxisflux:mark-css:end */
+  /* praxisflux:stamp-css:start */
+  .stamp-line{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--mono);
+    font-size:.75rem;line-height:1.4;color:var(--muted)}
+  .stamp-line .ring{width:16px;height:16px}
+  /* praxisflux:stamp-css:end */
+  /* deck-only: space the stamp on the closing slide */
+  .slide .stamp-line{margin-top:40px}
   @media print{
-    body{display:block;background:#fff;overflow:visible}
+    body{display:block;background:transparent;overflow:visible}
     .deck{width:100%;aspect-ratio:auto}
-    .slide{display:flex;position:relative;page-break-after:always;box-shadow:none;
-      border:1px solid var(--line);margin-bottom:18px;height:96vh}
+    .slide{display:flex;position:relative;page-break-after:always;
+      margin-bottom:18px;height:96vh}
     .nav{display:none}
   }
 </style>
@@ -178,16 +220,16 @@
     <h2>Put the diagram on its own slide</h2>
     <div class="figure">
       <svg viewBox="0 0 800 300" role="img" aria-label="example diagram">
-        <rect x="40" y="110" width="200" height="80" rx="12" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/>
-        <text x="140" y="158" text-anchor="middle" font-size="26" fill="#1b2733" font-family="sans-serif">Input</text>
-        <line x1="240" y1="150" x2="320" y2="150" stroke="#5a6776" stroke-width="3" marker-end="url(#a)"/>
-        <rect x="320" y="110" width="200" height="80" rx="12" fill="#eefaf7" stroke="#0e9488" stroke-width="2"/>
-        <text x="420" y="158" text-anchor="middle" font-size="26" fill="#1b2733" font-family="sans-serif">Process</text>
-        <line x1="520" y1="150" x2="600" y2="150" stroke="#5a6776" stroke-width="3" marker-end="url(#a)"/>
-        <rect x="600" y="110" width="160" height="80" rx="12" fill="#f5f5ff" stroke="#4f46e5" stroke-width="2"/>
-        <text x="680" y="158" text-anchor="middle" font-size="26" fill="#1b2733" font-family="sans-serif">Output</text>
+        <rect class="box" x="40" y="110" width="200" height="80" rx="12"/>
+        <text class="label" x="140" y="158" text-anchor="middle" font-size="26">Input</text>
+        <line class="edge" x1="240" y1="150" x2="320" y2="150" marker-end="url(#a)"/>
+        <rect class="box alt" x="320" y="110" width="200" height="80" rx="12"/>
+        <text class="label" x="420" y="158" text-anchor="middle" font-size="26">Process</text>
+        <line class="edge" x1="520" y1="150" x2="600" y2="150" marker-end="url(#a)"/>
+        <rect class="box" x="600" y="110" width="160" height="80" rx="12"/>
+        <text class="label" x="680" y="158" text-anchor="middle" font-size="26">Output</text>
         <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#5a6776"/></marker></defs>
+          <path class="head" d="M0,0 L8,3 L0,6 Z"/></marker></defs>
       </svg>
     </div>
     <div class="footer"><span>Topic · diagram</span><span></span></div>
@@ -196,7 +238,7 @@
   <!-- 4 JARGON TOOLTIP (example: ? badge + data-tip; works on HTML or SVG) -->
   <section class="slide">
     <p class="kicker">Glossing a term</p>
-    <h2>Hover the <span data-tip="Put the full definition here. The popover follows the cursor, stays in-bounds, works on SVG too, and is hidden when printing.">term&#160;<span style="display:inline-block;background:var(--accent2);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:19px;font-weight:700">?</span></span> for a definition</h2>
+    <h2>Hover the <span data-tip="Put the full definition here. The popover follows the cursor, stays in-bounds, works on SVG too, and is hidden when printing.">term&#160;<span style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:19px;font-weight:700">?</span></span> for a definition</h2>
     <div class="fill">
       <p class="lead">Any element with a <code>data-tip</code> attribute gets a styled tooltip. Mark the target with a visible <b>?</b> badge so the reader knows where to hover.</p>
     </div>
@@ -221,6 +263,21 @@
     <p class="kicker">Up next</p>
     <h1>Lesson NNN+1</h1>
     <p class="lead">One-line teaser for the next lesson.</p>
+  <!-- The stamp line ends the deck: keep it on the closing slide. Replace <plugin> and <version>. -->
+  <!-- praxisflux:stamp:start -->
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · &lt;plugin&gt; &lt;version&gt;</span>
+  </footer>
+  <!-- praxisflux:stamp:end -->
     <div class="footer"><span>Topic · fin</span><span></span></div>
   </section>
 

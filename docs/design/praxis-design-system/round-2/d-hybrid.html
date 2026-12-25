@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" data-ground="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>praxis design system — round 2 — D · Hybrid</title>
+<style>
+/* ---------------------------------------------------------------
+   TOKENS — the only place a literal colour appears.
+   Two grounds (neutral grey, cool slate) × two modes = four palettes.
+   --------------------------------------------------------------- */
+/* Neutral grey · light (default) */
+:root {
+  color-scheme: light;
+  --px-bg: #E9E9E9;
+  --px-surface: #F5F5F5;
+  --px-sunk: #DEDEDE;
+  --px-ink: #1B1B1B;
+  --px-ink-muted: #4F4F4F;
+  --px-line: #C4C4C4;
+  --px-line-strong: #757575;
+  --px-dot: #ABABAB;
+  --px-accent: #A8321A;
+  --px-accent-ink: #FFFFFF;
+  --px-accent-bg: #F1DAD3;
+  --px-focus: #1F5FBF;
+  --px-good: #1F5F33;
+  --px-good-bg: #D8E8D8;
+  --px-caution: #754B00;
+  --px-caution-bg: #F0E2BE;
+  --px-bad: #8A1546;
+  --px-bad-bg: #F2D9E0;
+  --px-later: #50506C;
+  --px-later-bg: #E0E0E8;
+  --px-series-1: #2F5F8A;
+  --px-series-2: #A86A0C;
+  --px-series-3: #23786A;
+  --px-series-4: #7B4F96;
+  --px-series-5: #5C7420;
+}
+/* Cool slate · light */
+:root[data-ground="slate"] {
+  color-scheme: light;
+  --px-bg: #E6EBF1;
+  --px-surface: #F3F6F9;
+  --px-sunk: #DAE1EA;
+  --px-ink: #131A24;
+  --px-ink-muted: #435064;
+  --px-line: #B3BFCD;
+  --px-line-strong: #66748A;
+  --px-dot: #9FAEC0;
+  --px-accent: #A62C1C;
+  --px-accent-ink: #FFFFFF;
+  --px-accent-bg: #F2DAD4;
+  --px-focus: #1B4FB0;
+  --px-good: #1A5C3A;
+  --px-good-bg: #D5EADD;
+  --px-caution: #774600;
+  --px-caution-bg: #F4E3C2;
+  --px-bad: #8A1546;
+  --px-bad-bg: #F4D9E2;
+  --px-later: #4B5672;
+  --px-later-bg: #DDE2EC;
+  --px-series-1: #2F5F8A;
+  --px-series-2: #A86A0C;
+  --px-series-3: #23786A;
+  --px-series-4: #7B4F96;
+  --px-series-5: #5C7420;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --px-bg: #1C1C1C;
+    --px-surface: #252525;
+    --px-sunk: #151515;
+    --px-ink: #E8E8E8;
+    --px-ink-muted: #ABABAB;
+    --px-line: #3B3B3B;
+    --px-line-strong: #787878;
+    --px-dot: #4A4A4A;
+    --px-accent: #F07A5C;
+    --px-accent-ink: #1F0D08;
+    --px-accent-bg: #40221A;
+    --px-focus: #8AB4F8;
+    --px-good: #86C794;
+    --px-good-bg: #1D2E21;
+    --px-caution: #E2B55A;
+    --px-caution-bg: #33290F;
+    --px-bad: #F28AB0;
+    --px-bad-bg: #3A1A28;
+    --px-later: #B0AED2;
+    --px-later-bg: #29293A;
+    --px-series-1: #6FA3D6;
+    --px-series-2: #DDA44C;
+    --px-series-3: #58BFAA;
+    --px-series-4: #BE8AD0;
+    --px-series-5: #A6BF57;
+  }
+  :root[data-ground="slate"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --px-bg: #0E131A;
+    --px-surface: #151C26;
+    --px-sunk: #0A0E14;
+    --px-ink: #E3E9F1;
+    --px-ink-muted: #9AA8BA;
+    --px-line: #2D3948;
+    --px-line-strong: #647489;
+    --px-dot: #3A4859;
+    --px-accent: #F58468;
+    --px-accent-ink: #1F0D08;
+    --px-accent-bg: #3A2020;
+    --px-focus: #9DBDFF;
+    --px-good: #7FD0A0;
+    --px-good-bg: #11301F;
+    --px-caution: #EDB862;
+    --px-caution-bg: #33260C;
+    --px-bad: #FF93B4;
+    --px-bad-bg: #3B1726;
+    --px-later: #A9B4D4;
+    --px-later-bg: #20283A;
+    --px-series-1: #6FA3D6;
+    --px-series-2: #DDA44C;
+    --px-series-3: #58BFAA;
+    --px-series-4: #BE8AD0;
+    --px-series-5: #A6BF57;
+  }
+}
+/* Neutral grey · dark */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --px-bg: #1C1C1C;
+  --px-surface: #252525;
+  --px-sunk: #151515;
+  --px-ink: #E8E8E8;
+  --px-ink-muted: #ABABAB;
+  --px-line: #3B3B3B;
+  --px-line-strong: #787878;
+  --px-dot: #4A4A4A;
+  --px-accent: #F07A5C;
+  --px-accent-ink: #1F0D08;
+  --px-accent-bg: #40221A;
+  --px-focus: #8AB4F8;
+  --px-good: #86C794;
+  --px-good-bg: #1D2E21;
+  --px-caution: #E2B55A;
+  --px-caution-bg: #33290F;
+  --px-bad: #F28AB0;
+  --px-bad-bg: #3A1A28;
+  --px-later: #B0AED2;
+  --px-later-bg: #29293A;
+  --px-series-1: #6FA3D6;
+  --px-series-2: #DDA44C;
+  --px-series-3: #58BFAA;
+  --px-series-4: #BE8AD0;
+  --px-series-5: #A6BF57;
+}
+/* Cool slate · dark */
+:root[data-ground="slate"][data-theme="dark"] {
+  color-scheme: dark;
+  --px-bg: #0E131A;
+  --px-surface: #151C26;
+  --px-sunk: #0A0E14;
+  --px-ink: #E3E9F1;
+  --px-ink-muted: #9AA8BA;
+  --px-line: #2D3948;
+  --px-line-strong: #647489;
+  --px-dot: #3A4859;
+  --px-accent: #F58468;
+  --px-accent-ink: #1F0D08;
+  --px-accent-bg: #3A2020;
+  --px-focus: #9DBDFF;
+  --px-good: #7FD0A0;
+  --px-good-bg: #11301F;
+  --px-caution: #EDB862;
+  --px-caution-bg: #33260C;
+  --px-bad: #FF93B4;
+  --px-bad-bg: #3B1726;
+  --px-later: #A9B4D4;
+  --px-later-bg: #20283A;
+  --px-series-1: #6FA3D6;
+  --px-series-2: #DDA44C;
+  --px-series-3: #58BFAA;
+  --px-series-4: #BE8AD0;
+  --px-series-5: #A6BF57;
+}
+:root {
+  --px-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --px-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --px-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --px-text-display: 3.5rem;
+  --px-text-heading: 1.75rem;
+  --px-text-title: 1.1875rem;
+  --px-text-body: 1rem;
+  --px-text-small: 0.8125rem;
+  --px-text-mono: 0.8125rem;
+  --px-text-micro: 0.75rem;
+
+  --px-space-1: 0.25rem;
+  --px-space-2: 0.5rem;
+  --px-space-3: 0.75rem;
+  --px-space-4: 1rem;
+  --px-space-5: 1.5rem;
+  --px-space-6: 2rem;
+  --px-space-7: 3rem;
+  --px-space-8: 4.5rem;
+
+  --px-radius-1: 2px;
+  --px-radius-2: 4px;
+  --px-radius-pill: 999px;
+
+  --px-grid-step: 16px;
+  --px-rule: 1px solid var(--px-line);
+  --px-rule-strong: 1px solid var(--px-line-strong);
+}
+
+/* ---------------------------------------------------------------
+   BASE
+   --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--px-bg);
+  color: var(--px-ink);
+  font-family: var(--px-font-ui);
+  font-size: var(--px-text-body);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--px-accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd, pre { font-family: var(--px-font-mono); font-size: var(--px-text-mono); }
+button, input { font: inherit; color: inherit; }
+:focus-visible, .is-focus {
+  outline: 2px solid var(--px-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .seg button, .topbar a, .answer { transition: background-color 120ms ease, border-color 120ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+.eyebrow {
+  font-family: var(--px-font-display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--px-ink-muted);
+}
+.eyebrow--accent { color: var(--px-accent); }
+.eyebrow--ink { color: var(--px-ink); }
+.mono { font-family: var(--px-font-mono); font-size: var(--px-text-mono); }
+.muted { color: var(--px-ink-muted); }
+
+/* corner ticks — registration marks on plates */
+.ticks { position: relative; }
+.ticks::before, .ticks::after {
+  content: ""; position: absolute; width: 11px; height: 11px; pointer-events: none;
+  background:
+    linear-gradient(var(--px-line-strong), var(--px-line-strong)) center / 100% 1px no-repeat,
+    linear-gradient(var(--px-line-strong), var(--px-line-strong)) center / 1px 100% no-repeat;
+}
+.ticks::before { top: -6px; left: -6px; }
+.ticks::after { bottom: -6px; right: -6px; }
+
+/* dotted drafting grid for diagram stages */
+.grid-dots {
+  background-color: var(--px-sunk);
+  background-image: radial-gradient(circle, var(--px-dot) 1px, transparent 1.3px);
+  background-size: var(--px-grid-step) var(--px-grid-step);
+}
+
+/* ---------------------------------------------------------------
+   LOOP MARK — five segments: ground, plan, build, gate, teach.
+   Stage is carried by position and weight, never by hue.
+   --------------------------------------------------------------- */
+.ring { display: block; flex: none; }
+.arc { fill: none; stroke: var(--px-line-strong); stroke-width: 2.5; stroke-dasharray: 16 84; }
+.arc.on { stroke: var(--px-ink); stroke-width: 6; }
+.arc.acc { stroke: var(--px-accent); stroke-width: 6; }
+.a1 { stroke-dashoffset: 8; }
+.a2 { stroke-dashoffset: -12; }
+.a3 { stroke-dashoffset: -32; }
+.a4 { stroke-dashoffset: -52; }
+.a5 { stroke-dashoffset: -72; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.stage { display: inline-flex; align-items: center; gap: var(--px-space-2); white-space: nowrap; }
+.stage .ring { width: 24px; height: 24px; }
+.stamp-line { display: inline-flex; align-items: center; gap: var(--px-space-2); font-family: var(--px-font-mono); font-size: var(--px-text-micro); color: var(--px-ink-muted); }
+.stamp-line .ring { width: 16px; height: 16px; }
+
+/* ---------------------------------------------------------------
+   PAGE FRAME — Ledger's section rail, ruled in Chassis' 1px lines
+   --------------------------------------------------------------- */
+.sheet { max-width: 1280px; margin: 0 auto; padding: 0 var(--px-space-6) var(--px-space-8); }
+.row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  border-bottom: var(--px-rule-strong);
+}
+.row > .margin { padding: var(--px-space-7) var(--px-space-5) var(--px-space-7) 0; }
+.row > .entry {
+  border-left: var(--px-rule-strong);
+  padding: var(--px-space-7) 0 var(--px-space-7) var(--px-space-6);
+  min-width: 0;
+}
+.margin .folio { display: block; margin-bottom: var(--px-space-1); }
+.margin h2 { font-family: var(--px-font-display); font-weight: 600; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.005em; }
+.margin .note { margin-top: var(--px-space-3); font-family: var(--px-font-display); font-style: italic; font-size: 0.9375rem; line-height: 1.45; color: var(--px-ink-muted); }
+
+/* Masthead */
+.masthead .entry { padding-top: var(--px-space-8); }
+.masthead .margin { padding-top: var(--px-space-8); }
+.wordmark {
+  display: flex; align-items: center; gap: 0.16em;
+  font-family: var(--px-font-display); font-weight: 600;
+  font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: 0.9; letter-spacing: -0.03em;
+}
+.wordmark .ring { width: 0.7em; height: 0.7em; margin-top: 0.12em; }
+.tagline { font-family: var(--px-font-display); font-style: italic; font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.25; margin-top: var(--px-space-5); max-width: 30ch; }
+.claims { margin-top: var(--px-space-6); border-top: 1px solid var(--px-ink); max-width: 54rem; }
+.claims > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--px-space-4); padding: var(--px-space-3) 0; border-bottom: var(--px-rule); }
+.claims dd { font-family: var(--px-font-display); font-size: 1.0625rem; line-height: 1.5; }
+.claims .minor dd { font-family: var(--px-font-ui); font-size: 0.9375rem; }
+
+/* Shared plate — a framed slice of a product */
+.plate { background: var(--px-surface); border: var(--px-rule-strong); border-radius: var(--px-radius-1); }
+.plate-pad { padding: var(--px-space-6); }
+.plate-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-3) var(--px-space-4); flex-wrap: wrap;
+  padding: var(--px-space-2) var(--px-space-5); border-bottom: var(--px-rule);
+}
+.plate-foot { display: flex; justify-content: flex-end; padding: var(--px-space-2) var(--px-space-5); border-top: var(--px-rule); }
+.subhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--px-space-4); flex-wrap: wrap; border-bottom: 1px solid var(--px-ink); padding-bottom: var(--px-space-2); margin: var(--px-space-7) 0 var(--px-space-4); }
+.subhead:first-child { margin-top: 0; }
+.subhead h3 { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-title); }
+.subhead span { font-size: var(--px-text-small); color: var(--px-ink-muted); }
+
+/* ---------------------------------------------------------------
+   TOKENS SECTION
+   --------------------------------------------------------------- */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--px-space-6); }
+.swatches li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--px-space-3); padding: var(--px-space-2) 0; border-bottom: var(--px-rule); }
+.swatches .sw { width: 2.5rem; height: 2.5rem; border: var(--px-rule-strong); border-radius: var(--px-radius-1); }
+.swatches .name { font-family: var(--px-font-mono); font-size: var(--px-text-mono); display: block; overflow-wrap: anywhere; }
+.swatches .role { font-size: var(--px-text-small); color: var(--px-ink-muted); display: block; }
+.swatches .hex { font-family: var(--px-font-mono); font-size: var(--px-text-mono); text-align: right; }
+.swatches .ratio { display: block; font-size: var(--px-text-micro); color: var(--px-ink-muted); }
+
+.specimen > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 20rem); gap: var(--px-space-5); align-items: baseline; padding: var(--px-space-4) 0; border-bottom: var(--px-rule); }
+.specimen .meta { font-family: var(--px-font-mono); font-size: var(--px-text-micro); color: var(--px-ink-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.sp-display { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-display); line-height: 1; letter-spacing: -0.02em; }
+.sp-heading { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-heading); line-height: 1.2; }
+.sp-body { font-size: var(--px-text-body); max-width: 60ch; }
+.sp-small { font-size: var(--px-text-small); color: var(--px-ink-muted); }
+.sp-mono { font-family: var(--px-font-mono); font-size: var(--px-text-mono); }
+
+.scales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--px-space-7); }
+.space-scale li { display: grid; grid-template-columns: 7.5rem 3.5rem minmax(0, 1fr); align-items: center; padding: var(--px-space-1) 0; border-bottom: var(--px-rule); }
+.space-scale .bar { height: 0.75rem; background: var(--px-ink); border-radius: 1px; }
+.radius-scale { display: flex; gap: var(--px-space-5); flex-wrap: wrap; }
+.radius-scale .box { width: 5.5rem; height: 3.5rem; border: 1px solid var(--px-ink); background: var(--px-surface); margin-bottom: var(--px-space-2); }
+.radius-scale span { display: block; }
+
+.marks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--px-space-7); align-items: start; }
+.mark-sizes { display: flex; align-items: flex-end; gap: var(--px-space-6); flex-wrap: wrap; }
+.mark-sizes figure { display: grid; gap: var(--px-space-2); justify-items: start; }
+.mark-sizes .well { display: grid; place-items: center; padding: var(--px-space-3); background: var(--px-surface); border: var(--px-rule); }
+.mark-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-4); padding: var(--px-space-2) 0; border-bottom: var(--px-rule); }
+
+/* ---------------------------------------------------------------
+   EXPLAINER SURFACE
+   --------------------------------------------------------------- */
+.topbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-5);
+  background: var(--px-surface); border-bottom: var(--px-rule-strong);
+  padding: 0 var(--px-space-6); min-height: 3.25rem;
+}
+.topbar .title { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-title); white-space: nowrap; }
+.topbar nav { overflow-x: auto; }
+.topbar ul { display: flex; gap: var(--px-space-5); }
+.topbar a { display: block; padding: 0.9rem 0 0.8rem; white-space: nowrap; color: var(--px-ink-muted); text-decoration: none; font-size: 0.9375rem; border-bottom: 2px solid transparent; }
+.topbar a:hover { color: var(--px-ink); }
+.topbar a[aria-current] { color: var(--px-ink); font-weight: 600; border-bottom-color: var(--px-accent); }
+.ex-body h3 { font-family: var(--px-font-display); font-weight: 600; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.015em; }
+.ex-body .lede { font-family: var(--px-font-display); font-size: 1.1875rem; line-height: 1.5; max-width: 58ch; }
+.ex-body > * + * { margin-top: var(--px-space-6); }
+.ex-body > .eyebrow + h3, .ex-body > h3 + .lede { margin-top: var(--px-space-2); }
+
+.callout {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--px-space-4);
+  border: var(--px-rule-strong); border-left: 4px solid var(--px-ink-muted);
+  background: var(--px-bg); padding: var(--px-space-3) var(--px-space-4); border-radius: var(--px-radius-1);
+}
+.callout .kind { font-family: var(--px-font-display); font-variant-caps: all-small-caps; letter-spacing: 0.07em; font-size: 1rem; color: var(--px-ink-muted); }
+.callout p { max-width: 68ch; }
+.callout--caution { background: var(--px-caution-bg); border-color: var(--px-caution); }
+.callout--caution .kind { color: var(--px-caution); }
+.callout--good { background: var(--px-good-bg); border-color: var(--px-good); }
+.callout--good .kind { color: var(--px-good); }
+.callout + .callout { margin-top: var(--px-space-3); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--px-ink); border-bottom: var(--px-rule); }
+.stats > div { padding: var(--px-space-4) var(--px-space-5); border-left: var(--px-rule); }
+.stats > div:first-child { border-left: 0; padding-left: 0; }
+.stats dd { font-family: var(--px-font-display); font-size: 3rem; line-height: 1; font-weight: 600; }
+.stats dt { margin-top: var(--px-space-2); font-size: 0.9375rem; color: var(--px-ink-muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--px-space-5); }
+.card { border: var(--px-rule-strong); background: var(--px-bg); padding: var(--px-space-4); border-radius: var(--px-radius-1); }
+.card h4 { font-family: var(--px-font-display); font-size: var(--px-text-title); font-weight: 600; }
+.card p { margin-top: var(--px-space-2); font-size: 0.9375rem; }
+.card a { display: inline-block; margin-top: var(--px-space-3); font-size: 0.9375rem; }
+
+.code { background: var(--px-sunk); border: var(--px-rule-strong); border-radius: var(--px-radius-1); }
+.code pre { margin: 0; padding: var(--px-space-4); overflow-x: auto; line-height: 1.7; }
+.code .prompt { color: var(--px-ink-muted); user-select: none; }
+.code .ok { color: var(--px-good); }
+.code .receipt { display: flex; justify-content: space-between; gap: var(--px-space-4); flex-wrap: wrap; border-top: 1px dashed var(--px-line-strong); padding: var(--px-space-2) var(--px-space-4); font-family: var(--px-font-mono); font-size: var(--px-text-micro); color: var(--px-ink-muted); }
+
+/* ---------------------------------------------------------------
+   ARCHITECTURE-EXPLORER SURFACE — Chassis' arrangement, Ledger's type
+   --------------------------------------------------------------- */
+.band { display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-3) var(--px-space-4); flex-wrap: wrap; padding: var(--px-space-3) var(--px-space-5); border-bottom: var(--px-rule-strong); }
+.band .id { display: flex; align-items: center; gap: var(--px-space-3); }
+.band .name { font-family: var(--px-font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.01em; }
+.pill { display: inline-flex; align-items: center; font-size: var(--px-text-small); font-weight: 600; line-height: 1; padding: 0.3rem 0.6rem; border-radius: var(--px-radius-pill); border: 1px solid currentColor; }
+.pill--draft { color: var(--px-later); background: var(--px-later-bg); border-style: dashed; }
+.seg { display: inline-flex; flex-wrap: wrap; border: var(--px-rule-strong); border-radius: var(--px-radius-1); overflow: hidden; background: var(--px-surface); }
+.seg button { appearance: none; background: transparent; border: 0; border-left: var(--px-rule); padding: 0.4rem 0.85rem; font-size: 0.875rem; cursor: pointer; color: var(--px-ink); }
+.seg button:first-child { border-left: 0; }
+.seg button:hover { background: var(--px-sunk); }
+.seg button[aria-pressed="true"] { background: var(--px-ink); color: var(--px-bg); font-weight: 600; }
+.seg button:focus-visible { outline-offset: -3px; }
+
+.ax-main { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; }
+.ax-stage { padding: var(--px-space-4); border-right: var(--px-rule-strong); min-width: 0; display: grid; align-items: center; }
+.scroll-x { overflow-x: auto; }
+.diagram { display: block; width: 100%; min-width: 600px; height: auto; }
+.ax-side { display: flex; flex-direction: column; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--px-space-3); padding: var(--px-space-2) var(--px-space-4); border-bottom: var(--px-rule); background: var(--px-bg); }
+.panel-body { padding: var(--px-space-4); }
+.tour { border-bottom: var(--px-rule-strong); }
+.tour .panel-head { background: var(--px-accent-bg); border-bottom-color: var(--px-accent); }
+.tour h4 { font-family: var(--px-font-display); font-size: var(--px-text-title); font-weight: 600; line-height: 1.3; }
+.tour p { margin-top: var(--px-space-1); font-size: 0.9375rem; }
+.tour-track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin: var(--px-space-4) 0; }
+.tour-track i { height: 6px; border: var(--px-rule-strong); background: var(--px-surface); }
+.tour-track i.done { background: var(--px-line-strong); }
+.tour-track i.now { background: var(--px-accent); border-color: var(--px-accent); }
+.tour-actions { display: flex; gap: var(--px-space-2); }
+.details h4 { font-family: var(--px-font-mono); font-size: 1.125rem; font-weight: 600; }
+.details p { margin-top: var(--px-space-2); font-size: 0.9375rem; }
+.sel-key { display: inline-block; width: 0.5rem; height: 0.5rem; background: var(--px-ink); margin-right: 0.4em; }
+.kv { margin-top: var(--px-space-4); border-top: 1px solid var(--px-ink); }
+.kv > div { display: flex; justify-content: space-between; gap: var(--px-space-3); padding: var(--px-space-2) 0; border-bottom: var(--px-rule); font-size: var(--px-text-small); }
+.kv dt { color: var(--px-ink-muted); }
+.kv dd { font-family: var(--px-font-mono); text-align: right; overflow-wrap: anywhere; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--px-space-2) var(--px-space-5); padding: var(--px-space-2) var(--px-space-5); border-top: var(--px-rule-strong); font-size: var(--px-text-small); }
+.legend span { display: inline-flex; align-items: center; gap: var(--px-space-2); }
+.key { display: block; width: 20px; height: 13px; border: 1px solid var(--px-ink); background: var(--px-surface); }
+.key-lit { border: 2px solid var(--px-accent); background: var(--px-accent-bg); }
+.key-sel { border: 2px solid var(--px-ink); outline: 1px solid var(--px-ink); outline-offset: 2px; margin: 0 3px; }
+.key-later { border: 1px dashed var(--px-later); background: var(--px-later-bg); }
+
+/* diagram SVG — colour through classes only */
+.dg-text { font-family: var(--px-font-ui); font-size: 13px; fill: var(--px-ink); }
+.dg-name { font-size: 14px; font-weight: 600; }
+.dg-mono { font-family: var(--px-font-mono); font-size: 13px; }
+.dg-muted { fill: var(--px-ink-muted); }
+.dg-tick { fill: none; stroke: var(--px-line-strong); stroke-width: 1; }
+.dg-group { fill: none; stroke: var(--px-line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.dg-group-label { font-family: var(--px-font-display); font-size: 16px; font-weight: 600; fill: var(--px-ink); }
+.dg-box { fill: var(--px-surface); stroke: var(--px-ink); stroke-width: 1; }
+.dg-lit { fill: var(--px-accent-bg); stroke: var(--px-accent); stroke-width: 2.5; }
+.dg-lit-tab { fill: var(--px-accent); }
+.dg-lit-tab-text { fill: var(--px-accent-ink); font-family: var(--px-font-ui); font-size: 13px; font-weight: 600; }
+.dg-sel { fill: var(--px-surface); stroke: var(--px-ink); stroke-width: 2.5; }
+.dg-handle { fill: var(--px-ink); }
+.dg-later { fill: var(--px-later-bg); stroke: var(--px-later); stroke-width: 1; stroke-dasharray: 6 4; }
+.dg-later-text { fill: var(--px-later); }
+.dg-edge { fill: none; stroke: var(--px-ink); stroke-width: 1.25; }
+.dg-edge-later { fill: none; stroke: var(--px-later); stroke-width: 1; stroke-dasharray: 6 4; }
+.dg-head { fill: var(--px-ink); }
+.dg-badge { fill: var(--px-ink); }
+.dg-badge-text { fill: var(--px-bg); font-family: var(--px-font-mono); font-size: 13px; font-weight: 600; }
+.dg-badge-lit { fill: var(--px-accent); }
+.dg-badge-lit-text { fill: var(--px-accent-ink); }
+.dg-halo { stroke: var(--px-sunk); stroke-width: 5; paint-order: stroke; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------
+   BUTTONS, CHIPS, FORM
+   --------------------------------------------------------------- */
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.25rem; padding: 0.4rem 1rem; cursor: pointer;
+  font-family: var(--px-font-ui); font-size: 0.9375rem; font-weight: 600; line-height: 1.2;
+  border-radius: var(--px-radius-1); border: 1px solid var(--px-ink);
+  background: transparent; color: var(--px-ink);
+}
+.btn:hover { background: var(--px-sunk); }
+.btn--primary { background: var(--px-ink); color: var(--px-bg); }
+.btn--primary:hover { background: var(--px-accent); border-color: var(--px-accent); color: var(--px-accent-ink); }
+.btn[disabled] { cursor: not-allowed; background: var(--px-sunk); color: var(--px-ink-muted); border: 1px dashed var(--px-line-strong); }
+
+.chip { display: inline-flex; align-items: center; gap: 0.45em; font-family: var(--px-font-mono); font-size: var(--px-text-mono); line-height: 1; padding: 0.35rem 0.6rem; border-radius: var(--px-radius-1); border: 1px solid currentColor; }
+.chip::before { content: ""; width: 0.55em; height: 0.55em; background: currentColor; flex: none; }
+.chip--good { color: var(--px-good); background: var(--px-good-bg); }
+.chip--good::before { border-radius: 50%; }
+.chip--caution { color: var(--px-caution); background: var(--px-caution-bg); }
+.chip--caution::before { transform: rotate(45deg); }
+.chip--bad { color: var(--px-bad); background: var(--px-bad-bg); }
+.chip--later { color: var(--px-later); background: var(--px-later-bg); border-style: dashed; }
+.chip--later::before { background: transparent; border: 1px dashed currentColor; border-radius: 50%; }
+
+.field { display: grid; gap: var(--px-space-1); }
+.field label { font-size: var(--px-text-small); color: var(--px-ink-muted); }
+.input { min-height: 2.25rem; padding: 0.35rem 0.6rem; width: 15rem; max-width: 100%; font-family: var(--px-font-mono); font-size: var(--px-text-mono); background: var(--px-surface); color: var(--px-ink); border: var(--px-rule-strong); border-radius: var(--px-radius-1); }
+
+/* ---------------------------------------------------------------
+   COURSE SURFACE
+   --------------------------------------------------------------- */
+.progress { border-bottom: var(--px-rule-strong); padding: var(--px-space-3) var(--px-space-6); display: flex; align-items: center; justify-content: space-between; gap: var(--px-space-3) var(--px-space-5); flex-wrap: wrap; }
+.progress ol { display: flex; align-items: center; }
+.progress li { display: flex; align-items: center; }
+.progress li + li::before { content: ""; width: 1.75rem; height: 1px; background: var(--px-line-strong); }
+.progress .n { display: inline-flex; align-items: center; justify-content: center; width: 1.875rem; height: 1.875rem; border-radius: 50%; font-family: var(--px-font-mono); font-size: var(--px-text-mono); font-weight: 600; border: var(--px-rule-strong); color: var(--px-ink-muted); background: var(--px-surface); }
+.progress .done .n { background: var(--px-ink); border-color: var(--px-ink); color: var(--px-bg); }
+.progress .done + li::before { background: var(--px-ink); }
+.progress .now .n { background: var(--px-accent); border-color: var(--px-accent); color: var(--px-accent-ink); width: 2.25rem; height: 2.25rem; font-size: 0.9375rem; }
+.module-head { max-width: 46rem; }
+.module-head h3 { font-family: var(--px-font-display); font-weight: 600; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin-top: var(--px-space-2); }
+.module-head p { font-family: var(--px-font-display); font-style: italic; font-size: 1.25rem; line-height: 1.45; margin-top: var(--px-space-4); color: var(--px-ink-muted); }
+
+.quiz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--px-space-5); margin-top: var(--px-space-6); }
+.quiz { border: var(--px-rule-strong); background: var(--px-bg); padding: var(--px-space-4); display: flex; flex-direction: column; border-radius: var(--px-radius-1); }
+.quiz .q { font-family: var(--px-font-display); font-size: 1.125rem; line-height: 1.35; font-weight: 600; margin: var(--px-space-2) 0 var(--px-space-4); }
+.quiz ol { display: grid; gap: var(--px-space-2); }
+.answer { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--px-space-2); width: 100%; text-align: left; cursor: pointer; padding: 0.6rem 0.75rem; min-height: 2.75rem; font-size: 0.9375rem; background: var(--px-surface); color: var(--px-ink); border: var(--px-rule-strong); border-radius: var(--px-radius-1); }
+.answer .key-l { font-family: var(--px-font-mono); font-size: var(--px-text-mono); color: var(--px-ink-muted); }
+.answer .mark { font-family: var(--px-font-mono); font-size: var(--px-text-small); font-weight: 600; }
+.answer:hover { border-color: var(--px-ink); }
+.answer.is-correct { background: var(--px-good-bg); border: 2px solid var(--px-good); color: var(--px-good); font-weight: 600; }
+.answer.is-wrong { background: var(--px-bad-bg); border: 2px solid var(--px-bad); color: var(--px-bad); font-weight: 600; }
+.answer.is-correct .key-l, .answer.is-wrong .key-l { color: inherit; }
+.answer.is-key { border: 1px dashed var(--px-good); }
+.answer.is-key .mark { color: var(--px-good); }
+.answer[disabled] { cursor: default; }
+.quiz .feedback { margin-top: var(--px-space-3); padding-top: var(--px-space-3); border-top: var(--px-rule); font-size: 0.9375rem; }
+.quiz .feedback.good b { color: var(--px-good); }
+.quiz .feedback.bad b { color: var(--px-bad); }
+
+.translate { display: grid; grid-template-columns: minmax(0, 2fr) 3rem minmax(0, 3fr); margin-top: var(--px-space-6); border: var(--px-rule-strong); border-radius: var(--px-radius-1); }
+.translate > div { padding: var(--px-space-4) var(--px-space-5); }
+.translate .from { background: var(--px-sunk); }
+.translate .from code { display: block; font-size: 1.5rem; margin-top: var(--px-space-1); }
+.translate .arrow { display: flex; align-items: center; justify-content: center; padding: 0; background: var(--px-sunk); border-left: var(--px-rule); border-right: var(--px-rule-strong); }
+.translate .arrow svg { width: 1.5rem; height: 1.5rem; }
+.tr-arrow { fill: none; stroke: var(--px-ink); stroke-width: 1.5; }
+.translate .to p { font-family: var(--px-font-display); font-size: 1.375rem; line-height: 1.35; margin-top: var(--px-space-1); }
+
+/* ---------------------------------------------------------------
+   RESEARCH BRIEFING SURFACE
+   --------------------------------------------------------------- */
+.verdict { border-bottom: 1px solid var(--px-ink); padding-bottom: var(--px-space-6); }
+.verdict p { font-family: var(--px-font-display); font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 34ch; margin-top: var(--px-space-2); }
+.verdict p strong { font-weight: 600; }
+.verdict p span { color: var(--px-ink-muted); }
+.brief-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--px-space-6); margin-top: var(--px-space-6); align-items: start; }
+.caption { font-family: var(--px-font-display); font-weight: 600; font-size: var(--px-text-title); margin-bottom: var(--px-space-3); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.table th, .table td { text-align: left; padding: var(--px-space-3) var(--px-space-3) var(--px-space-3) 0; border-bottom: var(--px-rule); vertical-align: baseline; }
+.table thead th { font-family: var(--px-font-display); font-variant-caps: all-small-caps; letter-spacing: 0.07em; font-size: 1rem; font-weight: 400; color: var(--px-ink-muted); border-bottom: 1px solid var(--px-ink); border-top: 1px solid var(--px-ink); padding-top: var(--px-space-2); padding-bottom: var(--px-space-2); }
+.table tbody th { font-weight: 600; }
+.table thead th.num { font-family: var(--px-font-display); font-size: 1rem; }
+.table .num { text-align: right; font-family: var(--px-font-mono); font-size: var(--px-text-mono); white-space: nowrap; padding-right: var(--px-space-5); }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 1px solid var(--px-ink); }
+.fig-note { font-size: var(--px-text-small); color: var(--px-ink-muted); margin-top: var(--px-space-2); }
+.chart { display: block; width: 100%; min-width: 450px; height: auto; }
+.ch-text { font-family: var(--px-font-ui); font-size: 13px; fill: var(--px-ink); }
+.ch-muted { fill: var(--px-ink-muted); }
+.ch-val { font-family: var(--px-font-mono); font-weight: 600; }
+.ch-grid { stroke: var(--px-line); stroke-width: 1; stroke-dasharray: 2 4; }
+.ch-axis { stroke: var(--px-ink); stroke-width: 1; }
+.ch-s1 { fill: var(--px-series-1); }
+.ch-s2 { fill: var(--px-series-2); }
+.ch-s3 { fill: var(--px-series-3); }
+.ch-s4 { fill: var(--px-series-4); }
+.ch-s5 { fill: var(--px-series-5); }
+.callouts { margin-top: var(--px-space-6); }
+
+/* ---------------------------------------------------------------
+   STATES STRIP
+   --------------------------------------------------------------- */
+.states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--px-space-6); align-items: start; }
+.states .group > .eyebrow { display: block; margin-bottom: var(--px-space-3); }
+.states .set { display: flex; flex-wrap: wrap; gap: var(--px-space-3); align-items: center; }
+
+.colophon { display: flex; justify-content: space-between; align-items: center; gap: var(--px-space-3) var(--px-space-5); flex-wrap: wrap; padding: var(--px-space-4) 0 var(--px-space-8); }
+
+/* Switches — fixed so both are reachable from any section */
+.switches {
+  position: fixed; right: var(--px-space-4); bottom: var(--px-space-4); z-index: 5;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--px-space-2) var(--px-space-4);
+  max-width: calc(100vw - 2 * var(--px-space-4));
+  padding: var(--px-space-2) var(--px-space-3);
+  background: var(--px-surface); border: 1px solid var(--px-ink); border-radius: var(--px-radius-2);
+}
+.switches .sw-group { display: flex; align-items: center; gap: var(--px-space-2); }
+.switches .seg button { font-size: var(--px-text-small); padding: 0.3rem 0.6rem; }
+
+/* ---------------------------------------------------------------
+   NARROW
+   --------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row > .margin { padding: var(--px-space-6) 0 var(--px-space-3); }
+  .row > .entry { border-left: 0; border-top: var(--px-rule-strong); padding: var(--px-space-5) 0 var(--px-space-7); }
+  .masthead .margin { padding-top: var(--px-space-6); }
+  .masthead .entry { padding-top: var(--px-space-5); }
+  .ax-main { grid-template-columns: minmax(0, 1fr); }
+  .ax-stage { border-right: 0; border-bottom: var(--px-rule-strong); }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quiz-grid, .brief-grid, .scales, .marks { grid-template-columns: minmax(0, 1fr); }
+  .states { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .sheet { padding: 0 var(--px-space-4) var(--px-space-8); }
+  .plate-pad { padding: var(--px-space-4); }
+  .plate-head, .plate-foot, .band, .legend { padding-left: var(--px-space-4); padding-right: var(--px-space-4); }
+  .swatches, .cards, .states { grid-template-columns: minmax(0, 1fr); }
+  .specimen > div { grid-template-columns: minmax(0, 1fr); gap: var(--px-space-2); }
+  .sp-display { font-size: 2.5rem; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 0; padding: var(--px-space-2) var(--px-space-4) 0; }
+  .topbar nav { width: 100%; }
+  .topbar a { padding: 0.5rem 0; }
+  .stats > div { padding: var(--px-space-3); }
+  .stats dd { font-size: 2.25rem; }
+  .stats dt { font-size: var(--px-text-small); }
+  .callout { grid-template-columns: minmax(0, 1fr); gap: var(--px-space-1); }
+  .progress { padding: var(--px-space-3) var(--px-space-4); }
+  .progress li + li::before { width: 0.75rem; }
+  .translate { grid-template-columns: minmax(0, 1fr); }
+  .translate .arrow { padding: var(--px-space-2); border: 0; border-top: var(--px-rule); border-bottom: var(--px-rule-strong); }
+  .translate .arrow svg { transform: rotate(90deg); }
+  .claims > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .space-scale li { grid-template-columns: 7.5rem 3rem minmax(0, 1fr); }
+  .ax-stage { padding: var(--px-space-3); }
+  .switches { left: var(--px-space-2); right: var(--px-space-2); bottom: var(--px-space-2); max-width: none; justify-content: space-between; padding: var(--px-space-2); gap: var(--px-space-2); }
+  .switches .eyebrow { display: none; }
+  .switches .seg button { padding: 0.3rem 0.45rem; font-size: var(--px-text-micro); }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="ring-mark" viewBox="0 0 32 32"><circle class="arc a1 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a2 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a3 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a4 acc" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a5 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/></symbol>
+  <symbol id="ring-ground" viewBox="0 0 32 32"><circle class="arc a1 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/></symbol>
+  <symbol id="ring-ground-plan" viewBox="0 0 32 32"><circle class="arc a1 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a2 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/></symbol>
+  <symbol id="ring-build" viewBox="0 0 32 32"><circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a3 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/></symbol>
+  <symbol id="ring-gate" viewBox="0 0 32 32"><circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a4 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/></symbol>
+  <symbol id="ring-teach" viewBox="0 0 32 32"><circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/><circle class="arc a5 on" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/></symbol>
+</svg>
+
+<div class="switches" role="region" aria-label="Specimen switches">
+  <div class="sw-group">
+    <span class="eyebrow" id="lbl-ground">Ground</span>
+    <div class="seg" role="group" aria-labelledby="lbl-ground">
+      <button type="button" data-ground-set="neutral" aria-pressed="true">Neutral grey</button>
+      <button type="button" data-ground-set="slate" aria-pressed="false">Cool slate</button>
+    </div>
+  </div>
+  <div class="sw-group">
+    <span class="eyebrow" id="lbl-theme">Theme</span>
+    <div class="seg" role="group" aria-labelledby="lbl-theme">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet">
+
+<!-- 1 · MASTHEAD -->
+<header class="row masthead">
+  <div class="margin">
+    <span class="eyebrow eyebrow--accent folio">Direction D</span>
+    <h2>Hybrid</h2>
+    <p class="note">Round 2 specimen for the praxis design system. TASK-0165.</p>
+  </div>
+  <div class="entry">
+    <h1 class="wordmark"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-mark"/></svg><span>praxis</span></h1>
+    <p class="tagline">A status can never exceed the artifacts that prove it.</p>
+    <dl class="claims">
+      <div><dt class="eyebrow">Thesis</dt><dd>Ledger's type and rhythm on Chassis' grey ground, signed with the loop.</dd></div>
+      <div><dt class="eyebrow">Risk</dt><dd>A restrained single accent has to carry lit, selected and link states; charts still need five series colours that sit well on grey.</dd></div>
+      <div class="minor"><dt class="eyebrow">Lit</dt><dd>Vermilion means "the tour is here, now". A lit box takes an accent tint, a 2.5px accent stroke and a "Step" tab. The current course module and the current nav item use the same accent.</dd></div>
+      <div class="minor"><dt class="eyebrow">Selected</dt><dd>Selection is ink, not colour: a 2.5px ink stroke with four corner handles. A box can be lit and selected at once without a second hue.</dd></div>
+      <div class="minor"><dt class="eyebrow">Link</dt><dd>Links are accent text and always underlined, so they never rely on the accent alone.</dd></div>
+      <div class="minor"><dt class="eyebrow">Ground</dt><dd>Two grounds, each with a light and a dark set: Neutral grey has no hue cast; Cool slate is Chassis' blue-grey. Accent and status colours are re-tuned for each of the four palettes. Series colours are one set per mode.</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- 2 · TOKENS -->
+<section class="row" id="tokens">
+  <div class="margin">
+    <span class="eyebrow folio">§ 2</span>
+    <h2>Tokens</h2>
+    <p class="note">Hex values are read from the page as it renders. Switch the ground or the theme and they change with it.</p>
+  </div>
+  <div class="entry">
+    <div class="subhead"><h3>Colour</h3><span>Showing <b id="palette-name">Neutral grey · light</b>. Name, role, hex, contrast on <code>--px-bg</code></span></div>
+    <ul class="swatches" id="swatches"></ul>
+
+    <div class="subhead"><h3>Type</h3><span>System stacks only</span></div>
+    <div class="specimen">
+      <div><span class="eyebrow">Display</span><span class="sp-display">Proved, then said</span><span class="meta">--px-font-display · 3.5rem / 56px · 600<br>"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif</span></div>
+      <div><span class="eyebrow">Heading</span><span class="sp-heading">Gates judge the board on the branch</span><span class="meta">--px-font-display · 1.75rem / 28px · 600<br>same serif stack</span></div>
+      <div><span class="eyebrow">Body</span><span class="sp-body">When a gate blocks, produce the missing artifact. The board is the plan of record, and each status on it points at a file that proves it.</span><span class="meta">--px-font-ui · 1rem / 16px · 400 · 1.55<br>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</span></div>
+      <div><span class="eyebrow">Small</span><span class="sp-small">Last checked against pinned sources, 24 December 2026.</span><span class="meta">--px-font-ui · 0.8125rem / 13px · 400<br>floor is 12px</span></div>
+      <div><span class="eyebrow">Mono</span><span class="sp-mono">exit 2 · sha 9f3c1ab · 47 note(s)</span><span class="meta">--px-font-mono · 0.8125rem / 13px<br>ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace</span></div>
+    </div>
+
+    <div class="subhead"><h3>Loop mark</h3><span>Five segments, clockwise from the top: ground, plan, build, gate, teach</span></div>
+    <div class="marks">
+      <div>
+        <div class="mark-sizes">
+          <figure><span class="well"><svg class="ring" width="16" height="16" viewBox="0 0 32 32" role="img" aria-label="praxis mark at 16 pixels"><use href="#ring-mark"/></svg></span><figcaption class="mono muted">16px · stamp</figcaption></figure>
+          <figure><span class="well"><svg class="ring" width="24" height="24" viewBox="0 0 32 32" role="img" aria-label="praxis mark at 24 pixels"><use href="#ring-mark"/></svg></span><figcaption class="mono muted">24px · header</figcaption></figure>
+          <figure><span class="well"><svg class="ring" width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="praxis mark at 64 pixels"><use href="#ring-mark"/></svg></span><figcaption class="mono muted">64px · masthead</figcaption></figure>
+        </div>
+        <p class="fig-note">The suite mark is four ink segments and one accent segment, the gate. Segments are 16% of the circle with 4% gaps and square ends, so they stay apart at 16px.</p>
+      </div>
+      <ul class="mark-list">
+        <li><span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-ground"/></svg><span class="eyebrow eyebrow--ink">Stage: ground</span></span><span class="mono muted">architecture-explorer</span></li>
+        <li><span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-ground-plan"/></svg><span class="eyebrow eyebrow--ink">Stage: ground and plan</span></span><span class="mono muted">research</span></li>
+        <li><span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-build"/></svg><span class="eyebrow eyebrow--ink">Stage: build</span></span><span class="mono muted">build</span></li>
+        <li><span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-gate"/></svg><span class="eyebrow eyebrow--ink">Stage: gate</span></span><span class="mono muted">spec-bridge</span></li>
+        <li><span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-teach"/></svg><span class="eyebrow eyebrow--ink">Stage: teach</span></span><span class="mono muted">explainer, course</span></li>
+      </ul>
+    </div>
+
+    <div class="subhead"><h3>Space and radius</h3><span>Eight steps; three radii, all small</span></div>
+    <div class="scales">
+      <ul class="space-scale mono">
+        <li><span>--px-space-1</span><span class="muted">4</span><span class="bar" style="width:0.25rem"></span></li>
+        <li><span>--px-space-2</span><span class="muted">8</span><span class="bar" style="width:0.5rem"></span></li>
+        <li><span>--px-space-3</span><span class="muted">12</span><span class="bar" style="width:0.75rem"></span></li>
+        <li><span>--px-space-4</span><span class="muted">16</span><span class="bar" style="width:1rem"></span></li>
+        <li><span>--px-space-5</span><span class="muted">24</span><span class="bar" style="width:1.5rem"></span></li>
+        <li><span>--px-space-6</span><span class="muted">32</span><span class="bar" style="width:2rem"></span></li>
+        <li><span>--px-space-7</span><span class="muted">48</span><span class="bar" style="width:3rem"></span></li>
+        <li><span>--px-space-8</span><span class="muted">72</span><span class="bar" style="width:4.5rem"></span></li>
+      </ul>
+      <div class="radius-scale mono">
+        <div><div class="box" style="border-radius:var(--px-radius-1)"></div><span>--px-radius-1</span><span class="muted">2px · controls, plates</span></div>
+        <div><div class="box" style="border-radius:var(--px-radius-2)"></div><span>--px-radius-2</span><span class="muted">4px · floating bars</span></div>
+        <div><div class="box" style="border-radius:var(--px-radius-pill)"></div><span>--px-radius-pill</span><span class="muted">999px · pills</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · EXPLAINER -->
+<section class="row" id="explainer">
+  <div class="margin">
+    <span class="eyebrow folio">§ 3</span>
+    <h2>Explainer surface</h2>
+    <p class="note">Reading pages. Serif carries the argument; 1px rules carry the structure.</p>
+  </div>
+  <div class="entry">
+    <div class="plate ticks">
+      <div class="plate-head">
+        <span class="mono muted">explainer</span>
+        <span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-teach"/></svg><span class="eyebrow eyebrow--ink">Stage: teach</span></span>
+      </div>
+      <div class="topbar">
+        <span class="title">How gates work</span>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#explainer" aria-current="page">Overview</a></li>
+            <li><a href="#explainer">Stop hooks</a></li>
+            <li><a href="#explainer">CI</a></li>
+            <li><a href="#explainer">Sources</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="plate-pad ex-body">
+        <p class="eyebrow eyebrow--accent">Architecture site</p>
+        <h3>Overview</h3>
+        <p class="lede">Gates make dishonest status expensive on your machine and impossible in CI.</p>
+
+        <div class="callout callout--caution" role="note">
+          <span class="kind">Caution</span>
+          <p>A risk, gotcha, or easy-to-miss precondition worth flagging before the reader acts.</p>
+        </div>
+
+        <dl class="stats">
+          <div><dd>9</dd><dt>Repos routed</dt></div>
+          <div><dd>42</dd><dt>Tokens defined</dt></div>
+          <div><dd>6</dd><dt>Stages gated</dt></div>
+        </dl>
+
+        <div class="cards">
+          <article class="card"><h4>Walkthrough</h4><p>A call, its result, and who handles it next.</p><a href="#explainer">Follow the call</a></article>
+          <article class="card"><h4>Reference</h4><p>Every gate, its exit codes, and where it runs.</p><a href="#explainer">Look up a gate</a></article>
+          <article class="card"><h4>Decision</h4><p>Why Stop hooks advise and CI enforces.</p><a href="#explainer">Read the reasoning</a></article>
+        </div>
+
+        <div class="code">
+          <pre><code><span class="prompt">$ </span>node grounding-wiki/gates/cli.mjs freshness . docs/wiki
+<span class="ok">OK: 47 note(s) fresh against their pinned sources.</span></code></pre>
+          <div class="receipt"><span>exit 0</span><span>47 checked · 0 stale</span></div>
+        </div>
+      </div>
+      <div class="plate-foot"><span class="stamp-line"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-mark"/></svg>Made with praxis · explainer 2.0.0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · ARCHITECTURE EXPLORER -->
+<section class="row" id="explorer">
+  <div class="margin">
+    <span class="eyebrow folio">§ 4</span>
+    <h2>Architecture-explorer surface</h2>
+    <p class="note">Chassis' arrangement: a dotted stage on the left, tour and details on the right. Accent marks the tour step; ink marks the selection.</p>
+  </div>
+  <div class="entry">
+    <div class="plate ticks">
+      <div class="plate-head">
+        <span class="mono muted">architecture-explorer</span>
+        <span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-ground"/></svg><span class="eyebrow eyebrow--ink">Stage: ground</span></span>
+      </div>
+      <div class="band">
+        <div class="id"><span class="name">praxisflux</span><span class="pill pill--draft">Draft</span></div>
+        <div class="seg" role="group" aria-label="Detail level">
+          <button type="button" aria-pressed="false">Overview</button>
+          <button type="button" aria-pressed="false">Intermediate</button>
+          <button type="button" aria-pressed="true">Technical</button>
+          <button type="button" aria-pressed="false">System</button>
+        </div>
+      </div>
+      <div class="ax-main">
+        <div class="ax-stage grid-dots">
+          <div class="scroll-x" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on narrow screens">
+          <svg class="diagram" viewBox="0 0 640 400" role="img" aria-labelledby="dg-title dg-desc">
+            <title id="dg-title">Gates, technical level</title>
+            <desc id="dg-desc">Claude Code sends step 10, Stop event, to Stop hooks, which is lit by the tour. Stop hooks sends step 11, runStopHook(gates), to gate-runner, which is selected. gate-runner sends step 12, check(root), to Plugin gates. A later box, pdlc ports, is dashed.</desc>
+
+            <path class="dg-tick" d="M2 14V2H14M626 2H638V14M638 386V398H626M14 398H2V386"/>
+
+            <rect class="dg-group" x="228" y="28" width="284" height="352"/>
+            <text class="dg-group-label dg-halo" x="244" y="52">Gates</text>
+
+            <rect class="dg-box" x="12" y="88" width="112" height="56" rx="2"/>
+            <text class="dg-text dg-name" x="68" y="112" text-anchor="middle">Claude Code</text>
+            <text class="dg-text dg-muted" x="68" y="130" text-anchor="middle">ends a turn</text>
+
+            <path class="dg-edge" d="M124 116H244"/>
+            <path class="dg-head" d="M252 116l-10-5v10z"/>
+            <circle class="dg-badge dg-badge-lit" cx="146" cy="116" r="12"/>
+            <text class="dg-badge-text dg-badge-lit-text" x="146" y="120.500" text-anchor="middle">10</text>
+            <text class="dg-text dg-halo" x="164" y="106">Stop event</text>
+
+            <rect class="dg-lit" x="252" y="88" width="150" height="56" rx="2"/>
+            <rect class="dg-lit-tab" x="250.750" y="68" width="62" height="20"/>
+            <text class="dg-lit-tab-text" x="281.750" y="82.500" text-anchor="middle">Step 5</text>
+            <text class="dg-text dg-name" x="327" y="112" text-anchor="middle">Stop hooks</text>
+            <text class="dg-text" x="327" y="130" text-anchor="middle">one per plugin</text>
+
+            <path class="dg-edge" d="M327 145V188"/>
+            <path class="dg-head" d="M327 196l-5-10h10z"/>
+            <circle class="dg-badge" cx="327" cy="167" r="12"/>
+            <text class="dg-badge-text" x="327" y="171.500" text-anchor="middle">11</text>
+            <text class="dg-text dg-mono dg-halo" x="346" y="171.500">runStopHook(gates)</text>
+
+            <rect class="dg-sel" x="252" y="198" width="150" height="56" rx="2"/>
+            <rect class="dg-handle" x="247" y="193" width="9" height="9"/>
+            <rect class="dg-handle" x="398" y="193" width="9" height="9"/>
+            <rect class="dg-handle" x="247" y="250" width="9" height="9"/>
+            <rect class="dg-handle" x="398" y="250" width="9" height="9"/>
+            <text class="dg-text dg-name dg-mono" x="327" y="222" text-anchor="middle">gate-runner</text>
+            <text class="dg-text dg-muted" x="327" y="240" text-anchor="middle">shared harness</text>
+
+            <path class="dg-edge" d="M327 256V298"/>
+            <path class="dg-head" d="M327 307l-5-10h10z"/>
+            <circle class="dg-badge" cx="327" cy="277" r="12"/>
+            <text class="dg-badge-text" x="327" y="281.500" text-anchor="middle">12</text>
+            <text class="dg-text dg-mono dg-halo" x="346" y="281.500">check(root)</text>
+
+            <rect class="dg-box" x="252" y="308" width="150" height="56" rx="2"/>
+            <text class="dg-text dg-name" x="327" y="332" text-anchor="middle">Plugin gates</text>
+            <text class="dg-text dg-muted" x="327" y="350" text-anchor="middle">exit 0 or exit 2</text>
+
+            <path class="dg-edge-later" d="M408 226H528"/>
+            <rect class="dg-later" x="528" y="198" width="100" height="56" rx="2"/>
+            <text class="dg-text dg-name dg-later-text" x="578" y="222" text-anchor="middle">pdlc ports</text>
+            <text class="dg-text dg-later-text" x="578" y="240" text-anchor="middle">Later</text>
+          </svg>
+          </div>
+        </div>
+
+        <aside class="ax-side">
+          <div class="tour" role="region" aria-label="Tour">
+            <div class="panel-head"><span class="eyebrow eyebrow--accent">Tour</span><span class="eyebrow eyebrow--accent">Lit</span></div>
+            <div class="panel-body">
+              <span class="eyebrow eyebrow--accent">Step 5 of 7</span>
+              <h4>The Stop hook fires.</h4>
+              <p>Claude Code ends a turn and runs each plugin's Stop hook.</p>
+              <div class="tour-track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+              <div class="tour-actions"><button class="btn" type="button">Back</button><button class="btn btn--primary" type="button">Next</button></div>
+            </div>
+          </div>
+          <div class="details" role="region" aria-label="Details">
+            <div class="panel-head"><span class="eyebrow eyebrow--ink">Details</span><span class="eyebrow eyebrow--ink"><i class="sel-key" aria-hidden="true"></i>Selected</span></div>
+            <div class="panel-body">
+              <h4>gate-runner</h4>
+              <p>The shared harness every Stop hook calls. Exit 0 allows the turn to end; exit 2 blocks it.</p>
+              <dl class="kv">
+                <div><dt>Called by</dt><dd>Stop hooks</dd></div>
+                <div><dt>Calls</dt><dd>check(root)</dd></div>
+                <div><dt>Exit 0</dt><dd>turn ends</dd></div>
+                <div><dt>Exit 2</dt><dd>turn blocked</dd></div>
+              </dl>
+              <p><a href="#explorer">Open the gate-runner note</a></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="legend" aria-label="Diagram key">
+        <span><i class="key"></i>Component</span>
+        <span><i class="key key-lit"></i>Lit by the tour</span>
+        <span><i class="key key-sel"></i>Selected</span>
+        <span><i class="key key-later"></i>Later</span>
+      </div>
+      <div class="plate-foot"><span class="stamp-line"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-mark"/></svg>Made with praxis · architecture-explorer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · COURSE -->
+<section class="row" id="course">
+  <div class="margin">
+    <span class="eyebrow folio">§ 5</span>
+    <h2>Course surface</h2>
+    <p class="note">For readers who do not write code. Larger type, one idea per block, answers marked the way a teacher marks them.</p>
+  </div>
+  <div class="entry">
+    <div class="plate ticks">
+      <div class="plate-head">
+        <span class="mono muted">codebase-to-course</span>
+        <span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-teach"/></svg><span class="eyebrow eyebrow--ink">Stage: teach</span></span>
+      </div>
+      <nav class="progress" aria-label="Course progress">
+        <span class="eyebrow">Module 3 of 6</span>
+        <ol>
+          <li class="done"><span class="n" aria-label="Module 1, complete">1</span></li>
+          <li class="done"><span class="n" aria-label="Module 2, complete">2</span></li>
+          <li class="now"><span class="n" aria-current="step" aria-label="Module 3, current">3</span></li>
+          <li><span class="n" aria-label="Module 4">4</span></li>
+          <li><span class="n" aria-label="Module 5">5</span></li>
+          <li><span class="n" aria-label="Module 6">6</span></li>
+        </ol>
+      </nav>
+      <div class="plate-pad">
+        <header class="module-head">
+          <span class="eyebrow eyebrow--accent">Module 3</span>
+          <h3>Gates — The Inspector Who Can't Be Sweet-Talked</h3>
+          <p>How a tiny, stubborn script stops Claude from saying "done" when it isn't</p>
+        </header>
+
+        <div class="quiz-grid">
+          <article class="quiz">
+            <span class="eyebrow">Unanswered</span>
+            <p class="q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+            <ol>
+              <li><button class="answer" type="button"><span class="key-l">A</span><span>Blocks the turn</span><span class="mark"></span></button></li>
+              <li><button class="answer" type="button"><span class="key-l">B</span><span>Marks it Done</span><span class="mark"></span></button></li>
+              <li><button class="answer" type="button"><span class="key-l">C</span><span>Asks the author to confirm</span><span class="mark"></span></button></li>
+            </ol>
+            <p class="feedback muted">Choose one answer.</p>
+          </article>
+
+          <article class="quiz">
+            <span class="eyebrow">Answered correctly</span>
+            <p class="q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+            <ol>
+              <li><button class="answer is-correct" type="button" disabled><span class="key-l">A</span><span>Blocks the turn</span><span class="mark">Correct</span></button></li>
+              <li><button class="answer" type="button" disabled><span class="key-l">B</span><span>Marks it Done</span><span class="mark"></span></button></li>
+              <li><button class="answer" type="button" disabled><span class="key-l">C</span><span>Asks the author to confirm</span><span class="mark"></span></button></li>
+            </ol>
+            <p class="feedback good"><b>Correct.</b> The gate exits 2, and the turn stays open until the boxes are ticked.</p>
+          </article>
+
+          <article class="quiz">
+            <span class="eyebrow">Answered wrongly</span>
+            <p class="q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+            <ol>
+              <li><button class="answer is-key" type="button" disabled><span class="key-l">A</span><span>Blocks the turn</span><span class="mark">Answer</span></button></li>
+              <li><button class="answer is-wrong" type="button" disabled><span class="key-l">B</span><span>Marks it Done</span><span class="mark">Wrong</span></button></li>
+              <li><button class="answer" type="button" disabled><span class="key-l">C</span><span>Asks the author to confirm</span><span class="mark"></span></button></li>
+            </ol>
+            <p class="feedback bad"><b>Not this one.</b> A gate never raises a status. It blocks the turn.</p>
+          </article>
+        </div>
+
+        <div class="translate">
+          <div class="from"><span class="eyebrow">The code says</span><code>exit 2</code></div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tr-arrow" d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+          <div class="to"><span class="eyebrow">In plain words</span><p>The gate refuses to let the turn end.</p></div>
+        </div>
+      </div>
+      <div class="plate-foot"><span class="stamp-line"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-mark"/></svg>Made with praxis · codebase-to-course</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RESEARCH BRIEFING -->
+<section class="row" id="research">
+  <div class="margin">
+    <span class="eyebrow folio">§ 6</span>
+    <h2>Research briefing surface</h2>
+    <p class="note">Verdict first, then the figures that carry it. Tables are ruled, never boxed.</p>
+  </div>
+  <div class="entry">
+    <div class="plate ticks">
+      <div class="plate-head">
+        <span class="mono muted">research · vault-artifact</span>
+        <span class="stage"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-ground-plan"/></svg><span class="eyebrow eyebrow--ink">Stage: ground and plan</span></span>
+      </div>
+      <div class="plate-pad">
+      <div class="verdict">
+        <span class="eyebrow eyebrow--accent">Verdict</span>
+        <p><strong>Don't add retrieval infrastructure.</strong> <span>Formalize the tier structure the wiki already half-has, and change the consumption protocol.</span></p>
+      </div>
+
+      <div class="brief-grid">
+        <div>
+          <h3 class="caption">Three tiers, three budgets</h3>
+          <div class="scroll-x">
+          <table class="table">
+            <thead><tr><th scope="col">Tier</th><th scope="col" class="num">Budget</th><th scope="col">Loaded when</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">INDEX line</th><td class="num">about 160 chars</td><td>always</td></tr>
+              <tr><th scope="row">Capsule</th><td class="num">500 chars</td><td>whole-corpus orientation</td></tr>
+              <tr><th scope="row">Note body</th><td class="num">8,000 chars</td><td>just-in-time</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="fig-note">Budgets are per note. Source: grounding-wiki tier rules.</p>
+        </div>
+
+        <figure>
+          <h3 class="caption">Context loaded per session type</h3>
+          <div class="scroll-x">
+          <svg class="chart" viewBox="0 0 480 296" role="img" aria-labelledby="ch-title ch-desc">
+            <title id="ch-title">Characters loaded, in thousands, by session type</title>
+            <desc id="ch-desc">Orient 24, Spec 18, Build 33, Review 27, Re-ground 12.</desc>
+            <path class="ch-grid" d="M62 178H470M62 124H470M62 70H470M62 16H470"/>
+            <text class="ch-text ch-muted" x="54" y="236" text-anchor="end">0</text>
+            <text class="ch-text ch-muted" x="54" y="182" text-anchor="end">10</text>
+            <text class="ch-text ch-muted" x="54" y="128" text-anchor="end">20</text>
+            <text class="ch-text ch-muted" x="54" y="74" text-anchor="end">30</text>
+            <text class="ch-text ch-muted" x="54" y="20" text-anchor="end">40</text>
+
+            <rect class="ch-s1" x="78.800" y="102.400" width="48" height="129.600"/>
+            <rect class="ch-s2" x="160.400" y="134.800" width="48" height="97.200"/>
+            <rect class="ch-s3" x="242" y="53.800" width="48" height="178.200"/>
+            <rect class="ch-s4" x="323.600" y="86.200" width="48" height="145.800"/>
+            <rect class="ch-s5" x="405.200" y="167.200" width="48" height="64.800"/>
+
+            <text class="ch-text ch-val" x="102.800" y="96" text-anchor="middle">24</text>
+            <text class="ch-text ch-val" x="184.400" y="128.500" text-anchor="middle">18</text>
+            <text class="ch-text ch-val" x="266" y="47.500" text-anchor="middle">33</text>
+            <text class="ch-text ch-val" x="347.600" y="80" text-anchor="middle">27</text>
+            <text class="ch-text ch-val" x="429.200" y="161" text-anchor="middle">12</text>
+
+            <path class="ch-axis" d="M62 232H470"/>
+            <text class="ch-text" x="102.800" y="252" text-anchor="middle">Orient</text>
+            <text class="ch-text" x="184.400" y="252" text-anchor="middle">Spec</text>
+            <text class="ch-text" x="266" y="252" text-anchor="middle">Build</text>
+            <text class="ch-text" x="347.600" y="252" text-anchor="middle">Review</text>
+            <text class="ch-text" x="429.200" y="252" text-anchor="middle">Re-ground</text>
+
+            <text class="ch-text ch-muted" x="266" y="284" text-anchor="middle">Session type</text>
+            <text class="ch-text ch-muted" transform="translate(16 124) rotate(-90)" text-anchor="middle">Characters loaded (thousands)</text>
+          </svg>
+          </div>
+          <figcaption class="fig-note">Illustrative figures for this specimen. Series colours 1 to 5, left to right; each bar is labelled directly.</figcaption>
+        </figure>
+      </div>
+
+      <div class="callouts">
+        <div class="callout" role="note"><span class="kind">Note</span><p>The wiki already keeps an INDEX line and a note body for every concept.</p></div>
+        <div class="callout callout--caution" role="note"><span class="kind">Warning</span><p>A capsule over 500 chars breaks the whole-corpus budget.</p></div>
+        <div class="callout callout--good" role="note"><span class="kind">Settled</span><p>No new infrastructure. The change is a protocol and one generated file.</p></div>
+      </div>
+      </div>
+      <div class="plate-foot"><span class="stamp-line"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-mark"/></svg>Made with praxis · research</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · STATES -->
+<section class="row" id="states">
+  <div class="margin">
+    <span class="eyebrow folio">§ 7</span>
+    <h2>States strip</h2>
+    <p class="note">Each status carries a shape as well as a colour. Primary is ink; the accent appears on hover.</p>
+  </div>
+  <div class="entry">
+    <div class="plate ticks plate-pad states">
+      <div class="group">
+        <span class="eyebrow">Buttons</span>
+        <div class="set">
+          <button class="btn btn--primary" type="button">Run the gate</button>
+          <button class="btn" type="button">View receipt</button>
+          <button class="btn" type="button" disabled>Merge</button>
+        </div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Link</span>
+        <div class="set"><a href="#states">Read the gate contract</a></div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Focused control</span>
+        <div class="field">
+          <label for="demo-input">Corpus path</label>
+          <input class="input is-focus" id="demo-input" type="text" value="docs/wiki">
+        </div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Status</span>
+        <div class="set">
+          <span class="chip chip--good">fresh</span>
+          <span class="chip chip--caution">stale</span>
+          <span class="chip chip--bad">blocked</span>
+          <span class="chip chip--later">to be decided</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <span class="stamp-line"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><use href="#ring-mark"/></svg>Made with praxis · explainer 2.0.0</span>
+  <span class="mono muted">D · Hybrid. One self-contained file, no external requests.</span>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var TOKENS = [
+    ['--px-bg', 'Page ground'],
+    ['--px-surface', 'Plates, controls'],
+    ['--px-sunk', 'Diagram stage, code, wells'],
+    ['--px-ink', 'Text, selection, primary fill'],
+    ['--px-ink-muted', 'Secondary text'],
+    ['--px-line', 'Hairline rules'],
+    ['--px-line-strong', 'Frames, ticks, quiet ring segments'],
+    ['--px-dot', 'Dotted grid'],
+    ['--px-accent', 'Links, lit step, gate segment'],
+    ['--px-accent-ink', 'Text on accent'],
+    ['--px-accent-bg', 'Lit fill'],
+    ['--px-focus', 'Focus ring'],
+    ['--px-good', 'Status: good'],
+    ['--px-good-bg', 'Good ground'],
+    ['--px-caution', 'Status: caution'],
+    ['--px-caution-bg', 'Caution ground'],
+    ['--px-bad', 'Status: bad'],
+    ['--px-bad-bg', 'Bad ground'],
+    ['--px-later', 'Later, to be decided'],
+    ['--px-later-bg', 'Later ground'],
+    ['--px-series-1', 'Series 1'],
+    ['--px-series-2', 'Series 2'],
+    ['--px-series-3', 'Series 3'],
+    ['--px-series-4', 'Series 4'],
+    ['--px-series-5', 'Series 5']
+  ];
+  var GROUND_NAMES = { neutral: 'Neutral grey', slate: 'Cool slate' };
+  function lum(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) {
+      v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function ratio(a, b) {
+    var x = lum(a), y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function mode() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function press(attr, value) {
+    var bs = document.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < bs.length; i++) { bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute(attr) === value)); }
+  }
+  function render() {
+    var cs = getComputedStyle(root);
+    var bg = cs.getPropertyValue('--px-bg').trim().toUpperCase();
+    var list = document.getElementById('swatches');
+    list.textContent = '';
+    TOKENS.forEach(function (t) {
+      var hex = cs.getPropertyValue(t[0]).trim().toUpperCase();
+      var li = document.createElement('li');
+      li.setAttribute('data-token', t[0]);
+      var chip = document.createElement('span'); chip.className = 'sw'; chip.style.background = 'var(' + t[0] + ')';
+      var mid = document.createElement('span');
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = t[0];
+      var role = document.createElement('span'); role.className = 'role'; role.textContent = t[1];
+      mid.appendChild(name); mid.appendChild(role);
+      var right = document.createElement('span'); right.className = 'hex'; right.textContent = hex;
+      var r = document.createElement('span'); r.className = 'ratio';
+      r.textContent = t[0] === '--px-bg' ? 'ground' : ratio(hex, bg).toFixed(1) + ':1';
+      right.appendChild(r);
+      li.appendChild(chip); li.appendChild(mid); li.appendChild(right);
+      list.appendChild(li);
+    });
+    var ground = root.getAttribute('data-ground') || 'neutral';
+    document.getElementById('palette-name').textContent = GROUND_NAMES[ground] + ' · ' + mode();
+    press('data-ground-set', ground);
+    press('data-theme-set', root.getAttribute('data-theme') || 'auto');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ground-set],[data-theme-set]') : null;
+    if (!b) { return; }
+    if (b.hasAttribute('data-ground-set')) {
+      root.setAttribute('data-ground', b.getAttribute('data-ground-set'));
+    } else {
+      var v = b.getAttribute('data-theme-set');
+      if (v === 'auto') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', v); }
+    }
+    render();
+  });
+  if (mq.addEventListener) { mq.addEventListener('change', render); }
+  render();
+})();
+</script>
+</body>
+</html>

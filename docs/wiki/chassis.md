@@ -6,7 +6,7 @@ sources:
   - lib/README.md@96d9becf5acef444f1e0a8a3a06d14746472bd23
   - scripts/build.mjs@2e4695ef2ef410b367a833c039c6cb6e72dc63a8
   - scripts/sync-lib.mjs@16abf2cc0d21f6cf2d038538820f3689a8ba1b72
-  - lib/toolkit/README.md@7d042029d481b01679cb16efc06d55c5030fb23c
+  - lib/toolkit/README.md@a75beb6a18fc5af808987d351ca838e84b3dea7b
   - lib/structured-offload.mjs@a14602063974196df87b7a02bae272c592821d97
   - lib/spec-source.mjs@b5ee92ad8afd0d5fb1e5158bffcb21d3f6b5388d
   - lib/board-mirror.mjs@650333d66234aeeb34385fda777a3bc98978871e
@@ -66,14 +66,15 @@ The module roster in `lib/`:
   `resolve`, `.pdlc.json` adapter selection, byte-deterministic `.<port-dir>/<noun>.json`
   receipts, one contract suite run against every adapter, and a `git credential fill` →
   env-var token resolver. Driven by `pdlc/scripts/pdlc.mjs` (`doctor`). See [[ports-chassis]].
-- `html/base.html` — the shared CSS custom-property token schema referenced by toolkit snippets
+- `html/base.html` — the shared CSS custom-property token schema referenced by toolkit snippets,
+  holding the praxis suite palette and the stamped mark and stamp-line regions
 - `handoff-protocol.md` — a stamped copy of the canonical `docs/handoff-protocol.md`
   (re-stamped by `scripts/sync-shared.mjs`, drift-tested), shipped here so skills can cite
   the protocol as `${CLAUDE_PLUGIN_ROOT}/lib/handoff-protocol.md` from an installed plugin
 - `toolkit/` — shared *content* rather than plumbing ([[toolkit]]): authoring guidance and
   copy-paste CSS/JS modules a skill reads while producing decks/courses/briefings
   (`tooltip.md`, `pedagogy.md`, `svg-diagrams.md`, `code-translation.md`, `quiz-patterns.md`,
-  `diagrams.md`). Gate code never imports from `toolkit/`; skills reference it as
+  `diagrams.md`, `praxis-design.md`). Gate code never imports from `toolkit/`; skills reference it as
   `${CLAUDE_PLUGIN_ROOT}/lib/toolkit/<module>.md` and must degrade gracefully when a module
   is absent. Its README also indexes plugin-owned versioned chrome (currently
   codebase-to-course's course chrome), which lives with its owning plugin rather than in `lib/`.
