@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T09:32:25.390Z",
+  "generatedAt": "2026-12-25T09:37:32.357Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4393,7 +4393,7 @@
     },
     {
       "id": "TASK-0169",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/084-course-design-adoption",
       "acs": [
         {

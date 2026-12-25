@@ -1,15 +1,15 @@
 ---
 id: TASK-0169
 title: 'design: adopt the praxis design system in codebase-to-course'
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:18Z'
-updated_date: '2026-12-25T09:20:54Z'
+updated_date: '2026-12-25T09:37:32Z'
 field_updated_at:
-  status: '2026-12-25T08:50:18.149Z'
+  status: '2026-12-25T09:37:32.302Z'
   assignee: '2026-12-25T08:50:18.149Z'
-  content: '2026-12-25T09:20:54.008Z'
+  content: '2026-12-25T09:37:32.302Z'
 labels: []
 dependencies: []
 ordinal: 194000
@@ -23,6 +23,9 @@ workflow_history:
     checked: {ac: [4, 5]}
   - at: '2026-12-25T09:20:54Z'
     checked: {ac: [1, 2, 3, 6, 7]}
+  - at: '2026-12-25T09:37:32Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -54,4 +57,12 @@ Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 
 Decided in spec 084 R4, for the operator to confirm before merge: the per-course accent choice is removed (one suite accent). Courses built before this change fail the new course gate until their Google Fonts links are removed.
+
+Operator, 2026-12-25, in chat, asked "Merge PR 179 (course), which removes the accent picker and publishes v2.4.0?": "Merge PR 179".
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The course template loads no external host, and the course gate no longer allows Google Fonts. styles.css maps every --color-* and --font-* token to its suite value in light and dark, held by test/codebase-to-course.suite-tokens.test.mjs. The per-course accent picker is removed. Each course ends with the stamp line. SKILL.md and design-system.md state the suite rule. Ships in v2.4.0. Courses built earlier fail the new gate until their Google Fonts links are removed; the built courses in this repo stay as built.
+<!-- SECTION:FINAL_SUMMARY:END -->
