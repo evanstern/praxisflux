@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T03:28:09.406Z",
+  "generatedAt": "2026-12-25T03:28:55.122Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4281,12 +4281,12 @@
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Tokens and base styles"
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Mark, stamp and usage rules"
         },
         {
@@ -4301,6 +4301,7 @@
         }
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }

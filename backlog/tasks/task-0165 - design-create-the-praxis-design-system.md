@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-25T03:22:45Z'
+updated_date: '2026-12-25T03:28:55Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-25T03:22:45.403Z'
+  content: '2026-12-25T03:28:55.068Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -22,6 +22,8 @@ workflow_history:
     checked: {ac: [2]}
   - at: '2026-12-25T03:05:48Z'
     checked: {ac: [3]}
+  - at: '2026-12-25T03:28:55Z'
+    checked: {ac: [4, 5]}
 ---
 
 ## Description
@@ -37,8 +39,8 @@ Spec: specs/081-praxis-design-system
 - [x] #1 The operator's scope choice is recorded on this card: explainer first, or the whole suite
 - [x] #2 Design rounds produce comparable options, and the operator's selection is recorded as a decision
 - [x] #3 A spec is written against the selected direction
-- [ ] #4 Spec phase: Tokens and base styles
-- [ ] #5 Spec phase: Mark, stamp and usage rules
+- [x] #4 Spec phase: Tokens and base styles
+- [x] #5 Spec phase: Mark, stamp and usage rules
 - [ ] #6 Spec phase: Consumers
 - [ ] #7 Spec phase: Policy, release and gates
 <!-- AC:END -->
@@ -66,5 +68,8 @@ Spec 081 drafted against the decision record (specs/081-praxis-design-system). S
 Spec 081 signed off (operator, 2026-12-24, in chat: "Sign off D1–D6"). D5: this task ships the foundation; three follow-up cards adopt it in explainer, architecture-explorer and codebase-to-course. Tier: sonnet (claude-sonnet-5-6), one implementer per tasks.md phase.
 
 Spec 081 R6 amended (operator, 2026-12-24, question card: "Graphics only, 3:1"): series colours are graphics only, never text, held to 3:1. Found by the phase 1 contrast test: light series-2 3.66, series-3 4.36, series-5 4.35 on --bg.
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Phase 1 committed 210e2d30, phase 2 committed d949dcfc.
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 <!-- SECTION:NOTES:END -->
