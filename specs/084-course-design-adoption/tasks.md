@@ -2,9 +2,9 @@
 
 ## Phase 1: Template and gate
 
-- [ ] T001 Remove the Google Fonts links and the `ACCENT_*` block from `references/_base.html`
-- [ ] T002 Remove the Google Fonts allowance from `gates/course.mjs`; update the gate test; add the failing-case test
-- [ ] T003 Update `build.sh` and `validate.mjs` for the removed placeholders
+- [x] T001 Remove the Google Fonts links and the `ACCENT_*` block from `references/_base.html`
+- [x] T002 Remove the Google Fonts allowance from `gates/course.mjs`; update the gate test; add the failing-case test
+- [x] T003 Update `build.sh` and `validate.mjs` for the removed placeholders
 
 ## Phase 2: Stylesheet
 

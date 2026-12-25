@@ -25,7 +25,6 @@ function courseHtml({ modules = 2, dots = modules, chat = true, flow = true, ext
     module_(i + 1, i === 0 ? `${chat ? '<div class="chat-window" id="c"></div>' : ""}${flow ? '<div class="flow-animation" data-steps=\'[]\'></div>' : ""}` : "")
   ).join("\n");
   return `<!doctype html><html><head><title>Fixture Course</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans">
 <link rel="stylesheet" href="styles.css">${external}</head>
 <body><nav>${navDots}</nav>${body}<script src="main.js"></script></body></html>`;
 }
@@ -39,7 +38,7 @@ function makeCourse(html, { chromeStamp = `chrome v${CHROME_VERSION} — inline 
   return dir;
 }
 
-test("course gate: complete fixture passes, Google Fonts allowed", (t) => {
+test("course gate: complete fixture passes", (t) => {
   const dir = makeCourse(courseHtml());
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const r = validateCourse(dir);
@@ -56,7 +55,14 @@ test("course gate: missing index.html fails with a build hint", (t) => {
   assert.ok(r.fails[0].includes("build.sh"), r.fails[0]);
 });
 
-test("course gate: a non-Google-Fonts external load fails", (t) => {
+test("course gate: a Google Fonts link fails", (t) => {
+  const dir = makeCourse(courseHtml({ external: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans">' }));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const r = validateCourse(dir);
+  assert.ok(r.fails.some((f) => f.includes("external")), JSON.stringify(r.fails));
+});
+
+test("course gate: an external script load fails", (t) => {
   const dir = makeCourse(courseHtml({ external: '<script src="https://cdn.example.com/x.js"></script>' }));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const r = validateCourse(dir);
