@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:16Z'
-updated_date: '2026-12-25T08:54:23Z'
+updated_date: '2026-12-25T09:00:53Z'
 field_updated_at:
   status: '2026-12-25T08:49:02.185Z'
   assignee: '2026-12-25T08:49:02.185Z'
-  content: '2026-12-25T08:54:23.456Z'
+  content: '2026-12-25T09:00:53.530Z'
 labels: []
 dependencies: []
 ordinal: 192000
@@ -19,6 +19,8 @@ workflow_history:
   - at: '2026-12-25T08:49:02Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-25T09:00:53Z'
+    checked: {ac: [4]}
 ---
 
 ## Description
@@ -34,7 +36,7 @@ Spec: specs/082-explainer-design-adoption
 - [ ] #1 Every --ex-* token in neutral.css takes its value from the suite palette, in light and dark
 - [ ] #2 A built explainer page shows the suite type, the mark and the stamp line, with one request and no console error
 - [ ] #3 All repo gates pass and the marketplace version rises
-- [ ] #4 Spec phase: Tokens
+- [x] #4 Spec phase: Tokens
 - [ ] #5 Spec phase: Shell
 - [ ] #6 Spec phase: Proof and release
 <!-- AC:END -->
@@ -43,4 +45,6 @@ Spec: specs/082-explainer-design-adoption
 
 <!-- SECTION:NOTES:BEGIN -->
 Claimed 2026-12-25 under docs/design/design-adoption-runbook.md. Worktree .worktrees/task-0167, branch task-0167-explainer-design-adoption.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 <!-- SECTION:NOTES:END -->

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T08:54:23.507Z",
+  "generatedAt": "2026-12-25T09:00:54.650Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4330,7 +4330,7 @@
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Tokens"
         },
         {
@@ -4343,6 +4343,9 @@
           "checked": false,
           "text": "Spec phase: Proof and release"
         }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }
   ]
