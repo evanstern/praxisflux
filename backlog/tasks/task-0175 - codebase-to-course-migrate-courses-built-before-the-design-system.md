@@ -1,0 +1,27 @@
+---
+id: TASK-0175
+title: 'codebase-to-course: migrate courses built before the design system'
+status: To Do
+assignee: []
+created_date: '2026-12-25T11:47:40Z'
+labels: []
+dependencies: []
+ordinal: 200000
+workflow_history:
+  - at: '2026-12-25T11:47:42Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Found in the design adoption sweep (TASK-0169, PR 179). Three defects. 1. Module HTML written for the old theme carries literal colours that reach only 3.3 to 4.4:1 on the new ground. 2. Courses built before 2.4.0 fail the new course gate until their Google Fonts links are removed. This includes docs/course/ and docs/courses/ in this repo. No CI job gates them. 3. A rebuild without C2C_REFERENCES or CLAUDE_PLUGIN_ROOT stamps no version. Area: codebase-to-course/skills/codebase-to-course/references/build.sh, gotchas.md, codebase-to-course/gates/course.mjs, docs/course/, docs/courses/.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The skill documents how to migrate an old course: remove external font links and replace literal colours with suite tokens
+- [ ] #2 The courses in docs/course/ and docs/courses/ pass the course gate, and every text pair reaches 4.5:1
+- [ ] #3 A rebuild with no plugin root set stamps the version, or fails with a message that names the variable to set
+- [ ] #4 All repo gates pass and the marketplace version rises
+<!-- AC:END -->
