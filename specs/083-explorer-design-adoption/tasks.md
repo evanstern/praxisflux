@@ -9,8 +9,8 @@
 
 ## Phase 2: Verification and gate
 
-- [ ] T005 Edit `references/verification.md` and `scripts/shoot.mjs`: light and dark screenshots, toggle check
-- [ ] T006 Add the gate test: a dark-mode site passes; an external host still fails
+- [x] T005 Edit `references/verification.md` and `scripts/shoot.mjs`: light and dark screenshots, toggle check
+- [x] T006 Add the gate test: a dark-mode site passes; an external host still fails
 
 ## Phase 3: Proof and release
 
