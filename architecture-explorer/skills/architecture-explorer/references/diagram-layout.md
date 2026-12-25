@@ -58,7 +58,7 @@ Use the same names at every level. A box's `node` must exist in the model; boxes
 
 ## Labels
 
-- 12.5px bold in a white pill 24px tall. Width ≈ 7px × characters + 14, plus 28 with a step number.
+- 12.5px bold in a `--card` pill 24px tall. Width ≈ 7px × characters + 14, plus 28 with a step number.
 - Put `lp` on a straight segment, at least 20px from any corner. It must not cover a box, group title, "Later" tag or another label.
 - In tight spots, move the label along its segment or shorten the text. Never let it overlap.
 - `n` step badges, at `t` only: label every edge of `flows[0]` with its number. The tour's `t.steps[].n` refers to these numbers.

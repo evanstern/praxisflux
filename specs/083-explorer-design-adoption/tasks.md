@@ -2,10 +2,10 @@
 
 ## Phase 1: References
 
-- [ ] T001 Rewrite `references/themes.md`: suite tokens light and dark, the role table, the custom theme rule
-- [ ] T002 Edit `references/site-spec.md`: both themes, the toggle, suite type, the stamp line, lit and selected rules, the dotted stage
-- [ ] T003 Edit `references/images.md` and `references/drawio-export.md`: suite palette, light values for exports
-- [ ] T004 Edit `SKILL.md` where it names the theme or the old palette; raise its `version:`
+- [x] T001 Rewrite `references/themes.md`: suite tokens light and dark, the role table, the custom theme rule
+- [x] T002 Edit `references/site-spec.md`: both themes, the toggle, suite type, the stamp line, lit and selected rules, the dotted stage
+- [x] T003 Edit `references/images.md` and `references/drawio-export.md`: suite palette, light values for exports
+- [x] T004 Edit `SKILL.md` where it names the theme or the old palette; raise its `version:`
 
 ## Phase 2: Verification and gate
 
