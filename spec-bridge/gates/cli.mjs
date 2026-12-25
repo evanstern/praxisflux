@@ -7,7 +7,7 @@
 //   node cli.mjs verify <root>     run declared project gates against ticked boxes (spec 050);
 //                                  exit 1 if any ticked box stands over a red/unrunnable gate.
 //                                  The mid-PR counterpart to the Done-eligible Stop-hook check —
-//                                  the sweep's per-phase loop and CI call it.
+//                                  run by hand; no skill, hook or CI step calls it.
 //   node cli.mjs plan <root>       the ordered `backlog task edit` commands that reconcile the
 //                                  board to the derived state (stdout; nothing on a reconciled
 //                                  board). Prints, NEVER executes — the sync skill runs them.

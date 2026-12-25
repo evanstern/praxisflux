@@ -1,6 +1,6 @@
 {
   "name": "codebase-to-course",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Turn any codebase into a beautiful, interactive single-page HTML course that teaches how the code works to non-technical people.",
   "author": {
     "name": "praxisflux maintainers"

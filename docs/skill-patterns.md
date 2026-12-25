@@ -68,8 +68,8 @@ verdict exits 2); the project-gate check adopts that exact posture — blocking 
 present, guaranteed only in CI. The cost of running real commands is contained the same way the
 rule is scoped: the Stop hook executes declared gates *only* when a linked spec is Done-eligible
 (the one bounded moment the answer changes an outcome — `node --test` here is ~5.7s, far too dear
-to pay every turn), and an explicit `cli.mjs verify` verb covers the mid-PR case for the sweep loop
-and CI.
+to pay every turn), and an explicit `cli.mjs verify` verb covers the mid-PR case when run by hand (no
+skill, hook or CI step calls it).
 
 *Repo-STATE self-checks gate the PR, never an intermediate action.* The rule above has a
 placement corollary that is easy to get wrong, because a repo-state check is usually *written*

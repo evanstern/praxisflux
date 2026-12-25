@@ -3,7 +3,7 @@ name: skill-patterns
 description: The shared authoring patterns for praxisflux plugins — phase-separated skills, the gate→work→gate skill shape, planted AGENTS.md, placement models, shared-vs-per-plugin split, and the new-plugin checklist
 kind: pattern
 sources:
-  - docs/skill-patterns.md@3d21e9519b3373abf521352174e1c8053271dcec
+  - docs/skill-patterns.md@db66a242eed26aace4654d1e523d62dbfc14a28a
   - scripts/new-plugin.mjs@e75ec6764c387af57902a6a2044acb2f123d988f
 ---
 
