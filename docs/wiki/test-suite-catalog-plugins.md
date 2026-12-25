@@ -4,7 +4,7 @@ description: Entry point for the plugin half of the per-file test-suite map, spl
 kind: pattern
 sources:
   - docs/wiki/test-suite-catalog-plugins-gates.md@78b41a74cc451ecece91ef14d990f199d12b64ce
-  - docs/wiki/test-suite-catalog-plugins-pipeline.md@5a3d1e7dde510442ef8e9ce090379cb21a0bc397
+  - docs/wiki/test-suite-catalog-plugins-pipeline.md@48fa289f3e4ea4014488a069a794c44c26ff5f07
 ---
 
 # Test suite — per-file coverage catalog (plugin gates & seams)

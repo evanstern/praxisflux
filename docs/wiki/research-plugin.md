@@ -3,7 +3,7 @@ name: research-plugin
 description: The research plugin — a three-phase thinking-vault pipeline (EMBED, QUERY, RENDER) with drop-anywhere vault detection, per-phase gates, and a self-containment Stop hook.
 kind: component
 sources:
-  - research/.claude-plugin/plugin.json@8a137fd6c6b912ca8851e8972057a64e8908021c
+  - research/.claude-plugin/plugin.json@105a4c807a29d68e8e4178aae5d2923fd9a65307
   - research/skills/research-vault/SKILL.md@0afc3f9ec9959df8f915a4abbae139050e0d830a
   - research/skills/analyze-vault/SKILL.md@21dfe778d9e636b65a2ba709f3e22d141dd3bc96
   - research/skills/vault-artifact/SKILL.md@9b39e43c091b0d4499716af05786a847ab141085

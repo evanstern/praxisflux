@@ -5,13 +5,13 @@ kind: pipeline
 sources:
   - scripts/build.mjs@2e4695ef2ef410b367a833c039c6cb6e72dc63a8
   - scripts/sync-lib.mjs@16abf2cc0d21f6cf2d038538820f3689a8ba1b72
-  - scripts/sync-shared.mjs@dd3bf81c969f0344ef36533282f6f36db1c199d1
+  - scripts/sync-shared.mjs@38b4aa5801ae0ab177279495c7cb1b4133ae4e73
   - scripts/gen-marketplace.mjs@8b603f138e19ea036f69c4838479cf82c1792db1
   - scripts/sync-version.mjs@b3159d494b176c18cadb7a60f6f1c01ef919a6d0
   - scripts/check-docs.mjs@655f58bb2848805d4045187a7df822d576c667fd
   - scripts/stop-docs.mjs@cd495cb1db7914d8acc779f05435af0d4a4217fd
   - .claude/settings.json@0c79587ada2088d326c3da3ac4ccfe9c8dcca53d
-  - .claude-plugin/marketplace.json@317f3deea430a42629039d5677e23e1f61a6d4e6
+  - .claude-plugin/marketplace.json@c6cb59bf40b8465a7e2e03888814fc1097fa86b2
   - .githooks/pre-commit@20f6d6e5d2471aa0640d8c6eccfbe238e60b473d
 ---
 
@@ -86,12 +86,13 @@ GitHub Action that runs `npx @praxisflux/gates@<pin>` at a pinned release tag. T
 runner (`scripts/run-gates.mjs`), the package contents, and the exit-code contract are
 described in [[gates-consumption-surface]].
 
-**Shared-region stamping** (`scripts/sync-shared.mjs`). Some shared content must live as a
-literal copy inside consumer files (a planted template can't import at runtime). `SYNCS` maps
+**Shared-region stamping** (`scripts/sync-shared.mjs`). Some shared content must be a
+literal copy in consumer files (a planted template can't import at runtime). `SYNCS` maps
 canonical sources to consumers: `praxisflux:{tokens,theme,mark-css,mark,stamp-css,stamp}` from
 `lib/html/base.html` and `praxisflux:tooltip-css`/`praxisflux:tooltip-js` from `lib/toolkit/tooltip.md`, stamped into
 `educate/templates/.template/deck.html`; and `praxisflux:handoff-protocol`,
-`docs/handoff-protocol.md` → `lib/handoff-protocol.md`. Regions are delimited by `<name>:start` /
+`docs/handoff-protocol.md` → `lib/handoff-protocol.md`. The course takes the
+mark and stamp regions. Regions are delimited by `<name>:start` /
 `<name>:end` marker lines; `extractRegion`/`stampRegion` copy the body between them. Default
 mode re-stamps every consumer; `--check` (via `driftReport`) exits 1 on any byte difference.
 

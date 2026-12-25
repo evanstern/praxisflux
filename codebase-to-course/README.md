@@ -13,6 +13,8 @@ visualizations, group-chat explainers, and quizzes that test application, not me
   the retired v1 side-by-side renderer. **Upgrading an existing course** is mechanical: copy the
   reference files over the course dir, `bash build.sh` (validates every translation block —
   1:1 note pairing + bracket balance — then reassembles), fix what's flagged, re-run the gate.
+  A course built before the praxis design system also needs a `_base.html` edit: remove the
+  Google Fonts links and the accent `<style>` block. The gate fails a course that loads them.
 
 Ported from the standalone repo `github.com/evanstern/codebase-to-course` (see
 `docs/design-inputs/codebase-to-course-plugin.md` for the migration plan). Upcoming slices make the

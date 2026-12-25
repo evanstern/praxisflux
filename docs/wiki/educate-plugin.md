@@ -3,7 +3,7 @@ name: educate-plugin
 description: Socratic learning-project plugin — plants a project AGENTS.md (with a CLAUDE.md pointer), orchestrates the lesson lifecycle, hands SPECs to build, and gates "done" on artifacts via a Stop hook.
 kind: component
 sources:
-  - educate/.claude-plugin/plugin.json@5386cb7cb61e06b905f94883dce2d1966ff0f669
+  - educate/.claude-plugin/plugin.json@3e684ee71cc91a1fc01390605c10c6274d7ae58e
   - educate/skills/start/SKILL.md@bf1bd56d768e0dc2384d2790d2071a1bc674fac5
   - educate/skills/lesson/SKILL.md@4288c0c92250a65b8ce962f60cc9e3537bc5cde6
   - educate/gates/dod.mjs@93d2523443d6b20cecd09712596128f3c2792922
@@ -53,7 +53,7 @@ lifecycle via `createLifecycle` from `lib/lifecycle.mjs`: `done` always requires
 + `rawNotes`; when `decksRequired` reads `definitionOfDone.decksStandardForEveryLesson` as
 set — array-or-flag tolerant like `isDelegated`, so an empty array does NOT require decks —
 `decked` and `done` also require `deck` + `guide`. `topicDoDProblems` additionally verifies any `deck.html` on
-disk with `checkHtml` from `lib/selfcontained.mjs` (no Google-Fonts exception) and checks
+disk with `checkHtml` from `lib/selfcontained.mjs` and checks
 cursor integrity. Gates never write; the mutating tracker is `scripts/progress.mjs`, whose
 `--sync` derives each lesson's `artifacts` map from disk and `--check` exits non-zero on
 problems.

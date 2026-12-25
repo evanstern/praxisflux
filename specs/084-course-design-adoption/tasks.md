@@ -21,5 +21,5 @@
 
 - [x] T009 Build a course in the scratchpad from the new references; the course gate passes; no external request; no console error
 - [x] T010 Save `course-light.png` and `course-dark.png` under `docs/design/praxis-design-system/adoption/`
-- [ ] T011 Update `docs/skill-patterns.md` §8, `README.md`, the plugin `README.md`; re-verify and re-pin the wiki notes
-- [ ] T012 Set the marketplace version to 2.2.0; all repo gates pass
+- [x] T011 Update `docs/skill-patterns.md` §8, `README.md`, the plugin `README.md`; re-verify and re-pin the wiki notes
+- [x] T012 Set the marketplace version to 2.2.0; all repo gates pass

@@ -48,9 +48,8 @@ Two heuristics only **warn**, never fail:
 - the page exceeds `substantialBytes` (default 6000) but contains no `<table>` — a data
   table is suggested so figures are auditable.
 
-There is no allowlist inside the module itself. Callers that permit an exception do so by
-neutralizing the URL before calling — e.g. the codebase-to-course course gate replaces
-Google Fonts URLs with a placeholder string before passing the HTML to `checkHtml`. The
+There is no allowlist inside the module itself. A caller that permits an exception must
+neutralize the URL before calling; the codebase-to-course course gate permits none. The
 module does not read `lib/html/base.html` or any other file; it operates purely on the
 string it is given.
 
