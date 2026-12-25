@@ -35,4 +35,4 @@ No. Use them as sketches.
 ## Follow-up task
 
 "design: draw the praxisflux and per-plugin marks as SVG". It depends on TASK-0165, which
-ships the ring. It is not carded yet. Carding it needs the operator's approval.
+ships the ring. It is carded as TASK-0170 (operator approval, 2026-12-24).
