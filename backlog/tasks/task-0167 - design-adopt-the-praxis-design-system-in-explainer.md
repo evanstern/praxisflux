@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:16Z'
-updated_date: '2026-12-25T09:06:50Z'
+updated_date: '2026-12-25T09:14:24Z'
 field_updated_at:
   status: '2026-12-25T08:49:02.185Z'
   assignee: '2026-12-25T08:49:02.185Z'
-  content: '2026-12-25T09:06:50.984Z'
+  content: '2026-12-25T09:14:24.551Z'
 labels: []
 dependencies: []
 ordinal: 192000
@@ -23,6 +23,8 @@ workflow_history:
     checked: {ac: [4]}
   - at: '2026-12-25T09:06:50Z'
     checked: {ac: [5]}
+  - at: '2026-12-25T09:14:24Z'
+    checked: {ac: [1, 2, 3, 6]}
 ---
 
 ## Description
@@ -35,12 +37,12 @@ Spec: specs/082-explainer-design-adoption
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every --ex-* token in neutral.css takes its value from the suite palette, in light and dark
-- [ ] #2 A built explainer page shows the suite type, the mark and the stamp line, with one request and no console error
-- [ ] #3 All repo gates pass and the marketplace version rises
+- [x] #1 Every --ex-* token in neutral.css takes its value from the suite palette, in light and dark
+- [x] #2 A built explainer page shows the suite type, the mark and the stamp line, with one request and no console error
+- [x] #3 All repo gates pass and the marketplace version rises
 - [x] #4 Spec phase: Tokens
 - [x] #5 Spec phase: Shell
-- [ ] #6 Spec phase: Proof and release
+- [x] #6 Spec phase: Proof and release
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -51,4 +53,8 @@ Claimed 2026-12-25 under docs/design/design-adoption-runbook.md. Worktree .workt
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Advisor: phase=unscheduled-implementer-phase-3 served=claude-fable-5-2 outcome=adopted
 <!-- SECTION:NOTES:END -->

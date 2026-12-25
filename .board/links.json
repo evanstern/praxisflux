@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T09:06:51.037Z",
+  "generatedAt": "2026-12-25T09:14:24.789Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4315,17 +4315,17 @@
       "acs": [
         {
           "index": 1,
-          "checked": false,
+          "checked": true,
           "text": "Every --ex-* token in neutral.css takes its value from the suite palette, in light and dark"
         },
         {
           "index": 2,
-          "checked": false,
+          "checked": true,
           "text": "A built explainer page shows the suite type, the mark and the stamp line, with one request and no console error"
         },
         {
           "index": 3,
-          "checked": false,
+          "checked": true,
           "text": "All repo gates pass and the marketplace version rises"
         },
         {
@@ -4340,11 +4340,12 @@
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Proof and release"
         }
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
