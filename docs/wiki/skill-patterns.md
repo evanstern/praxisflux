@@ -3,7 +3,7 @@ name: skill-patterns
 description: The shared authoring patterns for praxisflux plugins — phase-separated skills, the gate→work→gate skill shape, planted AGENTS.md, placement models, shared-vs-per-plugin split, and the new-plugin checklist
 kind: pattern
 sources:
-  - docs/skill-patterns.md@813b31524ddcd9c8a2a43207f804af9b50f0e80c
+  - docs/skill-patterns.md@73d82c561d9629e4b606d1a86e29db414547d990
   - scripts/new-plugin.mjs@e75ec6764c387af57902a6a2044acb2f123d988f
 ---
 
@@ -43,8 +43,13 @@ and this shape installs nothing (no hook, no AGENTS.md) into its target.
 (`lib/html/base.html`) and the content [[toolkit]]. Per-plugin: domain vocabulary
 (lifecycle state names), the knowledge model, and handoff payload schemas. Toolkit modules
 are optional enhancers — every skill referencing one must state an inline fallback and
-still work without it. Visual output shares the token *schema* and dark-mode contract;
-palette *values* and page shells stay per-plugin.
+still work without it. Visual output shares the token *schema* and dark-mode contract, and one
+suite palette defined in the `praxisflux:tokens` region of `lib/html/base.html` is every
+page-building plugin's default; page shells stay per-plugin. A project brand (explainer) and a
+custom theme (architecture-explorer) stay possible; type is system font stacks; `--series-*`
+colours are for graphics only. explainer, architecture-explorer and codebase-to-course have not
+adopted the palette yet (TASK-0167, TASK-0168, TASK-0169); the course keeps its warm palette and
+Google Fonts exception until TASK-0169.
 
 **Versioned course chrome (plugin-owned toolkit citizen).** A second kind of shared visual
 machinery doesn't fit the copy-into-every-plugin model: chrome that is heavy,

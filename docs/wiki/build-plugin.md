@@ -3,7 +3,7 @@ name: build-plugin
 description: Implementation-leg plugin — picks up a SPEC handed off via .handoff/, builds and verifies it by exercising the result, and returns findings as a response handoff for educate to fold back in. Skill-only by design (no gates, scripts, or hooks — the pdlc precedent); the round trip is enforced on the educate side.
 kind: component
 sources:
-  - build/.claude-plugin/plugin.json@67d7af3e849064ca1f7af5c031400e276c2bdb2f
+  - build/.claude-plugin/plugin.json@843de651655bea7096976fb4f0a415374b89d97c
   - build/README.md@d57819d243808c27217c5f44ff869674171658cb
   - build/skills/implement/SKILL.md@a2d19730dabe320fc6dc6b18fa00dbb30097edc8
 ---

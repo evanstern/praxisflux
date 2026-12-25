@@ -3,7 +3,7 @@ name: pdlc-plugin
 description: The pdlc plugin — suite-level installer plus the lifecycle's orchestrator; bootstrap plants the always-on PDLC grounding as a version-stamped AGENTS.md block, CLAUDE.md pointer (scripts/plant.mjs, whose --check exits 1 with a remedy line and is what a bump forces a re-plant against), stamps the .pdlc sentinel, gitignores .handoff/ (tracked, or local-only), opts into the peers (Backlog.md 2.0.5+ with consent-gated migration, Spec Kit, Jira) and two hooks.
 kind: component
 sources:
-  - pdlc/.claude-plugin/plugin.json@d85b52f0785dd5b78b2784552bdc0962fa6b57b2
+  - pdlc/.claude-plugin/plugin.json@8629e92b1d5966049bba69a3649f4d32c8ef6980
   - pdlc/README.md@24207a4c832710220b2fde7163431e60cc923763
   - pdlc/skills/bootstrap/SKILL.md@510282ce774cda0381bfbb683e6b35cab7803136
   - pdlc/skills/design-rounds/SKILL.md@406b5f179f289b822e821f1d05468f09cfc22bb7

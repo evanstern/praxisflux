@@ -6,6 +6,7 @@ sources:
   - test/build.test.mjs@198dd4cfd6387a14b73f80e7cbe21d79814b5c9a
   - test/build-npm.test.mjs@d66553f0777af4a75bd2dbee731ac05eab4dcedb
   - test/chassis.test.mjs@ac8c84d51a45092944c594967f81d4f7f533da81
+  - test/design-tokens.test.mjs@15d95b7b759cdb4735a1bf81dae81acf4cf416ab
   - test/check-docs.test.mjs@fcd9e2734dcdc3f3df44a8e0600a8c879badbdf1
   - test/gate-shim.test.mjs@94208086b0259173f5376d6589da130a39434838
   - test/gen-marketplace.test.mjs@933148b7299b7b68bf87bf8d19a79a61baac9f34
@@ -53,6 +54,8 @@ One bullet per `test/*.test.mjs` file:
 - `test/gate-shim.test.mjs` — every shipped Stop-hook shim's node-missing path
   (catalog-derived): with no resolvable node, `gate.sh` still exits 0 but emits its
   one-time stderr notice; the `TMPDIR` sentinel keeps later runs — and other shims — silent.
+- `test/design-tokens.test.mjs` — the `praxisflux:tokens` region of `lib/html/base.html`: text
+  pairs ≥4.5:1 and series colours ≥3:1 in both modes, duplicated theme blocks agree, no URL.
 - `test/gen-marketplace.test.mjs` — the generative catalog: an unregistered plugin dir gets
   a marketplace entry, hand-set category/tags survive, regeneration is idempotent, and the
   repo's own catalog is never stale.
