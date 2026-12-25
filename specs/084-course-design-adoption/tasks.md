@@ -8,9 +8,9 @@
 
 ## Phase 2: Stylesheet
 
-- [ ] T004 Rewrite the light and dark token blocks of `references/styles.css` from the R2 table
-- [ ] T005 Replace literal colours outside the token blocks with tokens; apply the code block rule (R3)
-- [ ] T006 Add `test/codebase-to-course.suite-tokens.test.mjs`: values match; contrast pairs pass (R6)
+- [x] T004 Rewrite the light and dark token blocks of `references/styles.css` from the R2 table
+- [x] T005 Replace literal colours outside the token blocks with tokens; apply the code block rule (R3)
+- [x] T006 Add `test/codebase-to-course.suite-tokens.test.mjs`: values match; contrast pairs pass (R6)
 
 ## Phase 3: Mark, stamp and rules text
 
