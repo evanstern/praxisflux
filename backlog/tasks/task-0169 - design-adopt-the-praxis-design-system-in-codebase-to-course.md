@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:18Z'
-updated_date: '2026-12-25T08:57:04Z'
+updated_date: '2026-12-25T09:05:09Z'
 field_updated_at:
   status: '2026-12-25T08:50:18.149Z'
   assignee: '2026-12-25T08:50:18.149Z'
-  content: '2026-12-25T08:57:04.112Z'
+  content: '2026-12-25T09:05:09.249Z'
 labels: []
 dependencies: []
 ordinal: 194000
@@ -19,6 +19,8 @@ workflow_history:
   - at: '2026-12-25T08:50:18Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-25T09:05:09Z'
+    checked: {ac: [4, 5]}
 ---
 
 ## Description
@@ -34,8 +36,8 @@ Spec: specs/084-course-design-adoption
 - [ ] #1 The course template loads no external host, and its gate fails a page that loads one
 - [ ] #2 A built course shows the suite type and ground in light and dark, with one request and no console error
 - [ ] #3 All repo gates pass and the marketplace version rises
-- [ ] #4 Spec phase: Template and gate
-- [ ] #5 Spec phase: Stylesheet
+- [x] #4 Spec phase: Template and gate
+- [x] #5 Spec phase: Stylesheet
 - [ ] #6 Spec phase: Mark, stamp and rules text
 - [ ] #7 Spec phase: Proof and release
 <!-- AC:END -->
@@ -44,4 +46,6 @@ Spec: specs/084-course-design-adoption
 
 <!-- SECTION:NOTES:BEGIN -->
 Claimed 2026-12-25 under docs/design/design-adoption-runbook.md. Worktree .worktrees/task-0169, branch task-0169-course-design-adoption.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 <!-- SECTION:NOTES:END -->
