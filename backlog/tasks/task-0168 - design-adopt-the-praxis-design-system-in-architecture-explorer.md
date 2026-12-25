@@ -1,15 +1,15 @@
 ---
 id: TASK-0168
 title: 'design: adopt the praxis design system in architecture-explorer'
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:17Z'
-updated_date: '2026-12-25T09:19:57Z'
+updated_date: '2026-12-25T09:30:03Z'
 field_updated_at:
-  status: '2026-12-25T08:49:36.925Z'
+  status: '2026-12-25T09:30:03.814Z'
   assignee: '2026-12-25T08:49:36.925Z'
-  content: '2026-12-25T09:19:57.440Z'
+  content: '2026-12-25T09:30:03.814Z'
 labels: []
 dependencies: []
 ordinal: 193000
@@ -23,6 +23,9 @@ workflow_history:
     checked: {ac: [4, 5]}
   - at: '2026-12-25T09:19:57Z'
     checked: {ac: [1, 2, 3, 6]}
+  - at: '2026-12-25T09:30:03Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -53,4 +56,12 @@ Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 
 Open for the operator: diagram text scales with the diagram and can render under 12px at 1280 wide (spec 083 R4). Existing layout rule; not changed here.
+
+Operator, 2026-12-25, in chat, after seeing the light and dark screenshots: "Merge PR 178".
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The explorer Neutral theme is the suite palette in light and dark. themes.md carries the token and role tables; site-spec.md requires both themes, a header toggle, suite type and the stamp line. shoot.mjs captures both themes, and the site gate test covers a dark-mode site. A proof site built to the new spec passed the gate with no console error. Ships in v2.3.0. Left as found: diagram text can render under 12px at 1280 wide.
+<!-- SECTION:FINAL_SUMMARY:END -->
