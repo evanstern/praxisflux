@@ -116,8 +116,8 @@ check reads**. Declare the project's gates in `.spec-bridge.json`:
   ordinary turns pay zero subprocess cost (`node --test` in this repo is ~5.7s, far too dear to
   run every turn). The blocking finding names **the phase, the box, and the failing gate**. The
   mid-PR case — a tick claiming greenness before the final phase — is served by the explicit
-  `cli.mjs verify <root>` verb (which holds mid-PR specs to `required` only), called by the sweep's
-  per-phase loop and CI.
+  `cli.mjs verify <root>` verb (which holds mid-PR specs to `required` only). Run it by hand: no
+  shipped skill, hook or CI step calls it.
 - **Advisory vs. blocking.** `CLAUDE.md` calls Stop hooks *advisory*, yet this check blocks; the
   two are reconciled, not in tension. "Advisory" names the hook's *optionality* — it may not be
   installed, and CI is what guarantees enforcement — not a promise it never blocks. `checkBridge`
