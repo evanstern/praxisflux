@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-25T03:05:48Z'
+updated_date: '2026-12-25T03:17:32Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-25T03:05:48.942Z'
+  content: '2026-12-25T03:17:32.198Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -62,4 +62,6 @@ Round 2 (2026-12-24): one option, D · Hybrid (docs/design/praxis-design-system/
 Decision (operator, 2026-12-24, in chat: "Yes, neutral grey"): option D hybrid on the Neutral grey ground is the praxis design direction. Record: docs/decisions/task-0165-praxis-design-system.md. Reference file: docs/design/praxis-design-system/round-2/d-hybrid.html. Next: claim a spec number and write the spec against the record.
 
 Spec 081 drafted against the decision record (specs/081-praxis-design-system). Status: draft, awaiting operator sign-off on D1-D6. No implementation dispatch before sign-off.
+
+Spec 081 signed off (operator, 2026-12-24, in chat: "Sign off D1–D6"). D5: this task ships the foundation; three follow-up cards adopt it in explainer, architecture-explorer and codebase-to-course. Tier: sonnet (claude-sonnet-5-6), one implementer per tasks.md phase.
 <!-- SECTION:NOTES:END -->

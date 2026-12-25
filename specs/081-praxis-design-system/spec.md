@@ -1,6 +1,6 @@
 # Spec 081: the praxis design system — foundation
 
-Task: TASK-0165. Status: **draft — awaiting operator sign-off on D1–D6**.
+Task: TASK-0165. Status: signed off (operator, 2026-12-24, in chat: "Sign off D1–D6" — D1–D6 as recommended).
 Decision record: `docs/decisions/task-0165-praxis-design-system.md` (operator, 2026-12-24:
 "Yes, neutral grey"). Reference file: `docs/design/praxis-design-system/round-2/d-hybrid.html`
 with the Ground switch on "Neutral grey". The reference file is the visual source of truth.
@@ -12,9 +12,9 @@ Four plugins build pages: explainer, architecture-explorer, codebase-to-course a
 its own token names and its own type. No praxis identity exists. The operator chose one
 direction for the whole suite. Nothing in the repo carries that direction yet.
 
-## Decisions for sign-off
+## Decisions (signed off)
 
-Each decision has a recommendation. The requirements below assume the recommendations.
+The operator accepted every recommendation below.
 
 - **D1 — Palette policy.** `docs/skill-patterns.md` §8 says palette values stay per-plugin.
   *Recommended:* one suite palette, defined once in `lib/html/base.html`. Every page-building
