@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-25T02:57:26Z'
+updated_date: '2026-12-25T03:05:48Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-25T02:57:26.097Z'
+  content: '2026-12-25T03:05:48.942Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -20,19 +20,27 @@ workflow_history:
     checked: {ac: [1]}
   - at: '2026-12-25T02:57:26Z'
     checked: {ac: [2]}
+  - at: '2026-12-25T03:05:48Z'
+    checked: {ac: [3]}
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The operator wants a praxis design system (requested 2026-12-24). The scope is open: explainer brand first, or one system for every page-building plugin (explainer, architecture-explorer, codebase-to-course, research vault-artifact). The deliverable is not knowable until the operator picks a direction. Run this task through pdlc:design-rounds.
+
+Spec: specs/081-praxis-design-system
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The operator's scope choice is recorded on this card: explainer first, or the whole suite
 - [x] #2 Design rounds produce comparable options, and the operator's selection is recorded as a decision
-- [ ] #3 A spec is written against the selected direction
+- [x] #3 A spec is written against the selected direction
+- [ ] #4 Spec phase: Tokens and base styles
+- [ ] #5 Spec phase: Mark, stamp and usage rules
+- [ ] #6 Spec phase: Consumers
+- [ ] #7 Spec phase: Policy, release and gates
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -52,4 +60,6 @@ Round 1 feedback (operator, 2026-12-24, in chat): no single option chosen; a hyb
 Round 2 (2026-12-24): one option, D · Hybrid (docs/design/praxis-design-system/round-2/d-hybrid.html), built from the operator's round 1 feedback: Ledger type and spacing, Chassis grey ground, lines and dotted grid, Loop ring as mark and stage indicator. Carries a Ground switch (Neutral grey / Cool slate), four palettes. Lit = accent, selected = ink with corner handles. Lowest declared text contrast 4.98:1. Known issues: the fixed switch bar covers part of the swatch grid; the bad status colour sits close to the vermilion accent. Asked of the operator: accept D or name changes, and pick a ground.
 
 Decision (operator, 2026-12-24, in chat: "Yes, neutral grey"): option D hybrid on the Neutral grey ground is the praxis design direction. Record: docs/decisions/task-0165-praxis-design-system.md. Reference file: docs/design/praxis-design-system/round-2/d-hybrid.html. Next: claim a spec number and write the spec against the record.
+
+Spec 081 drafted against the decision record (specs/081-praxis-design-system). Status: draft, awaiting operator sign-off on D1-D6. No implementation dispatch before sign-off.
 <!-- SECTION:NOTES:END -->
