@@ -20,7 +20,8 @@ presentation attributes — use literal values.*
    can't follow the theme, pick colors that read on BOTH light and dark backgrounds, or give
    the figure its own contrasting panel. (`var()` does work in a `style=""` attribute or CSS
    rule targeting SVG elements — but only for properties CSS controls, and it's easy to get
-   this half-right; literals are the predictable path.)
+   this half-right; literals are the predictable path.) On a suite-palette page, colour chart and
+   diagram shapes through CSS classes that read the `--series-*` tokens.
 
 3. **Size for reflow:** `width:100%; height:auto` on the `<svg>` plus a `viewBox` — never fixed
    pixel width/height attributes alone, or the figure won't scale with its container.

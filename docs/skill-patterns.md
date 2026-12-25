@@ -162,16 +162,45 @@ references one must state a one-line inline fallback and still function when the
 missing, define terms in parentheses on first use."* A skill that breaks without the toolkit has
 made it plumbing — move that part into `lib/` proper or inline it.
 
-**Design policy: shared token schema, per-plugin palettes.** All visual output uses the same CSS
-custom-property *names* and the same dark-mode contract (light default; dark via both
-`@media (prefers-color-scheme: dark)` and `:root[data-theme=…]`; an auto→light→dark toggle) —
-`lib/html/base.html` is the canonical spelling. Palette *values* stay per-plugin: educate and
-research share the praxisflux palette; codebase-to-course keeps its warm palette and its documented
-Google Fonts exception. Toolkit snippets are written against the token names only, so they inherit
-whichever palette the consuming page defines. HTML page *shells* remain per-plugin — the earlier
-decision (docs/design-inputs/codebase-to-course-plugin.md) not to fold the course's `_base.html` into
-`lib/html/base.html` stands; what's shared is the token schema and the content modules, not the
-page skeleton.
+**Design policy: one suite palette.** All visual output uses the same dark-mode contract: light
+default; dark via both `@media (prefers-color-scheme: dark)` and `:root[data-theme=…]`; an
+auto→light→dark toggle. The praxis design system defines one suite palette, once, in the
+`praxisflux:tokens` region of `lib/html/base.html`. Every page-building plugin uses that palette as
+its default.
+
+- **Token names.** The bare names (`--bg`, `--card`, `--ink`, …) are the canonical schema. explainer
+  (`--ex-*`) and codebase-to-course (`--color-*`) keep their own names and map them to suite values.
+- **Overrides.** A project brand (explainer) and a custom theme (architecture-explorer) stay
+  possible.
+- **Type.** Pages use system font stacks only (`--serif`, `--sans`, `--mono`).
+- **Series colours.** `--series-1` … `--series-5` are for graphics only: bars, lines and fills. They
+  are never text colours.
+- **Mark and stamp.** The five-segment ring and the stamp line live in `lib/html/base.html`, in the
+  regions `praxisflux:mark-css`, `praxisflux:mark`, `praxisflux:stamp-css` and `praxisflux:stamp`.
+  The mark markup sits inside the stamp markup.
+
+To change a suite value or a stamped region:
+
+1. Edit the region in `lib/html/base.html`.
+2. Run `node scripts/sync-shared.mjs`.
+3. Run `node scripts/sync-lib.mjs`.
+4. Run `node --test`. `test/design-tokens.test.mjs` checks the contrast pairs.
+
+The usage rules are in [`lib/toolkit/praxis-design.md`](../lib/toolkit/praxis-design.md). The
+decision and its rejected options are in
+[`docs/decisions/task-0165-praxis-design-system.md`](./decisions/task-0165-praxis-design-system.md).
+
+**Adoption status.** The educate deck template and research `vault-artifact` pages use the suite
+palette. explainer, architecture-explorer and codebase-to-course have **not** adopted it yet.
+TASK-0167 (explainer), TASK-0168 (architecture-explorer) and TASK-0169 (codebase-to-course) do that.
+Until then, codebase-to-course keeps its warm palette and its documented Google Fonts exception;
+TASK-0169 removes the exception.
+
+Toolkit snippets are written against the token names only, so they inherit whichever palette the
+consuming page defines. HTML page *shells* remain per-plugin — the earlier decision
+(docs/design-inputs/codebase-to-course-plugin.md) not to fold the course's `_base.html` into
+`lib/html/base.html` stands; what's shared is the token schema, the default palette and the content
+modules, not the page skeleton.
 
 **Versioned course chrome (plugin-owned toolkit citizen).** A second kind of shared visual
 machinery doesn't fit the copy-into-every-plugin model: codebase-to-course's course chrome

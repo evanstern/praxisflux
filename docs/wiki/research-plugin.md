@@ -3,11 +3,11 @@ name: research-plugin
 description: The research plugin — a three-phase thinking-vault pipeline (EMBED, QUERY, RENDER) with drop-anywhere vault detection, per-phase gates, and a self-containment Stop hook.
 kind: component
 sources:
-  - research/.claude-plugin/plugin.json@3b36edc2c10d80023051fbaeddebd327c559b097
+  - research/.claude-plugin/plugin.json@8a137fd6c6b912ca8851e8972057a64e8908021c
   - research/skills/research-vault/SKILL.md@0afc3f9ec9959df8f915a4abbae139050e0d830a
   - research/skills/analyze-vault/SKILL.md@21dfe778d9e636b65a2ba709f3e22d141dd3bc96
-  - research/skills/vault-artifact/SKILL.md@5acdf892fd0c9c177a7fa0548529db8ca2d0ec14
-  - research/skills/vault-artifact/references/artifact-layer.md@f259a912deb9ac3f00d653b1ddb20474d02ef5d7
+  - research/skills/vault-artifact/SKILL.md@9b39e43c091b0d4499716af05786a847ab141085
+  - research/skills/vault-artifact/references/artifact-layer.md@069745c2b865f333742c1e2d2432d907740fd9a6
   - research/gates/branch.mjs@2b9a189c7dc5b26ca2547a7c8d08997b71e00054
   - research/gates/analysis.mjs@9c6f3ee0aa53fc304cfaadc25c8513fe6b371325
   - research/gates/artifact.mjs@263460ba65fa0802dbdb9e46b4c81476be8f7b21
@@ -33,7 +33,10 @@ across an existing branch and writes an opinionated `Analysis-<Slug>.md` (`type:
 with a verdict, reasoning, tradeoffs, and a Basis citing the corpus. `vault-artifact` (RENDER)
 optionally turns one analysis into a self-contained, theme-aware HTML briefing
 (`<slug>-briefing.html`), built per `references/artifact-layer.md` on the shared
-`lib/html/base.html` foundation, verdict first, every number traced to the branch. Each phase
+`lib/html/base.html` foundation, verdict first, every number traced to the branch. A briefing takes
+every colour from the suite tokens (series tokens for graphics only, never text) and the
+`--serif`/`--sans`/`--mono` stacks; the usage rules are `lib/toolkit/praxis-design.md`, with an
+inline fallback. Each phase
 opens by running the previous phase's gate as a precondition and refuses to do the earlier
 phase's work itself.
 

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>praxis design system — round 1 — C · Loop</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --px-bg:#FBF8F3;
+  --px-surface:#FFFFFF;
+  --px-sunken:#F3EEE6;
+  --px-ink:#27221C;
+  --px-ink-muted:#6A6156;
+  --px-line:#DDD5C9;
+  --px-line-strong:#8F8576;
+  --px-accent:#4C1D95;
+  --px-accent-ink:#FFFFFF;
+  --px-accent-bg:#EDE7FB;
+  --px-focus:#4C1D95;
+  --px-on-stage:#FFFFFF;
+  --px-stage-ground:#08596B;
+  --px-stage-ground-bg:#DAF1F2;
+  --px-stage-plan:#0B62CC;
+  --px-stage-plan-bg:#E0ECFC;
+  --px-stage-build:#A4500F;
+  --px-stage-build-bg:#FBE8D4;
+  --px-stage-gate:#4C1D95;
+  --px-stage-gate-bg:#EDE7FB;
+  --px-stage-teach:#C2127E;
+  --px-stage-teach-bg:#FCE3F0;
+  --px-good:#2E6B0F;
+  --px-good-bg:#E6F3D6;
+  --px-caution:#775400;
+  --px-caution-bg:#FFF1BF;
+  --px-bad:#AD1F1F;
+  --px-bad-bg:#FDE5E1;
+  --px-later:#6A6156;
+  --px-later-bg:#EFEAE2;
+  --px-shadow:#E6DED2;
+  /* aliases: the five stage hues are the five series colours */
+  --px-series-1:var(--px-stage-ground);
+  --px-series-2:var(--px-stage-plan);
+  --px-series-3:var(--px-stage-build);
+  --px-series-4:var(--px-stage-gate);
+  --px-series-5:var(--px-stage-teach);
+  /* type */
+  --px-font-sans:ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",sans-serif;
+  --px-font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --px-text-display:3.5rem;
+  --px-text-title:2.5rem;
+  --px-text-heading:1.75rem;
+  --px-text-sub:1.25rem;
+  --px-text-body:1.0625rem;
+  --px-text-small:0.875rem;
+  --px-text-micro:0.75rem;
+  --px-text-mono:0.875rem;
+  /* space */
+  --px-space-1:4px;--px-space-2:8px;--px-space-3:12px;--px-space-4:16px;
+  --px-space-5:24px;--px-space-6:32px;--px-space-7:48px;--px-space-8:72px;
+  /* radius */
+  --px-radius-xs:6px;--px-radius-sm:10px;--px-radius-md:14px;--px-radius-lg:16px;--px-radius-pill:999px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --px-bg:#1B1815;
+    --px-surface:#25211D;
+    --px-sunken:#141210;
+    --px-ink:#F4EEE5;
+    --px-ink-muted:#B8AEA1;
+    --px-line:#40392F;
+    --px-line-strong:#857A6C;
+    --px-accent:#D1C9FF;
+    --px-accent-ink:#1B1530;
+    --px-accent-bg:#2C2548;
+    --px-focus:#D1C9FF;
+    --px-on-stage:#1B1815;
+    --px-stage-ground:#72EEDD;
+    --px-stage-ground-bg:#12342F;
+    --px-stage-plan:#6FAEFC;
+    --px-stage-plan-bg:#182C4A;
+    --px-stage-build:#FFC078;
+    --px-stage-build-bg:#3F2A12;
+    --px-stage-gate:#D1C9FF;
+    --px-stage-gate-bg:#2C2548;
+    --px-stage-teach:#FA7FAB;
+    --px-stage-teach-bg:#44192C;
+    --px-good:#A8DC5C;
+    --px-good-bg:#253516;
+    --px-caution:#F2D24B;
+    --px-caution-bg:#3B2F0A;
+    --px-bad:#FF7F6E;
+    --px-bad-bg:#4A1B17;
+    --px-later:#B8AEA1;
+    --px-later-bg:#302B25;
+    --px-shadow:#0E0C0A;
+  }
+}
+:root[data-theme="dark"]{
+  --px-bg:#1B1815;
+  --px-surface:#25211D;
+  --px-sunken:#141210;
+  --px-ink:#F4EEE5;
+  --px-ink-muted:#B8AEA1;
+  --px-line:#40392F;
+  --px-line-strong:#857A6C;
+  --px-accent:#D1C9FF;
+  --px-accent-ink:#1B1530;
+  --px-accent-bg:#2C2548;
+  --px-focus:#D1C9FF;
+  --px-on-stage:#1B1815;
+  --px-stage-ground:#72EEDD;
+  --px-stage-ground-bg:#12342F;
+  --px-stage-plan:#6FAEFC;
+  --px-stage-plan-bg:#182C4A;
+  --px-stage-build:#FFC078;
+  --px-stage-build-bg:#3F2A12;
+  --px-stage-gate:#D1C9FF;
+  --px-stage-gate-bg:#2C2548;
+  --px-stage-teach:#FA7FAB;
+  --px-stage-teach-bg:#44192C;
+  --px-good:#A8DC5C;
+  --px-good-bg:#253516;
+  --px-caution:#F2D24B;
+  --px-caution-bg:#3B2F0A;
+  --px-bad:#FF7F6E;
+  --px-bad-bg:#4A1B17;
+  --px-later:#B8AEA1;
+  --px-later-bg:#302B25;
+  --px-shadow:#0E0C0A;
+}
+:root[data-theme="light"]{
+  --px-bg:#FBF8F3;
+  --px-surface:#FFFFFF;
+  --px-sunken:#F3EEE6;
+  --px-ink:#27221C;
+  --px-ink-muted:#6A6156;
+  --px-line:#DDD5C9;
+  --px-line-strong:#8F8576;
+  --px-accent:#4C1D95;
+  --px-accent-ink:#FFFFFF;
+  --px-accent-bg:#EDE7FB;
+  --px-focus:#4C1D95;
+  --px-on-stage:#FFFFFF;
+  --px-stage-ground:#08596B;
+  --px-stage-ground-bg:#DAF1F2;
+  --px-stage-plan:#0B62CC;
+  --px-stage-plan-bg:#E0ECFC;
+  --px-stage-build:#A4500F;
+  --px-stage-build-bg:#FBE8D4;
+  --px-stage-gate:#4C1D95;
+  --px-stage-gate-bg:#EDE7FB;
+  --px-stage-teach:#C2127E;
+  --px-stage-teach-bg:#FCE3F0;
+  --px-good:#2E6B0F;
+  --px-good-bg:#E6F3D6;
+  --px-caution:#775400;
+  --px-caution-bg:#FFF1BF;
+  --px-bad:#AD1F1F;
+  --px-bad-bg:#FDE5E1;
+  --px-later:#6A6156;
+  --px-later-bg:#EFEAE2;
+  --px-shadow:#E6DED2;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--px-bg);color:var(--px-ink);font:400 var(--px-text-body)/1.55 var(--px-font-sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-0.015em;font-weight:800;text-wrap:balance}
+code,pre,kbd{font-family:var(--px-font-mono);font-size:var(--px-text-mono)}
+a{color:var(--px-accent);font-weight:650;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible,.is-focus{outline:3px solid var(--px-focus);outline-offset:3px}
+.on-solid :focus-visible{outline-color:var(--st-on)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:1248px;margin:0 auto;padding:var(--px-space-5) var(--px-space-5) var(--px-space-8)}
+.muted{color:var(--px-ink-muted)}
+.small{font-size:var(--px-text-small)}
+
+/* stage scoping: colour says where in the loop you are */
+.is-ground{--st:var(--px-stage-ground);--st-bg:var(--px-stage-ground-bg);--st-on:var(--px-on-stage)}
+.is-plan{--st:var(--px-stage-plan);--st-bg:var(--px-stage-plan-bg);--st-on:var(--px-on-stage)}
+.is-build{--st:var(--px-stage-build);--st-bg:var(--px-stage-build-bg);--st-on:var(--px-on-stage)}
+.is-gate{--st:var(--px-stage-gate);--st-bg:var(--px-stage-gate-bg);--st-on:var(--px-on-stage)}
+.is-teach{--st:var(--px-stage-teach);--st-bg:var(--px-stage-teach-bg);--st-on:var(--px-on-stage)}
+.is-neutral{--st:var(--px-ink);--st-bg:var(--px-sunken);--st-on:var(--px-bg)}
+
+/* ============ ICONS + RING ============ */
+.ico{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico .dot{fill:currentColor;stroke:none}
+.ico .dash{stroke-dasharray:3.2 3.4}
+.ring{flex:none;display:block}
+.ring .arc{fill:none;stroke:var(--px-line-strong);stroke-linecap:round}
+.ring .arc:not(.on){stroke-width:2.4}
+.ring.mono .arc{stroke:var(--st-on)}
+.ring .a-ground.on{stroke:var(--px-stage-ground)}
+.ring .a-plan.on{stroke:var(--px-stage-plan)}
+.ring .a-build.on{stroke:var(--px-stage-build)}
+.ring .a-gate.on{stroke:var(--px-stage-gate)}
+.ring .a-teach.on{stroke:var(--px-stage-teach)}
+.ring.mono .arc.on{stroke:var(--st-on)}
+
+/* ============ CHIPS ============ */
+/* stage chip = place: full pill, ring mark, no border */
+.stage-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:var(--px-radius-pill);background:var(--st-bg);color:var(--st);font-size:var(--px-text-small);font-weight:750;line-height:1.3;white-space:nowrap}
+.on-solid .stage-chip,.stage-chip.inv{background:var(--st-on);color:var(--st)}
+.stage-chip.solid{background:var(--st);color:var(--st-on);padding-left:12px}
+/* status chip = state: squared tag, border, shape icon */
+.status{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 7px;border-radius:var(--px-radius-xs);border:2px solid currentColor;font-size:var(--px-text-small);font-weight:750;line-height:1.3;white-space:nowrap}
+.status.good{color:var(--px-good);background:var(--px-good-bg)}
+.status.caution{color:var(--px-caution);background:var(--px-caution-bg)}
+.status.bad{color:var(--px-bad);background:var(--px-bad-bg)}
+.status.later{color:var(--px-later);background:var(--px-later-bg);border-style:dashed}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:var(--px-radius-md);border:2px solid transparent;font-size:1rem;font-weight:750;line-height:1.2;text-decoration:none}
+.btn.primary{background:var(--px-accent);color:var(--px-accent-ink)}
+.btn.secondary{background:var(--px-surface);color:var(--px-accent);border-color:var(--px-accent)}
+.btn[disabled]{background:var(--px-sunken);color:var(--px-ink-muted);border:2px dashed var(--px-line-strong);cursor:not-allowed}
+.btn.primary:hover:not([disabled]){filter:brightness(1.12)}
+.btn.secondary:hover:not([disabled]){background:var(--px-accent-bg)}
+.field{min-height:44px;padding:8px 14px;border-radius:var(--px-radius-md);border:2px solid var(--px-line-strong);background:var(--px-surface);color:var(--px-ink);font:inherit;width:100%;max-width:260px}
+
+/* ============ SECTION BAND (colour-block header) ============ */
+.section{margin-top:var(--px-space-8)}
+.band{display:flex;align-items:center;gap:var(--px-space-4);flex-wrap:wrap;padding:18px var(--px-space-5);border-radius:var(--px-radius-lg);background:var(--st);color:var(--st-on)}
+.band h2{font-size:var(--px-text-heading)}
+.band .why{flex:1 1 320px;font-size:var(--px-text-small);line-height:1.45;max-width:62ch}
+.band .stage-chip{margin-left:auto}
+.badge{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--px-radius-md);background:var(--st-on);color:var(--st);font-weight:800;font-size:1.25rem;line-height:1}
+.frame{margin-top:var(--px-space-4);border:1px solid var(--px-line);border-radius:var(--px-radius-lg);background:var(--px-surface);overflow:clip;box-shadow:0 4px 0 var(--px-shadow)}
+.plain{margin-top:var(--px-space-4)}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x:focus-visible{outline-offset:-3px}
+
+/* ============ 1 MASTHEAD ============ */
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--px-space-7);align-items:center;padding:var(--px-space-6) 0 var(--px-space-5)}
+.mast-top{display:flex;align-items:center;justify-content:space-between;gap:var(--px-space-4);flex-wrap:wrap}
+.optlabel{font-weight:750;font-size:var(--px-text-small);color:var(--px-ink-muted)}
+.theme{display:inline-flex;padding:4px;gap:2px;border-radius:var(--px-radius-pill);background:var(--px-sunken);border:1px solid var(--px-line)}
+.theme button{border:0;background:transparent;padding:6px 14px;border-radius:var(--px-radius-pill);font-size:var(--px-text-small);font-weight:700;color:var(--px-ink-muted);min-height:32px}
+.theme button[aria-pressed="true"]{background:var(--px-ink);color:var(--px-bg)}
+.wordmark{display:flex;align-items:center;gap:14px;font-size:clamp(3.5rem,9vw,6rem);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin-top:var(--px-space-5)}
+.wordmark .ring{width:0.78em;height:0.78em}
+.tagline{font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin-top:var(--px-space-4);max-width:24ch;text-wrap:balance}
+.claims{margin-top:var(--px-space-6);display:grid;gap:var(--px-space-3);max-width:70ch}
+.claims li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:var(--px-space-3);align-items:baseline}
+.claims .k{font-weight:800;font-size:var(--px-text-small)}
+.claims .k.thesis{color:var(--px-accent)}
+.bigring{width:100%;max-width:300px;height:auto;justify-self:center}
+.bigring .seg{fill:none;stroke-width:36;stroke-linecap:round}
+.bigring .s-ground{stroke:var(--px-stage-ground)}
+.bigring .s-plan{stroke:var(--px-stage-plan)}
+.bigring .s-build{stroke:var(--px-stage-build)}
+.bigring .s-gate{stroke:var(--px-stage-gate)}
+.bigring .s-teach{stroke:var(--px-stage-teach)}
+.bigring .tp{fill:none;stroke:none}
+.bigring .lbl{fill:var(--px-on-stage);font:800 15px var(--px-font-sans);letter-spacing:0.01em}
+.bigring .mid{fill:var(--px-ink);font:800 17px var(--px-font-sans);text-anchor:middle}
+.bigring .mid2{fill:var(--px-ink-muted);font:600 13px var(--px-font-sans);text-anchor:middle}
+.bigring .chev{fill:none;stroke:var(--px-ink-muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4);margin-top:var(--px-space-5)}
+.rule{padding:var(--px-space-4) var(--px-space-5);border-radius:var(--px-radius-lg);background:var(--px-surface);border:1px solid var(--px-line)}
+.rule h3{font-size:1.0625rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.rule p{font-size:var(--px-text-small);line-height:1.5;color:var(--px-ink-muted)}
+.map{margin-top:var(--px-space-4);display:flex;flex-wrap:wrap;gap:var(--px-space-2) var(--px-space-5);font-size:var(--px-text-small);align-items:center}
+.map span.pair{display:inline-flex;align-items:center;gap:8px}
+
+/* ============ 2 TOKENS ============ */
+.tok-group{margin-top:var(--px-space-5)}
+.tok-group>h3{font-size:1.0625rem;margin-bottom:var(--px-space-3)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--px-space-3)}
+.sw{display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--px-space-3);align-items:center;padding:8px;border-radius:var(--px-radius-md);background:var(--px-surface);border:1px solid var(--px-line)}
+.sw .chip{width:52px;height:52px;border-radius:var(--px-radius-sm);border:1px solid var(--px-line-strong)}
+.sw code{display:block;font-size:0.8125rem;line-height:1.35;overflow-wrap:anywhere}
+.sw .hex{color:var(--px-ink-muted)}
+.sw .alias{color:var(--px-ink-muted);font-size:var(--px-text-micro)}
+.type-spec{display:grid;gap:0;border:1px solid var(--px-line);border-radius:var(--px-radius-lg);background:var(--px-surface);overflow:clip}
+.type-spec>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:var(--px-space-5);align-items:center;padding:var(--px-space-4) var(--px-space-5);border-top:1px solid var(--px-line)}
+.type-spec>div:first-child{border-top:0}
+.type-spec .meta{font-family:var(--px-font-mono);font-size:var(--px-text-micro);line-height:1.5;color:var(--px-ink-muted);overflow-wrap:anywhere}
+.type-spec .meta b{display:block;color:var(--px-ink);font-family:var(--px-font-sans);font-size:var(--px-text-small);font-weight:800}
+.t-display{font-size:var(--px-text-display);font-weight:800;letter-spacing:-0.035em;line-height:1.02}
+.t-heading{font-size:var(--px-text-heading);font-weight:800;letter-spacing:-0.015em;line-height:1.12}
+.t-body{font-size:var(--px-text-body);line-height:1.55}
+.t-small{font-size:var(--px-text-small);line-height:1.5}
+.t-mono{font-family:var(--px-font-mono);font-size:var(--px-text-mono)}
+.scales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--px-space-5)}
+.scale-card{padding:var(--px-space-5);border:1px solid var(--px-line);border-radius:var(--px-radius-lg);background:var(--px-surface)}
+.scale-card h3{font-size:1.0625rem;margin-bottom:var(--px-space-4)}
+.sp-row{display:grid;grid-template-columns:132px 44px minmax(0,1fr);align-items:center;gap:var(--px-space-3);font-family:var(--px-font-mono);font-size:var(--px-text-micro);padding:3px 0}
+.sp-row i{display:block;height:16px;border-radius:4px;background:var(--px-accent)}
+.rad-row{display:flex;flex-wrap:wrap;gap:var(--px-space-4)}
+.rad{display:grid;gap:6px;justify-items:start;font-family:var(--px-font-mono);font-size:var(--px-text-micro)}
+.rad i{display:block;width:84px;height:56px;background:var(--px-accent-bg);border:2px solid var(--px-accent)}
+
+/* ============ shared content components ============ */
+.callout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--px-space-3);padding:var(--px-space-4) var(--px-space-5);border-radius:var(--px-radius-lg);background:var(--px-sunken);border:2px solid var(--px-line-strong)}
+.callout .ico{width:26px;height:26px;margin-top:1px}
+.callout .lab{display:block;font-weight:800;font-size:var(--px-text-small);margin-bottom:2px}
+.callout p{color:var(--px-ink);font-size:1rem;line-height:1.5}
+.callout.caution{background:var(--px-caution-bg);border-color:var(--px-caution);border-style:solid;border-left-width:10px}
+.callout.caution .ico,.callout.caution .lab{color:var(--px-caution)}
+.callout.good{background:var(--px-good-bg);border-color:var(--px-good)}
+.callout.good .ico,.callout.good .lab{color:var(--px-good)}
+.callout.default{border-style:solid;border-color:var(--px-line-strong)}
+.callout.default .ico,.callout.default .lab{color:var(--px-ink-muted)}
+
+/* ============ 3 EXPLAINER ============ */
+.ex-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--px-space-4);flex-wrap:wrap;padding:12px var(--px-space-5);background:var(--px-surface);border-bottom:1px solid var(--px-line)}
+.ex-top .title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem}
+.ex-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.ex-nav a{padding:6px 14px;border-radius:var(--px-radius-pill);color:var(--px-ink-muted);text-decoration:none;font-size:var(--px-text-small);font-weight:700}
+.ex-nav a:hover{background:var(--px-sunken);color:var(--px-ink)}
+.ex-nav a[aria-current]{background:var(--st-bg);color:var(--st)}
+.ex-body{padding:var(--px-space-7) var(--px-space-7) var(--px-space-7);display:grid;gap:var(--px-space-6)}
+.ex-hero h1{font-size:var(--px-text-title);margin-top:var(--px-space-3);letter-spacing:-0.03em}
+.ex-hero .lede{margin-top:var(--px-space-3);font-size:var(--px-text-sub);line-height:1.45;max-width:56ch;color:var(--px-ink-muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4)}
+.stat{padding:var(--px-space-5);border-radius:var(--px-radius-lg);background:var(--st-bg)}
+.stat b{display:block;font-size:3rem;line-height:1;font-weight:800;letter-spacing:-0.03em;color:var(--st);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4)}
+.card{display:block;padding:var(--px-space-5);border-radius:var(--px-radius-lg);border:2px solid var(--px-line);background:var(--px-surface);color:var(--px-ink);text-decoration:none;font-weight:400;box-shadow:0 4px 0 var(--px-shadow)}
+.card:hover{border-color:var(--st)}
+.card .kind{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--px-radius-md);background:var(--st-bg);color:var(--st);margin-bottom:var(--px-space-3)}
+.card .kind .ico{width:22px;height:22px}
+.card p{line-height:1.45}
+.card strong{font-weight:800}
+.code{border-radius:var(--px-radius-lg);background:var(--px-sunken);border:1px solid var(--px-line);overflow:clip}
+.code .bar{display:flex;align-items:center;gap:8px;padding:8px var(--px-space-4);border-bottom:1px solid var(--px-line);font-size:var(--px-text-micro);font-weight:700;color:var(--px-ink-muted)}
+.code pre{margin:0;padding:var(--px-space-4);overflow-x:auto;line-height:1.7}
+.code .cmd::before{content:"$ ";color:var(--px-ink-muted)}
+.code .out{display:block;color:var(--px-good);font-weight:600}
+.code .out::before{content:"✓ ";font-weight:800}
+
+/* ============ 4 EXPLORER ============ */
+.ax-head{display:flex;align-items:center;gap:var(--px-space-3);flex-wrap:wrap;padding:14px var(--px-space-5);background:var(--st);color:var(--st-on)}
+.ax-head .name{display:flex;align-items:center;gap:10px;font-size:1.375rem;font-weight:800;letter-spacing:-0.02em}
+.ax-head .ringwrap{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--px-radius-sm);background:var(--st-on)}
+.draft{padding:2px 12px;border-radius:var(--px-radius-pill);border:2px dashed var(--st-on);font-size:var(--px-text-small);font-weight:750}
+.levels{display:inline-flex;gap:2px;margin-left:auto;padding:4px;border-radius:var(--px-radius-pill);border:2px solid var(--st-on);flex-wrap:wrap}
+.levels button{border:0;background:transparent;color:var(--st-on);padding:6px 14px;border-radius:var(--px-radius-pill);font-size:var(--px-text-small);font-weight:750;min-height:32px}
+.levels button[aria-pressed="true"]{background:var(--st-on);color:var(--st)}
+.ax-body{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:var(--px-space-5);padding:var(--px-space-5)}
+.ax-main{display:grid;gap:var(--px-space-4);min-width:0;align-content:start}
+.diagram{border-radius:var(--px-radius-lg);border:1px solid var(--px-line);background:var(--px-bg)}
+.diagram svg{display:block;width:760px;height:380px;margin:0 auto}
+.dg text{font-family:var(--px-font-sans);font-size:14px;font-weight:750;fill:var(--px-ink)}
+.dg .mono{font-family:var(--px-font-mono);font-size:13px;font-weight:600}
+.dg .group{fill:var(--px-stage-ground-bg);stroke:var(--px-stage-ground);stroke-width:2}
+.dg .group-label{fill:var(--px-stage-ground);font-size:16px;font-weight:800}
+.dg .box{fill:var(--px-surface);stroke:var(--px-line-strong);stroke-width:2}
+.dg .box.lit{fill:var(--px-stage-ground);stroke:var(--px-stage-ground)}
+.dg .halo{fill:none;stroke:var(--px-stage-ground);stroke-width:3}
+.dg .lit-text{fill:var(--px-on-stage)}
+.dg .box.sel{fill:var(--px-accent-bg);stroke:var(--px-accent);stroke-width:3}
+.dg .handle{fill:var(--px-surface);stroke:var(--px-accent);stroke-width:2.5}
+.dg .box.later{fill:var(--px-later-bg);stroke:var(--px-later);stroke-dasharray:7 5}
+.dg .later-text{fill:var(--px-later)}
+.dg .tag{fill:var(--px-later)}
+.dg .tag-text{fill:var(--px-later-bg);font-size:12px;font-weight:800}
+.dg .edge{fill:none;stroke:var(--px-ink);stroke-width:2}
+.dg .edge.later{stroke:var(--px-later);stroke-dasharray:7 5}
+.dg .ah{fill:var(--px-ink);stroke:none}
+.dg .stepb{fill:var(--px-ink)}
+.dg .stepn{fill:var(--px-bg);font-size:12px;font-weight:800;text-anchor:middle}
+.dg .sub{font-size:12px;font-weight:600;fill:var(--px-ink-muted)}
+.dg .lit-sub{font-size:12px;font-weight:600;fill:var(--px-on-stage)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--px-space-2) var(--px-space-5);font-size:var(--px-text-small);color:var(--px-ink-muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:block;width:28px;height:18px;border-radius:5px}
+.legend .l-lit{background:var(--px-stage-ground)}
+.legend .l-sel{background:var(--px-accent-bg);border:3px solid var(--px-accent)}
+.legend .l-later{background:var(--px-later-bg);border:2px dashed var(--px-later)}
+.tour{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--px-space-4);align-items:center;padding:var(--px-space-4) var(--px-space-5);border-radius:var(--px-radius-lg);background:var(--st-bg)}
+.tour .badge{background:var(--st);color:var(--st-on)}
+.tour p{line-height:1.45}
+.tour .dots{display:flex;gap:6px;margin-top:10px}
+.tour .dots i{display:block;width:10px;height:10px;border-radius:var(--px-radius-pill);background:var(--px-line-strong)}
+.tour .dots i.done{background:var(--st)}
+.tour .dots i.now{width:28px;background:var(--st)}
+.tour .acts{display:flex;gap:var(--px-space-2)}
+.details{align-self:start;padding:var(--px-space-5);border-radius:var(--px-radius-lg);border:3px solid var(--px-accent);background:var(--px-surface);display:grid;gap:var(--px-space-3)}
+.details .sel-tag{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:3px 10px;border-radius:var(--px-radius-pill);background:var(--px-accent-bg);color:var(--px-accent);font-size:var(--px-text-small);font-weight:750}
+.details h3{font-family:var(--px-font-mono);font-size:1.375rem;letter-spacing:-0.02em}
+.details dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px var(--px-space-4);font-size:var(--px-text-small);padding-top:var(--px-space-3);border-top:1px solid var(--px-line)}
+.details dt{color:var(--px-ink-muted)}
+.details dd{font-weight:700}
+
+/* ============ 5 COURSE ============ */
+.co-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--px-space-6);align-items:center;padding:var(--px-space-7);background:var(--st);color:var(--st-on)}
+
+.co-head>.ring{width:168px;height:168px;margin-right:var(--px-space-5)}
+.co-head .where{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:var(--px-radius-pill);background:var(--st-on);color:var(--st);font-size:var(--px-text-small);font-weight:750}
+.co-head h1{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-0.03em;margin-top:var(--px-space-4);max-width:20ch}
+.co-head .subtitle{font-size:var(--px-text-sub);line-height:1.4;margin-top:var(--px-space-3);max-width:46ch;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:var(--px-space-5) var(--px-space-5) var(--px-space-4);border-bottom:1px solid var(--px-line)}
+.steps li{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;font-size:var(--px-text-small);font-weight:650;color:var(--px-ink-muted)}
+.steps li::before{content:"";position:absolute;top:20px;left:-50%;width:100%;height:6px;border-radius:3px;background:var(--px-line)}
+.steps li:first-child::before{display:none}
+.steps li.done::before,.steps li.now::before{background:var(--st)}
+.steps .n{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:var(--px-radius-md);background:var(--px-surface);border:2px solid var(--px-line-strong);color:var(--px-ink-muted);font-weight:800;font-size:1.0625rem}
+.steps .n .ico{width:24px;height:24px;stroke-width:3}
+.steps .done .n{background:var(--st);border-color:var(--st);color:var(--st-on)}
+.steps .now .n{background:var(--st-bg);border:4px solid var(--st);color:var(--st);width:54px;height:54px;margin-top:-4px;font-size:1.375rem}
+.steps .now{color:var(--px-ink);font-weight:800}
+.co-body{padding:var(--px-space-6) var(--px-space-7) var(--px-space-7);display:grid;gap:var(--px-space-6)}
+.quiz-q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--px-space-4);align-items:center}
+.quiz-q .badge{background:var(--st);color:var(--st-on)}
+.quiz-q h3{font-size:1.5rem;max-width:34ch}
+.quiz-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4);margin-top:var(--px-space-4)}
+.qstate{padding:var(--px-space-4);border-radius:var(--px-radius-lg);background:var(--px-bg);border:1px solid var(--px-line);display:grid;gap:10px;align-content:start}
+.qstate>h4{font-size:var(--px-text-small);color:var(--px-ink-muted);font-weight:750;letter-spacing:0}
+.ans{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 14px 10px 10px;min-height:56px;border-radius:var(--px-radius-md);border:2px solid var(--px-line-strong);background:var(--px-surface);font-weight:700;color:var(--px-ink)}
+button.ans:hover{border-color:var(--px-accent);background:var(--px-accent-bg)}
+.ans .key{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--px-radius-sm);background:var(--px-sunken);color:var(--px-ink);font-weight:800;font-size:var(--px-text-small)}
+.ans .ico{width:26px;height:26px}
+.ans.right{background:var(--px-good-bg);border-color:var(--px-good);border-width:3px}
+.ans.right .ico{color:var(--px-good)}
+.ans.right .key{background:var(--px-good);color:var(--px-good-bg)}
+.ans.wrong{background:var(--px-bad-bg);border-color:var(--px-bad);border-width:3px}
+.ans.wrong .ico{color:var(--px-bad)}
+.ans.wrong .key{background:var(--px-bad);color:var(--px-bad-bg)}
+.ans.reveal{border:2px dashed var(--px-good)}
+.ans.reveal .ico{color:var(--px-good)}
+.fb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:var(--px-text-small);line-height:1.45;font-weight:600}
+.fb.good{color:var(--px-good)}
+.fb.bad{color:var(--px-bad)}
+.fb .ico{width:20px;height:20px}
+.xlate{display:grid;grid-template-columns:minmax(0,5fr) auto minmax(0,8fr);align-items:stretch;gap:var(--px-space-3)}
+.xlate>div{padding:var(--px-space-5);border-radius:var(--px-radius-lg)}
+.xlate .lab{display:block;font-size:var(--px-text-small);font-weight:750;margin-bottom:8px}
+.xlate .from{background:var(--px-sunken);border:1px solid var(--px-line)}
+.xlate .from .lab{color:var(--px-ink-muted)}
+.xlate .from code{font-size:1.625rem;font-weight:700}
+.xlate .to{background:var(--st-bg)}
+.xlate .to .lab{color:var(--st)}
+.xlate .to p{font-size:1.375rem;font-weight:750;line-height:1.3;letter-spacing:-0.01em}
+.xlate .arrow{display:grid;place-items:center;color:var(--st)}
+.xlate .arrow .ico{width:32px;height:32px;stroke-width:2.6}
+
+/* ============ 6 RESEARCH ============ */
+.rb-body{padding:var(--px-space-6) var(--px-space-7) var(--px-space-7);display:grid;gap:var(--px-space-6)}
+.verdict{padding:var(--px-space-6);border-radius:var(--px-radius-lg);background:var(--st);color:var(--st-on)}
+.verdict .lab{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:var(--px-radius-pill);background:var(--st-on);color:var(--st);font-size:var(--px-text-small);font-weight:800}
+.verdict p{margin-top:var(--px-space-4);font-size:clamp(1.375rem,2.5vw,1.875rem);font-weight:750;line-height:1.28;letter-spacing:-0.015em;max-width:44ch;text-wrap:pretty}
+.nb{white-space:nowrap}
+.rb-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--px-space-6);align-items:start}
+.rb-two h3{font-size:1.25rem;margin-bottom:var(--px-space-3)}
+.tbl-wrap{border:1px solid var(--px-line);border-radius:var(--px-radius-lg);overflow:hidden}
+.tbl-wrap .scroll-x{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;min-width:420px;font-size:1rem}
+.data th,.data td{text-align:left;padding:14px var(--px-space-4);vertical-align:top}
+.data thead th{background:var(--st-bg);color:var(--st);font-size:var(--px-text-small);font-weight:800}
+.data tbody tr{border-top:1px solid var(--px-line)}
+.data tbody th{font-weight:800;white-space:nowrap}
+.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart{border:1px solid var(--px-line);border-radius:var(--px-radius-lg);background:var(--px-bg)}
+.chart svg{display:block;width:100%;min-width:480px;height:auto}
+.ch text{font-family:var(--px-font-sans);font-size:13px;fill:var(--px-ink)}
+.ch .grid{stroke:var(--px-line);stroke-width:1}
+.ch .axis{stroke:var(--px-line-strong);stroke-width:2}
+.ch .tick{fill:var(--px-ink-muted);text-anchor:end;font-variant-numeric:tabular-nums}
+.ch .cat{text-anchor:middle;font-weight:750}
+.ch .val{text-anchor:middle;font-weight:800;font-variant-numeric:tabular-nums}
+.ch .atitle{fill:var(--px-ink-muted);text-anchor:middle;font-weight:700}
+.ch .b1{fill:var(--px-series-1)}.ch .b2{fill:var(--px-series-2)}.ch .b3{fill:var(--px-series-3)}.ch .b4{fill:var(--px-series-4)}.ch .b5{fill:var(--px-series-5)}
+.note{font-size:var(--px-text-small);color:var(--px-ink-muted);margin-top:var(--px-space-2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4)}
+
+/* ============ 7 STATES ============ */
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--px-space-4)}
+.state-card{padding:var(--px-space-5);border:1px solid var(--px-line);border-radius:var(--px-radius-lg);background:var(--px-surface)}
+.state-card h3{font-size:1.0625rem;margin-bottom:var(--px-space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--px-space-3);align-items:center}
+.state-card .note{margin-top:var(--px-space-4)}
+.foot{margin-top:var(--px-space-8);padding-top:var(--px-space-5);border-top:1px solid var(--px-line);font-size:var(--px-text-small);color:var(--px-ink-muted);display:flex;gap:var(--px-space-3);align-items:center;flex-wrap:wrap}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .ax-body{grid-template-columns:minmax(0,1fr)}
+  .rb-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .mast{grid-template-columns:minmax(0,1fr);gap:var(--px-space-5)}
+  .bigring{max-width:300px;justify-self:start}
+  .rules,.stats,.cards,.quiz-states,.three,.states,.scales{grid-template-columns:minmax(0,1fr)}
+  .type-spec>div{grid-template-columns:minmax(0,1fr);gap:var(--px-space-2)}
+  .ex-body,.co-body,.rb-body{padding:var(--px-space-5)}
+  .co-head{padding:var(--px-space-6) var(--px-space-5);grid-template-columns:minmax(0,1fr)}
+  .co-head>.ring{display:none}
+  .tour{grid-template-columns:auto minmax(0,1fr)}
+  .tour .acts{grid-column:1 / -1}
+  .xlate{grid-template-columns:minmax(0,1fr)}
+  .xlate .arrow .ico{transform:rotate(90deg)}
+  .ex-nav,.levels,.band .stage-chip{margin-left:0}
+  .levels{border-radius:22px}
+  .steps{padding:var(--px-space-4) var(--px-space-2)}
+  .steps li span.t{display:none}
+  .steps li.now span.t{display:block}
+  .steps .n{width:38px;height:38px}
+  .steps .now .n{width:46px;height:46px}
+  .steps li::before{top:16px}
+}
+@media (max-width:480px){
+  .page{padding:var(--px-space-4) var(--px-space-4) var(--px-space-7)}
+  .t-display{font-size:2.75rem}
+  .verdict{padding:var(--px-space-5)}
+  .ax-body{padding:var(--px-space-4)}
+  .stat b{font-size:2.5rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.card,.ans,.ex-nav a,.theme button,.levels button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .dg .halo{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<svg class="vh" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.4l3 3 6-6.6"/></symbol>
+  <symbol id="i-tri" viewBox="0 0 24 24"><path d="M12 3.2 22 20.5H2z"/><path d="M12 9.6v5"/><circle class="dot" cx="12" cy="17.4" r="1.3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.1 2.5h7.8l5.6 5.6v7.8l-5.6 5.6H8.1l-5.6-5.6V8.1z"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></symbol>
+  <symbol id="i-later" viewBox="0 0 24 24"><circle class="dash" cx="12" cy="12" r="9.5"/><path d="M12 7.2v5.2l3.2 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M12 11v6"/><circle class="dot" cx="12" cy="7.4" r="1.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle class="dot" cx="4.5" cy="6" r="1.4"/><circle class="dot" cx="4.5" cy="12" r="1.4"/><circle class="dot" cx="4.5" cy="18" r="1.4"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M12 21v-7M12 14c0-4-6-3-6-8M12 14c0-4 6-3 6-8"/><path d="M3.5 8.5 6 6l2.5 2.5M15.5 8.5 18 6l2.5 2.5"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M5 3.5v14l4-3.6 2.7 6 2.4-1.1-2.7-5.9 5.3-.4z"/></symbol>
+</svg>
+
+<div class="page">
+
+<!-- ================= 1 MASTHEAD ================= -->
+<header>
+  <div class="mast-top">
+    <span class="optlabel">praxis design system · round 1 · option C, Loop</span>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <div class="mast">
+    <div>
+      <div class="wordmark"><svg class="ring" width="64" height="64" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground on" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="11 89" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan on" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="11 89" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build on" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="11 89" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate on" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="11 89" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="11 89" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg><span>praxis</span></div>
+      <p class="tagline">A status can never exceed the artifacts that prove it.</p>
+      <ul class="claims">
+        <li><span class="k thesis">Thesis</span><span>praxis is a loop, so colour tells you where in the loop you are: each stage owns one hue, on every page and in every chart.</span></li>
+        <li><span class="k">Risk</span><span>Five meaningful hues compete with the status colours and can turn busy; the meaning only works if it is applied consistently.</span></li>
+      </ul>
+    </div>
+    <svg class="bigring" viewBox="0 0 300 300" role="img" aria-labelledby="br-t"><title id="br-t">The praxis loop: ground, plan, build, gate, teach, then ground again</title>
+      <path class="seg s-ground" d="M103.55 48.08A112 112 0 0 1 196.45 48.08"/>
+      <path class="tp" id="tp-ground" d="M90.45 61.71A106.5 106.5 0 0 1 209.55 61.71"/>
+      <text class="lbl"><textPath href="#tp-ground" startOffset="50%" text-anchor="middle">ground</textPath></text>
+      <path class="seg s-plan" d="M232.58 74.33A112 112 0 0 1 261.28 162.68"/>
+      <path class="tp" id="tp-plan" d="M215.57 66.08A106.5 106.5 0 0 1 252.37 179.36"/>
+      <text class="lbl"><textPath href="#tp-plan" startOffset="50%" text-anchor="middle">plan</textPath></text>
+      <path class="seg s-build" d="M247.48 205.15A112 112 0 0 1 172.33 259.75"/>
+      <path class="tp" id="tp-build" d="M154.10 267.43A117.5 117.5 0 0 0 260.41 190.19"/>
+      <text class="lbl"><textPath href="#tp-build" startOffset="50%" text-anchor="middle">build</textPath></text>
+      <path class="seg s-gate" d="M127.67 259.75A112 112 0 0 1 52.52 205.15"/>
+      <path class="tp" id="tp-gate" d="M39.59 190.19A117.5 117.5 0 0 0 145.90 267.43"/>
+      <text class="lbl"><textPath href="#tp-gate" startOffset="50%" text-anchor="middle">gate</textPath></text>
+      <path class="seg s-teach" d="M38.72 162.68A112 112 0 0 1 67.42 74.33"/>
+      <path class="tp" id="tp-teach" d="M47.63 179.36A106.5 106.5 0 0 1 84.43 66.08"/>
+      <text class="lbl"><textPath href="#tp-teach" startOffset="50%" text-anchor="middle">teach</textPath></text>
+      <text class="mid" x="150" y="146">the loop</text>
+      <text class="mid2" x="150" y="168">ground again, repeat</text>
+    </svg>
+  </div>
+  <div class="rules">
+    <div class="rule"><h3><svg class="ring" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg> Stage hue marks place</h3><p>A filled pill with the ring says which stage a page or part belongs to. The same five hues are chart series 1 to 5.</p></div>
+    <div class="rule is-gate"><h3><svg class="ring" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg> Gate violet marks action</h3><p>The lead colour is the gate hue. The tagline is a gate rule, and violet is the stage hue furthest from green, amber and red, so a button never reads as a status.</p></div>
+    <div class="rule"><h3><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Status is a shape first</h3><p>Good, caution and bad are squared tags with a border and their own icon: circle, triangle, octagon. Later is always dashed.</p></div>
+  </div>
+  <div class="map" aria-label="Which stage tints which product">
+    <span class="pair">Explainer <span class="stage-chip is-teach"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>teach</span></span>
+    <span class="pair">Architecture explorer <span class="stage-chip is-ground"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>ground</span></span>
+    <span class="pair">Course <span class="stage-chip is-teach"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>teach</span></span>
+    <span class="pair">Research briefing <span class="stage-chip is-plan"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>plan</span></span>
+  </div>
+</header>
+
+<!-- ================= 2 TOKENS ================= -->
+<section class="section" id="tokens">
+  <div class="band is-neutral"><span class="badge">2</span><h2>Tokens</h2><p class="why">Every colour below is one custom property. Hex values are read from this page in its current mode.</p></div>
+  <div id="swatches" class="plain"><noscript><p class="muted">Swatch values are read with JavaScript.</p></noscript></div>
+
+  <div class="tok-group">
+    <h3>Type</h3>
+    <div class="type-spec">
+      <div><p class="t-display">Ground, then act</p><p class="meta"><b>Display</b>--px-font-sans: ui-rounded, "SF Pro Rounded", system-ui, "Segoe UI", sans-serif<br>--px-text-display: 56px / 1.02 · weight 800</p></div>
+      <div><p class="t-heading">A gate reads files, not promises</p><p class="meta"><b>Heading</b>--px-font-sans, same stack<br>--px-text-heading: 28px / 1.12 · weight 800</p></div>
+      <div><p class="t-body">When a gate blocks, produce the missing artifact. Do not argue with the gate or edit derived state by hand.</p><p class="meta"><b>Body</b>--px-font-sans, same stack<br>--px-text-body: 17px / 1.55 · weight 400</p></div>
+      <div><p class="t-small">Small text carries captions, table heads and chip labels. Nothing on a page is set below 12px.</p><p class="meta"><b>Small</b>--px-font-sans, same stack<br>--px-text-small: 14px / 1.5 · --px-text-micro: 12px</p></div>
+      <div><p class="t-mono">node gates/cli.mjs freshness . docs/wiki</p><p class="meta"><b>Mono</b>--px-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace<br>--px-text-mono: 14px / 1.7</p></div>
+    </div>
+  </div>
+
+  <div class="tok-group scales">
+    <div class="scale-card">
+      <h3>Spacing</h3>
+      <div class="sp-row"><span>--px-space-1</span><span>4px</span><i style="width:4px"></i></div>
+      <div class="sp-row"><span>--px-space-2</span><span>8px</span><i style="width:8px"></i></div>
+      <div class="sp-row"><span>--px-space-3</span><span>12px</span><i style="width:12px"></i></div>
+      <div class="sp-row"><span>--px-space-4</span><span>16px</span><i style="width:16px"></i></div>
+      <div class="sp-row"><span>--px-space-5</span><span>24px</span><i style="width:24px"></i></div>
+      <div class="sp-row"><span>--px-space-6</span><span>32px</span><i style="width:32px"></i></div>
+      <div class="sp-row"><span>--px-space-7</span><span>48px</span><i style="width:48px"></i></div>
+      <div class="sp-row"><span>--px-space-8</span><span>72px</span><i style="width:72px"></i></div>
+    </div>
+    <div class="scale-card">
+      <h3>Radius</h3>
+      <div class="rad-row">
+        <div class="rad"><i style="border-radius:var(--px-radius-xs)"></i><span>--px-radius-xs</span><span>6px · status tags</span></div>
+        <div class="rad"><i style="border-radius:var(--px-radius-sm)"></i><span>--px-radius-sm</span><span>10px · keys</span></div>
+        <div class="rad"><i style="border-radius:var(--px-radius-md)"></i><span>--px-radius-md</span><span>14px · buttons</span></div>
+        <div class="rad"><i style="border-radius:var(--px-radius-lg)"></i><span>--px-radius-lg</span><span>16px · cards</span></div>
+        <div class="rad"><i style="border-radius:var(--px-radius-pill)"></i><span>--px-radius-pill</span><span>999px · stage chips</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 EXPLAINER ================= -->
+<section class="section is-teach" id="explainer">
+  <div class="band on-solid"><span class="badge">3</span><h2>Explainer surface</h2><p class="why">Teach, quiet. An explainer renders what is already known, so inside the page the teach hue is tint only: nav pill, stat tiles, card icons.</p><span class="stage-chip"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Stage: teach</span></div>
+  <div class="frame">
+    <div class="ex-top">
+      <span class="title"><svg class="ring" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>How gates work</span>
+      <nav class="ex-nav" aria-label="Sections">
+        <a href="#explainer" aria-current="page">Overview</a>
+        <a href="#explainer">Stop hooks</a>
+        <a href="#explainer">CI</a>
+        <a href="#explainer">Sources</a>
+      </nav>
+    </div>
+    <div class="ex-body">
+      <div class="ex-hero">
+        <span class="stage-chip"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Architecture site</span>
+        <h1>How gates work</h1>
+        <p class="lede">A gate checks the files a status depends on. It runs on your machine when a turn ends, and again in CI.</p>
+      </div>
+      <div class="callout caution" role="note">
+        <svg class="ico" aria-hidden="true"><use href="#i-tri"/></svg>
+        <div><span class="lab">Caution</span><p>A risk, gotcha, or easy-to-miss precondition worth flagging before the reader acts.</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>9</b><span>Repos routed</span></div>
+        <div class="stat"><b>42</b><span>Tokens defined</span></div>
+        <div class="stat"><b>6</b><span>Stages gated</span></div>
+      </div>
+      <div class="cards">
+        <a class="card" href="#explainer"><span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-walk"/></svg></span><p><strong>Walkthrough</strong> — A call, its result, and who handles it next.</p></a>
+        <a class="card" href="#explainer"><span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span><p><strong>Reference</strong> — Every gate, the artifact it reads, and what it exits with.</p></a>
+        <a class="card" href="#explainer"><span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-fork"/></svg></span><p><strong>Decision</strong> — Why Stop hooks advise and CI enforces.</p></a>
+      </div>
+      <div class="code">
+        <div class="bar">Terminal</div>
+        <pre><code><span class="cmd">node grounding-wiki/gates/cli.mjs freshness . docs/wiki</span>
+<span class="out">OK: 47 note(s) fresh against their pinned sources.</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ARCHITECTURE EXPLORER ================= -->
+<section class="section is-ground" id="explorer">
+  <div class="band on-solid"><span class="badge">4</span><h2>Architecture-explorer surface</h2><p class="why">Ground. The explorer maps the system as it stands, so its header, group fill and tour highlight are all the ground hue.</p><span class="stage-chip"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Stage: ground</span></div>
+  <div class="frame">
+    <div class="ax-head on-solid">
+      <span class="name"><span class="ringwrap"><svg class="ring" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg></span>praxisflux</span>
+      <span class="draft">Draft</span>
+      <div class="levels" role="group" aria-label="Detail level">
+        <button type="button" aria-pressed="false">Overview</button>
+        <button type="button" aria-pressed="false">Intermediate</button>
+        <button type="button" aria-pressed="true">Technical</button>
+        <button type="button" aria-pressed="false">System</button>
+      </div>
+    </div>
+    <div class="ax-body">
+      <div class="ax-main">
+        <div class="diagram scroll-x" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+          <svg class="dg" viewBox="0 0 760 380" role="img" aria-labelledby="dg-t dg-d">
+            <title id="dg-t">Gates, technical level</title>
+            <desc id="dg-d">Claude Code sends a Stop event to Stop hooks. Stop hooks call runStopHook(gates) on gate-runner. gate-runner calls check(root) on Plugin gates. A later box, pdlc ports, is not built yet.</desc>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="ah" d="M0 0 10 5 0 10z"/></marker></defs>
+            <rect class="group" x="218" y="24" width="530" height="332" rx="20"/>
+            <text class="group-label" x="240" y="56">Gates</text>
+
+            <rect class="box" x="8" y="158" width="98" height="60" rx="14"/>
+            <text x="57" y="193" text-anchor="middle">Claude Code</text>
+
+            <path class="edge" d="M106 188H236" marker-end="url(#ah)"/>
+            <circle class="stepb" cx="124" cy="164" r="12"/><text class="stepn" x="124" y="168.5">10</text>
+            <text x="141" y="169">Stop event</text>
+
+            <rect class="halo" x="243" y="151" width="144" height="74" rx="20"/>
+            <rect class="box lit" x="250" y="158" width="130" height="60" rx="14"/>
+            <text class="lit-text" x="315" y="186" text-anchor="middle">Stop hooks</text>
+            <text class="lit-sub" x="315" y="204" text-anchor="middle">tour step 5</text>
+
+            <path class="edge" d="M315 149V118Q315 104 329 104H553" marker-end="url(#ah)"/>
+            <circle class="stepb" cx="348" cy="82" r="12"/><text class="stepn" x="348" y="86.5">11</text>
+            <text class="mono" x="366" y="87">runStopHook(gates)</text>
+
+            <rect class="box sel" x="560" y="74" width="160" height="60" rx="14"/>
+            <rect class="handle" x="555" y="69" width="10" height="10" rx="2"/><rect class="handle" x="715" y="69" width="10" height="10" rx="2"/><rect class="handle" x="555" y="129" width="10" height="10" rx="2"/><rect class="handle" x="715" y="129" width="10" height="10" rx="2"/>
+            <text class="mono" x="640" y="109" text-anchor="middle">gate-runner</text>
+
+            <path class="edge" d="M640 141V229" marker-end="url(#ah)"/>
+            <circle class="stepb" cx="528" cy="184" r="12"/><text class="stepn" x="528" y="188.5">12</text>
+            <text class="mono" x="546" y="189">check(root)</text>
+
+            <rect class="box" x="560" y="236" width="160" height="60" rx="14"/>
+            <text x="640" y="271" text-anchor="middle">Plugin gates</text>
+
+            <path class="edge later" d="M560 288H380"/>
+            <rect class="box later" x="250" y="258" width="130" height="60" rx="14"/>
+            <text class="later-text mono" x="315" y="299" text-anchor="middle">pdlc ports</text>
+            <rect class="tag" x="264" y="247" width="54" height="22" rx="11"/><text class="tag-text" x="291" y="262.5" text-anchor="middle">Later</text>
+          </svg>
+        </div>
+        <div class="legend" aria-label="Diagram key">
+          <span><i class="l-lit"></i>Lit: the tour is here</span>
+          <span><i class="l-sel"></i>Selected: corner handles</span>
+          <span><i class="l-later"></i>Later: dashed, not built yet</span>
+        </div>
+        <div class="tour">
+          <span class="badge">5</span>
+          <div>
+            <p><strong>Step 5 of 7 — The Stop hook fires.</strong> Claude Code ends a turn and runs each plugin's Stop hook.</p>
+            <div class="dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+          </div>
+          <div class="acts"><button type="button" class="btn secondary">Back</button><button type="button" class="btn primary">Next</button></div>
+        </div>
+      </div>
+      <aside class="details" aria-label="Details">
+        <span class="sel-tag"><svg class="ico" aria-hidden="true"><use href="#i-pick"/></svg>Selected</span>
+        <h3>gate-runner</h3>
+        <p>The shared harness every Stop hook calls. Exit 0 allows the turn to end; exit 2 blocks it.</p>
+        <dl>
+          <dt>Called by</dt><dd>Stop hooks</dd>
+          <dt>Calls</dt><dd>Plugin gates</dd>
+          <dt>Group</dt><dd>Gates</dd>
+        </dl>
+        <a href="#explorer">Read the gate-runner note</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 COURSE ================= -->
+<section class="section is-teach" id="course">
+  <div class="band on-solid"><span class="badge">5</span><h2>Course surface</h2><p class="why">Teach, loud. Same hue as the explainer at full strength: a filled module header and filled step badges, for readers who do not code.</p><span class="stage-chip"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Stage: teach</span></div>
+  <div class="frame">
+    <div class="co-head on-solid">
+      <div>
+      <span class="where"><svg class="ring" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Module 3 of 6</span>
+      <h1>Gates — The Inspector Who Can't Be Sweet-Talked</h1>
+      <p class="subtitle">How a tiny, stubborn script stops Claude from saying "done" when it isn't</p>
+      </div>
+      <svg class="ring mono" width="168" height="168" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="12" pathLength="100" stroke-width="7" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>
+    </div>
+    <nav aria-label="Course progress, module 3 of 6">
+      <ol class="steps">
+        <li class="done"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span class="vh">1, done</span></span><span class="t">The loop</span></li>
+        <li class="done"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span class="vh">2, done</span></span><span class="t">Artifacts</span></li>
+        <li class="now" aria-current="step"><span class="n">3</span><span class="t">Gates</span></li>
+        <li><span class="n">4</span><span class="t">Handoffs</span></li>
+        <li><span class="n">5</span><span class="t">Grounding</span></li>
+        <li><span class="n">6</span><span class="t">Teaching</span></li>
+      </ol>
+    </nav>
+    <div class="co-body">
+      <div>
+        <div class="quiz-q"><span class="badge">?</span><h3>A task says Done but its spec boxes are unticked. What does the gate do?</h3></div>
+        <div class="quiz-states">
+          <div class="qstate">
+            <h4>Unanswered</h4>
+            <button type="button" class="ans"><span class="key">A</span><span>Blocks the turn</span></button>
+            <button type="button" class="ans"><span class="key">B</span><span>Marks it Done</span></button>
+            <button type="button" class="ans"><span class="key">C</span><span>Ticks the boxes for you</span></button>
+            <p class="fb muted"><span></span><span>Pick one answer.</span></p>
+          </div>
+          <div class="qstate">
+            <h4>Answered correctly</h4>
+            <div class="ans right"><span class="key">A</span><span>Blocks the turn<span class="vh"> — your answer, correct</span></span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <div class="ans"><span class="key">B</span><span>Marks it Done</span></div>
+            <div class="ans"><span class="key">C</span><span>Ticks the boxes for you</span></div>
+            <p class="fb good"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Correct. The status claims more than the files prove, so the gate blocks.</span></p>
+          </div>
+          <div class="qstate">
+            <h4>Answered wrongly</h4>
+            <div class="ans reveal"><span class="key">A</span><span>Blocks the turn<span class="vh"> — the correct answer</span></span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <div class="ans wrong"><span class="key">B</span><span>Marks it Done<span class="vh"> — your answer, wrong</span></span><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg></div>
+            <div class="ans"><span class="key">C</span><span>Ticks the boxes for you</span></div>
+            <p class="fb bad"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span>Not quite. A gate never raises a status. It only refuses one.</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="xlate">
+        <div class="from"><span class="lab">The code says</span><code>exit 2</code></div>
+        <div class="arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <div class="to"><span class="lab">In plain English</span><p>The gate refuses to let the turn end.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 RESEARCH ================= -->
+<section class="section is-plan" id="research">
+  <div class="band on-solid"><span class="badge">6</span><h2>Research briefing surface</h2><p class="why">Plan. A briefing ends in a verdict that feeds the next spec, so the verdict block and table head carry the plan hue.</p><span class="stage-chip"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Stage: plan</span></div>
+  <div class="frame">
+    <div class="rb-body">
+      <div class="verdict on-solid">
+        <span class="lab"><svg class="ring" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>Verdict</span>
+        <p>Don't add retrieval infrastructure. Formalize the tier structure the wiki already <span class="nb">half-has</span>, and change the consumption protocol.</p>
+      </div>
+      <div class="rb-two">
+        <div>
+          <h3>The three tiers</h3>
+          <div class="tbl-wrap"><div class="scroll-x" tabindex="0" role="group" aria-label="Tier table">
+            <table class="data">
+              <thead><tr><th scope="col">Tier</th><th scope="col">Budget</th><th scope="col">Loaded when</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">INDEX line</th><td class="num">about 160 chars</td><td>always</td></tr>
+                <tr><th scope="row">Capsule</th><td class="num">500 chars</td><td>whole-corpus orientation</td></tr>
+                <tr><th scope="row">Note body</th><td class="num">8,000 chars</td><td>just-in-time</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+          <p class="note">Budgets are per entry. Only the INDEX is loaded on every turn.</p>
+        </div>
+        <figure>
+          <h3>Characters loaded, by loop stage</h3>
+          <div class="chart scroll-x" tabindex="0" role="group" aria-label="Bar chart">
+            <svg class="ch" viewBox="0 0 520 330" role="img" aria-labelledby="ch-t ch-d">
+              <title id="ch-t">Characters loaded, by loop stage</title>
+              <desc id="ch-d">Specimen data, in thousands of characters: ground 8.2, plan 5.4, build 9.6, gate 3.1, teach 6.8.</desc>
+              <path class="axis" d="M70 250H506"/><text class="tick" x="60" y="254.5">0</text>
+              <path class="grid" d="M70 195H506"/><text class="tick" x="60" y="199.5">2.5</text>
+              <path class="grid" d="M70 140H506"/><text class="tick" x="60" y="144.5">5</text>
+              <path class="grid" d="M70 85H506"/><text class="tick" x="60" y="89.5">7.5</text>
+              <path class="grid" d="M70 30H506"/><text class="tick" x="60" y="34.5">10</text>
+              <path class="b1" d="M86.6 249V79.6Q86.6 69.6 96.6 69.6H130.6Q140.6 69.6 140.6 79.6V249z"/><text class="val" x="113.6" y="61.6">8.2</text><text class="cat" x="113.6" y="272">ground</text>
+              <path class="b2" d="M173.79999999999998 249V141.2Q173.79999999999998 131.2 183.79999999999998 131.2H217.79999999999998Q227.79999999999998 131.2 227.79999999999998 141.2V249z"/><text class="val" x="200.79999999999998" y="123.2">5.4</text><text class="cat" x="200.79999999999998" y="272">plan</text>
+              <path class="b3" d="M261 249V48.8Q261 38.8 271 38.8H305Q315 38.8 315 48.8V249z"/><text class="val" x="288" y="30.8">9.6</text><text class="cat" x="288" y="272">build</text>
+              <path class="b4" d="M348.20000000000005 249V191.8Q348.20000000000005 181.8 358.20000000000005 181.8H392.20000000000005Q402.20000000000005 181.8 402.20000000000005 191.8V249z"/><text class="val" x="375.20000000000005" y="173.8">3.1</text><text class="cat" x="375.20000000000005" y="272">gate</text>
+              <path class="b5" d="M435.40000000000003 249V110.4Q435.40000000000003 100.4 445.40000000000003 100.4H479.40000000000003Q489.40000000000003 100.4 489.40000000000003 110.4V249z"/><text class="val" x="462.40000000000003" y="92.4">6.8</text><text class="cat" x="462.40000000000003" y="272">teach</text>
+              <text class="atitle" x="288" y="312">Loop stage</text>
+              <text class="atitle" transform="translate(20 140) rotate(-90)">Characters loaded (thousands)</text>
+            </svg>
+          </div>
+          <figcaption class="note">Specimen data. Series 1 to 5 are the five stage hues, in loop order, each labelled directly.</figcaption>
+        </figure>
+      </div>
+      <div class="three">
+        <div class="callout default" role="note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div><span class="lab">Note</span><p>The wiki already has an INDEX and note bodies. The capsule is the missing middle tier.</p></div></div>
+        <div class="callout caution" role="note"><svg class="ico" aria-hidden="true"><use href="#i-tri"/></svg><div><span class="lab">Warning</span><p>A capsule that drifts from its note misleads faster than no capsule at all.</p></div></div>
+        <div class="callout good" role="note"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><span class="lab">OK</span><p>No new service to run. All three tiers are plain files in the repo.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 STATES ================= -->
+<section class="section" id="states">
+  <div class="band is-neutral"><span class="badge">7</span><h2>States strip</h2><p class="why">Action is always gate violet. State is always a squared tag with its own shape. Place is always a pill with the ring.</p></div>
+  <div class="states plain">
+    <div class="state-card">
+      <h3>Buttons and link</h3>
+      <div class="row">
+        <button type="button" class="btn primary">Primary</button>
+        <button type="button" class="btn secondary">Secondary</button>
+        <button type="button" class="btn" disabled>Disabled</button>
+        <a href="#states">A link</a>
+      </div>
+    </div>
+    <div class="state-card">
+      <h3>Focused control</h3>
+      <div class="row">
+        <button type="button" class="btn secondary is-focus">Focused</button>
+        <input class="field is-focus" type="text" value="Focused field" aria-label="Focused field example">
+      </div>
+    </div>
+    <div class="state-card">
+      <h3>Status chips: state</h3>
+      <div class="row">
+        <span class="status good"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>fresh</span>
+        <span class="status caution"><svg class="ico" aria-hidden="true"><use href="#i-tri"/></svg>stale</span>
+        <span class="status bad"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>blocked</span>
+        <span class="status later"><svg class="ico" aria-hidden="true"><use href="#i-later"/></svg>to be decided</span>
+      </div>
+      <p class="note">Squared, bordered, one shape each: circle, triangle, octagon, dashed clock.</p>
+    </div>
+    <div class="state-card">
+      <h3>Stage chips: place</h3>
+      <div class="row">
+        <span class="stage-chip is-ground"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>ground</span>
+        <span class="stage-chip is-plan"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>plan</span>
+        <span class="stage-chip is-build"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>build</span>
+        <span class="stage-chip is-gate"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>gate</span>
+        <span class="stage-chip is-teach"><svg class="ring" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13.3" pathLength="100" stroke-width="4.4" stroke-dasharray="10.5 89.5" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg>teach</span>
+      </div>
+      <p class="note">Full pill, no border. The lit arc of the ring repeats the stage by position.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><svg class="ring" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a-ground on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="11 89" stroke-dashoffset="5.5" transform="rotate(-90 16 16)"/><circle class="arc a-plan on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="11 89" stroke-dashoffset="-14.5" transform="rotate(-90 16 16)"/><circle class="arc a-build on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="11 89" stroke-dashoffset="-34.5" transform="rotate(-90 16 16)"/><circle class="arc a-gate on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="11 89" stroke-dashoffset="-54.5" transform="rotate(-90 16 16)"/><circle class="arc a-teach on" cx="16" cy="16" r="13" pathLength="100" stroke-width="5" stroke-dasharray="11 89" stroke-dashoffset="-74.5" transform="rotate(-90 16 16)"/></svg><span>praxis design system, round 1, option C · Loop. One file, no external requests.</span></footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var GROUPS=[
+    ["Neutrals: warm and quiet, so the hues carry meaning",["bg","surface","sunken","ink","ink-muted","line","line-strong","shadow"]],
+    ["Lead: gate violet, the colour of action",["accent","accent-ink","accent-bg","focus"]],
+    ["Stage hues, also chart series 1 to 5",["stage-ground","stage-ground-bg","stage-plan","stage-plan-bg","stage-build","stage-build-bg","stage-gate","stage-gate-bg","stage-teach","stage-teach-bg","on-stage"]],
+    ["Status and later",["good","good-bg","caution","caution-bg","bad","bad-bg","later","later-bg"]]
+  ];
+  var ALIAS={"stage-ground":"--px-series-1","stage-plan":"--px-series-2","stage-build":"--px-series-3","stage-gate":"--px-series-4","stage-teach":"--px-series-5"};
+  var host=document.getElementById("swatches");
+  var probe=document.createElement("span");probe.className="vh";document.body.appendChild(probe);
+  function hex(name){
+    probe.style.setProperty("color","var("+name+")");
+    var m=getComputedStyle(probe).color.match(/[\d.]+/g);
+    if(!m)return "";
+    return "#"+m.slice(0,3).map(function(v){return ("0"+Math.round(+v).toString(16)).slice(-2)}).join("").toUpperCase();
+  }
+  host.textContent="";
+  GROUPS.forEach(function(g){
+    var wrap=document.createElement("div");wrap.className="tok-group";
+    var h=document.createElement("h3");h.textContent=g[0];wrap.appendChild(h);
+    var grid=document.createElement("div");grid.className="swatches";
+    g[1].forEach(function(t){
+      var name="--px-"+t;
+      var sw=document.createElement("div");sw.className="sw";
+      var chip=document.createElement("span");chip.className="chip";chip.style.setProperty("background","var("+name+")");
+      var txt=document.createElement("div");
+      var n=document.createElement("code");n.textContent=name;
+      var hx=document.createElement("code");hx.className="hex";hx.setAttribute("data-token",name);
+      txt.appendChild(n);txt.appendChild(hx);
+      if(ALIAS[t]){var a=document.createElement("code");a.className="alias";a.textContent="= "+ALIAS[t];txt.appendChild(a);}
+      sw.appendChild(chip);sw.appendChild(txt);grid.appendChild(sw);
+    });
+    wrap.appendChild(grid);host.appendChild(wrap);
+  });
+  function refresh(){
+    var els=host.querySelectorAll("[data-token]");
+    for(var i=0;i<els.length;i++){els[i].textContent=hex(els[i].getAttribute("data-token"));}
+  }
+  var btns=document.querySelectorAll(".theme button");
+  function setTheme(v){
+    if(v==="auto"){root.removeAttribute("data-theme");}else{root.setAttribute("data-theme",v);}
+    for(var i=0;i<btns.length;i++){btns[i].setAttribute("aria-pressed",String(btns[i].getAttribute("data-set")===v));}
+    refresh();
+  }
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(e){setTheme(e.currentTarget.getAttribute("data-set"));});}
+  var mq=window.matchMedia("(prefers-color-scheme: dark)");
+  if(mq.addEventListener){mq.addEventListener("change",refresh);}else if(mq.addListener){mq.addListener(refresh);}
+  refresh();
+})();
+</script>
+</body>
+</html>

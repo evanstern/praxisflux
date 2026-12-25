@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T03:18:37.082Z",
+  "generatedAt": "2026-12-25T03:45:58.651Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4256,6 +4256,55 @@
         }
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0165",
+      "status": "Done",
+      "specDir": "specs/081-praxis-design-system",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "The operator's scope choice is recorded on this card: explainer first, or the whole suite"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "Design rounds produce comparable options, and the operator's selection is recorded as a decision"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "A spec is written against the selected direction"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: Tokens and base styles"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Mark, stamp and usage rules"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Consumers"
+        },
+        {
+          "index": 7,
+          "checked": true,
+          "text": "Spec phase: Policy, release and gates"
+        }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }

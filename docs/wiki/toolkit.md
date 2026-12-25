@@ -3,13 +3,14 @@ name: toolkit
 description: lib/toolkit — shared educational content modules (tooltips, pedagogy, diagrams, code translation, quizzes) skills read while authoring, distinct from lib/'s importable plumbing.
 kind: component
 sources:
-  - lib/toolkit/README.md@7d042029d481b01679cb16efc06d55c5030fb23c
+  - lib/toolkit/README.md@a75beb6a18fc5af808987d351ca838e84b3dea7b
   - lib/toolkit/tooltip.md@a1bf801b878a188939e100af5503a27933ba2c00
   - lib/toolkit/pedagogy.md@d6dfb11c3aa23f67511c2287bafebc63abb02fa5
-  - lib/toolkit/svg-diagrams.md@872548572deba8a150a7e03e58d3205aecb2d945
+  - lib/toolkit/svg-diagrams.md@b2545780d4da40fce30a3f3a1b48f8b5e8401f7d
   - lib/toolkit/code-translation.md@8c77ca81c605b5fb12a44fe28d4791440a421310
   - lib/toolkit/quiz-patterns.md@aa2a2176aa9cee8a584369a63c4b065d72df4fdd
   - lib/toolkit/diagrams.md@ee34e655261486894205a824f26a52d822f6a708
+  - lib/toolkit/praxis-design.md@af6e0ced30a4766dc4bac5b438b6a8c7142aa8d7
 ---
 
 # Toolkit
@@ -17,7 +18,7 @@ sources:
 `lib/toolkit/` holds the shared *content* modules of the chassis: authoring guidance and
 copy-paste CSS/JS snippets that a skill reads while producing a deck, course, or briefing.
 Where the rest of `lib/` is shared *plumbing* (code that gates and scripts import), toolkit
-modules are Markdown teaching material — gate code never imports from `toolkit/`. All six
+modules are Markdown teaching material — gate code never imports from `toolkit/`. All seven
 modules are shipped, per the status table in `lib/toolkit/README.md`. The README additionally
 indexes **plugin-owned versioned chrome** — shared visual machinery too heavy and
 domain-specific to vendor everywhere, which stays with its owning plugin but is registered
@@ -35,7 +36,7 @@ no runtime cross-plugin dependency. Two conventions bind every module:
   point; split, don't shrink").
 - **Shared token schema** — snippets are written against the shared CSS custom-property names
   (`--ink`, `--bg`, `--accent2`, …) from `lib/html/base.html`, so they inherit whichever
-  palette the consuming plugin defines.
+  palette the consuming page defines (the praxis suite palette by default).
 
 The modules:
 
@@ -50,7 +51,8 @@ The modules:
   breathe — plus how course screens, deck slides, and briefing pages each apply them.
 - `svg-diagrams.md` — inline-SVG authoring rules: `<tspan>` not `<b>`/`<i>` inside `<text>`;
   CSS `var(--token)` does not resolve in SVG presentation attributes (use literal colors that
-  read on both themes); size with `viewBox` + `width:100%; height:auto`; `role="img"` and an
+  read on both themes; on a suite-palette page, colour shapes through CSS classes that read the
+  `--series-*` tokens); size with `viewBox` + `width:100%; height:auto`; `role="img"` and an
   `aria-label`.
 - `code-translation.md` — code-to-plain-English rules (real code verbatim, `pre-wrap` so no
   horizontal scrollbars, one note per line that matters) plus a zero-JS comments-on-top
@@ -60,6 +62,10 @@ The modules:
   reveal quiz.
 - `diagrams.md` — plain HTML/CSS diagram idioms: a `.flow` of boxes with arrow separators and
   an annotated `.tree` file listing, both token-styled and responsive.
+- `praxis-design.md` — praxis design system usage rules: the token roles, one accent (links and
+  the lit tour step), selection in ink, status always with a text label, series colours for
+  graphics only, diagram stages on the dotted grid, and how to copy the five-segment ring mark and
+  the stamp line from `lib/html/base.html`.
 
 The one registered chrome entry is codebase-to-course's course chrome (`styles.css`,
 `main.js`, `_footer.html`, `build.sh`, `validate.mjs`), canonical in that plugin's

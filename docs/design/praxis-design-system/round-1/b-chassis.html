@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>praxis design system — round 1 — B · Chassis</title>
+<style>
+/* ============================================================
+   B · CHASSIS — token set. Every colour on this page is one of
+   these custom properties. Light is a blueprint sheet; dark is
+   the control room.
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --px-bg:#E6EBF1;
+  --px-surface:#F3F6F9;
+  --px-surface-2:#DCE3EB;
+  --px-ink:#131A24;
+  --px-ink-muted:#435064;
+  --px-line:#B3BFCD;
+  --px-line-strong:#66748A;
+  --px-accent:#1B3FA8;
+  --px-accent-ink:#F3F6FC;
+  --px-accent-bg:#D6E0F7;
+  --px-signal:#F5A70F;
+  --px-signal-ink:#1C1503;
+  --px-signal-bg:#FBE7BC;
+  --px-signal-line:#A86400;
+  --px-good:#17613D;
+  --px-good-bg:#D5ECDF;
+  --px-caution:#8A4200;
+  --px-caution-bg:#F9E3CF;
+  --px-bad:#A0222A;
+  --px-bad-bg:#F7DADB;
+  --px-later:#4E5A6D;
+  --px-later-bg:#E0E5EB;
+  --px-code-bg:#101721;
+  --px-code-ink:#DDE5EF;
+  --px-code-muted:#93A3B8;
+  --px-series-1:#2A55C8;
+  --px-series-2:#0B7A84;
+  --px-series-3:#7646C0;
+  --px-series-4:#B4501A;
+  --px-series-5:#4A7526;
+
+  /* type */
+  --px-font-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --px-font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --px-text-display:clamp(2.5rem,1.6rem + 3.6vw,4rem);
+  --px-text-heading:1.5rem;
+  --px-text-subhead:1.125rem;
+  --px-text-body:1rem;
+  --px-text-small:0.8125rem;
+  --px-text-mono:0.8125rem;
+  --px-text-micro:0.75rem;
+
+  /* space (4px module) */
+  --px-space-1:4px;
+  --px-space-2:8px;
+  --px-space-3:12px;
+  --px-space-4:16px;
+  --px-space-5:24px;
+  --px-space-6:32px;
+  --px-space-7:48px;
+  --px-space-8:72px;
+
+  /* radius — squared-off, machined */
+  --px-radius-1:2px;
+  --px-radius-2:3px;
+  --px-radius-3:4px;
+
+  --px-grid-step:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --px-bg:#0E131A;
+    --px-surface:#151C26;
+    --px-surface-2:#1C2531;
+    --px-ink:#E3E9F1;
+    --px-ink-muted:#9AA8BA;
+    --px-line:#2D3948;
+    --px-line-strong:#607086;
+    --px-accent:#86A8FF;
+    --px-accent-ink:#0A1022;
+    --px-accent-bg:#1A2950;
+    --px-signal:#FFB829;
+    --px-signal-ink:#1C1503;
+    --px-signal-bg:#3A2B08;
+    --px-signal-line:#FFB829;
+    --px-good:#62D39B;
+    --px-good-bg:#11301F;
+    --px-caution:#F3A262;
+    --px-caution-bg:#38230F;
+    --px-bad:#FF8F8F;
+    --px-bad-bg:#3B1719;
+    --px-later:#9CA8B8;
+    --px-later-bg:#222B37;
+    --px-code-bg:#090D13;
+    --px-code-ink:#DDE5EF;
+    --px-code-muted:#93A3B8;
+    --px-series-1:#7B9FFF;
+    --px-series-2:#45C4CE;
+    --px-series-3:#B497FF;
+    --px-series-4:#F0915A;
+    --px-series-5:#9ACB5C;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --px-bg:#0E131A;
+  --px-surface:#151C26;
+  --px-surface-2:#1C2531;
+  --px-ink:#E3E9F1;
+  --px-ink-muted:#9AA8BA;
+  --px-line:#2D3948;
+  --px-line-strong:#607086;
+  --px-accent:#86A8FF;
+  --px-accent-ink:#0A1022;
+  --px-accent-bg:#1A2950;
+  --px-signal:#FFB829;
+  --px-signal-ink:#1C1503;
+  --px-signal-bg:#3A2B08;
+  --px-signal-line:#FFB829;
+  --px-good:#62D39B;
+  --px-good-bg:#11301F;
+  --px-caution:#F3A262;
+  --px-caution-bg:#38230F;
+  --px-bad:#FF8F8F;
+  --px-bad-bg:#3B1719;
+  --px-later:#9CA8B8;
+  --px-later-bg:#222B37;
+  --px-code-bg:#090D13;
+  --px-code-ink:#DDE5EF;
+  --px-code-muted:#93A3B8;
+  --px-series-1:#7B9FFF;
+  --px-series-2:#45C4CE;
+  --px-series-3:#B497FF;
+  --px-series-4:#F0915A;
+  --px-series-5:#9ACB5C;
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --px-bg:#E6EBF1;
+  --px-surface:#F3F6F9;
+  --px-surface-2:#DCE3EB;
+  --px-ink:#131A24;
+  --px-ink-muted:#435064;
+  --px-line:#B3BFCD;
+  --px-line-strong:#66748A;
+  --px-accent:#1B3FA8;
+  --px-accent-ink:#F3F6FC;
+  --px-accent-bg:#D6E0F7;
+  --px-signal:#F5A70F;
+  --px-signal-ink:#1C1503;
+  --px-signal-bg:#FBE7BC;
+  --px-signal-line:#A86400;
+  --px-good:#17613D;
+  --px-good-bg:#D5ECDF;
+  --px-caution:#8A4200;
+  --px-caution-bg:#F9E3CF;
+  --px-bad:#A0222A;
+  --px-bad-bg:#F7DADB;
+  --px-later:#4E5A6D;
+  --px-later-bg:#E0E5EB;
+  --px-code-bg:#101721;
+  --px-code-ink:#DDE5EF;
+  --px-code-muted:#93A3B8;
+  --px-series-1:#2A55C8;
+  --px-series-2:#0B7A84;
+  --px-series-3:#7646C0;
+  --px-series-4:#B4501A;
+  --px-series-5:#4A7526;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--px-bg);color:var(--px-ink);font-family:var(--px-font-sans);
+  font-size:var(--px-text-body);line-height:1.55;letter-spacing:-0.005em}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,pre{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--px-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+code,pre,kbd{font-family:var(--px-font-mono)}
+button{font:inherit;color:inherit}
+:focus-visible,.is-focus{outline:2px solid var(--px-accent);outline-offset:2px;
+  box-shadow:0 0 0 5px var(--px-accent-bg)}
+@media (prefers-reduced-motion: no-preference){
+  a,button,.btn{transition:background-color .12s linear,border-color .12s linear}
+  .lit-pulse{animation:lit 2.4s ease-in-out infinite}
+}
+@keyframes lit{50%{stroke-width:4}}
+
+/* mono micro-label: the equipment-label voice */
+.label{font-family:var(--px-font-mono);font-size:var(--px-text-micro);line-height:1.3;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--px-ink-muted);font-weight:500}
+.mono{font-family:var(--px-font-mono);font-size:var(--px-text-mono);letter-spacing:0}
+.muted{color:var(--px-ink-muted)}
+
+.page{max-width:1240px;margin:0 auto;padding:0 var(--px-space-5) var(--px-space-8)}
+
+/* corner ticks — registration marks, the recurring motif */
+.ticks{position:relative}
+.ticks::before,.ticks::after{content:"";position:absolute;width:11px;height:11px;pointer-events:none}
+.ticks::before{top:-6px;left:-6px;
+  background:linear-gradient(var(--px-line-strong),var(--px-line-strong)) center/100% 1px no-repeat,
+             linear-gradient(var(--px-line-strong),var(--px-line-strong)) center/1px 100% no-repeat}
+.ticks::after{bottom:-6px;right:-6px;
+  background:linear-gradient(var(--px-line-strong),var(--px-line-strong)) center/100% 1px no-repeat,
+             linear-gradient(var(--px-line-strong),var(--px-line-strong)) center/1px 100% no-repeat}
+
+/* dotted drafting grid for stages */
+.grid-dots{background-color:var(--px-surface-2);
+  background-image:radial-gradient(circle,var(--px-line) 1px,transparent 1.2px);
+  background-size:var(--px-grid-step) var(--px-grid-step)}
+
+/* ---------- masthead ---------- */
+.masthead{padding:var(--px-space-7) 0 var(--px-space-6);border-bottom:1px solid var(--px-line-strong)}
+.mast-top{display:flex;justify-content:space-between;gap:var(--px-space-4);flex-wrap:wrap;
+  padding-bottom:var(--px-space-3);border-bottom:1px solid var(--px-line);margin-bottom:var(--px-space-6)}
+.wordmark{display:flex;align-items:flex-end;gap:var(--px-space-4);font-size:var(--px-text-display);
+  font-weight:700;letter-spacing:-0.045em;line-height:.9}
+.wordmark svg{width:.82em;height:.82em;flex:none}
+.wm-frame{fill:none;stroke:var(--px-ink);stroke-width:2}
+.wm-gate{fill:var(--px-accent)}
+.wm-lamp{fill:var(--px-signal);stroke:var(--px-signal-line);stroke-width:1}
+.tagline{margin-top:var(--px-space-5);max-width:24ch;font-size:clamp(1.375rem,1rem + 1.6vw,2rem);
+  line-height:1.2;letter-spacing:-0.02em;font-weight:500}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--px-space-7);align-items:end}
+.spec{border:1px solid var(--px-line-strong);background:var(--px-surface);border-radius:var(--px-radius-1)}
+.spec > div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:var(--px-space-4);
+  padding:var(--px-space-3) var(--px-space-4)}
+.spec > div + div{border-top:1px solid var(--px-line)}
+.spec dt{padding-top:3px}
+.spec dd{font-size:.9375rem;line-height:1.45}
+
+/* ---------- plates (sections) ---------- */
+.plate{margin-top:var(--px-space-8)}
+.plate-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:var(--px-space-4);
+  padding-bottom:var(--px-space-3);border-bottom:1px solid var(--px-line-strong);margin-bottom:var(--px-space-5)}
+.plate-no{font-family:var(--px-font-mono);font-size:var(--px-text-micro);letter-spacing:.09em;
+  padding:2px 7px;border:1px solid var(--px-line-strong);border-radius:var(--px-radius-1);color:var(--px-ink)}
+.plate-head h2{font-size:var(--px-text-heading);line-height:1.2;letter-spacing:-0.02em;font-weight:650}
+.frame{border:1px solid var(--px-line-strong);background:var(--px-surface);border-radius:var(--px-radius-1)}
+
+/* ---------- tokens ---------- */
+.tok-group + .tok-group{margin-top:var(--px-space-5)}
+.tok-group > .label{display:block;margin-bottom:var(--px-space-2)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:0;
+  border-top:1px solid var(--px-line);border-left:1px solid var(--px-line)}
+.swatch{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--px-space-3);align-items:center;
+  padding:var(--px-space-2) var(--px-space-3);background:var(--px-surface);
+  border-right:1px solid var(--px-line);border-bottom:1px solid var(--px-line)}
+.chip-colour{height:44px;border:1px solid var(--px-line-strong);border-radius:var(--px-radius-1)}
+.swatch b{display:block;font-family:var(--px-font-mono);font-size:var(--px-text-micro);font-weight:600;
+  overflow-wrap:anywhere;line-height:1.3}
+.swatch span{font-family:var(--px-font-mono);font-size:var(--px-text-micro);color:var(--px-ink-muted)}
+
+.type-spec{margin-top:var(--px-space-6)}
+.type-row{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:var(--px-space-5);align-items:baseline;
+  padding:var(--px-space-4);border-top:1px solid var(--px-line)}
+.type-row:first-child{border-top:0}
+.type-row .label{line-height:1.6;text-transform:none;letter-spacing:.02em}
+.type-row .label strong{display:block;text-transform:uppercase;letter-spacing:.09em;color:var(--px-ink)}
+.t-display{font-size:var(--px-text-display);font-weight:700;letter-spacing:-0.04em;line-height:1}
+.t-heading{font-size:var(--px-text-heading);font-weight:650;letter-spacing:-0.02em;line-height:1.2}
+.t-body{font-size:var(--px-text-body);max-width:62ch}
+.t-small{font-size:var(--px-text-small);color:var(--px-ink-muted)}
+.t-mono{font-family:var(--px-font-mono);font-size:var(--px-text-mono)}
+
+.scales{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--px-space-5);margin-top:var(--px-space-6)}
+.scale{padding:var(--px-space-4)}
+.scale > .label{display:block;margin-bottom:var(--px-space-4)}
+.space-row{display:grid;grid-template-columns:8.5rem 3rem minmax(0,1fr);align-items:center;gap:var(--px-space-3);padding:3px 0}
+.space-bar{height:10px;background:var(--px-accent);border-radius:1px}
+.radius-row{display:flex;gap:var(--px-space-5);flex-wrap:wrap}
+.radius-box{width:76px;height:56px;border:1px solid var(--px-line-strong);background:var(--px-surface-2);margin-bottom:var(--px-space-2)}
+
+/* ---------- shared components ---------- */
+.btn{display:inline-flex;align-items:center;gap:var(--px-space-2);min-height:36px;padding:0 var(--px-space-4);
+  font-family:var(--px-font-mono);font-size:var(--px-text-mono);font-weight:600;letter-spacing:.02em;
+  border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);background:var(--px-surface);
+  color:var(--px-ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--px-ink)}
+.btn-primary{background:var(--px-accent);border-color:var(--px-accent);color:var(--px-accent-ink)}
+.btn-primary:hover{border-color:var(--px-ink)}
+.btn[disabled]{background:var(--px-surface-2);color:var(--px-ink-muted);border-style:dashed;cursor:not-allowed}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid currentColor;
+  border-radius:var(--px-radius-1);font-family:var(--px-font-mono);font-size:var(--px-text-micro);
+  letter-spacing:.06em;text-transform:uppercase;font-weight:600;line-height:1.5}
+.chip::before{content:"";width:7px;height:7px;background:currentColor;flex:none}
+.chip-good{color:var(--px-good);background:var(--px-good-bg)}
+.chip-caution{color:var(--px-caution);background:var(--px-caution-bg)}
+.chip-caution::before{transform:rotate(45deg)}
+.chip-bad{color:var(--px-bad);background:var(--px-bad-bg)}
+.chip-bad::before{border-radius:50%}
+.chip-later{color:var(--px-later);background:var(--px-later-bg);border-style:dashed}
+.chip-later::before{background:none;border:1px dashed currentColor}
+
+.callout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--px-space-4);
+  padding:var(--px-space-4);border:1px solid var(--px-line-strong);border-left-width:4px;
+  border-radius:var(--px-radius-1);background:var(--px-surface)}
+.callout .label{padding-top:3px;min-width:5.5rem;color:var(--px-ink)}
+.callout p{max-width:70ch}
+.callout-caution{background:var(--px-caution-bg);border-color:var(--px-caution)}
+.callout-caution .label{color:var(--px-caution)}
+.callout-ok{background:var(--px-good-bg);border-color:var(--px-good)}
+.callout-ok .label{color:var(--px-good)}
+.callout-default{border-left-color:var(--px-accent)}
+.callout-default .label{color:var(--px-accent)}
+
+.scroller{overflow-x:auto}
+
+/* ---------- 03 explainer ---------- */
+.ex-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--px-space-4);
+  padding:var(--px-space-3) var(--px-space-5);background:var(--px-surface);border-bottom:1px solid var(--px-line-strong);flex-wrap:wrap}
+.ex-title{font-weight:650;letter-spacing:-0.01em;display:flex;align-items:center;gap:var(--px-space-3)}
+.ex-title::before{content:"";width:10px;height:10px;background:var(--px-accent)}
+.ex-nav{display:flex;flex-wrap:wrap;font-family:var(--px-font-mono);font-size:var(--px-text-mono)}
+.ex-nav a{color:var(--px-ink-muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.ex-nav a:hover{color:var(--px-ink)}
+.ex-nav a[aria-current]{color:var(--px-ink);border-bottom-color:var(--px-accent)}
+.ex-nav .sep{padding:4px var(--px-space-2);color:var(--px-ink-muted)}
+.ex-body{padding:var(--px-space-7) var(--px-space-5);max-width:920px;margin:0 auto}
+.ex-body h3{font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem);letter-spacing:-0.03em;line-height:1.1;margin:var(--px-space-2) 0 var(--px-space-4)}
+.ex-lede{max-width:62ch;font-size:var(--px-text-subhead);color:var(--px-ink-muted);margin-bottom:var(--px-space-6)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:var(--px-space-6) 0;
+  border:1px solid var(--px-line-strong);border-radius:var(--px-radius-1)}
+.stat{padding:var(--px-space-4) var(--px-space-5)}
+.stat + .stat{border-left:1px solid var(--px-line)}
+.stat-num{font-family:var(--px-font-mono);font-size:2.5rem;font-weight:600;line-height:1;letter-spacing:-0.04em;
+  font-variant-numeric:tabular-nums;display:block;margin-bottom:var(--px-space-2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4);margin:var(--px-space-6) 0}
+.card{display:block;padding:var(--px-space-4);border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);
+  background:var(--px-surface);color:var(--px-ink);text-decoration:none}
+.card:hover{border-color:var(--px-accent)}
+.card h4{font-size:var(--px-text-subhead);letter-spacing:-0.01em;margin:var(--px-space-5) 0 var(--px-space-1)}
+.card p{font-size:.9375rem;color:var(--px-ink-muted);line-height:1.45}
+.card .label{display:flex;justify-content:space-between}
+.code{border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);background:var(--px-code-bg);color:var(--px-code-ink);overflow:hidden}
+.code-head{display:flex;justify-content:space-between;padding:6px var(--px-space-4);border-bottom:1px solid var(--px-code-muted);
+  font-family:var(--px-font-mono);font-size:var(--px-text-micro);letter-spacing:.09em;text-transform:uppercase;color:var(--px-code-muted)}
+.code pre{padding:var(--px-space-4);font-size:var(--px-text-mono);line-height:1.7;overflow-x:auto}
+.code .prompt,.code .out-label{color:var(--px-code-muted)}
+
+/* ---------- 04 explorer ---------- */
+.ax-band{display:flex;align-items:center;justify-content:space-between;gap:var(--px-space-4);flex-wrap:wrap;
+  padding:var(--px-space-3) var(--px-space-5);border-bottom:1px solid var(--px-line-strong)}
+.ax-name{display:flex;align-items:center;gap:var(--px-space-3);font-size:var(--px-text-subhead);font-weight:650;letter-spacing:-0.02em}
+.pill-draft{font-family:var(--px-font-mono);font-size:var(--px-text-micro);letter-spacing:.09em;text-transform:uppercase;font-weight:600;
+  padding:1px 8px;border:1px dashed var(--px-later);color:var(--px-later);background:var(--px-later-bg);border-radius:var(--px-radius-1)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);background:var(--px-surface-2);padding:2px;gap:2px}
+.seg button{min-height:30px;padding:0 var(--px-space-3);border:0;background:none;border-radius:var(--px-radius-1);
+  font-family:var(--px-font-mono);font-size:var(--px-text-mono);color:var(--px-ink-muted);cursor:pointer}
+.seg button:hover{color:var(--px-ink)}
+.seg button[aria-pressed="true"]{background:var(--px-accent);color:var(--px-accent-ink);font-weight:600}
+.ax-main{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.ax-stage{padding:var(--px-space-5);border-right:1px solid var(--px-line-strong)}
+.ax-stage svg{display:block;width:100%;min-width:760px;height:auto}
+.ax-side{display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:var(--px-space-3);
+  padding:var(--px-space-2) var(--px-space-4);border-bottom:1px solid var(--px-line);background:var(--px-surface-2)}
+.panel-body{padding:var(--px-space-4)}
+.tour{border-bottom:1px solid var(--px-line-strong)}
+.tour .panel-head{background:var(--px-signal);border-bottom-color:var(--px-signal-line)}
+.tour .panel-head .label{color:var(--px-signal-ink);font-weight:700}
+.tour h4{font-size:var(--px-text-subhead);letter-spacing:-0.01em;line-height:1.3;margin-bottom:var(--px-space-2)}
+.tour p{font-size:.9375rem;color:var(--px-ink-muted)}
+.tour-track{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:var(--px-space-4) 0}
+.tour-track i{height:6px;background:var(--px-surface-2);border:1px solid var(--px-line-strong)}
+.tour-track i.done{background:var(--px-line-strong)}
+.tour-track i.now{background:var(--px-signal);border-color:var(--px-signal-line)}
+.tour-actions{display:flex;gap:var(--px-space-2)}
+.details h4{font-family:var(--px-font-mono);font-size:var(--px-text-subhead);letter-spacing:-0.01em;margin-bottom:var(--px-space-2)}
+.details p{font-size:.9375rem}
+.kv{margin-top:var(--px-space-4);border-top:1px solid var(--px-line)}
+.kv div{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:var(--px-space-3);padding:6px 0;border-bottom:1px solid var(--px-line);
+  font-family:var(--px-font-mono);font-size:var(--px-text-micro)}
+.kv dt{color:var(--px-ink-muted);text-transform:uppercase;letter-spacing:.09em}
+.legend{display:flex;flex-wrap:wrap;gap:var(--px-space-4);padding:var(--px-space-2) var(--px-space-5);border-top:1px solid var(--px-line-strong)}
+.legend span{display:inline-flex;align-items:center;gap:var(--px-space-2)}
+.key{width:18px;height:12px;border:2px solid var(--px-line-strong);background:var(--px-surface)}
+.key-lit{border-color:var(--px-signal-line);background:var(--px-signal-bg)}
+.key-sel{border-color:var(--px-accent);background:var(--px-accent-bg)}
+.key-later{border:1px dashed var(--px-later);background:var(--px-later-bg)}
+
+/* schematic SVG — colour by class only (C5) */
+svg text{font-family:var(--px-font-sans)}
+.d-group{fill:none;stroke:var(--px-line-strong);stroke-width:1;stroke-dasharray:2 4}
+.d-tab{fill:var(--px-ink)}
+.d-tab-text{fill:var(--px-bg);font-family:var(--px-font-mono);font-size:12px;letter-spacing:.09em;font-weight:600}
+.d-tick{fill:none;stroke:var(--px-line-strong);stroke-width:1}
+.d-box{fill:var(--px-surface);stroke:var(--px-ink);stroke-width:1.25}
+.d-box-lit{fill:var(--px-signal-bg);stroke:var(--px-signal-line);stroke-width:2.5}
+.d-box-sel{fill:var(--px-accent-bg);stroke:var(--px-accent);stroke-width:2.5}
+.d-sel-ring{fill:none;stroke:var(--px-accent);stroke-width:1;stroke-dasharray:3 3}
+.d-box-later{fill:var(--px-later-bg);stroke:var(--px-later);stroke-width:1.25;stroke-dasharray:6 4}
+.d-name{fill:var(--px-ink);font-size:14px;font-weight:650;letter-spacing:-0.01em}
+.d-name-later{fill:var(--px-later);font-size:14px;font-weight:650}
+.d-ref{fill:var(--px-ink-muted);font-family:var(--px-font-mono);font-size:12px;letter-spacing:.06em}
+.d-ref-later{fill:var(--px-later);font-family:var(--px-font-mono);font-size:12px;letter-spacing:.06em}
+.d-wire{fill:none;stroke:var(--px-ink);stroke-width:1.5}
+.d-wire-later{fill:none;stroke:var(--px-later);stroke-width:1.25;stroke-dasharray:6 4}
+.d-head{fill:var(--px-ink)}
+.d-node{fill:var(--px-ink)}
+.d-pin{fill:var(--px-surface);stroke:var(--px-ink);stroke-width:1.25}
+.d-badge{fill:var(--px-signal);stroke:var(--px-signal-line);stroke-width:1}
+.d-badge-text{fill:var(--px-signal-ink);font-family:var(--px-font-mono);font-size:12px;font-weight:700}
+.d-wire-label{fill:var(--px-ink);font-family:var(--px-font-mono);font-size:12px}
+.d-label-bg{fill:var(--px-surface-2)}
+
+/* ---------- 05 course ---------- */
+.co-progress{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--px-space-5);
+  padding:var(--px-space-3) var(--px-space-5);border-bottom:1px solid var(--px-line-strong)}
+.co-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.co-steps li{display:flex;align-items:center;gap:var(--px-space-2);padding:5px var(--px-space-2);border:1px solid var(--px-line-strong);
+  border-radius:var(--px-radius-1);font-family:var(--px-font-mono);font-size:var(--px-text-micro);color:var(--px-ink-muted);
+  white-space:nowrap;overflow:hidden}
+.co-steps li.done{background:var(--px-surface-2);color:var(--px-ink)}
+.co-steps li[aria-current]{background:var(--px-signal);border-color:var(--px-signal-line);color:var(--px-signal-ink);font-weight:700}
+.co-steps .nm{overflow:hidden;text-overflow:ellipsis}
+.co-head{padding:var(--px-space-7) var(--px-space-5) var(--px-space-6);border-bottom:1px solid var(--px-line)}
+.co-head h3{font-size:clamp(1.875rem,1.2rem + 2.6vw,3rem);line-height:1.05;letter-spacing:-0.035em;max-width:20ch;margin:var(--px-space-3) 0 var(--px-space-4)}
+.co-head p{font-size:var(--px-text-subhead);color:var(--px-ink-muted);max-width:52ch}
+.co-body{padding:var(--px-space-6) var(--px-space-5)}
+.co-body > .label{display:block;margin-bottom:var(--px-space-3)}
+.quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4)}
+.quiz{border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);background:var(--px-surface);display:flex;flex-direction:column}
+.quiz-q{padding:var(--px-space-4);font-weight:600;line-height:1.35;letter-spacing:-0.01em}
+.quiz ol{padding:0 var(--px-space-4) var(--px-space-4);display:grid;gap:var(--px-space-2)}
+.opt{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:var(--px-space-3);width:100%;text-align:left;
+  min-height:44px;padding:var(--px-space-2) var(--px-space-3);border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);
+  background:var(--px-surface);cursor:pointer}
+.opt:hover{border-color:var(--px-ink)}
+.opt .k{font-family:var(--px-font-mono);font-size:var(--px-text-micro);font-weight:700;width:26px;height:26px;display:grid;place-items:center;
+  border:1px solid var(--px-line-strong);border-radius:var(--px-radius-1)}
+.opt .tag{font-family:var(--px-font-mono);font-size:var(--px-text-micro);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.opt.is-right{background:var(--px-good-bg);border-color:var(--px-good);border-width:2px}
+.opt.is-right .k,.opt.is-right .tag{color:var(--px-good);border-color:var(--px-good)}
+.opt.is-wrong{background:var(--px-bad-bg);border-color:var(--px-bad);border-width:2px}
+.opt.is-wrong .k,.opt.is-wrong .tag{color:var(--px-bad);border-color:var(--px-bad)}
+.opt.is-answer{border-color:var(--px-good);border-style:dashed}
+.opt.is-answer .tag{color:var(--px-good)}
+.opt.is-idle{color:var(--px-ink-muted)}
+.quiz-foot{margin-top:auto;padding:var(--px-space-3) var(--px-space-4);border-top:1px solid var(--px-line);font-size:.9375rem}
+.quiz-foot.good{color:var(--px-good)}
+.quiz-foot.bad{color:var(--px-bad)}
+.translate{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.6fr);margin-top:var(--px-space-6);
+  border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2);overflow:hidden}
+.tr-code{background:var(--px-code-bg);color:var(--px-code-ink);padding:var(--px-space-5)}
+.tr-code .label{color:var(--px-code-muted);display:block;margin-bottom:var(--px-space-3)}
+.tr-code code{font-size:1.75rem;font-weight:600;letter-spacing:-0.02em}
+.tr-arrow{display:grid;place-items:center;background:var(--px-surface-2);border-left:1px solid var(--px-line-strong);border-right:1px solid var(--px-line-strong)}
+.tr-arrow svg{width:32px;height:16px}
+.tr-plain{padding:var(--px-space-5);background:var(--px-surface)}
+.tr-plain .label{display:block;margin-bottom:var(--px-space-3)}
+.tr-plain p{font-size:1.375rem;line-height:1.3;letter-spacing:-0.015em;font-weight:500}
+
+/* ---------- 06 research ---------- */
+.rb-verdict{padding:var(--px-space-6) var(--px-space-5);border-bottom:1px solid var(--px-line-strong);
+  display:grid;grid-template-columns:9rem minmax(0,1fr);gap:var(--px-space-5)}
+.rb-verdict .stamp{align-self:start;justify-self:start;font-family:var(--px-font-mono);font-size:var(--px-text-micro);letter-spacing:.09em;
+  text-transform:uppercase;font-weight:700;padding:4px 10px;background:var(--px-accent);color:var(--px-accent-ink);border-radius:var(--px-radius-1)}
+.rb-verdict p{font-size:clamp(1.375rem,1rem + 1.5vw,2rem);line-height:1.22;letter-spacing:-0.025em;font-weight:600;max-width:34ch}
+.rb-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rb-col{padding:var(--px-space-5)}
+.rb-col + .rb-col{border-left:1px solid var(--px-line-strong)}
+.rb-col > .label{display:block;margin-bottom:var(--px-space-3)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9375rem}
+th{font-family:var(--px-font-mono);font-size:var(--px-text-micro);letter-spacing:.09em;text-transform:uppercase;font-weight:600;
+  color:var(--px-ink-muted);text-align:left;padding:var(--px-space-2) var(--px-space-3);border-bottom:1px solid var(--px-line-strong);background:var(--px-surface-2)}
+td{padding:var(--px-space-3);border-bottom:1px solid var(--px-line);vertical-align:top}
+td.num,th.num{text-align:right;font-family:var(--px-font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{font-weight:600}
+.chart{border:1px solid var(--px-line)}
+.chart svg{display:block;width:100%;min-width:530px;height:auto}
+.c-grid{stroke:var(--px-line);stroke-width:1;stroke-dasharray:2 4}
+.c-axis{stroke:var(--px-ink);stroke-width:1.25;fill:none}
+.c-tick{fill:var(--px-ink-muted);font-family:var(--px-font-mono);font-size:13px}
+.c-cat{fill:var(--px-ink);font-size:13px}
+.c-val{fill:var(--px-ink);font-family:var(--px-font-mono);font-size:13px;font-weight:600}
+.c-title{fill:var(--px-ink-muted);font-family:var(--px-font-mono);font-size:13px;letter-spacing:.06em}
+.c-s1{fill:var(--px-series-1)}.c-s2{fill:var(--px-series-2)}.c-s3{fill:var(--px-series-3)}
+.c-s4{fill:var(--px-series-4)}.c-s5{fill:var(--px-series-5)}
+.rb-callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--px-space-4);padding:var(--px-space-5);border-top:1px solid var(--px-line-strong)}
+.rb-callouts .callout{grid-template-columns:minmax(0,1fr);gap:var(--px-space-2)}
+.rb-callouts .callout p{font-size:.9375rem}
+
+/* ---------- 07 states ---------- */
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.state-cell{padding:var(--px-space-4) var(--px-space-5) var(--px-space-5)}
+.state-cell + .state-cell{border-left:1px solid var(--px-line)}
+.state-cell > .label{display:block;margin-bottom:var(--px-space-4)}
+.state-row{display:flex;flex-wrap:wrap;gap:var(--px-space-3);align-items:center}
+.field{display:block;width:100%;min-height:36px;padding:0 var(--px-space-3);font-family:var(--px-font-mono);font-size:var(--px-text-mono);
+  color:var(--px-ink);background:var(--px-surface);border:1px solid var(--px-line-strong);border-radius:var(--px-radius-2)}
+
+/* ---------- theme toggle ---------- */
+.theme-toggle{position:fixed;right:var(--px-space-4);bottom:var(--px-space-4);z-index:50;background:var(--px-ink);color:var(--px-bg);border-color:var(--px-ink)}
+.theme-toggle:hover{border-color:var(--px-signal-line)}
+.theme-toggle .lamp{width:9px;height:9px;background:var(--px-signal);border-radius:50%}
+
+.colophon{margin-top:var(--px-space-8);padding-top:var(--px-space-3);border-top:1px solid var(--px-line-strong);display:flex;justify-content:space-between;gap:var(--px-space-4);flex-wrap:wrap}
+
+/* ---------- narrow ---------- */
+@media (max-width: 900px){
+  .mast-grid,.scales,.ax-main,.rb-cols,.quiz-grid,.cards,.rb-callouts{grid-template-columns:minmax(0,1fr)}
+  .ax-stage{border-right:0;border-bottom:1px solid var(--px-line-strong)}
+  .rb-col + .rb-col{border-left:0;border-top:1px solid var(--px-line-strong)}
+  .states{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .state-cell:nth-child(3){border-left:0}
+  .state-cell:nth-child(n+3){border-top:1px solid var(--px-line)}
+  .rb-verdict{grid-template-columns:minmax(0,1fr)}
+  .type-row{grid-template-columns:minmax(0,1fr);gap:var(--px-space-2)}
+  .co-steps .nm{display:none}
+  .co-steps li{justify-content:center}
+}
+@media (max-width: 560px){
+  .page{padding:0 var(--px-space-3) var(--px-space-8)}
+  .plate{margin-top:var(--px-space-7)}
+  .plate-head{grid-template-columns:auto minmax(0,1fr)}
+  .plate-head > .label{grid-column:1 / -1}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat + .stat{border-left:0;border-top:1px solid var(--px-line)}
+  .ex-body,.co-head,.co-body{padding-left:var(--px-space-4);padding-right:var(--px-space-4)}
+  .ex-topbar,.ax-band,.co-progress{padding-left:var(--px-space-4);padding-right:var(--px-space-4)}
+  .co-progress{grid-template-columns:minmax(0,1fr);gap:var(--px-space-2)}
+  .translate{grid-template-columns:minmax(0,1fr)}
+  .tr-arrow{border:0;border-top:1px solid var(--px-line-strong);border-bottom:1px solid var(--px-line-strong);padding:var(--px-space-2)}
+  .tr-arrow svg{transform:rotate(90deg)}
+  .states{grid-template-columns:minmax(0,1fr)}
+  .state-cell + .state-cell{border-left:0;border-top:1px solid var(--px-line)}
+  .callout{grid-template-columns:minmax(0,1fr);gap:var(--px-space-2)}
+  .space-row{grid-template-columns:7.5rem 2.5rem minmax(0,1fr)}
+  .ax-stage{padding:var(--px-space-3)}
+}
+</style>
+</head>
+<body>
+<button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Theme: auto. Switch theme"><span class="lamp" aria-hidden="true"></span><span id="themeLabel">THEME: AUTO</span></button>
+
+<div class="page">
+
+<!-- ============ 01 MASTHEAD ============ -->
+<header class="masthead">
+  <div class="mast-top">
+    <span class="label">Praxis design system / Round 1 / TASK-0165</span>
+    <span class="label">Option B · Chassis</span>
+  </div>
+  <div class="mast-grid">
+    <div>
+      <h1 class="wordmark">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="wm-frame" x="1" y="1" width="38" height="38"/><rect class="wm-gate" x="9" y="9" width="8" height="22"/><rect class="wm-gate" x="21" y="21" width="10" height="10"/><circle class="wm-lamp" cx="26" cy="13" r="4"/></svg>
+        praxis
+      </h1>
+      <p class="tagline">A status can never exceed the artifacts that prove it.</p>
+    </div>
+    <dl class="spec ticks">
+      <div><dt class="label">Thesis</dt><dd>Praxis is machinery — one shared chassis, gates and exit codes — so every page reads like precise engineered equipment: a drafting-table instrument panel.</dd></div>
+      <div><dt class="label">Risk</dt><dd>Cool and technical can feel like every developer tool, and it contradicts codebase-to-course's rule against cold whites and blues for non-technical readers.</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ 02 TOKENS ============ -->
+<section class="plate" id="tokens">
+  <div class="plate-head"><span class="plate-no">02</span><h2>Tokens</h2><span class="label">Hex shown for the current mode: <span id="modeName">light</span></span></div>
+
+  <div id="swatchRoot"><noscript><p class="muted">Swatches are read from the live stylesheet and need JavaScript.</p></noscript></div>
+
+  <div class="frame type-spec ticks">
+    <div class="type-row"><span class="label"><strong>Display</strong>system-ui, -apple-system, "Segoe UI", sans-serif<br>40–64px / 700 / −0.04em</span><span class="t-display">Gates hold.</span></div>
+    <div class="type-row"><span class="label"><strong>Heading</strong>system-ui, -apple-system, "Segoe UI", sans-serif<br>24px / 650 / −0.02em</span><span class="t-heading">One shared chassis, seven plugins</span></div>
+    <div class="type-row"><span class="label"><strong>Body</strong>system-ui, -apple-system, "Segoe UI", sans-serif<br>16px / 400 / line-height 1.55</span><span class="t-body">Plugins compose only through files and gates, never by calling each other. When a gate blocks, produce the missing artifact.</span></div>
+    <div class="type-row"><span class="label"><strong>Small</strong>system-ui, -apple-system, "Segoe UI", sans-serif<br>13px / 400</span><span class="t-small">Verified against 47 notes pinned to their source blobs.</span></div>
+    <div class="type-row"><span class="label"><strong>Mono</strong>ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace<br>13px / 400–600</span><span class="t-mono">exit 0 allows · exit 2 blocks · lib/gate-runner.mjs</span></div>
+    <div class="type-row"><span class="label"><strong>Micro label</strong>mono stack, uppercase<br>12px / 500 / +0.09em</span><span class="label">Panel 04 · Step 5 of 7 · Fresh</span></div>
+  </div>
+
+  <div class="scales">
+    <div class="frame scale">
+      <span class="label">Spacing — 4px module</span>
+      <div class="space-row"><span class="mono">--px-space-1</span><span class="mono muted">4</span><span class="space-bar" style="width:4px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-2</span><span class="mono muted">8</span><span class="space-bar" style="width:8px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-3</span><span class="mono muted">12</span><span class="space-bar" style="width:12px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-4</span><span class="mono muted">16</span><span class="space-bar" style="width:16px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-5</span><span class="mono muted">24</span><span class="space-bar" style="width:24px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-6</span><span class="mono muted">32</span><span class="space-bar" style="width:32px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-7</span><span class="mono muted">48</span><span class="space-bar" style="width:48px"></span></div>
+      <div class="space-row"><span class="mono">--px-space-8</span><span class="mono muted">72</span><span class="space-bar" style="width:72px"></span></div>
+    </div>
+    <div class="frame scale">
+      <span class="label">Radius — machined, never soft</span>
+      <div class="radius-row">
+        <div><div class="radius-box" style="border-radius:var(--px-radius-1)"></div><span class="mono">--px-radius-1</span><br><span class="mono muted">2px · chips, frames</span></div>
+        <div><div class="radius-box" style="border-radius:var(--px-radius-2)"></div><span class="mono">--px-radius-2</span><br><span class="mono muted">3px · controls</span></div>
+        <div><div class="radius-box" style="border-radius:var(--px-radius-3)"></div><span class="mono">--px-radius-3</span><br><span class="mono muted">4px · diagram boxes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 EXPLAINER ============ -->
+<section class="plate" id="explainer">
+  <div class="plate-head"><span class="plate-no">03</span><h2>Explainer surface</h2><span class="label">explainer</span></div>
+  <div class="frame ticks">
+    <div class="ex-topbar">
+      <span class="ex-title">How gates work</span>
+      <nav class="ex-nav" aria-label="Sections"><a href="#explainer" aria-current="page">Overview</a><span class="sep" aria-hidden="true">·</span><a href="#explainer">Stop hooks</a><span class="sep" aria-hidden="true">·</span><a href="#explainer">CI</a><span class="sep" aria-hidden="true">·</span><a href="#explainer">Sources</a></nav>
+    </div>
+    <div class="ex-body">
+      <span class="label">Architecture site</span>
+      <h3>How gates work</h3>
+      <p class="ex-lede">A gate is a small script that reads the project's files and answers one question: does the evidence support the status being claimed?</p>
+
+      <div class="callout callout-caution" role="note">
+        <span class="label">Caution</span>
+        <p>A risk, gotcha, or easy-to-miss precondition worth flagging before the reader acts.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-num">9</span><span class="label">Repos routed</span></div>
+        <div class="stat"><span class="stat-num">42</span><span class="label">Tokens defined</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="label">Stages gated</span></div>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="#explainer"><span class="label"><span>Page 01</span><span>6 min</span></span><h4>Walkthrough</h4><p>A call, its result, and who handles it next.</p></a>
+        <a class="card" href="#explainer"><span class="label"><span>Page 02</span><span>4 min</span></span><h4>Reference</h4><p>Every gate, its exit codes, and where it runs.</p></a>
+        <a class="card" href="#explainer"><span class="label"><span>Page 03</span><span>3 min</span></span><h4>Decision</h4><p>Why local hooks advise and CI enforces.</p></a>
+      </div>
+
+      <div class="code">
+        <div class="code-head"><span>Shell</span><span>exit 0</span></div>
+<pre><code><span class="prompt">$ </span>node grounding-wiki/gates/cli.mjs freshness . docs/wiki
+<span class="out-label">&gt; </span>OK: 47 note(s) fresh against their pinned sources.</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 ARCHITECTURE EXPLORER ============ -->
+<section class="plate" id="explorer">
+  <div class="plate-head"><span class="plate-no">04</span><h2>Architecture-explorer surface</h2><span class="label">architecture-explorer</span></div>
+  <div class="frame ticks">
+    <div class="ax-band">
+      <span class="ax-name">praxisflux <span class="pill-draft">Draft</span></span>
+      <div class="seg" role="group" aria-label="Detail level">
+        <button type="button" aria-pressed="false">Overview</button><button type="button" aria-pressed="false">Intermediate</button><button type="button" aria-pressed="true">Technical</button><button type="button" aria-pressed="false">System</button>
+      </div>
+    </div>
+    <div class="ax-main">
+      <div class="ax-stage grid-dots">
+        <div class="scroller" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on narrow screens">
+        <svg viewBox="0 0 760 420" role="img" aria-labelledby="dgTitle dgDesc">
+          <title id="dgTitle">Gates, technical level</title>
+          <desc id="dgDesc">Claude Code sends step 10, Stop event, to Stop hooks, which is lit. Stop hooks sends step 11, runStopHook(gates), to gate-runner, which is selected. gate-runner sends step 12, check(root), to Plugin gates. A later box, pdlc ports, is dashed.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="d-head" d="M0 1 L10 5 L0 9 Z"/></marker>
+          </defs>
+
+          <!-- registration ticks -->
+          <path class="d-tick" d="M2 14 V2 H14 M746 2 H758 V14 M758 406 V418 H746 M14 418 H2 V406"/>
+
+          <!-- group: Gates -->
+          <rect class="d-group" x="214" y="52" width="524" height="336"/>
+          <rect class="d-tab" x="214" y="40" width="74" height="24"/>
+          <text class="d-tab-text" x="251" y="56.500" text-anchor="middle">GATES</text>
+          <text class="d-ref" x="728" y="76" text-anchor="end">GROUP G</text>
+
+          <!-- wires -->
+          <circle class="d-node" cx="140" cy="182" r="3.5"/>
+          <path class="d-wire" d="M140 182 H240" marker-end="url(#arrow)"/>
+          <circle class="d-node" cx="396" cy="182" r="3.5"/>
+          <path class="d-wire" d="M396 182 H556" marker-end="url(#arrow)"/>
+          <circle class="d-node" cx="634" cy="216" r="3.5"/>
+          <path class="d-wire" d="M634 216 V296" marker-end="url(#arrow)"/>
+          <path class="d-wire-later" d="M396 328 H558"/>
+
+          <!-- outside caller -->
+          <rect class="d-box" x="16" y="150" width="124" height="64" rx="4"/>
+          <text class="d-ref" x="26" y="168">EXT</text>
+          <text class="d-name" x="26" y="196">Claude Code</text>
+
+          <!-- Stop hooks — LIT (tour highlight) -->
+          <rect class="d-box-lit lit-pulse" x="242" y="150" width="154" height="64" rx="4"/>
+          <text class="d-ref" x="252" y="168">G1 · LIT</text>
+          <text class="d-name" x="252" y="196">Stop hooks</text>
+
+          <!-- gate-runner — SELECTED -->
+          <rect class="d-sel-ring" x="552" y="144" width="166" height="76" rx="6"/>
+          <rect class="d-box-sel" x="558" y="150" width="154" height="64" rx="4"/>
+          <text class="d-ref" x="568" y="168">G2 · SELECTED</text>
+          <text class="d-name" x="568" y="196">gate-runner</text>
+
+          <!-- Plugin gates -->
+          <rect class="d-box" x="558" y="298" width="154" height="64" rx="4"/>
+          <text class="d-ref" x="568" y="316">G3</text>
+          <text class="d-name" x="568" y="344">Plugin gates</text>
+
+          <!-- Later: pdlc ports -->
+          <rect class="d-box-later" x="242" y="298" width="154" height="64" rx="4"/>
+          <text class="d-ref-later" x="252" y="316">G4 · LATER</text>
+          <text class="d-name-later" x="252" y="344">pdlc ports</text>
+
+          <!-- step badges + wire labels -->
+          <rect class="d-badge" x="177" y="171" width="26" height="22" rx="2"/>
+          <text class="d-badge-text" x="190" y="186.500" text-anchor="middle">10</text>
+          <rect class="d-label-bg" x="150" y="199" width="80" height="18"/>
+          <text class="d-wire-label" x="190" y="212" text-anchor="middle">Stop event</text>
+
+          <rect class="d-badge" x="463" y="171" width="26" height="22" rx="2"/>
+          <text class="d-badge-text" x="476" y="186.500" text-anchor="middle">11</text>
+          <rect class="d-label-bg" x="406" y="199" width="140" height="18"/>
+          <text class="d-wire-label" x="476" y="212" text-anchor="middle">runStopHook(gates)</text>
+
+          <rect class="d-badge" x="621" y="245" width="26" height="22" rx="2"/>
+          <text class="d-badge-text" x="634" y="260.500" text-anchor="middle">12</text>
+          <rect class="d-label-bg" x="524" y="247" width="88" height="18"/>
+          <text class="d-wire-label" x="608" y="260" text-anchor="end">check(root)</text>
+        </svg>
+        </div>
+      </div>
+
+      <aside class="ax-side">
+        <div class="tour">
+          <div class="panel-head"><span class="label">Tour · Step 5 of 7</span><span class="label">Lit</span></div>
+          <div class="panel-body">
+            <h4>Step 5 of 7 — The Stop hook fires.</h4>
+            <p>Claude Code ends a turn and runs each plugin's Stop hook.</p>
+            <div class="tour-track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+            <div class="tour-actions"><button class="btn" type="button">Back</button><button class="btn btn-primary" type="button">Next</button></div>
+          </div>
+        </div>
+        <div class="details">
+          <div class="panel-head"><span class="label">Details · G2</span><span class="label">Selected</span></div>
+          <div class="panel-body">
+            <h4>gate-runner</h4>
+            <p>The shared harness every Stop hook calls. Exit 0 allows the turn to end; exit 2 blocks it.</p>
+            <dl class="kv">
+              <div><dt>Group</dt><dd>Gates</dd></div>
+              <div><dt>Exit 0</dt><dd>turn ends</dd></div>
+              <div><dt>Exit 2</dt><dd>turn blocked</dd></div>
+            </dl>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="legend label">
+      <span><i class="key"></i>Component</span>
+      <span><i class="key key-lit"></i>Lit by tour</span>
+      <span><i class="key key-sel"></i>Selected</span>
+      <span><i class="key key-later"></i>Later</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 COURSE ============ -->
+<section class="plate" id="course">
+  <div class="plate-head"><span class="plate-no">05</span><h2>Course surface</h2><span class="label">codebase-to-course</span></div>
+  <div class="frame ticks">
+    <nav class="co-progress" aria-label="Course progress">
+      <span class="label">Module 3 of 6</span>
+      <ol class="co-steps">
+        <li class="done"><span>01</span><span class="nm">Loop</span></li>
+        <li class="done"><span>02</span><span class="nm">Wiki</span></li>
+        <li aria-current="step"><span>03</span><span class="nm">Gates</span></li>
+        <li><span>04</span><span class="nm">Specs</span></li>
+        <li><span>05</span><span class="nm">Handoffs</span></li>
+        <li><span>06</span><span class="nm">Sweeps</span></li>
+      </ol>
+    </nav>
+    <header class="co-head">
+      <span class="label">Module 03</span>
+      <h3>Gates — The Inspector Who Can't Be Sweet-Talked</h3>
+      <p>How a tiny, stubborn script stops Claude from saying "done" when it isn't</p>
+    </header>
+    <div class="co-body">
+      <span class="label">Check yourself — one quiz, three states</span>
+      <div class="quiz-grid">
+
+        <div class="quiz">
+          <div class="panel-head"><span class="label">Unanswered</span><span class="label">Pick one</span></div>
+          <p class="quiz-q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+          <ol>
+            <li><button class="opt" type="button"><span class="k">A</span><span>Blocks the turn</span><span class="tag"></span></button></li>
+            <li><button class="opt" type="button"><span class="k">B</span><span>Marks it Done</span><span class="tag"></span></button></li>
+            <li><button class="opt" type="button"><span class="k">C</span><span>Asks the operator</span><span class="tag"></span></button></li>
+          </ol>
+          <p class="quiz-foot muted">Choose the answer the evidence supports.</p>
+        </div>
+
+        <div class="quiz">
+          <div class="panel-head"><span class="label">Answered correctly</span><span class="chip chip-good">Correct</span></div>
+          <p class="quiz-q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+          <ol>
+            <li><div class="opt is-right"><span class="k">A</span><span>Blocks the turn</span><span class="tag">✓ Yours</span></div></li>
+            <li><div class="opt is-idle"><span class="k">B</span><span>Marks it Done</span><span class="tag"></span></div></li>
+            <li><div class="opt is-idle"><span class="k">C</span><span>Asks the operator</span><span class="tag"></span></div></li>
+          </ol>
+          <p class="quiz-foot good">Right. Unticked boxes cannot prove Done, so the gate exits 2.</p>
+        </div>
+
+        <div class="quiz">
+          <div class="panel-head"><span class="label">Answered wrongly</span><span class="chip chip-bad">Wrong</span></div>
+          <p class="quiz-q">A task says Done but its spec boxes are unticked. What does the gate do?</p>
+          <ol>
+            <li><div class="opt is-answer"><span class="k">A</span><span>Blocks the turn</span><span class="tag">Answer</span></div></li>
+            <li><div class="opt is-wrong"><span class="k">B</span><span>Marks it Done</span><span class="tag">✕ Yours</span></div></li>
+            <li><div class="opt is-idle"><span class="k">C</span><span>Asks the operator</span><span class="tag"></span></div></li>
+          </ol>
+          <p class="quiz-foot bad">Not quite. A gate never raises a status; it only refuses one.</p>
+        </div>
+      </div>
+
+      <div class="translate">
+        <div class="tr-code"><span class="label">What the script says</span><code>exit 2</code></div>
+        <div class="tr-arrow" aria-hidden="true"><svg viewBox="0 0 32 16"><path class="d-wire" d="M1 8 H29"/><path class="d-head" d="M22 3 L31 8 L22 13 Z"/></svg></div>
+        <div class="tr-plain"><span class="label">In plain English</span><p>The gate refuses to let the turn end.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 RESEARCH BRIEFING ============ -->
+<section class="plate" id="research">
+  <div class="plate-head"><span class="plate-no">06</span><h2>Research briefing surface</h2><span class="label">research · vault-artifact</span></div>
+  <div class="frame ticks">
+    <div class="rb-verdict">
+      <span class="stamp">Verdict</span>
+      <p>Don't add retrieval infrastructure. Formalize the tier structure the wiki already half-has, and change the consumption protocol.</p>
+    </div>
+    <div class="rb-cols">
+      <div class="rb-col">
+        <span class="label">Table 1 — The three tiers</span>
+        <div class="scroller" tabindex="0" role="group" aria-label="Tier table">
+        <table>
+          <thead><tr><th scope="col">Tier</th><th scope="col" class="num">Budget</th><th scope="col">Loaded when</th></tr></thead>
+          <tbody>
+            <tr><td>INDEX line</td><td class="num">about 160 chars</td><td>always</td></tr>
+            <tr><td>Capsule</td><td class="num">500 chars</td><td>whole-corpus orientation</td></tr>
+            <tr><td>Note body</td><td class="num">8,000 chars</td><td>just-in-time</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="t-small" style="margin-top:var(--px-space-4)">Budgets are per item. Figure 1 multiplies them across a 47-note corpus. <a href="#research">Read the method</a>.</p>
+      </div>
+      <div class="rb-col">
+        <span class="label">Figure 1 — Characters loaded, 47-note corpus, upper bound</span>
+        <div class="scroller chart" tabindex="0" role="group" aria-label="Bar chart">
+        <svg viewBox="0 0 560 320" role="img" aria-labelledby="chTitle chDesc">
+          <title id="chTitle">Characters loaded by what is read</title>
+          <desc id="chDesc">INDEX 7.5 thousand; all capsules 23.5 thousand; one note 8 thousand; three notes 24 thousand; INDEX plus three notes 31.5 thousand.</desc>
+          <text class="c-title" transform="translate(16 150) rotate(-90)" text-anchor="middle">CHARACTERS (THOUSANDS)</text>
+          <g>
+            <path class="c-grid" d="M66 204 H544 M66 148 H544 M66 92 H544 M66 36 H544"/>
+            <text class="c-tick" x="58" y="264" text-anchor="end">0</text>
+            <text class="c-tick" x="58" y="208" text-anchor="end">10</text>
+            <text class="c-tick" x="58" y="152" text-anchor="end">20</text>
+            <text class="c-tick" x="58" y="96" text-anchor="end">30</text>
+            <text class="c-tick" x="58" y="40" text-anchor="end">40</text>
+          </g>
+          <rect class="c-s1" x="84"  y="218" width="58" height="42"/>
+          <rect class="c-s2" x="179" y="128.400" width="58" height="131.600"/>
+          <rect class="c-s3" x="274" y="215.200" width="58" height="44.800"/>
+          <rect class="c-s4" x="369" y="125.600" width="58" height="134.400"/>
+          <rect class="c-s5" x="464" y="83.600" width="58" height="176.400"/>
+          <path class="c-axis" d="M66 28 V260 H544"/>
+          <text class="c-val" x="113" y="211" text-anchor="middle">7.5</text>
+          <text class="c-val" x="208" y="121" text-anchor="middle">23.5</text>
+          <text class="c-val" x="303" y="208" text-anchor="middle">8.0</text>
+          <text class="c-val" x="398" y="118" text-anchor="middle">24.0</text>
+          <text class="c-val" x="493" y="76" text-anchor="middle">31.5</text>
+          <text class="c-cat" x="113" y="278" text-anchor="middle">INDEX</text>
+          <text class="c-cat" x="208" y="278" text-anchor="middle">All capsules</text>
+          <text class="c-cat" x="303" y="278" text-anchor="middle">1 note</text>
+          <text class="c-cat" x="398" y="278" text-anchor="middle">3 notes</text>
+          <text class="c-cat" x="493" y="278" text-anchor="middle">INDEX + 3 notes</text>
+          <text class="c-title" x="305" y="308" text-anchor="middle">WHAT IS LOADED</text>
+        </svg>
+        </div>
+      </div>
+    </div>
+    <div class="rb-callouts">
+      <div class="callout callout-default" role="note"><span class="label">Note</span><p>The wiki already has an INDEX and note bodies. Capsules are the missing middle tier.</p></div>
+      <div class="callout callout-caution" role="note"><span class="label">Warn</span><p>Budgets are ceilings, not targets. A note that fills 8,000 characters is usually two notes.</p></div>
+      <div class="callout callout-ok" role="note"><span class="label">OK</span><p>No new service is needed. The protocol change is one paragraph in AGENTS.md.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 STATES ============ -->
+<section class="plate" id="states">
+  <div class="plate-head"><span class="plate-no">07</span><h2>States strip</h2><span class="label">Shared by all four surfaces</span></div>
+  <div class="frame ticks states">
+    <div class="state-cell">
+      <span class="label">Buttons</span>
+      <div class="state-row">
+        <button class="btn btn-primary" type="button">Primary</button>
+        <button class="btn" type="button">Secondary</button>
+        <button class="btn" type="button" disabled>Disabled</button>
+      </div>
+    </div>
+    <div class="state-cell">
+      <span class="label">Link</span>
+      <p>Read <a href="#states">how gates are consumed in CI</a> before wiring one.</p>
+    </div>
+    <div class="state-cell">
+      <span class="label">Focused control</span>
+      <input class="field is-focus" type="text" value="docs/wiki" aria-label="Corpus path (shown focused)">
+    </div>
+    <div class="state-cell">
+      <span class="label">Status chips</span>
+      <div class="state-row">
+        <span class="chip chip-good">fresh</span>
+        <span class="chip chip-caution">stale</span>
+        <span class="chip chip-bad">blocked</span>
+        <span class="chip chip-later">to be decided</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <span class="label">B · Chassis — one self-contained file, no external requests</span>
+  <span class="label">Signal amber is reserved for lit, active and attention</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeToggle'),
+      lab=document.getElementById('themeLabel'), mq=window.matchMedia('(prefers-color-scheme: dark)');
+  var GROUPS=[['Surface and ink',/^--px-(bg|surface|ink|line)/],['Accent — cobalt',/^--px-accent/],
+    ['Signal — amber, lit / active / attention only',/^--px-signal/],['Status',/^--px-(good|caution|bad)/],
+    ['Later / to be decided',/^--px-later/],['Code',/^--px-code/],['Series',/^--px-series/]];
+  // enumerate colour tokens from the stylesheet so the readout cannot drift
+  var names=[], rules=document.styleSheets[0].cssRules;
+  for(var i=0;i<rules.length;i++){ if(rules[i].selectorText===':root'){ var st=rules[i].style;
+    for(var j=0;j<st.length;j++){ var n=st[j]; if(n.indexOf('--px-')===0 && /^#/.test(st.getPropertyValue(n).trim())) names.push(n); } break; } }
+  var host=document.getElementById('swatchRoot'), probe=document.createElement('i');
+  probe.style.display='none'; document.body.appendChild(probe);
+  host.textContent='';
+  GROUPS.forEach(function(g){
+    var mine=names.filter(function(n){return g[1].test(n)}); if(!mine.length) return;
+    var wrap=document.createElement('div'); wrap.className='tok-group';
+    var h=document.createElement('span'); h.className='label'; h.textContent=g[0]; wrap.appendChild(h);
+    var grid=document.createElement('div'); grid.className='swatches';
+    mine.forEach(function(n){
+      var s=document.createElement('div'); s.className='swatch';
+      var c=document.createElement('i'); c.className='chip-colour'; c.style.background='var('+n+')';
+      var t=document.createElement('div'), b=document.createElement('b'), x=document.createElement('span');
+      b.textContent=n; x.setAttribute('data-token',n); t.appendChild(b); t.appendChild(x);
+      s.appendChild(c); s.appendChild(t); grid.appendChild(s);
+    });
+    wrap.appendChild(grid); host.appendChild(wrap);
+  });
+  function hex(n){ probe.style.color='var('+n+')'; var m=getComputedStyle(probe).color.match(/[\d.]+/g);
+    return '#'+m.slice(0,3).map(function(v){return ('0'+Math.round(+v).toString(16)).slice(-2)}).join('').toUpperCase(); }
+  function readout(){
+    var xs=document.querySelectorAll('[data-token]');
+    for(var k=0;k<xs.length;k++) xs[k].textContent=hex(xs[k].getAttribute('data-token'));
+    var forced=root.getAttribute('data-theme');
+    document.getElementById('modeName').textContent=forced||(mq.matches?'dark':'light');
+  }
+  var ORDER=['auto','light','dark'];
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||'auto', next=ORDER[(ORDER.indexOf(cur)+1)%3];
+    if(next==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',next);
+    lab.textContent='THEME: '+next.toUpperCase();
+    btn.setAttribute('aria-label','Theme: '+next+'. Switch theme');
+    readout();
+  });
+  if(mq.addEventListener) mq.addEventListener('change',readout);
+  readout();
+})();
+</script>
+</body>
+</html>
