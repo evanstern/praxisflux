@@ -11,7 +11,7 @@ import { measure, wrapToBudget } from "../_shared/text.mjs";
 import { line, nodeGroup, svg, textLines } from "../_shared/svg.mjs";
 
 const TEXT_SIZE = 13;
-const MUTED_SIZE = 11;
+const MUTED_SIZE = 12;
 const LINE_HEIGHT = 16;
 const MUTED_LINE_HEIGHT = 14;
 const SIDE_PAD = 50;

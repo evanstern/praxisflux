@@ -8,10 +8,10 @@
 
 ## Phase 2: Shell
 
-- [ ] T004 Use the suite serif, sans and mono stacks in `explainer/core/shell/shell.css`; no text below 12px
-- [ ] T005 Add the stamp line and `{{STAMP}}` to both shell files; fill it in the build with "explainer `<version>`"
-- [ ] T006 Add the `SYNCS` entries; run `node scripts/sync-shared.mjs`; `--check` exits 0
-- [ ] T007 Update explainer tests that assert the old fonts, colours or shell markup
+- [x] T004 Use the suite serif, sans and mono stacks in `explainer/core/shell/shell.css`; no text below 12px
+- [x] T005 Add the stamp line and `{{STAMP}}` to both shell files; fill it in the build with "explainer `<version>`"
+- [x] T006 Add the `SYNCS` entries; run `node scripts/sync-shared.mjs`; `--check` exits 0
+- [x] T007 Update explainer tests that assert the old fonts, colours or shell markup
 
 ## Phase 3: Proof and release
 
