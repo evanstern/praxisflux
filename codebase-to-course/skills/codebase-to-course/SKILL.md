@@ -1,12 +1,12 @@
 ---
 name: codebase-to-course
-version: 0.1.4
+version: 0.2.0
 description: "Turn any codebase into a beautiful, interactive single-page HTML course that teaches how the code works to non-technical people. Use this skill whenever someone wants to create an interactive course, tutorial, or educational walkthrough from a codebase or project. Also trigger when users mention 'turn this into a course,' 'explain this codebase interactively,' 'teach this code,' 'interactive tutorial from code,' 'codebase walkthrough,' 'learn from this codebase,' or 'make a course from this project.' This skill produces a stunning, self-contained HTML file with scroll-based navigation, animated visualizations, embedded quizzes, and code-with-plain-English side-by-side translations."
 ---
 
 # Codebase-to-Course
 
-Transform any codebase into a stunning, interactive course. The output is a **directory** containing a pre-built `styles.css`, `main.js`, per-module HTML files, and an assembled `index.html` — open it directly in the browser with no setup required (only external dependency: Google Fonts CDN). The course teaches how the code works through scroll-based modules, animated visualizations, embedded quizzes, and plain-English translations of code.
+Transform any codebase into a stunning, interactive course. The output is a **directory** containing a pre-built `styles.css`, `main.js`, per-module HTML files, and an assembled `index.html` — open it directly in the browser with no setup required. The course loads no external host. The course teaches how the code works through scroll-based modules, animated visualizations, embedded quizzes, and plain-English translations of code.
 
 ## First-Run Welcome
 
@@ -144,7 +144,7 @@ The course output is a **directory**, not a single file. All CSS and JS are pre-
 course-name/
   styles.css       ← copied verbatim from references/styles.css
   main.js          ← copied verbatim from references/main.js
-  _base.html       ← customized shell (title, accent color, nav dots)
+  _base.html       ← customized shell (title, nav dots)
   _footer.html     ← copied verbatim from references/_footer.html
   build.sh         ← copied verbatim from references/build.sh
   validate.mjs     ← copied verbatim from references/validate.mjs (build.sh runs it)
@@ -163,9 +163,8 @@ course-name/
 - `references/build.sh` → `course-name/build.sh`
 - `references/validate.mjs` → `course-name/validate.mjs`
 
-**Step 2 (both paths): Customize `_base.html`** — Read `references/_base.html`, then write it to `course-name/_base.html` with exactly three substitutions:
+**Step 2 (both paths): Customize `_base.html`** — Read `references/_base.html`, then write it to `course-name/_base.html` with exactly two substitutions:
 - Both instances of `COURSE_TITLE` → the actual course title
-- The four `ACCENT_*` placeholders → the chosen accent color values (pick one palette from the comments in `_base.html`)
 - `NAV_DOTS` → one `<button class="nav-dot" ...>` per module
 
 **Step 3: Write modules** — This is where the paths diverge.
@@ -191,8 +190,10 @@ After all agents finish, do a quick consistency check in the main context: nav d
 
 **Step 4 (both paths): Assemble** — Run `build.sh` from the course directory:
 ```bash
-cd course-name && bash build.sh
+cd course-name && C2C_REFERENCES="${CLAUDE_PLUGIN_ROOT}/skills/codebase-to-course/references" bash build.sh
 ```
+Set `C2C_REFERENCES` as shown. `build.sh` then writes the plugin version into the stamp line.
+
 This first validates every translation block (1:1 `.tl`/`.code-line` pairing + bracket-balanced code — excerpts must be trimmed from within, never cut mid-structure) and only then assembles `index.html`. If validation fails, fix the flagged blocks (or run `node validate.mjs --fix modules/*.html` to mechanically auto-close ones that only miss closing brackets) and rebuild. Open the result in the browser.
 
 **Critical rules:**
@@ -211,7 +212,7 @@ After running `build.sh`, run the **output gate** on the course directory:
 node ${CLAUDE_PLUGIN_ROOT}/gates/cli.mjs course <course-dir>
 ```
 
-The gate verifies: `index.html` exists and is self-contained (Google Fonts is the one allowed external host), nav dots match the module count, every module has at least one quiz and one code translation block, the course includes at least one group chat and one flow animation, and every translation block honors the pairing + bracket-balance contracts (same checks as build.sh). **Fix failures and rebuild until it passes** — don't present a course that fails its gate.
+The gate verifies: `index.html` exists and is self-contained (no external host is allowed), nav dots match the module count, every module has at least one quiz and one code translation block, the course includes at least one group chat and one flow animation, and every translation block honors the pairing + bracket-balance contracts (same checks as build.sh). **Fix failures and rebuild until it passes** — don't present a course that fails its gate.
 
 Then open `index.html` in the browser. Walk the user through what was built and ask for feedback on content, design, and interactivity.
 
@@ -219,16 +220,23 @@ Then open `index.html` in the browser. Walk the user through what was built and 
 
 ## Design Identity
 
-The visual design should feel like a **beautiful developer notebook** — warm, inviting, and distinctive. Read `references/design-system.md` for the full token system, but here are the non-negotiable principles:
+The course uses the praxis design system. Every course looks the same. Read `lib/toolkit/praxis-design.md` in the plugin for the suite rules. Read `references/design-system.md` for the course tokens.
 
-- **Warm palette**: Off-white backgrounds (like aged paper), warm grays, NO cold whites or blues
-- **Bold accent**: One confident accent color (vermillion, coral, teal — NOT purple gradients)
-- **Distinctive typography**: Display font with personality for headings (Bricolage Grotesque, or similar bold geometric face — NEVER Inter, Roboto, Arial, or Space Grotesk). Clean sans-serif for body (DM Sans or similar). JetBrains Mono for code.
-- **Generous whitespace**: Modules breathe. Max 3-4 short paragraphs per screen.
-- **Alternating backgrounds**: Even/odd modules alternate between two warm background tones for visual rhythm
-- **Dark code blocks**: IDE-style with Catppuccin-inspired syntax highlighting on deep indigo-charcoal (#1E1E2E)
-- **Depth without harshness**: Subtle warm shadows, never black drop shadows
-- **Dark mode + ToC come free**: the prebuilt `styles.css`/`main.js`/`_base.html` include a warm dark theme (nav toggle, OS default, persisted) and a self-building collapsible table of contents (desktop side rail; slide-out drawer from the nav's ☰ on smaller screens). Nothing to author per course — but module HTML must color everything via tokens (never hardcoded light-only hexes), or dark mode breaks. See `references/design-system.md` > "Dark Mode".
+- Use the Neutral grey ground. Do not add a ground switch.
+- Use the one suite accent. Do not choose an accent for a course.
+- Use the system font stacks. Do not load a font.
+- Load nothing from an external host.
+- Take every colour in module HTML from a token.
+- Do not use an actor colour as a text colour.
+- Use actor colours for dots, borders and fills only.
+- Give every status a text label.
+- Set no text below 12px.
+- Keep every code block dark in both themes.
+- Do not change the stamp line at the end of the page.
+- Keep generous whitespace. Write 3 to 4 short paragraphs per screen at most.
+- Alternate the module backgrounds between `--color-bg` and `--color-bg-warm`.
+
+The prebuilt files give the dark theme and the table of contents. Do not author them per course. See `references/design-system.md` > "Dark Mode".
 
 ---
 

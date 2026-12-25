@@ -1522,3 +1522,42 @@ p:last-child { margin-bottom: 0; }
   80%  { opacity: 1; }
   to   { left: var(--packet-to-x);   top: var(--packet-to-y);   opacity: 0; }
 }
+
+/* ── MARK AND STAMP ─────────────────────────────────────────────
+   The two marked regions are stamped from praxisflux lib/html/base.html
+   (scripts/sync-shared.mjs). Do not edit them here.
+   ──────────────────────────────────────────────────────────── */
+/* praxisflux:mark-css:start */
+  .ring{display:block;flex:none;width:24px;height:24px}
+  .ring .arc{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:16 84}
+  .ring .a1{stroke-dashoffset:8}
+  .ring .a2{stroke-dashoffset:-12}
+  .ring .a3{stroke-dashoffset:-32}
+  .ring .a4{stroke-dashoffset:-52}
+  .ring .a5{stroke-dashoffset:-72}
+  /* a stage: the named segment is thick ink, the others are quiet */
+  :is(.ring--ground,.ring--plan,.ring--build,.ring--gate,.ring--teach) .arc{stroke:var(--line-strong)}
+  .ring--ground .a1,.ring--plan .a2,.ring--build .a3,.ring--gate .a4,.ring--teach .a5{
+    stroke:var(--ink);stroke-width:6}
+  /* the suite mark: all segments thick, the gate segment in the accent */
+  .ring--mark .arc{stroke-width:6}
+  .ring--mark .a4{stroke:var(--accent)}
+/* praxisflux:mark-css:end */
+
+/* praxisflux:stamp-css:start */
+  .stamp-line{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--mono);
+    font-size:.75rem;line-height:1.4;color:var(--muted)}
+  .stamp-line .ring{width:16px;height:16px}
+/* praxisflux:stamp-css:end */
+
+/* Course mapping and placement for the stamp line. */
+.stamp-line {
+  --ink: var(--color-text);
+  --line-strong: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --muted: var(--color-text-secondary);
+  --mono: var(--font-mono);
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  scroll-snap-align: end;
+}

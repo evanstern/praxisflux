@@ -34,6 +34,14 @@ export const SYNCS = [
   { source: "docs/handoff-protocol.md",
     regions: ["praxisflux:handoff-protocol"],
     consumers: ["lib/handoff-protocol.md"] },
+  // codebase-to-course: the mark and the stamp line. The course keeps its own token names,
+  // so it takes these regions only.
+  { source: "lib/html/base.html",
+    regions: ["praxisflux:mark-css", "praxisflux:stamp-css"],
+    consumers: ["codebase-to-course/skills/codebase-to-course/references/styles.css"] },
+  { source: "lib/html/base.html",
+    regions: ["praxisflux:mark"],
+    consumers: ["codebase-to-course/skills/codebase-to-course/references/_footer.html"] },
 ];
 
 /** The text between the `<name>:start` and `<name>:end` marker lines (markers excluded). */

@@ -37,5 +37,16 @@ Trying to write all modules in one pass causes later modules to be thin and rush
 ### Missing Interactive Elements
 A module with only text and code blocks, no interactivity. Every module needs at least one of: quiz, data flow animation, group chat, architecture diagram, drag-and-drop. These aren't decorations — they're how non-technical learners actually process information.
 
-### Hardcoded Light-Only Colors (Breaks Dark Mode)
-The design system ships with a dark theme (`:root[data-theme="dark"]` in `styles.css`; toggle + system detection handled by `main.js`). It works by overriding tokens — so it only works if module HTML uses tokens. Never write inline styles with hardcoded light-only values like `background: #FFF`, `color: #2C2A28`, or pastel hexes; use `var(--color-surface)`, `var(--color-text)`, `var(--color-accent-light)`, etc. If you need a tint of an accent or semantic color, use `color-mix(in srgb, var(--color-accent) 15%, transparent)` rather than a baked-in pastel hex. Verify every module in both themes before calling it done (the nav has a 🌙/☀️ toggle).
+### Literal Colours (Break a Theme)
+`styles.css` has a light theme and a dark theme. Each theme overrides the tokens.
+- Take every colour in module HTML from a token.
+- Do not write a hex value or a named colour in a `style` attribute.
+- Use `var(--color-text-code)` for plain text in a code block.
+- For a tint, use `color-mix(in srgb, var(--color-accent) 15%, transparent)`.
+- Check every module in both themes. The nav has the theme toggle.
+
+### Actor Colour as Text
+Actor colours are for graphics. They are not safe as text colours.
+- Do not set `color` to `var(--color-actor-N)`.
+- Write the actor name in `var(--color-text)`.
+- Put the actor colour on a dot, a border or an avatar ring.

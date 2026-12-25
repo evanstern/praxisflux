@@ -20,5 +20,14 @@ if command -v node >/dev/null 2>&1 && [ -f validate.mjs ]; then
 else
   echo "warn: node or validate.mjs missing — skipping translation-block validation" >&2
 fi
-cat _base.html modules/*.html _footer.html > index.html
+# Stamp line: fill in the plugin version from the manifest next to the skill.
+# No reachable manifest (standalone run) leaves the plugin name without a version.
+STAMP_VERSION=""
+for manifest in "${REF:+$REF/../../../.claude-plugin/plugin.json}" "${CLAUDE_PLUGIN_ROOT:+$CLAUDE_PLUGIN_ROOT/.claude-plugin/plugin.json}"; do
+  if [ -n "$manifest" ] && [ -f "$manifest" ]; then
+    STAMP_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9A-Za-z.+-]*\)".*/\1/p' "$manifest" | head -n 1)"
+    break
+  fi
+done
+{ cat _base.html modules/*.html; sed "s/<!--STAMP_VERSION-->/$STAMP_VERSION/" _footer.html; } > index.html
 echo "Built index.html — open it in your browser."

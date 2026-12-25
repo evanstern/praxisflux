@@ -14,8 +14,8 @@
 
 ## Phase 3: Mark, stamp and rules text
 
-- [ ] T007 Add the stamp line to `references/_footer.html`; add the `SYNCS` entries; `sync-shared --check` exits 0
-- [ ] T008 Rewrite the design text in `SKILL.md`, `references/design-system.md` and `references/gotchas.md`; raise the skill `version:`
+- [x] T007 Add the stamp line to `references/_footer.html`; add the `SYNCS` entries; `sync-shared --check` exits 0
+- [x] T008 Rewrite the design text in `SKILL.md`, `references/design-system.md` and `references/gotchas.md`; raise the skill `version:`
 
 ## Phase 4: Proof and release
 
