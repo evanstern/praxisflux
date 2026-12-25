@@ -1,9 +1,9 @@
 # Tasks 081
 
 ## Phase 1: Tokens and base styles
-- [ ] T001 lib/html/base.html: Neutral grey values and the new token names in the praxisflux:tokens region, all four blocks (R1, R2)
-- [ ] T002 lib/html/base.html: serif headings, focus ring, 12px minimum, reduced motion, no literal colour outside the region (R3)
-- [ ] T003 test/design-tokens.test.mjs: contrast pairs in both modes; no URL in the region (R6)
+- [x] T001 lib/html/base.html: Neutral grey values and the new token names in the praxisflux:tokens region, all four blocks (R1, R2)
+- [x] T002 lib/html/base.html: serif headings, focus ring, 12px minimum, reduced motion, no literal colour outside the region (R3)
+- [x] T003 test/design-tokens.test.mjs: contrast pairs in both modes; no URL in the region (R6)
 
 ## Phase 2: Mark, stamp and usage rules
 - [ ] T004 lib/html/base.html: praxisflux:mark and praxisflux:stamp regions; ring coloured by CSS classes (R4)

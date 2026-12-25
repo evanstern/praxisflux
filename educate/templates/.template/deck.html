@@ -43,34 +43,47 @@
   /* praxisflux:tokens:start */
   /* ---- design tokens (light) ---- */
   :root{
-    --bg:#f4f6f9; --card:#ffffff; --ink:#1b2733; --muted:#5a6776;
-    --accent:#4f46e5; --accent2:#0e9488; --warn:#b4530a;
-    --line:#dde3ea; --chip:#f3f5f8;
-    --callout-bg:#f5f5ff; --warn-bg:#fff6ee; --ok-bg:#eefaf7;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --bg:#E9E9E9; --card:#F5F5F5; --chip:#DEDEDE; --ink:#1B1B1B; --muted:#4F4F4F;
+    --line:#C4C4C4; --line-strong:#757575; --dot:#ABABAB;
+    --accent:#A8321A; --accent-ink:#FFFFFF; --callout-bg:#F1DAD3; --focus:#1F5FBF;
+    --good:#1F5F33; --ok-bg:#D8E8D8; --warn:#754B00; --warn-bg:#F0E2BE;
+    --bad:#8A1546; --bad-bg:#F2D9E0; --later:#50506C; --later-bg:#E0E0E8;
+    --accent2:#1F5F33;
+    --series-1:#2F5F8A; --series-2:#A86A0C; --series-3:#23786A; --series-4:#7B4F96; --series-5:#5C7420;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   }
   /* ---- dark tokens: follow the OS by default ... ---- */
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0e141b; --card:#161d26; --ink:#e7ecf2; --muted:#9aa7b5;
-      --accent:#8b83ff; --accent2:#3ac9b8; --warn:#e8903f;
-      --line:#28323e; --chip:#1d2630;
-      --callout-bg:#1b1d38; --warn-bg:#33220f; --ok-bg:#0f2a27;
+      --bg:#1C1C1C; --card:#252525; --chip:#151515; --ink:#E8E8E8; --muted:#ABABAB;
+      --line:#3B3B3B; --line-strong:#787878; --dot:#4A4A4A;
+      --accent:#F07A5C; --accent-ink:#1F0D08; --callout-bg:#40221A; --focus:#8AB4F8;
+      --good:#86C794; --ok-bg:#1D2E21; --warn:#E2B55A; --warn-bg:#33290F;
+      --bad:#F28AB0; --bad-bg:#3A1A28; --later:#B0AED2; --later-bg:#29293A;
+      --accent2:#86C794;
+      --series-1:#6FA3D6; --series-2:#DDA44C; --series-3:#58BFAA; --series-4:#BE8AD0; --series-5:#A6BF57;
     }
   }
   /* ... and the on-page toggle wins in either direction. */
   :root[data-theme="dark"]{
-    --bg:#0e141b; --card:#161d26; --ink:#e7ecf2; --muted:#9aa7b5;
-    --accent:#8b83ff; --accent2:#3ac9b8; --warn:#e8903f;
-    --line:#28323e; --chip:#1d2630;
-    --callout-bg:#1b1d38; --warn-bg:#33220f; --ok-bg:#0f2a27;
+    --bg:#1C1C1C; --card:#252525; --chip:#151515; --ink:#E8E8E8; --muted:#ABABAB;
+    --line:#3B3B3B; --line-strong:#787878; --dot:#4A4A4A;
+    --accent:#F07A5C; --accent-ink:#1F0D08; --callout-bg:#40221A; --focus:#8AB4F8;
+    --good:#86C794; --ok-bg:#1D2E21; --warn:#E2B55A; --warn-bg:#33290F;
+    --bad:#F28AB0; --bad-bg:#3A1A28; --later:#B0AED2; --later-bg:#29293A;
+    --accent2:#86C794;
+    --series-1:#6FA3D6; --series-2:#DDA44C; --series-3:#58BFAA; --series-4:#BE8AD0; --series-5:#A6BF57;
   }
   :root[data-theme="light"]{
-    --bg:#f4f6f9; --card:#ffffff; --ink:#1b2733; --muted:#5a6776;
-    --accent:#4f46e5; --accent2:#0e9488; --warn:#b4530a;
-    --line:#dde3ea; --chip:#f3f5f8;
-    --callout-bg:#f5f5ff; --warn-bg:#fff6ee; --ok-bg:#eefaf7;
+    --bg:#E9E9E9; --card:#F5F5F5; --chip:#DEDEDE; --ink:#1B1B1B; --muted:#4F4F4F;
+    --line:#C4C4C4; --line-strong:#757575; --dot:#ABABAB;
+    --accent:#A8321A; --accent-ink:#FFFFFF; --callout-bg:#F1DAD3; --focus:#1F5FBF;
+    --good:#1F5F33; --ok-bg:#D8E8D8; --warn:#754B00; --warn-bg:#F0E2BE;
+    --bad:#8A1546; --bad-bg:#F2D9E0; --later:#50506C; --later-bg:#E0E0E8;
+    --accent2:#1F5F33;
+    --series-1:#2F5F8A; --series-2:#A86A0C; --series-3:#23786A; --series-4:#7B4F96; --series-5:#5C7420;
   }
   /* praxisflux:tokens:end */
   /* deck-only tokens (outside the shared schema): the stage the 16:9 card sits on,

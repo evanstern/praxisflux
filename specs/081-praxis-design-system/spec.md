@@ -65,7 +65,7 @@ so the hue is never the only signal.
   | `--warn`, `--warn-bg` | caution status | `--px-caution`, `--px-caution-bg` |
   | `--bad`, `--bad-bg` (new) | bad status | `--px-bad`, `--px-bad-bg` |
   | `--later`, `--later-bg` (new) | "later / to be decided" | `--px-later`, `--px-later-bg` |
-  | `--accent2` | second accent; equals `--series-3` | `--px-series-3` |
+  | `--accent2` | second accent; a text colour in the deck template, so it takes the `--good` value | `--px-good` |
   | `--series-1` … `--series-5` (new) | diagram and chart series | `--px-series-1` … `-5` |
   | `--serif` (new) | display and headings | `--px-font-display` |
   | `--sans` | body | `--px-font-ui` |
@@ -86,8 +86,11 @@ so the hue is never the only signal.
   one thick ink segment; a diagram stage sits on the dotted grid. It names the reference file.
 - **R6 — Contrast is tested.** A test reads the tokens region and fails when a text pair is
   below 4.5:1 in light or dark. The pairs: `--ink`, `--muted`, `--accent`, `--good`, `--warn`,
-  `--bad`, `--later` and each `--series-*` on `--bg` and on `--card`; each status colour on its
-  own tint; `--accent-ink` on `--accent`.
+  `--bad` and `--later` on `--bg` and on `--card`; each status colour on its own tint;
+  `--accent-ink` on `--accent`. A series colour is for graphics only: bars, lines and fills.
+  It is never a text colour. The test holds each `--series-*` to 3:1 on `--bg` and on `--card`
+  (operator, 2026-12-24: "Graphics only, 3:1"). `--accent2` is a text colour in some pages.
+  Where it is, it takes the `--good` value instead of `--series-3`.
 - **R7 — Consumers that copy `base.html`.** The educate deck template and research
   `vault-artifact` pages render with the suite palette. Their gates and tests pass. A page
   built from each is loaded in a browser in light and dark, with one request and no console

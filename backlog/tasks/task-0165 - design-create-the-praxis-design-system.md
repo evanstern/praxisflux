@@ -4,10 +4,10 @@ title: 'design: create the praxis design system'
 status: In Progress
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-25T03:17:32Z'
+updated_date: '2026-12-25T03:22:45Z'
 field_updated_at:
   status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-25T03:17:32.198Z'
+  content: '2026-12-25T03:22:45.403Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -64,4 +64,7 @@ Decision (operator, 2026-12-24, in chat: "Yes, neutral grey"): option D hybrid o
 Spec 081 drafted against the decision record (specs/081-praxis-design-system). Status: draft, awaiting operator sign-off on D1-D6. No implementation dispatch before sign-off.
 
 Spec 081 signed off (operator, 2026-12-24, in chat: "Sign off D1–D6"). D5: this task ships the foundation; three follow-up cards adopt it in explainer, architecture-explorer and codebase-to-course. Tier: sonnet (claude-sonnet-5-6), one implementer per tasks.md phase.
+
+Spec 081 R6 amended (operator, 2026-12-24, question card: "Graphics only, 3:1"): series colours are graphics only, never text, held to 3:1. Found by the phase 1 contrast test: light series-2 3.66, series-3 4.36, series-5 4.35 on --bg.
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 <!-- SECTION:NOTES:END -->
