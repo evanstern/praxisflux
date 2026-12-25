@@ -1,13 +1,13 @@
 ---
 id: TASK-0165
 title: 'design: create the praxis design system'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-24T17:51:05Z'
-updated_date: '2026-12-25T03:28:55Z'
+updated_date: '2026-12-25T03:45:58Z'
 field_updated_at:
-  status: '2026-12-24T21:40:50.082Z'
-  content: '2026-12-25T03:28:55.068Z'
+  status: '2026-12-25T03:45:58.580Z'
+  content: '2026-12-25T03:45:58.580Z'
 labels: []
 dependencies: []
 ordinal: 190000
@@ -24,6 +24,10 @@ workflow_history:
     checked: {ac: [3]}
   - at: '2026-12-25T03:28:55Z'
     checked: {ac: [4, 5]}
+  - at: '2026-12-25T03:45:58Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [6, 7]}
 ---
 
 ## Description
@@ -41,8 +45,8 @@ Spec: specs/081-praxis-design-system
 - [x] #3 A spec is written against the selected direction
 - [x] #4 Spec phase: Tokens and base styles
 - [x] #5 Spec phase: Mark, stamp and usage rules
-- [ ] #6 Spec phase: Consumers
-- [ ] #7 Spec phase: Policy, release and gates
+- [x] #6 Spec phase: Consumers
+- [x] #7 Spec phase: Policy, release and gates
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -72,4 +76,16 @@ Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 
 Phase 1 committed 210e2d30, phase 2 committed d949dcfc.
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Phase 3 committed 00249ce4. Phase 4 committed b0d44bf2, c9623502, b2008156, bc1def69. All repo gates exit 0; node --test 1479 pass. Version 2.1.0.
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+Known, not changed: the educate deck's fixed nav covers the footer page number at 1280x720 (same on main before this task).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The praxis design system foundation ships in lib/html/base.html: the Neutral grey suite palette for light and dark, the extended token schema, serif headings, the five-segment ring mark, the stamp line, and lib/toolkit/praxis-design.md. A contrast test guards the token pairs. The educate deck and research vault-artifact pages render with it. Decision: docs/decisions/task-0165-praxis-design-system.md. Spec: specs/081-praxis-design-system. Adoption in explainer, architecture-explorer and codebase-to-course is TASK-0167, TASK-0168 and TASK-0169.
+<!-- SECTION:FINAL_SUMMARY:END -->

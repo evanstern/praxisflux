@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T03:45:11.498Z",
+  "generatedAt": "2026-12-25T03:45:58.651Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4261,7 +4261,7 @@
     },
     {
       "id": "TASK-0165",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/081-praxis-design-system",
       "acs": [
         {
@@ -4291,16 +4291,19 @@
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Consumers"
         },
         {
           "index": 7,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Policy, release and gates"
         }
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
