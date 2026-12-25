@@ -35,7 +35,7 @@ of stages. One of the five mechanical layouts.
 
 The shared diagram CSS (`core/shell/shell.css`, ) gives a box three
 visual states: `.ex-box` ("same"), `.ex-box-changed` ("changed" — amber,
-dashed), and `.ex-box-new` ("new" — blue, dashed), each pulling its colour
+dashed), and `.ex-box-new` ("new" — accent colour, dashed), each pulling its colour
 from the matching brand token pair (`--ex-diagram-changed`/`-changed-bg`,
 `--ex-diagram-new`/`-new-bg` — `core/brand/tokens.json`). A rung's
 `state` maps straight to the matching class (`ctx.classes.box`/`boxChanged`/

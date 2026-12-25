@@ -401,6 +401,12 @@ export function presenterTopbarHtml(contents) {
 
 // --------------------------------------------------------------- assembly
 
+/** The stamp line's text after "Made with praxis · ", versioned from this plugin's own manifest. */
+function stampText() {
+  const manifest = path.join(SHELL_DIR, "..", "..", ".claude-plugin", "plugin.json");
+  return `explainer ${escapeText(JSON.parse(fs.readFileSync(manifest, "utf8")).version)}`;
+}
+
 function assembleSingle({ contents, pages, brandCss, patternsCss, patternsJs, globalInfoFallbackHtml }) {
   const tpl = loadTemplate("shell.single.html");
   const shellCss = fs.readFileSync(path.join(SHELL_DIR, "shell.css"), "utf8");
@@ -425,6 +431,7 @@ function assembleSingle({ contents, pages, brandCss, patternsCss, patternsJs, gl
     PAGES: sections,
     DATA: data,
     PRESENTER: presenterTopbarHtml(contents),
+    STAMP: stampText(),
   });
 }
 
@@ -451,6 +458,7 @@ function assembleMulti({ contents, pages, brandCss, patternsCss, patternsJs, glo
       PAGES: section,
       DATA: data,
       PRESENTER: presenterHtml,
+      STAMP: stampText(),
     });
     return { id: page.id, html };
   });

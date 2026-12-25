@@ -379,3 +379,29 @@ test("core/patterns/table/table.css and core/patterns/matrix/matrix.css: the scr
   assert.match(matrixRule[0], /overflow-x:\s*auto/, ".ex-matrix must still be the overflow-x:auto scroll wrapper");
   assert.match(matrixRule[0], /contain:\s*layout/, ".ex-matrix must establish layout containment");
 });
+
+test("a built page ends with one stamp line carrying the explainer manifest version, single and --multi", async () => {
+  const { version } = JSON.parse(fs.readFileSync(path.join(REAL_PLUGIN_ROOT, ".claude-plugin", "plugin.json"), "utf8"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "explainer-shell-stamp-"));
+  try {
+    fs.cpSync(MINI_ARTIFACT, tmp, { recursive: true });
+    const contentsPath = path.join(tmp, "contents.json");
+    const contents = JSON.parse(fs.readFileSync(contentsPath, "utf8"));
+    delete contents.generators;
+    fs.writeFileSync(contentsPath, JSON.stringify(contents, null, 2));
+
+    for (const multi of [false, true]) {
+      const result = await build({ dir: tmp, repoRoot: tmp, pluginRoot: BUILD_PLUGIN_ROOT, multi });
+      assert.equal(result.ok, true, JSON.stringify(result.errors));
+      const dist = path.join(tmp, "dist");
+      const file = multi ? path.join(path.basename(tmp), `${contents.pages[0].id}.html`) : `${path.basename(tmp)}.html`;
+      const html = fs.readFileSync(path.join(dist, file), "utf8");
+      const stamps = html.match(/<footer class="stamp-line">[\s\S]*?<\/footer>/g);
+      assert.equal(stamps?.length, 1, `${file}: expected one stamp line`);
+      assert.match(stamps[0], /class="ring ring--mark"/);
+      assert.ok(stamps[0].includes(`<span>Made with praxis · explainer ${version}</span>`), stamps[0]);
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

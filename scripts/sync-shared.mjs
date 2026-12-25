@@ -29,6 +29,14 @@ export const SYNCS = [
   { source: "lib/toolkit/tooltip.md",
     regions: ["praxisflux:tooltip-css", "praxisflux:tooltip-js"],
     consumers: ["educate/templates/.template/deck.html"] },
+  // Explainer's page shells: the mark and stamp CSS go in the shared sheet, the mark markup
+  // in both shell templates.
+  { source: "lib/html/base.html",
+    regions: ["praxisflux:mark-css", "praxisflux:stamp-css"],
+    consumers: ["explainer/core/shell/shell.css"] },
+  { source: "lib/html/base.html",
+    regions: ["praxisflux:mark"],
+    consumers: ["explainer/core/shell/shell.single.html", "explainer/core/shell/shell.multi.html"] },
   // The handoff protocol: canonical at repo root (docs/), stamped onto the lib/ chassis so
   // `${CLAUDE_PLUGIN_ROOT}/lib/handoff-protocol.md` resolves from every installed plugin.
   { source: "docs/handoff-protocol.md",

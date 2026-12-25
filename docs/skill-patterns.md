@@ -191,9 +191,8 @@ decision and its rejected options are in
 [`docs/decisions/task-0165-praxis-design-system.md`](./decisions/task-0165-praxis-design-system.md).
 
 **Adoption status.** The educate deck template and research `vault-artifact` pages use the suite
-palette. architecture-explorer sites use it too (spec 083).
-explainer and codebase-to-course have **not** adopted it yet.
-TASK-0167 (explainer) and TASK-0169 (codebase-to-course) do that.
+palette. explainer has adopted it. architecture-explorer sites use it too (spec 083).
+codebase-to-course has **not** adopted it yet. TASK-0169 does that.
 Until then, codebase-to-course keeps its warm palette and its documented Google Fonts exception;
 TASK-0169 removes the exception.
 

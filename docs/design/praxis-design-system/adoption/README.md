@@ -24,6 +24,25 @@ loaded from a `file://` URL.
 The deck's nav buttons cover the slide footer's right-hand text (the page number, and the key hint
 on slide 1). The deck from `origin/main` does the same at this viewport.
 
+## Explainer (spec 082)
+
+Chromium through Playwright, 1280x720 viewport, `colorScheme` set to light or dark, full-page capture.
+
+**Fixture:** a single-shape explainer built with `explainer.mjs build`, brand `neutral`. It has four
+pages: callouts, stats, table, matrix, sequence and ladder diagrams, code, annotated JSON, terms and
+sources. `explainer-light.png` and `explainer-dark.png` show the Overview page.
+
+| Page | Scheme | Requests | Console errors | Smallest visible text |
+|---|---|---|---|---|
+| explainer (4 pages) | light | 1 | 0 | 14.4px |
+| explainer (4 pages) | dark | 1 | 0 | 14.4px |
+
+### Known defects, present before this task
+
+- A diagram node badge can cover the end of a long sequence-diagram label.
+- The first line of a code block sits a few pixels right of the other lines.
+- `x-example` rejects a bare `<` followed by a space. Write `&lt;`.
+
 ## architecture-explorer (spec 083)
 
 A site built to the updated `references/site-spec.md` and `references/themes.md`. The `data.js`
