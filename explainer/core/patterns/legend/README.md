@@ -7,7 +7,7 @@ applies outside a diagram's own box.
 
 - Explaining the same/changed/new colour key once, near a diagram (or a group
   of diagrams) that otherwise relies on the reader already knowing it.
-- Any other visual that reuses the same green/amber/blue-dashed vocabulary.
+- Any other visual that reuses the same green/amber/accent-dashed vocabulary.
 
 ## When not
 

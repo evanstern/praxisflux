@@ -20,7 +20,7 @@
 a.ex-card:hover { border-color: var(--ex-border-strong); }
 .ex-card-title {
   margin: 0 0 .3em;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   font-weight: 700;
   font-size: 1rem;
 }

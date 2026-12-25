@@ -55,13 +55,13 @@ body {
   margin: 0;
   background: var(--ex-bg);
   color: var(--ex-ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size: 1rem;
   line-height: 1.6;
 }
 
 h1, h2, h3, h4 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   font-weight: 700;
   line-height: 1.25;
   color: var(--ex-ink);
@@ -72,7 +72,7 @@ h3 { font-size: 1.1rem; margin: 1.6em 0 .5em; }
 h4 {
   font-size: .8rem; margin: 1.2em 0 .4em; color: var(--ex-ink-muted);
   text-transform: uppercase; letter-spacing: .05em; font-weight: 700;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 
 /* Prose measure only — block-level content (diagrams, tables, callouts,
@@ -91,7 +91,7 @@ li p { max-width: none; }
    .ex-path is never inside a scroll wrapper the way a code block or table
    is — it's plain inline text in the page's own flow). Shared here so
    every .ex-path wraps the same way `code` already does, build-wide. */
-code, .ex-path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em; overflow-wrap: anywhere; }
+code, .ex-path { font-family: ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace; font-size: .9em; overflow-wrap: anywhere; }
 code {
   background: var(--ex-bg-sunken);
   border-radius: 4px;
@@ -230,7 +230,7 @@ h2[id], h3[id], dt[id], section[id] { scroll-margin-top: 76px; }
 
 /* ----------------------------------------------------------------- dl.ex-glossary (Terms page) */
 .ex-glossary dt {
-  font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800; font-family: ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   font-size: .95rem; margin-top: 18px; color: var(--ex-accent);
 }
 .ex-glossary dd { margin: 3px 0 0; color: var(--ex-ink-muted); font-size: .9rem; max-width: 62ch; }
@@ -256,7 +256,7 @@ h2[id], h3[id], dt[id], section[id] { scroll-margin-top: 76px; }
 .ex-box-new { fill: var(--ex-diagram-new-bg); stroke: var(--ex-diagram-new); stroke-width: 1.5; stroke-dasharray: 5 3; }
 .ex-ln { stroke: var(--ex-diagram-line); stroke-width: 1.5; fill: none; }
 .ex-t { fill: var(--ex-diagram-text); font-size: 13px; }
-.ex-t-muted { fill: var(--ex-diagram-text-muted); font-size: 11px; }
+.ex-t-muted { fill: var(--ex-diagram-text-muted); font-size: 12px; }
 .ex-legend-same, .ex-legend-changed, .ex-legend-new {
   display: inline-flex; align-items: center; gap: 6px; font-size: .78rem;
   color: var(--ex-ink-muted); margin-right: 14px;
@@ -305,3 +305,37 @@ a[target="_blank"]::after {
   white-space: nowrap;
 }
 
+
+/* ---------------------------------------------------------- mark + stamp
+   The two marked regions are stamped from lib/html/base.html by
+   scripts/sync-shared.mjs — never edit them here. The rule after them maps
+   the suite names they use onto the --ex-* tokens, for the stamp line only. */
+/* praxisflux:mark-css:start */
+  .ring{display:block;flex:none;width:24px;height:24px}
+  .ring .arc{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:16 84}
+  .ring .a1{stroke-dashoffset:8}
+  .ring .a2{stroke-dashoffset:-12}
+  .ring .a3{stroke-dashoffset:-32}
+  .ring .a4{stroke-dashoffset:-52}
+  .ring .a5{stroke-dashoffset:-72}
+  /* a stage: the named segment is thick ink, the others are quiet */
+  :is(.ring--ground,.ring--plan,.ring--build,.ring--gate,.ring--teach) .arc{stroke:var(--line-strong)}
+  .ring--ground .a1,.ring--plan .a2,.ring--build .a3,.ring--gate .a4,.ring--teach .a5{
+    stroke:var(--ink);stroke-width:6}
+  /* the suite mark: all segments thick, the gate segment in the accent */
+  .ring--mark .arc{stroke-width:6}
+  .ring--mark .a4{stroke:var(--accent)}
+/* praxisflux:mark-css:end */
+/* praxisflux:stamp-css:start */
+  .stamp-line{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--mono);
+    font-size:.75rem;line-height:1.4;color:var(--muted)}
+  .stamp-line .ring{width:16px;height:16px}
+/* praxisflux:stamp-css:end */
+.stamp-line {
+  --ink: var(--ex-ink);
+  --line-strong: var(--ex-border-strong);
+  --accent: var(--ex-accent);
+  --muted: var(--ex-ink-muted);
+  --mono: ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  margin-top: 40px;
+}

@@ -686,7 +686,7 @@
       }
       if (!box || !(box.width > 0) || !(box.height > 0)) return;
       node.setAttribute("data-ex-badge-done", "");
-      var r = Math.max(6, Math.min(9, Math.min(box.width, box.height) * 0.14));
+      var r = Math.max(7, Math.min(9, Math.min(box.width, box.height) * 0.14));
       var cx = box.x + box.width - r - 2;
       var cy = box.y + r + 2;
       var badge = document.createElementNS(NS, "g");
@@ -699,7 +699,7 @@
       badge.appendChild(circle);
       var label = document.createElementNS(NS, "text");
       label.setAttribute("x", String(cx));
-      label.setAttribute("y", String(cy + r * 0.38));
+      label.setAttribute("y", String(cy + 4.2));
       label.setAttribute("text-anchor", "middle");
       label.textContent = "i";
       badge.appendChild(label);
