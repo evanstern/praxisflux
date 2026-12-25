@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T09:14:24.789Z",
+  "generatedAt": "2026-12-25T09:24:03.151Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4310,7 +4310,7 @@
     },
     {
       "id": "TASK-0167",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/082-explainer-design-adoption",
       "acs": [
         {

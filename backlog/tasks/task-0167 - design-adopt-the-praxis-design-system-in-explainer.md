@@ -1,15 +1,15 @@
 ---
 id: TASK-0167
 title: 'design: adopt the praxis design system in explainer'
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:16Z'
-updated_date: '2026-12-25T09:14:24Z'
+updated_date: '2026-12-25T09:24:03Z'
 field_updated_at:
-  status: '2026-12-25T08:49:02.185Z'
+  status: '2026-12-25T09:24:03.097Z'
   assignee: '2026-12-25T08:49:02.185Z'
-  content: '2026-12-25T09:14:24.551Z'
+  content: '2026-12-25T09:24:03.097Z'
 labels: []
 dependencies: []
 ordinal: 192000
@@ -25,6 +25,9 @@ workflow_history:
     checked: {ac: [5]}
   - at: '2026-12-25T09:14:24Z'
     checked: {ac: [1, 2, 3, 6]}
+  - at: '2026-12-25T09:24:03Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -57,4 +60,12 @@ Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 
 Advisor: phase=unscheduled-implementer-phase-3 served=claude-fable-5-2 outcome=adopted
+
+Operator, 2026-12-25, in chat, after seeing the light and dark screenshots: "Merge PR 177".
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Explainer pages use the suite palette, type, mark and stamp line. neutral.css maps every --ex-* token to its suite value, held by test/explainer/suite-brand.test.mjs. Shell, pattern and diagram CSS use the suite stacks with no text below 12px. Proof screenshots are in docs/design/praxis-design-system/adoption/. Ships in v2.2.0.
+<!-- SECTION:FINAL_SUMMARY:END -->
