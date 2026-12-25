@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:18Z'
-updated_date: '2026-12-25T09:05:09Z'
+updated_date: '2026-12-25T09:20:54Z'
 field_updated_at:
   status: '2026-12-25T08:50:18.149Z'
   assignee: '2026-12-25T08:50:18.149Z'
-  content: '2026-12-25T09:05:09.249Z'
+  content: '2026-12-25T09:20:54.008Z'
 labels: []
 dependencies: []
 ordinal: 194000
@@ -21,6 +21,8 @@ workflow_history:
     status: In Progress
   - at: '2026-12-25T09:05:09Z'
     checked: {ac: [4, 5]}
+  - at: '2026-12-25T09:20:54Z'
+    checked: {ac: [1, 2, 3, 6, 7]}
 ---
 
 ## Description
@@ -33,13 +35,13 @@ Spec: specs/084-course-design-adoption
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The course template loads no external host, and its gate fails a page that loads one
-- [ ] #2 A built course shows the suite type and ground in light and dark, with one request and no console error
-- [ ] #3 All repo gates pass and the marketplace version rises
+- [x] #1 The course template loads no external host, and its gate fails a page that loads one
+- [x] #2 A built course shows the suite type and ground in light and dark, with one request and no console error
+- [x] #3 All repo gates pass and the marketplace version rises
 - [x] #4 Spec phase: Template and gate
 - [x] #5 Spec phase: Stylesheet
-- [ ] #6 Spec phase: Mark, stamp and rules text
-- [ ] #7 Spec phase: Proof and release
+- [x] #6 Spec phase: Mark, stamp and rules text
+- [x] #7 Spec phase: Proof and release
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -48,4 +50,8 @@ Spec: specs/084-course-design-adoption
 Claimed 2026-12-25 under docs/design/design-adoption-runbook.md. Worktree .worktrees/task-0169, branch task-0169-course-design-adoption.
 
 Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Decided in spec 084 R4, for the operator to confirm before merge: the per-course accent choice is removed (one suite accent). Courses built before this change fail the new course gate until their Google Fonts links are removed.
 <!-- SECTION:NOTES:END -->
