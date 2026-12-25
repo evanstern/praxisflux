@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T04:19:31.865Z",
+  "generatedAt": "2026-12-25T08:49:36.977Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4306,6 +4306,28 @@
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0168",
+      "status": "In Progress",
+      "specDir": "specs/083-explorer-design-adoption",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "themes.md and site-spec.md state the suite palette for light and dark, and the site gate accepts a dark mode"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "A built explorer site follows the OS theme and has a working toggle, with one request and no console error"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
