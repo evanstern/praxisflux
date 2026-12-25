@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the decision record and spec 081 win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** draft · operator sign-off on lanes: pending
+**Status:** signed-off (operator, 2026-12-25, in chat, answering "Do you sign off the lanes in the design adoption runbook?": "Sign off, run it")
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
