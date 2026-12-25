@@ -15,7 +15,7 @@
 - [x] T008 Build one educate deck and one research artifact page; load each in light and dark; save screenshots under docs/design/praxis-design-system/adoption/ (R7)
 
 ## Phase 4: Policy, release and gates
-- [ ] T009 docs/skill-patterns.md §8: the D1 and D2 policy; README.md and AGENTS.md where they state the old policy (R8)
-- [ ] T010 Marketplace version 2.1.0 through scripts/sync-version.mjs; edited skill versions (R9)
-- [ ] T011 Re-verify and re-pin wiki notes that pin changed files; regenerate CAPSULES.md if needed (R9)
-- [ ] T012 All repo gates pass (R9)
+- [x] T009 docs/skill-patterns.md §8: the D1 and D2 policy; README.md and AGENTS.md where they state the old policy (R8)
+- [x] T010 Marketplace version 2.1.0 through scripts/sync-version.mjs; edited skill versions (R9)
+- [x] T011 Re-verify and re-pin wiki notes that pin changed files; regenerate CAPSULES.md if needed (R9)
+- [x] T012 All repo gates pass (R9)
