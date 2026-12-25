@@ -50,7 +50,8 @@ node ${CLAUDE_PLUGIN_ROOT}/scripts/shoot.mjs <OUT>/site <OUT>/work/checks
 ```
 
 It opens `file://…/site/index.html` and:
-- **loads each level** at 1440×900 and 1920×1080 and screenshots the map (`map-<level>-<w>.png`);
+- **loads each level** at 1440×900 and 1920×1080 and screenshots the map in light (`map-<level>-<w>.png`) and in dark (`map-<level>-<w>-dark.png`);
+- **checks the theme:** the page follows the OS theme, and `#themebtn` flips `data-theme` on `<html>` twice;
 - **measures overlaps in the rendered SVG** with `getBBox()`: box against box, label against box, label against label, label against group title, box against group title. It writes `visual-<level>.json` with the element ids and the overlap area;
 - **checks text fit**: each box's text lines stay inside its rect;
 - clicks the first box at each diagram level and checks that the drawer opens with a title; Esc closes it;
@@ -60,7 +61,23 @@ It opens `file://…/site/index.html` and:
 - checks that the page has no horizontal scroll (`documentElement.scrollWidth <= innerWidth`);
 - collects every console error and page error into `console.json`.
 
-Then **look at the screenshots yourself**: a script misses ugly routes, cramped groups, confusing arrows and unreadable labels. Note each one with the level, the element ids and the fix you suggest.
+Then **look at the light and the dark screenshots yourself**: a script misses ugly routes, cramped groups, confusing arrows and unreadable labels. Note each one with the level, the element ids and the fix you suggest.
+
+### Theme review
+
+Check these items in both themes:
+- every text is readable;
+- every image reads on the stage;
+- a lit box shows the accent stroke and the "Step" tab;
+- a selected box shows the ink stroke and four corner handles, with no color change;
+- a "Later" item shows the word "Later";
+- the stamp line is at the page foot and states the plugin version.
+
+Run this search. Report each match as a `major` for the builder.
+
+```bash
+grep -nE '(fill|stroke|stop-color)="var\(' <OUT>/site/index.html <OUT>/site/app.js
+```
 
 ## 3. draw.io check
 

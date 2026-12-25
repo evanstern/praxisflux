@@ -19,8 +19,9 @@ Write the brief to `work/images/brief.md` and pass it to every image job unchang
 
 - Isometric 3D with a soft matte clay look: simple geometric shapes, rounded edges, soft light from the top left, a very soft contact shadow.
 - One main object per tile. No people, plants or clutter. Think "app icon in isometric", not "diorama".
-- **The same base in every image:** a flat square slab seen in isometric view, about 70% of the image width and about 8% tall. Use the theme's light color on top and its tint or light accent on the side edge. Center it horizontally, with its center at about 62% of the image height.
-- **Strict palette:** the theme colors only (main, two shades darker, dark ink for small accents, light, white), plus one small highlight in the accent color at most. No other hues.
+- **The same base in every image:** a flat square slab seen in isometric view, about 70% of the image width and about 8% tall. Use `#DEDEDE` on top and `#ABABAB` on the side edge. Center it horizontally, with its center at about 62% of the image height.
+- **Strict palette:** greys between `#F5F5F5` and `#757575` only, plus one small highlight in the accent color at most. No other hues. `themes.md` states the values.
+- The image must read on the light stage and on the dark stage.
 - **No text, letters, numbers, logos or brand marks.** No AWS, Microsoft or vendor logos.
 - **Transparent background:** RGBA PNG with corner alpha 0. If the tool can't do transparency, generate on pure white `#FFFFFF` and remove the background.
 - 1024×1024, or 1536×1024 for the hero. Plenty of empty space, nothing cut off.
@@ -65,14 +66,14 @@ Ask at intake which one the user has, then check that it is really available bef
 - A text-only local model is not an image provider. An Ollama vision or chat model returns text only.
 - Generate each image on a pure white `#FFFFFF` background.
 - Save each result as `src/<file>.png`.
-- Remove the background before you run `images_to_webp.py`. Flood-fill from the four corners to alpha 0, with a tolerance of about 40:
+- Remove the background before you run `images_to_webp.py`. Flood-fill from the four corners to alpha 0, with a tolerance of about 15. A larger tolerance removes the `#F5F5F5` faces:
   ```python
   from PIL import Image, ImageDraw
   im = Image.open(path).convert("RGBA")
   w, h = im.size
   for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
       if im.getpixel(xy)[3]:  # skip a corner that is already clear
-          ImageDraw.floodfill(im, xy, (255, 255, 255, 0), thresh=40)
+          ImageDraw.floodfill(im, xy, (255, 255, 255, 0), thresh=15)
   im.save(path)
   ```
 
@@ -83,8 +84,10 @@ Ask at intake which one the user has, then check that it is really available bef
 
 ### No image tool → SVG icons
 The image agent itself draws one SVG per entry, 512×512 viewBox, saved as `src/<file>.svg`:
-- the same isometric slab at the bottom: a diamond at 62% of the height, the theme's light top and tint edge;
-- the object built from 3 to 8 simple shapes in the theme palette, with flat shading (top face light, left mid, right dark);
+- the same isometric slab at the bottom: a diamond at 62% of the height, a `#DEDEDE` top and an `#ABABAB` edge;
+- the object built from 3 to 8 simple shapes in the image palette, with flat shading (top face light, left mid, right dark);
+- color every shape with a CSS class from a `<style>` inside the file;
+- put no `var()` in a presentation attribute;
 - no text, no gradients that need IDs shared across files, and a unique id prefix per file;
 - they must look like one set: same slab, same stroke rules (none, or 2px of the darkest shade), same light direction.
 

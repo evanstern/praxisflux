@@ -15,7 +15,7 @@
 }
 .ex-stat-num {
   display: block;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   font-weight: 800;
   font-size: 1.6rem;
   color: var(--ex-accent);

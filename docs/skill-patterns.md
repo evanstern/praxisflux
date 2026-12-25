@@ -191,8 +191,7 @@ decision and its rejected options are in
 [`docs/decisions/task-0165-praxis-design-system.md`](./decisions/task-0165-praxis-design-system.md).
 
 **Adoption status.** The educate deck template and research `vault-artifact` pages use the suite
-palette. explainer and architecture-explorer have **not** adopted it yet.
-TASK-0167 (explainer) and TASK-0168 (architecture-explorer) do that.
+palette. explainer has adopted it. architecture-explorer sites use it too (spec 083).
 codebase-to-course has adopted the suite (TASK-0169). Its course loads no external host.
 
 Toolkit snippets are written against the token names only, so they inherit whichever palette the

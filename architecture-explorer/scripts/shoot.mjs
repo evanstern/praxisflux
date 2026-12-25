@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Browser checks for a built explorer. Usage: node shoot.mjs <OUT>/site <OUT>/work/checks
 // Finds Playwright (project, global, or PLAYWRIGHT_MODULE), opens site/index.html from disk,
-// screenshots every level and tour step, measures overlaps in the rendered SVG, exercises the
+// screenshots every level (light and dark) and tour step, checks the theme toggle, measures overlaps in the rendered SVG, exercises the
 // drawer, glossary and System exports, and writes JSON reports next to the screenshots.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,7 +39,7 @@ async function launch() {
 }
 
 const url = 'file://' + path.resolve(siteDir, 'index.html');
-const report = { url, console: [], levels: {}, drawer: {}, tour: {}, exports: {}, glossary: {}, pageScroll: {} };
+const report = { url, console: [], levels: {}, theme: {}, drawer: {}, tour: {}, exports: {}, glossary: {}, pageScroll: {} };
 const shot = n => path.join(outDir, n);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -74,7 +74,7 @@ function measure() {
 const browser = await launch();
 try {
   for (const [w, h] of [[1440, 900], [1920, 1080]]) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: 'light' });
     await ctx.addInitScript(() => {
       window.__saved = [];
       window.claude = { use: async n => n === 'downloads' ? { save: async ({ filename, data }) => {
@@ -91,6 +91,9 @@ try {
     for (const lv of ['b', 'i', 't', 's']) {
       await page.click(`header [data-level="${lv}"]`); await wait(700);
       await page.locator('#map').screenshot({ path: shot(`map-${lv}-${w}.png`) });
+      await page.emulateMedia({ colorScheme: 'dark' }); await wait(300);
+      await page.locator('#map').screenshot({ path: shot(`map-${lv}-${w}-dark.png`) });
+      await page.emulateMedia({ colorScheme: 'light' }); await wait(200);
       report.pageScroll[`${lv}-${w}`] = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       if (lv !== 'b') {
         const m = await page.evaluate(measure);
@@ -99,6 +102,23 @@ try {
       }
     }
     if (w === 1440) {
+      // theme: follows the OS, and the toggle flips data-theme in both directions
+      const look = () => page.evaluate(() => ({ attr: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.body).backgroundColor }));
+      const light = await look();
+      await page.emulateMedia({ colorScheme: 'dark' }); await wait(200);
+      const dark = await look();
+      await page.emulateMedia({ colorScheme: 'light' }); await wait(200);
+      const toggle = [];
+      if (await page.locator('#themebtn').count()) {
+        for (let k = 0; k < 2; k++) { await page.click('#themebtn'); await wait(300); toggle.push(await look()); }
+      }
+      report.theme = {
+        followsOS: light.attr === null && light.bg !== dark.bg,
+        toggle: toggle.map(t => t.attr),
+        toggles: toggle[0]?.attr === 'dark' && toggle[0].bg === dark.bg && toggle[1]?.attr === 'light' && toggle[1].bg === light.bg,
+      };
+      // back to "follow the OS" for the checks below
+      await page.evaluate(() => { document.documentElement.removeAttribute('data-theme'); try { localStorage.removeItem('ax-theme'); } catch {} });
       // drawer
       await page.click('header [data-level="t"]'); await wait(500);
       const first = page.locator('#world g.dbox[data-id]').first();
@@ -149,6 +169,7 @@ try {
 
 fs.writeFileSync(shot('browser-report.json'), JSON.stringify(report, null, 1));
 const visErr = Object.values(report.levels).reduce((a, l) => a + l.errors, 0);
-console.log(JSON.stringify({ levels: report.levels, drawer: report.drawer, tour: report.tour, exports: report.exports, glossary: report.glossary, pageScroll: report.pageScroll, consoleErrors: report.console.length }, null, 1));
-console.log(`\nvisual errors: ${visErr}, console errors: ${report.console.length}. Screenshots and JSON in ${outDir}`);
-process.exit(visErr || report.console.length ? 1 : 0);
+const themeErr = report.theme.followsOS && report.theme.toggles ? 0 : 1;
+console.log(JSON.stringify({ levels: report.levels, theme: report.theme, drawer: report.drawer, tour: report.tour, exports: report.exports, glossary: report.glossary, pageScroll: report.pageScroll, consoleErrors: report.console.length }, null, 1));
+console.log(`\nvisual errors: ${visErr}, console errors: ${report.console.length}, theme errors: ${themeErr}. Screenshots and JSON in ${outDir}`);
+process.exit(visErr || themeErr || report.console.length ? 1 : 0);

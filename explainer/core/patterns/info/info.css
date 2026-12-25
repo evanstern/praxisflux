@@ -129,7 +129,7 @@ a.ex-term::after,
    SVG elements themselves, same convention as .ex-box/.ex-t above. */
 .ex-node-badge { pointer-events: none; }
 .ex-node-badge circle { fill: var(--ex-accent); stroke: var(--ex-bg-elevated); stroke-width: 1.5; }
-.ex-node-badge text { fill: var(--ex-accent-ink); font-size: 9px; font-weight: 700; }
+.ex-node-badge text { fill: var(--ex-accent-ink); font-size: 12px; font-weight: 700; }
 
 .ex-info { position: fixed; inset: 0; z-index: 300; pointer-events: none; }
 .ex-info[hidden] { display: none; }
@@ -182,7 +182,7 @@ a.ex-term::after,
   border-radius: 0; border-right: none; border-top: none; border-bottom: none;
   padding: 22px 24px;
 }
-.ex-info-title { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.1rem; margin: 0 0 .6em 0; }
+.ex-info-title { font-family: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; font-weight: 700; font-size: 1.1rem; margin: 0 0 .6em 0; }
 .ex-info-body { font-size: .92rem; line-height: 1.6; }
 .ex-info-more { display: inline-block; margin-top: .3em; font-size: .85em; font-weight: 600; }
 

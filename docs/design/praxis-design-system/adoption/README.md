@@ -24,6 +24,45 @@ loaded from a `file://` URL.
 The deck's nav buttons cover the slide footer's right-hand text (the page number, and the key hint
 on slide 1). The deck from `origin/main` does the same at this viewport.
 
+## Explainer (spec 082)
+
+Chromium through Playwright, 1280x720 viewport, `colorScheme` set to light or dark, full-page capture.
+
+**Fixture:** a single-shape explainer built with `explainer.mjs build`, brand `neutral`. It has four
+pages: callouts, stats, table, matrix, sequence and ladder diagrams, code, annotated JSON, terms and
+sources. `explainer-light.png` and `explainer-dark.png` show the Overview page.
+
+| Page | Scheme | Requests | Console errors | Smallest visible text |
+|---|---|---|---|---|
+| explainer (4 pages) | light | 1 | 0 | 14.4px |
+| explainer (4 pages) | dark | 1 | 0 | 14.4px |
+
+### Known defects, present before this task
+
+- A diagram node badge can cover the end of a long sequence-diagram label.
+- The first line of a code block sits a few pixels right of the other lines.
+- `x-example` rejects a bare `<` followed by a space. Write `&lt;`.
+
+## architecture-explorer (spec 083)
+
+A site built to the updated `references/site-spec.md` and `references/themes.md`. The `data.js`
+and `img/` files come from an earlier run on this repo. The site was loaded from a `file://` URL
+at a 1280x800 viewport. Each PNG shows the Intermediate level at tour step 2.
+
+| Page | Scheme | External requests | Console errors |
+|---|---|---|---|
+| explorer | light | 0 | 0 |
+| explorer | dark | 0 | 0 |
+
+The site gate passes. `scripts/shoot.mjs` reports 0 visual errors, 0 console errors and
+0 theme errors at 1440x900 and 1920x1080.
+
+### Known limits
+
+- The images predate this task and keep their blue and yellow palette.
+- On a narrow stage, diagram text renders under 12px. The minimum diagram widths cause this.
+- A zone with nine children renders its Overview labels under 12px at 1280 wide.
+
 ## Course (spec 084)
 
 - **Fixture:** a course built from `codebase-to-course/skills/codebase-to-course/references/`. The

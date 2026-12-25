@@ -2,8 +2,8 @@
 // ). No browser is available at build time, so there is
 // no real text measurement API; instead this carries a fixed per-character
 // width table approximating the shell's system font stack (core/shell/
-// shell.css: `system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
-// Arial, sans-serif`) at a given font-size, plus a safety margin. It never
+// shell.css: `system-ui, -apple-system, "Segoe UI", Roboto,
+// "Helvetica Neue", Arial, sans-serif`) at a given font-size, plus a safety margin. It never
 // claims pixel-perfect measurement — it only has to run wide enough that
 // `browser.svg-overflow` (the real backstop, once lands) never
 // finds overflow this module could have caught first.

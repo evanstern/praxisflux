@@ -21,7 +21,7 @@ artifact's "plan / timeline" page .
   - `label` (required) — the milestone name.
   - `date` — a short muted annotation (shown closer to the label than `detail`).
   - `detail` — a longer muted annotation (shown farthest from the axis).
-  - `new` — draws the node with the shared "new" class instead of "same" (blue, dashed;
+  - `new` — draws the node with the shared "new" class instead of "same" (accent colour, dashed;
     takes precedence over `changed` if both are set).
   - `changed` — draws the node with the shared "changed" class instead of "same" (amber,
     dashed).

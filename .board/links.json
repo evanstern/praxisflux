@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T09:20:54.065Z",
+  "generatedAt": "2026-12-25T09:32:25.390Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4304,6 +4304,89 @@
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0167",
+      "status": "Done",
+      "specDir": "specs/082-explainer-design-adoption",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "Every --ex-* token in neutral.css takes its value from the suite palette, in light and dark"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "A built explainer page shows the suite type, the mark and the stamp line, with one request and no console error"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: Tokens"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Shell"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Proof and release"
+        }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0168",
+      "status": "Done",
+      "specDir": "specs/083-explorer-design-adoption",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "themes.md and site-spec.md state the suite palette for light and dark, and the site gate accepts a dark mode"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "A built explorer site follows the OS theme and has a working toggle, with one request and no console error"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: References"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Verification and gate"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Proof and release"
+        }
+      ],
+      "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
