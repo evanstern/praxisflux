@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T03:18:18Z'
-updated_date: '2026-12-25T08:50:18Z'
+updated_date: '2026-12-25T08:57:04Z'
 field_updated_at:
   status: '2026-12-25T08:50:18.149Z'
   assignee: '2026-12-25T08:50:18.149Z'
-  content: '2026-12-25T08:50:18.149Z'
+  content: '2026-12-25T08:57:04.112Z'
 labels: []
 dependencies: []
 ordinal: 194000
@@ -34,6 +34,10 @@ Spec: specs/084-course-design-adoption
 - [ ] #1 The course template loads no external host, and its gate fails a page that loads one
 - [ ] #2 A built course shows the suite type and ground in light and dark, with one request and no console error
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: Template and gate
+- [ ] #5 Spec phase: Stylesheet
+- [ ] #6 Spec phase: Mark, stamp and rules text
+- [ ] #7 Spec phase: Proof and release
 <!-- AC:END -->
 
 ## Implementation Notes
