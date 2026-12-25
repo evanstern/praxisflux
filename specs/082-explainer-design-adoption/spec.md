@@ -49,6 +49,8 @@ and stamp line ship in `lib/html/base.html` (spec 081). Explainer does not use t
 - **R3 — Type.** `explainer/core/shell/shell.css` uses the suite `--serif` stack for headings,
   the suite `--sans` stack for body text and the suite `--mono` stack for code. The stacks
   are literals, as today. No text is below 12px.
+  The same rule holds for the pattern and diagram CSS under `explainer/core/patterns/` and
+  `explainer/core/diagrams/` (clarified 2026-12-25, after phase 2 found old stacks and a 9px badge there).
 - **R4 — Mark and stamp.** Each page shell (`shell.single.html`, `shell.multi.html`) ends
   with one stamp line: the mark, then "Made with praxis · explainer `<version>`". The build
   fills the version from the explainer plugin manifest. `scripts/sync-shared.mjs` stamps the

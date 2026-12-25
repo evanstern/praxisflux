@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T09:00:54.650Z",
+  "generatedAt": "2026-12-25T09:06:51.037Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4335,7 +4335,7 @@
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Shell"
         },
         {
@@ -4345,6 +4345,7 @@
         }
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }
