@@ -411,7 +411,6 @@ pre::-webkit-scrollbar { display: none; }
 .toc-num {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  opacity: 0.6;
   flex-shrink: 0;
 }
 
@@ -731,6 +730,7 @@ p:last-child { margin-bottom: 0; }
   text-align: left;
   font-family: var(--font-body);
   font-size: var(--text-base);
+  color: var(--color-text); /* a disabled button otherwise takes the faint UA grey */
   transition: border-color var(--duration-fast), background var(--duration-fast);
 }
 .quiz-option:hover:not(:disabled) { border-color: var(--color-accent-muted); }
