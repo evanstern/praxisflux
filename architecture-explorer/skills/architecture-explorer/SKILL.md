@@ -1,6 +1,6 @@
 ---
 name: architecture-explorer
-version: 0.1.1
+version: 0.2.0
 description: Build an interactive architecture explorer page from design docs, code, meeting transcripts or an interview. The page has four detail levels (an isometric Overview map, Intermediate and Technical box-and-arrow diagrams, and a System diagram that downloads for draw.io or as PNG), clickable components with per-level details and verified documentation links, an animated "Watch a request" tour, and a searchable glossary. It orchestrates subagents for modeling, writing, diagrams, images, building and verification. Use it when someone wants to explain or present a system's architecture visually to a mixed audience, says "architecture explorer", "explain this architecture interactively", or invokes /architecture-explorer.
 ---
 
@@ -52,13 +52,13 @@ Talk to the user in their language; ask the interview questions in it too. **Eve
       - none → generated SVG icons.
 
       If the choice fails its check in `references/images.md`, say so and offer SVG icons.
-   4. **Color theme:** Neutral (default), or custom hex values (`references/themes.md`).
+   4. **Color theme:** Neutral (default, the praxis suite palette), or a custom accent hex value (`references/themes.md`). Both have a light and a dark theme.
    5. **Delivery:** a local folder always, plus a claude.ai artifact when the connector exists. Ask whether to create the artifact.
 
    When the sources are "interview me", ask about the system in rounds before Phase 1: users and roles, the main request from start to end, components per layer, data stores, external systems, deployment and accounts, what's planned for later. Save the answers to `work/sources/interview.md`.
 4. Write `work/intake.md`:
    - `Title:` and `Intro:` lines;
-   - the theme hex values;
+   - the theme: `Neutral`, or the custom `--accent`, `--accent-ink` and `--callout-bg` values for light and dark;
    - the image provider and how to call it;
    - the source list;
    - the output folder;
@@ -129,7 +129,7 @@ Group the findings in `checks/report.md` by owner:
 Send each owner its findings in one follow-up, in parallel. Re-assemble, then run the checks again: the targeted ones, plus `shoot.mjs`. Stop when there are no blockers or majors, or after 3 rounds, and list what remains.
 
 Look at the screenshots yourself before Phase 6:
-- every level readable;
+- every level readable, in light and in dark;
 - no overlaps;
 - the System view fits the width;
 - the tour lights something on every step;

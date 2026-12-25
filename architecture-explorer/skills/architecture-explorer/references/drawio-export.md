@@ -2,6 +2,12 @@
 
 These rules came from fixing real bugs. Follow them exactly. The reference code below is known to work; adapt the names, but keep the logic.
 
+## Colors
+
+An export is a static file.
+An export always uses the light values, in both page themes.
+The export colors are the Neutral light values from `themes.md`.
+
 ## Why `.drawio.svg`
 
 The claude.ai downloads capability only saves allow-listed extensions, and `.drawio` is not on the list. A `.drawio.svg` file works everywhere:
@@ -18,17 +24,17 @@ function drawioXML(g, name) {
   const rects = {}; [...g.groups, ...g.boxes].forEach(x => { rects[x.id] = x; });
   const cid = id => 'ax-' + id;
   const cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>'];
-  const lab = (t, s) => `<b>${esc(t)}</b>${s ? `<br><span style="font-weight:normal;font-size:11px;color:#4B5563">${esc(s)}</span>` : ''}`;
+  const lab = (t, s) => `<b>${esc(t)}</b>${s ? `<br><span style="font-weight:normal;font-size:12px;color:#4F4F4F">${esc(s)}</span>` : ''}`;
   g.groups.forEach(x => {
-    const look = x.kind === 'acct' ? 'dashed=1;dashPattern=10 6;strokeColor=BRAND;strokeWidth=2;fillColor=none;'
-      : x.kind === 'tbd' ? 'dashed=1;strokeColor=#9CA3AF;fillColor=#F9FAFB;' : 'strokeColor=TINT;fillColor=#FFFFFF;opacity=90;';
-    cells.push(`<mxCell id="${cid(x.id)}" value="${xa(lab(x.t, x.s))}" style="rounded=1;arcSize=4;html=1;whiteSpace=wrap;verticalAlign=top;${x.end ? 'align=right;spacingRight=14' : 'align=left;spacingLeft=14'};spacingTop=4;fontSize=15;fontColor=BRAND_DARK;${look}" vertex="1" parent="1"><mxGeometry x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" as="geometry"/></mxCell>`);
+    const look = x.kind === 'acct' ? 'dashed=1;dashPattern=10 6;strokeColor=#757575;strokeWidth=2;fillColor=none;'
+      : x.kind === 'tbd' ? 'dashed=1;strokeColor=#50506C;fillColor=#E0E0E8;' : 'strokeColor=#C4C4C4;fillColor=none;';
+    cells.push(`<mxCell id="${cid(x.id)}" value="${xa(lab(x.t, x.s))}" style="rounded=1;arcSize=4;html=1;whiteSpace=wrap;verticalAlign=top;${x.end ? 'align=right;spacingRight=14' : 'align=left;spacingLeft=14'};spacingTop=4;fontSize=15;fontColor=#1B1B1B;${look}" vertex="1" parent="1"><mxGeometry x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" as="geometry"/></mxCell>`);
   });
   g.boxes.forEach(b => {
-    let st = 'rounded=1;arcSize=12;html=1;whiteSpace=wrap;fontSize=14;fontColor=INK;fillColor=#FFFFFF;strokeColor=TINT_S;';
-    if (b.kind === 'db') st = 'shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=8;html=1;whiteSpace=wrap;fontSize=14;fontColor=INK;fillColor=#FFFFFF;strokeColor=TINT_S;';
-    if (b.kind === 'actor') st = 'rounded=1;arcSize=50;html=1;whiteSpace=wrap;fontSize=14;fontColor=#FFFFFF;fillColor=BRAND;strokeColor=none;';
-    if (b.later) st += 'dashed=1;strokeColor=#9CA3AF;fillColor=#F9FAFB;';
+    let st = 'rounded=1;arcSize=12;html=1;whiteSpace=wrap;fontSize=14;fontColor=#1B1B1B;fillColor=#F5F5F5;strokeColor=#757575;';
+    if (b.kind === 'db') st = 'shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=8;html=1;whiteSpace=wrap;fontSize=14;fontColor=#1B1B1B;fillColor=#F5F5F5;strokeColor=#757575;';
+    if (b.kind === 'actor') st = 'rounded=1;arcSize=50;html=1;whiteSpace=wrap;fontSize=14;fontColor=#E9E9E9;fillColor=#1B1B1B;strokeColor=none;';
+    if (b.later) st += 'dashed=1;strokeColor=#50506C;fillColor=#E0E0E8;fontColor=#50506C;';
     const t = b.t + (b.later && !b.legend ? ' (later)' : '');
     cells.push(`<mxCell id="${cid(b.id)}" value="${xa(b.kind === 'actor' ? `<b>${esc(t)}</b>` : lab(t, b.s))}" style="${st}" vertex="1" parent="1"><mxGeometry x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" as="geometry"/></mxCell>`);
   });
@@ -36,7 +42,7 @@ function drawioXML(g, name) {
     const pts = routeEdge(e, rects);            // the same router the page uses
     if (!pts || pts.length < 2) return;
     const p0 = pts[0], pn = pts[pts.length - 1];
-    let st = `html=1;rounded=0;endArrow=block;endFill=1;endSize=7;fontSize=12;fontColor=#343944;labelBackgroundColor=#FFFFFF;strokeColor=${e.dash ? '#6B7280;dashed=1' : 'BRAND'};strokeWidth=1.6;`;
+    let st = `html=1;rounded=0;endArrow=block;endFill=1;endSize=7;fontSize=12;fontColor=#1B1B1B;labelBackgroundColor=#F5F5F5;strokeColor=${e.dash ? '#757575;dashed=1' : '#1B1B1B'};strokeWidth=1;`;
     let ends = '';
     const near = (r, p) => r && p[0] >= r.x - 1 && p[0] <= r.x + r.w + 1 && p[1] >= r.y - 1 && p[1] <= r.y + r.h + 1;
     const a = rects[e.f], b = rects[e.to];
@@ -58,19 +64,19 @@ function drawioXML(g, name) {
     }
     cells.push(`<mxCell id="ax-e${k}" value="${xa(esc(label))}" style="${st}" edge="1" parent="1"${ends}><mxGeometry relative="1" as="geometry"><mxPoint x="${p0[0]}" y="${p0[1]}" as="sourcePoint"/><mxPoint x="${pn[0]}" y="${pn[1]}" as="targetPoint"/>${mid ? `<Array as="points">${mid}</Array>` : ''}${off}</mxGeometry></mxCell>`);
   });
-  return `<mxfile host="Architecture explorer"><diagram id="${name}" name="System"><mxGraphModel dx="${g.w}" dy="${g.h}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="${g.w}" pageHeight="${g.h}" math="0" shadow="0"><root>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
+  return `<mxfile host="Architecture explorer"><diagram id="${name}" name="System"><mxGraphModel dx="${g.w}" dy="${g.h}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" background="#E9E9E9" pageScale="1" pageWidth="${g.w}" pageHeight="${g.h}" math="0" shadow="0"><root>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
 }
 ```
-
-Replace `BRAND`, `BRAND_DARK`, `TINT`, `TINT_S` and `INK` with the theme's hex colors.
 
 ## Standalone SVG
 
 - Render the System diagram in "fixed" mode: no selection, lit or faded classes, click targets or `tabindex`.
 - Fonts: other machines may lack the page font. Measure and draw in `Arial, Helvetica, sans-serif`:
   - set the measuring font to Arial before rendering, and restore it in a `finally`;
-  - append `svg,text{font-family:Arial,Helvetica,sans-serif}` to the copied CSS.
+  - append `svg,text{font-family:Arial,Helvetica,sans-serif!important}` to the copied CSS.
 - Copy the page's `<style>` text into `<style><![CDATA[…]]></style>`, with any `]]>` removed.
+- Append a `:root{…}` rule with the light values after the copied CSS. It overrides the dark media query.
+- Fill the background rect with the light `--bg` value, `#E9E9E9`.
 - **Crop the empty top band** kept for the view label: `top = min(y of groups and boxes) − 20`. Then set `viewBox="0 top w (h − top)"`, the width and height, and a background rect.
 - Add the XML: `<svg xmlns="http://www.w3.org/2000/svg" … content="${xa(xml)}">`.
 

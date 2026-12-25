@@ -72,3 +72,44 @@ test("architecture-explorer site gate: a missing site is a problem", (t) => {
   rmSync(join(out, "site"), { recursive: true });
   assert.equal(checkSite(out).length, 1);
 });
+
+// A site with a dark theme and a theme toggle, as references/site-spec.md requires it.
+function darkTree(t) {
+  const out = tree(t);
+  edit(out, "index.html", (s) => s
+    .replace("</head>", `<style>:root{--bg:#E9E9E9;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#1C1C1C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1C1C}:root[data-theme="light"]{--bg:#E9E9E9}
+.ring .arc{fill:none;stroke:var(--ink)}</style></head>`)
+    .replace("</body>", `<header><button id="themebtn">Theme</button></header>
+<footer class="stamp-line"><svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="arc a1" cx="16" cy="16" r="12" pathLength="100"/></svg><span>Made with praxis</span></footer></body>`));
+  edit(out, "app.js", (s) => `${s}
+{
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('ax-theme'); if (t) root.setAttribute('data-theme', t); } catch {}
+  document.getElementById('themebtn').addEventListener('click', () => {
+    const now = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = now === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ax-theme', next); } catch {}
+  });
+}
+`);
+  return out;
+}
+
+test("architecture-explorer site gate: a site with a dark theme and a toggle passes", (t) => {
+  const out = darkTree(t);
+  assert.match(readFileSync(join(out, "site", "index.html"), "utf8"), /prefers-color-scheme: dark/);
+  assert.match(readFileSync(join(out, "site", "app.js"), "utf8"), /data-theme/);
+  assert.deepEqual(checkSite(out), []);
+  assert.equal(run(out).status, 0);
+});
+
+test("architecture-explorer site gate: a dark-theme site with an external host still fails", (t) => {
+  const out = darkTree(t);
+  edit(out, "index.html", (s) => s.replace("@media (prefers-color-scheme: dark){", "@media (prefers-color-scheme: dark){body{background:url(https://h.example.com/night.png)}"));
+  const r = run(out);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /h\.example\.com/);
+});
