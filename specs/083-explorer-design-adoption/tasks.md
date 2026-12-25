@@ -16,5 +16,5 @@
 
 - [x] T007 Build one site to the new spec in the scratchpad; gate passes; no console error; the toggle works
 - [x] T008 Save `explorer-light.png` and `explorer-dark.png` under `docs/design/praxis-design-system/adoption/`
-- [ ] T009 Update `docs/skill-patterns.md` §8 "Adoption status"; re-verify and re-pin the wiki notes
-- [ ] T010 Set the marketplace version to 2.2.0; all repo gates pass
+- [x] T009 Update `docs/skill-patterns.md` §8 "Adoption status"; re-verify and re-pin the wiki notes
+- [x] T010 Set the marketplace version to 2.2.0; all repo gates pass

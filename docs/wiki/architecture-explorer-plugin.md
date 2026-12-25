@@ -3,26 +3,26 @@ name: architecture-explorer-plugin
 description: The architecture-explorer plugin — briefed subagents build an interactive multi-level architecture page (Overview map, Intermediate, Technical and System diagrams, request tour, glossary, draw.io export) into a caller-named output folder; checker scripts, a read-only external-load gate in gates/, no Stop hook. Load when changing its skill, references, scripts or gate.
 kind: component
 sources:
-  - architecture-explorer/.claude-plugin/plugin.json@07c2b90a15fbb5671fc42ba3a90d8cfd407ce217
-  - architecture-explorer/skills/architecture-explorer/SKILL.md@74e2fc7ef8357829fcb9d95ee61587c6c88efde2
+  - architecture-explorer/.claude-plugin/plugin.json@b181ddb3edd49ba9b47c3cd2e92c8d7a4a5f839e
+  - architecture-explorer/skills/architecture-explorer/SKILL.md@1cdf96bba43e96547cae2b1e78a8328eade0c05a
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
-  - architecture-explorer/skills/architecture-explorer/references/images.md@e8bb503e73477ec513fc501e9b98d6caff66a60f
-  - architecture-explorer/skills/architecture-explorer/references/site-spec.md@2e3892c723b442efd52556284e56475b74dbc5e0
-  - architecture-explorer/skills/architecture-explorer/references/themes.md@1ec2eb05dbecdd2aaa1c85a9939a9f03ef574d4f
-  - architecture-explorer/skills/architecture-explorer/references/verification.md@195c0cc601d09527c106f7038978d371463d35da
+  - architecture-explorer/skills/architecture-explorer/references/images.md@d40b8b1c29c3e46660e69d845ad1c2622758ce12
+  - architecture-explorer/skills/architecture-explorer/references/site-spec.md@750f6dff693c753c430895207b722e349c9fdd3c
+  - architecture-explorer/skills/architecture-explorer/references/themes.md@e33e14bc7299efa29082dc4128ae8526c5a0cc76
+  - architecture-explorer/skills/architecture-explorer/references/verification.md@353bf50038200b27994e25133cb8c28ec57618d3
   - architecture-explorer/gates/site.mjs@24d04a76806196d08f744ec50abb4786228c19ab
   - architecture-explorer/gates/cli.mjs@812873f07c27eedde72f79d1e70d930344dd3dab
   - architecture-explorer/scripts/assemble.mjs@71393b7898fa76b7ec92836fbabb692331817d8f
   - architecture-explorer/scripts/check_layout.mjs@d5f052f96ecc51772116cd195cc951bf03c7a126
   - architecture-explorer/scripts/check_links.mjs@29dd52959d4c0c297b18d7b8464f184df7b9fb57
   - architecture-explorer/scripts/images_to_webp.py@6409251581c7f6554a35f0bdd4ebbc1a36880528
-  - architecture-explorer/scripts/shoot.mjs@602b0b83a7307c398371fc1153f011d4b4c92674
+  - architecture-explorer/scripts/shoot.mjs@3cbac46b510fa298f3520a57c41c4893a54c76ad
 ---
 
 # architecture-explorer plugin
 
 The `architecture-explorer` plugin (lockstep with the marketplace version; skill at its own
-`version: 0.1.1`) builds one **interactive architecture page** for a mixed audience from
+`version: 0.2.0`) builds one **interactive architecture page** for a mixed audience from
 design documents, code, transcripts or an interview. The page has an isometric Overview
 map, Intermediate, Technical and System diagrams, per-node details with documentation
 links, a "Watch a request" tour, a glossary and a draw.io export. The placement model is
@@ -48,7 +48,9 @@ the variable name too, so the skill states the plugin root's absolute path in ev
 - `check_layout.mjs` is the static diagram check; any `error` issue exits 1.
 - `check_links.mjs` probes each `docs.json` URL with HEAD, falls back to GET, and writes
   `ok`, `status`, `checked` back. Its fetch is injectable for tests.
-- `shoot.mjs` runs the browser checks. It finds Playwright through `PLAYWRIGHT_MODULE`, the
+- `shoot.mjs` runs the browser checks. It screenshots each level in light and in dark, and
+  fails when the page does not follow the OS theme or `#themebtn` does not flip `data-theme`.
+  It finds Playwright through `PLAYWRIGHT_MODULE`, the
   current project, then a global install; the skill asks before installing it.
 - `images_to_webp.py` (needs Pillow for PNGs) converts generated images.
 
@@ -56,8 +58,12 @@ the variable name too, so the skill states the plugin root's absolute path in ev
 flood-fill the background away, never download a model without consent), Codex CLI, the
 OpenAI and Gemini image APIs, another local tool, or SVG icons.
 
-**Theme.** Neutral is the default, custom hex values are the alternative. The site uses a
-system font stack.
+**Theme.** Neutral is the default and is the praxis suite palette, with light and dark values
+(`references/themes.md`, which also holds the role table and the suite type stacks). A custom
+theme replaces `--accent`, `--accent-ink` and `--callout-bg` only. `references/site-spec.md`
+requires the OS theme, the `#themebtn` override and one stamp line at the page foot. SVG shapes
+take colour from CSS classes. draw.io and PNG exports always use the light values. No external
+request is allowed, so the type stacks use installed fonts.
 
 ## Output gate
 
