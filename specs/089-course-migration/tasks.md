@@ -2,9 +2,9 @@
 
 ## Phase 1: Build script and procedure
 
-- [ ] T001 Failing test for the version record: written on refresh, read standalone, exit 1 with both names (R2, R5)
-- [ ] T002 build.sh: .c2c-version write, read, and the named failure (R2)
-- [ ] T003 gotchas.md: "Migrate a course built before 2.4.0"; SKILL.md points to it (R1)
+- [x] T001 Failing test for the version record: written on refresh, read standalone, exit 1 with both names (R2, R5)
+- [x] T002 build.sh: .c2c-version write, read, and the named failure (R2)
+- [x] T003 gotchas.md: "Migrate a course built before 2.4.0"; SKILL.md points to it (R1)
 
 ## Phase 2: Migrate the built courses
 
