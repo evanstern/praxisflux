@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:40Z'
-updated_date: '2026-12-28T17:14:04Z'
+updated_date: '2026-12-28T17:22:07Z'
 field_updated_at:
   status: '2026-12-28T17:10:01.335Z'
   assignee: '2026-12-28T17:10:01.335Z'
-  content: '2026-12-28T17:14:04.596Z'
+  content: '2026-12-28T17:22:07.585Z'
 labels: []
 dependencies: []
 ordinal: 200000
@@ -45,4 +45,8 @@ Spec: specs/089-course-migration
 
 <!-- SECTION:NOTES:BEGIN -->
 Sweep: docs/design/design-followups-runbook.md. Worktree .worktrees/task-0175, branch task-0175-course-migration.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Spec 089 corrected after phase 1: 22 built courses, not 19. R2: a reachable manifest always wins. R4: faded text in the reference styles.css is fixed there.
 <!-- SECTION:NOTES:END -->

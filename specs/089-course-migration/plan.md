@@ -17,7 +17,7 @@
 
 ## Method
 
-- Do the migration with a throwaway script kept outside the repo, so the 19 courses get the
+- Do the migration with a throwaway script kept outside the repo, so the 22 courses get the
   same treatment. Commit only the results.
 - Measure contrast with Playwright at
   `/Users/evanstern/praxisflux-explorer/work/pw/node_modules/@playwright/test`, required by
