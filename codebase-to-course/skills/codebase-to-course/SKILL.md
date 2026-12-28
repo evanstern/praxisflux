@@ -1,6 +1,6 @@
 ---
 name: codebase-to-course
-version: 0.2.0
+version: 0.2.1
 description: "Turn any codebase into a beautiful, interactive single-page HTML course that teaches how the code works to non-technical people. Use this skill whenever someone wants to create an interactive course, tutorial, or educational walkthrough from a codebase or project. Also trigger when users mention 'turn this into a course,' 'explain this codebase interactively,' 'teach this code,' 'interactive tutorial from code,' 'codebase walkthrough,' 'learn from this codebase,' or 'make a course from this project.' This skill produces a stunning, self-contained HTML file with scroll-based navigation, animated visualizations, embedded quizzes, and code-with-plain-English side-by-side translations."
 ---
 
@@ -148,6 +148,7 @@ course-name/
   _footer.html     ← copied verbatim from references/_footer.html
   build.sh         ← copied verbatim from references/build.sh
   validate.mjs     ← copied verbatim from references/validate.mjs (build.sh runs it)
+  .c2c-version     ← plugin version, written by build.sh (commit it with the course)
   briefs/          ← module briefs (complex codebases only, can delete after build)
   modules/
     01-intro.html
@@ -192,7 +193,10 @@ After all agents finish, do a quick consistency check in the main context: nav d
 ```bash
 cd course-name && C2C_REFERENCES="${CLAUDE_PLUGIN_ROOT}/skills/codebase-to-course/references" bash build.sh
 ```
-Set `C2C_REFERENCES` as shown. `build.sh` then writes the plugin version into the stamp line.
+Set `C2C_REFERENCES` as shown. `build.sh` then writes the plugin version into the stamp line and into `.c2c-version`.
+A build without the plugin reads `.c2c-version`. A build with neither stops with exit 1.
+
+**To update an existing course:** if it loads Google Fonts or sets `--color-accent*`, follow "Migrate a course built before 2.4.0" in `references/gotchas.md`.
 
 This first validates every translation block (1:1 `.tl`/`.code-line` pairing + bracket-balanced code — excerpts must be trimmed from within, never cut mid-structure) and only then assembles `index.html`. If validation fails, fix the flagged blocks (or run `node validate.mjs --fix modules/*.html` to mechanically auto-close ones that only miss closing brackets) and rebuild. Open the result in the browser.
 

@@ -100,8 +100,8 @@
             <div style="font-family: var(--font-mono); font-size: var(--text-sm); line-height: 2;">
               <div><span style="color: var(--color-text-muted);">id:&nbsp;&nbsp;&nbsp;&nbsp;</span><strong>spec-101</strong></div>
               <div><span style="color: var(--color-text-muted);">kind:&nbsp;&nbsp;</span><strong>request</strong> <span style="color: var(--color-text-muted);">(or response)</span></div>
-              <div><span style="color: var(--color-text-muted);">from:&nbsp;&nbsp;</span><strong style="color: var(--color-actor-2);">educate</strong></div>
-              <div><span style="color: var(--color-text-muted);">to:&nbsp;&nbsp;&nbsp;&nbsp;</span><strong style="color: var(--color-actor-4);">build</strong></div>
+              <div><span style="color: var(--color-text-muted);">from:&nbsp;&nbsp;</span><strong style="color: var(--color-text);">educate</strong></div>
+              <div><span style="color: var(--color-text-muted);">to:&nbsp;&nbsp;&nbsp;&nbsp;</span><strong style="color: var(--color-text);">build</strong></div>
               <div><span style="color: var(--color-text-muted);">ref:&nbsp;&nbsp;&nbsp;</span>— <span style="color: var(--color-text-muted);">"in reply to memo #…" — the <span class="term" data-definition="An 'in reply to' field: the id of the earlier message this one answers, so a response can be matched to its request. Programmers call this a correlation id.">ref</span></span></div>
             </div>
             <div style="margin-top: var(--space-4); border-top: 2px dashed var(--color-border); padding-top: var(--space-4); color: var(--color-text-secondary); font-size: var(--text-sm);">
@@ -155,63 +155,63 @@
             <div class="chat-message" data-msg="0" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>Lesson 101 taught, every checklist item demonstrated. Writing the work order.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="1" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>📨 Dropped <code>spec-101.md</code> in <code>.handoff/</code> — kind: request, from: educate, to: build. Body: what to build + done-criteria.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="2" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>Stamped my logbook: <code>handoff.specd: true</code>, status → <code>spec'd</code>. Now I tell the <em>user</em> to run build — I never call build myself.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="3" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>User woke me. Anything in the mailbox addressed to me? …found <code>spec-101.md</code>.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="4" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>Built it. Now verifying by actually <em>running</em> it, not eyeballing the code… huh, the SPEC missed an <span class="term" data-definition="An unusual input or situation at the boundary of what the code expects — an empty list, a huge file, a name with emoji in it. Bugs love to hide there.">edge case</span>. That goes in my report.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="5" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>📨 Response filed — kind: response, ref: spec-101. Body: what I built, how I verified, what the SPEC got wrong. Moved your request to <code>consumed/</code>.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="6" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>My logbook: <code>handoff.returned: true</code>, status → <code>built</code>. User — back to educate for the return leg. I don't write lessons. Not my leg.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="7" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>Reading your findings… folding the corrections into the lesson. Writing a <code>## Post-build</code> section into the notes and setting <code>handoff.foldedIn: true</code>.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="8" data-sender="gate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-1)">G</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-1)">DoD gate</span>
+                <span class="chat-sender" style="color: var(--color-text)">DoD gate</span>
                 <p><em>(checks the logbook AND scans the disk for <code>## Post-build</code>)</em> Both present. You may call it done. Skip that next time and I block the whole lesson.</p>
               </div>
             </div>
@@ -301,8 +301,8 @@
 
         <div class="animate-in" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); margin: var(--space-8) 0;">
           <div style="background: var(--color-bg-code); padding: var(--space-6); position: relative;">
-            <span style="position: absolute; top: var(--space-2); right: var(--space-3); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; color: #CDD6F4; font-family: var(--font-mono);">docs/handoff-protocol.md</span>
-            <pre style="white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; color: #CDD6F4; margin: 0;">A handoff message is *plumbing*, not a work product — it must not clutter `git status`. So:
+            <span style="position: absolute; top: var(--space-2); right: var(--space-3); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-code); font-family: var(--font-mono);">docs/handoff-protocol.md</span>
+            <pre style="white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; color: var(--color-text-code); margin: 0;">A handoff message is *plumbing*, not a work product — it must not clutter `git status`. So:
 
 - **Payloads** live in a **gitignored `.handoff/`** at the project root (the installer adds the
   ignore). They are opaque markdown files with a small envelope; consuming one moves it to

@@ -18,30 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <!--
-    CUSTOMIZE PER COURSE — change only the three accent variables below.
-    Options:
-      vermillion  #D94F30 / #C4432A / #FDEEE9 / #E8836C  (default)
-      coral       #E06B56 / #C85A47 / #FDECEA / #E89585
-      teal        #2A7B9B / #1F6280 / #E4F2F7 / #5A9DB8
-      amber       #D4A843 / #BF9530 / #FDF5E0 / #E0C070
-      forest      #2D8B55 / #226B41 / #E8F5EE / #5AAD7A
-  -->
-  <style>
-    :root {
-      --color-accent:       #2D8B55;
-      --color-accent-hover: #226B41;
-      --color-accent-light: #E8F5EE;
-      --color-accent-muted: #5AAD7A;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -258,35 +235,35 @@
         <div class="chat-message" data-msg="0" data-sender="skill" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🌱</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">bootstrap</span>
+            <span class="chat-sender" style="color: var(--color-text)">bootstrap</span>
             <p>I found the <em>backlog</em> tool on your machine. Backlog.md is an officially supported companion — want this project on a task board?</p>
           </div>
         </div>
         <div class="chat-message" data-msg="1" data-sender="human" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-4)">🙋</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-4)">You</span>
+            <span class="chat-sender" style="color: var(--color-text)">You</span>
             <p>Yes please. And Spec Kit too.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="2" data-sender="skill" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🌱</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">bootstrap</span>
+            <span class="chat-sender" style="color: var(--color-text)">bootstrap</span>
             <p>This folder already has a <em>backlog/</em> directory — someone set the board up before me. Skipping its initializer; I&rsquo;ll only plant the board conventions into the rulebook.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="3" data-sender="human" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-4)">🙋</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-4)">You</span>
+            <span class="chat-sender" style="color: var(--color-text)">You</span>
             <p>And if I re-run you next month after a plugin upgrade?</p>
           </div>
         </div>
         <div class="chat-message" data-msg="4" data-sender="skill" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🌱</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">bootstrap</span>
+            <span class="chat-sender" style="color: var(--color-text)">bootstrap</span>
             <p>Then I read the stamp file, offer your old answers as defaults, show you exactly what the refreshed block would change, and touch nothing until you say go.</p>
           </div>
         </div>
@@ -396,6 +373,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.6</span>
+  </footer>
 
 </body>
 </html>

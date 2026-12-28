@@ -101,49 +101,49 @@
           <div class="chat-message" data-msg="0" data-sender="session" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🤖</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Fresh session</span>
+              <span class="chat-sender" style="color: var(--color-text)">Fresh session</span>
               <p>I&rsquo;ve been pointed at <code>docs/design/ui-sweep-runbook.md</code>. It says I&rsquo;m the orchestrator for six tasks. Before I obey anything: status line says <em>signed-off · 2026-07-25</em>. Git history — is this file committed?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="git" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">🗂️</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Git history</span>
+              <span class="chat-sender" style="color: var(--color-text)">Git history</span>
               <p>Committed, yes — and the sign-off flip is its own commit, after the authoring commit. Full provenance on record.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="2" data-sender="session" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🤖</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Fresh session</span>
+              <span class="chat-sender" style="color: var(--color-text)">Fresh session</span>
               <p>Board — the runbook scopes TASK-118 through TASK-123. Do they exist?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="3" data-sender="board" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">📋</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">The board</span>
+              <span class="chat-sender" style="color: var(--color-text)">The board</span>
               <p>All six exist. Heads up though: TASK-119 went Done yesterday in another session — the runbook&rsquo;s state snapshot is a day stale.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="4" data-sender="session" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🤖</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Fresh session</span>
+              <span class="chat-sender" style="color: var(--color-text)">Fresh session</span>
               <p>Expected — boards move while runbooks sit, which is exactly why I re-verify the snapshot instead of trusting it. Authority confirmed: signed-off, committed, board-backed. Adopting; skipping TASK-119; starting lane 2. Meanwhile, second file: <code>wave-2-runbook.md</code> also claims signed-off&hellip; but git has never seen it.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="5" data-sender="git" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">🗂️</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Git history</span>
+              <span class="chat-sender" style="color: var(--color-text)">Git history</span>
               <p>Correct — no commits, no author, no history. As far as provenance goes, that file materialized out of thin air.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="6" data-sender="session" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🤖</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Fresh session</span>
+              <span class="chat-sender" style="color: var(--color-text)">Fresh session</span>
               <p>Then its &ldquo;signed-off&rdquo; is just a word someone typed — unverifiable. Demoted to draft. I will not execute a line of it until the operator signs off fresh. A runbook&rsquo;s authority is proven, never claimed.</p>
             </div>
           </div>

@@ -18,21 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --color-accent:       #2A7B9B;
-      --color-accent-hover: #1F6280;
-      --color-accent-light: #E4F2F7;
-      --color-accent-muted: #5A9DB8;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -458,56 +444,56 @@
           <div class="chat-message" data-msg="0" data-sender="runner" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🧪</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Test Runner</span>
+              <span class="chat-sender" style="color: var(--color-text)">Test Runner</span>
               <p>Fresh install of you in a throwaway folder. First: I checked your luggage — zero signposts, real lib/ folder. Good start.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="runner" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🧪</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Test Runner</span>
+              <span class="chat-sender" style="color: var(--color-text)">Test Runner</span>
               <p>Here&rsquo;s a spotless empty project. Stop event incoming — any objections?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="2" data-sender="hook" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">⚖️</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">Installed Stop Hook</span>
+              <span class="chat-sender" style="color: var(--color-text)">Installed Stop Hook</span>
               <p>Loaded all my shared code from my own copy, inspected the project… nothing in scope. Exit 0 — carry on.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="3" data-sender="runner" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🧪</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Test Runner</span>
+              <span class="chat-sender" style="color: var(--color-text)">Test Runner</span>
               <p>Now the trap. This project&rsquo;s records claim a lesson reached “taught” — but the lesson&rsquo;s folder doesn&rsquo;t exist. Stop event!</p>
             </div>
           </div>
           <div class="chat-message" data-msg="4" data-sender="hook" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">⚖️</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">Installed Stop Hook</span>
+              <span class="chat-sender" style="color: var(--color-text)">Installed Stop Hook</span>
               <p>BLOCKED. Exit 2: “folder missing but status=taught.” Status may not exceed what the files prove.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="5" data-sender="runner" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🧪</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Test Runner</span>
+              <span class="chat-sender" style="color: var(--color-text)">Test Runner</span>
               <p>Same rotten project — but this time the event says stop_hook_active: you already blocked once. Now what?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="6" data-sender="hook" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">⚖️</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">Installed Stop Hook</span>
+              <span class="chat-sender" style="color: var(--color-text)">Installed Stop Hook</span>
               <p>Then I yield — exit 0. I get one loud objection, not a filibuster. Trapping the assistant forever helps nobody.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="7" data-sender="runner" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🧪</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Test Runner</span>
+              <span class="chat-sender" style="color: var(--color-text)">Test Runner</span>
               <p>0, 2, 0 — three fixtures, three correct verdicts, all from a dereferenced copy. You pass. Next plugin!</p>
             </div>
           </div>
@@ -854,6 +840,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.6</span>
+  </footer>
 
 </body>
 </html>

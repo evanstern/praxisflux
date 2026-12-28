@@ -18,21 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --color-accent:       #2D8B55;
-      --color-accent-hover: #226B41;
-      --color-accent-light: #E8F5EE;
-      --color-accent-muted: #5AAD7A;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -146,14 +132,14 @@
           <div class="chat-message" data-msg="0" data-sender="user" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">O</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Operator</span>
+              <span class="chat-sender" style="color: var(--color-text)">Operator</span>
               <p>The release code changed — can you bring the wiki up to date?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="session" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">S</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Session</span>
+              <span class="chat-sender" style="color: var(--color-text)">Session</span>
               <p>Done — two notes re-verified against the new code, and one description
               updated to say what the note now actually covers.</p>
             </div>
@@ -161,7 +147,7 @@
           <div class="chat-message" data-msg="2" data-sender="session" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">S</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Session</span>
+              <span class="chat-sender" style="color: var(--color-text)">Session</span>
               <p>A description changed, so the binder is stale. Regenerating: <em>node
               scripts/capsules.mjs . docs/wiki</em> — CAPSULES.md rewritten.</p>
             </div>
@@ -520,6 +506,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.6</span>
+  </footer>
 
 </body>
 </html>
