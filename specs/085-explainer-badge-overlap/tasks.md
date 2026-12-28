@@ -2,8 +2,8 @@
 
 ## Phase 1: Reproduce and test
 
-- [ ] T001 Build a proof page with a long-label sequence diagram; record the overlap (R5)
-- [ ] T002 Failing test for the placement function: long label, short label, view-box edge (R4)
+- [x] T001 Build a proof page with a long-label sequence diagram; record the overlap (R5)
+- [x] T002 Failing test for the placement function: long label, short label, view-box edge (R4)
 
 ## Phase 2: Fix
 

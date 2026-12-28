@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:35Z'
-updated_date: '2026-12-28T17:13:08Z'
+updated_date: '2026-12-28T17:16:02Z'
 field_updated_at:
   status: '2026-12-28T17:09:56.735Z'
   assignee: '2026-12-28T17:09:56.735Z'
-  content: '2026-12-28T17:13:08.046Z'
+  content: '2026-12-28T17:16:02.581Z'
 labels: []
 dependencies: []
 ordinal: 196000
@@ -43,4 +43,6 @@ Spec: specs/085-explainer-badge-overlap
 
 <!-- SECTION:NOTES:BEGIN -->
 Sweep: docs/design/design-followups-runbook.md. Worktree .worktrees/task-0171, branch task-0171-explainer-badge-overlap.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 <!-- SECTION:NOTES:END -->
