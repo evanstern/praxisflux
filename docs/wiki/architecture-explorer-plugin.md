@@ -4,12 +4,12 @@ description: The architecture-explorer plugin — briefed subagents build an int
 kind: component
 sources:
   - architecture-explorer/.claude-plugin/plugin.json@79f588c1e78b8c1bddd2d791ebce6f3a20d12b5d
-  - architecture-explorer/skills/architecture-explorer/SKILL.md@1cdf96bba43e96547cae2b1e78a8328eade0c05a
+  - architecture-explorer/skills/architecture-explorer/SKILL.md@20a59660721dc8196776a1df6bc37ca272c48cb1
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
-  - architecture-explorer/skills/architecture-explorer/references/images.md@d40b8b1c29c3e46660e69d845ad1c2622758ce12
+  - architecture-explorer/skills/architecture-explorer/references/images.md@7c993b05d0b2e47f2f85b33a5b94bfe237abbca0
   - architecture-explorer/skills/architecture-explorer/references/site-spec.md@750f6dff693c753c430895207b722e349c9fdd3c
   - architecture-explorer/skills/architecture-explorer/references/themes.md@e33e14bc7299efa29082dc4128ae8526c5a0cc76
-  - architecture-explorer/skills/architecture-explorer/references/verification.md@353bf50038200b27994e25133cb8c28ec57618d3
+  - architecture-explorer/skills/architecture-explorer/references/verification.md@5f0bfb0d6946363becc6e6d11f3ec73c07abbdef
   - architecture-explorer/gates/site.mjs@24d04a76806196d08f744ec50abb4786228c19ab
   - architecture-explorer/gates/cli.mjs@812873f07c27eedde72f79d1e70d930344dd3dab
   - architecture-explorer/scripts/assemble.mjs@71393b7898fa76b7ec92836fbabb692331817d8f
@@ -22,7 +22,7 @@ sources:
 # architecture-explorer plugin
 
 The `architecture-explorer` plugin (lockstep with the marketplace version; skill at its own
-`version: 0.2.0`) builds one **interactive architecture page** for a mixed audience from
+`version: 0.2.1`) builds one **interactive architecture page** for a mixed audience from
 design documents, code, transcripts or an interview. The page has an isometric Overview
 map, Intermediate, Technical and System diagrams, per-node details with documentation
 links, a "Watch a request" tour, a glossary and a draw.io export. The placement model is
@@ -56,7 +56,10 @@ the variable name too, so the skill states the plugin root's absolute path in ev
 
 **Images.** `references/images.md` lists the providers: local ComfyUI (generate on white,
 flood-fill the background away, never download a model without consent), Codex CLI, the
-OpenAI and Gemini image APIs, another local tool, or SVG icons.
+OpenAI and Gemini image APIs, another local tool, or SVG icons. The image brief records a
+`Theme ground:` line. A site whose line is absent or differs from the theme's `--bg` holds an
+old-theme image set: the skill asks before making images again, and the verifier reports it
+as `minor`.
 
 **Theme.** Neutral is the default and is the praxis suite palette, with light and dark values
 (`references/themes.md`, which also holds the role table and the suite type stacks). A custom
