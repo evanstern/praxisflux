@@ -152,10 +152,16 @@ Run the skill on the same `<OUT>`. Typical partial runs:
 - "add a component": the model, its zone's writer, every diagram level that should show it, docs.
 
 Before a partial run, check for an old-theme image set (`references/images.md`).
-If you find one:
+If you find one and `work/intake.md` has no `Old-theme images: kept` line:
 1. Tell the user that the images do not match the theme.
 2. Offer two choices: make the images again, or keep them.
 3. Make no image until the user chooses. This rule also applies to a verifier finding.
 4. To make images, use the image provider recorded in `work/intake.md`.
+5. If the user keeps the images, write `Old-theme images: kept` in `work/intake.md`.
+
+If `work/intake.md` has that line:
+- Do not ask again.
+- Do not make the old-theme image set again for a verifier finding.
+- Make any missing image in the current theme.
 
 Keep `work/` so these runs stay cheap.

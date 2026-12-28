@@ -4,9 +4,9 @@ description: The architecture-explorer plugin — briefed subagents build an int
 kind: component
 sources:
   - architecture-explorer/.claude-plugin/plugin.json@79f588c1e78b8c1bddd2d791ebce6f3a20d12b5d
-  - architecture-explorer/skills/architecture-explorer/SKILL.md@20a59660721dc8196776a1df6bc37ca272c48cb1
+  - architecture-explorer/skills/architecture-explorer/SKILL.md@41e986c165c856a04188e8443319e1211015fd37
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
-  - architecture-explorer/skills/architecture-explorer/references/images.md@7c993b05d0b2e47f2f85b33a5b94bfe237abbca0
+  - architecture-explorer/skills/architecture-explorer/references/images.md@13d34a0701992a3ebd1a214edc0d29d1de8cdd75
   - architecture-explorer/skills/architecture-explorer/references/site-spec.md@750f6dff693c753c430895207b722e349c9fdd3c
   - architecture-explorer/skills/architecture-explorer/references/themes.md@e33e14bc7299efa29082dc4128ae8526c5a0cc76
   - architecture-explorer/skills/architecture-explorer/references/verification.md@5f0bfb0d6946363becc6e6d11f3ec73c07abbdef
@@ -59,7 +59,8 @@ flood-fill the background away, never download a model without consent), Codex C
 OpenAI and Gemini image APIs, another local tool, or SVG icons. The image brief records a
 `Theme ground:` line. A site whose line is absent or differs from the theme's `--bg` holds an
 old-theme image set: the skill asks before making images again, and the verifier reports it
-as `minor`.
+as `minor`. Only a run that makes every listed image writes the line. A "keep" answer is
+recorded in `work/intake.md` as `Old-theme images: kept`; missing images are still made.
 
 **Theme.** Neutral is the default and is the praxis suite palette, with light and dark values
 (`references/themes.md`, which also holds the role table and the suite type stacks). A custom

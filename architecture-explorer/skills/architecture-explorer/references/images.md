@@ -28,11 +28,14 @@ Write the brief to `work/images/brief.md` and pass it to every image job unchang
 - Ask for images that match a page ground of the theme's light `--bg` value (`themes.md`). Do not paint that ground into the image.
 - Ask for no blue or yellow cast, unless the custom theme asks for it.
 
-Write this line in `work/images/brief.md` on every run that makes images:
+Write this line in `work/images/brief.md` only on a run that makes every image in `images/list.json`:
 
 ```
 Theme ground: <hex of --bg, light mode>
 ```
+
+On a run that makes some images, leave the `Theme ground:` line as it is.
+Do not add the line on that run.
 
 Make one anchor image first, usually a data-store tile. Check it, then use it as a style reference for the rest.
 
