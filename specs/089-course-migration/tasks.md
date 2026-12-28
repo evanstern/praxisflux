@@ -8,9 +8,9 @@
 
 ## Phase 2: Migrate the built courses
 
-- [ ] T004 Failing test: the course gate on docs/course and each docs/courses/* (R5)
-- [ ] T005 Migrate and rebuild docs/course and the 21 courses under docs/courses (R3)
-- [ ] T006 Text diff shows no content change in any course (R6)
+- [x] T004 Failing test: the course gate on docs/course and each docs/courses/* (R5)
+- [x] T005 Migrate and rebuild docs/course and the 21 courses under docs/courses (R3)
+- [x] T006 Text diff shows no content change in any course (R6)
 
 ## Phase 3: Contrast
 

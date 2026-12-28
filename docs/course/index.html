@@ -18,30 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <!--
-    CUSTOMIZE PER COURSE — change only the three accent variables below.
-    Options:
-      vermillion  #D94F30 / #C4432A / #FDEEE9 / #E8836C  (default)
-      coral       #E06B56 / #C85A47 / #FDECEA / #E89585
-      teal        #2A7B9B / #1F6280 / #E4F2F7 / #5A9DB8
-      amber       #D4A843 / #BF9530 / #FDF5E0 / #E0C070
-      forest      #2D8B55 / #226B41 / #E8F5EE / #5AAD7A
-  -->
-  <style>
-    :root {
-      --color-accent:       #2A7B9B;
-      --color-accent-hover: #1F6280;
-      --color-accent-light: #E4F2F7;
-      --color-accent-muted: #5A9DB8;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -153,7 +130,7 @@
           — no download, no setup wizard:</p>
 
         <div style="background: var(--color-bg-code); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); box-shadow: var(--shadow-md); margin: var(--space-6) 0;">
-          <pre style="margin: 0; color: #CDD6F4; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.8;"><code>/plugin marketplace add ~/Claude/Code/praxis
+          <pre style="margin: 0; color: var(--color-text-code); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.8;"><code>/plugin marketplace add ~/Claude/Code/praxis
 /plugin install research@praxis
 /plugin install grounding-wiki@praxis
 /plugin install educate@praxis
@@ -270,7 +247,7 @@
         <p>The repo's own README sketches the same loop in four lines:</p>
 
         <div style="background: var(--color-bg-code); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); box-shadow: var(--shadow-md); margin: var(--space-6) 0;">
-          <pre style="margin: 0; color: #CDD6F4; font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.8;"><code>research (topics) ─┐
+          <pre style="margin: 0; color: var(--color-text-code); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.8;"><code>research (topics) ─┐
                    ├─grounding─▶ educate ──SPEC──▶ build ──findings──▶ educate (revise)
 grounding-wiki ────┘             (teach)          (implement)          (fold in)
    (codebase)  └──corpus──▶ codebase-to-course (interactive course in docs/course/)</code></pre>
@@ -1280,7 +1257,7 @@ grounding-wiki ────┘             (teach)          (implement)         
 
         <p>So what does a blocked Claude actually read? A real one, verbatim:</p>
 
-        <div style="background: var(--color-bg-code); border-left: 3px solid var(--color-error); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); margin: var(--space-6) 0; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; color: #CDD6F4; white-space: pre-wrap; word-break: break-word;">[git-basics] 002-branching: status=done but the return leg is unrecorded (handoff.foldedIn=false) — fold the build findings back into the lesson first</div>
+        <div style="background: var(--color-bg-code); border-left: 3px solid var(--color-error); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); margin: var(--space-6) 0; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; color: var(--color-text-code); white-space: pre-wrap; word-break: break-word;">[git-basics] 002-branching: status=done but the return leg is unrecorded (handoff.foldedIn=false) — fold the build findings back into the lesson first</div>
 
         <p>That word <span class="term" data-definition="Evidence of work passed from one plugin to another — educate mailing a SPEC to build, and build mailing findings back. Module 4’s whole story.">handoff</span>? A lesson isn’t done until the work it mailed to another plugin has come back and been folded in. How that mail gets sent — and why the inspector demands the return receipt — is Module 4’s whole story. 📬</p>
       </section>
@@ -1506,8 +1483,8 @@ grounding-wiki ────┘             (teach)          (implement)         
             <div style="font-family: var(--font-mono); font-size: var(--text-sm); line-height: 2;">
               <div><span style="color: var(--color-text-muted);">id:&nbsp;&nbsp;&nbsp;&nbsp;</span><strong>spec-101</strong></div>
               <div><span style="color: var(--color-text-muted);">kind:&nbsp;&nbsp;</span><strong>request</strong> <span style="color: var(--color-text-muted);">(or response)</span></div>
-              <div><span style="color: var(--color-text-muted);">from:&nbsp;&nbsp;</span><strong style="color: var(--color-actor-2);">educate</strong></div>
-              <div><span style="color: var(--color-text-muted);">to:&nbsp;&nbsp;&nbsp;&nbsp;</span><strong style="color: var(--color-actor-4);">build</strong></div>
+              <div><span style="color: var(--color-text-muted);">from:&nbsp;&nbsp;</span><strong style="color: var(--color-text);">educate</strong></div>
+              <div><span style="color: var(--color-text-muted);">to:&nbsp;&nbsp;&nbsp;&nbsp;</span><strong style="color: var(--color-text);">build</strong></div>
               <div><span style="color: var(--color-text-muted);">ref:&nbsp;&nbsp;&nbsp;</span>— <span style="color: var(--color-text-muted);">"in reply to memo #…" — the <span class="term" data-definition="An 'in reply to' field: the id of the earlier message this one answers, so a response can be matched to its request. Programmers call this a correlation id.">ref</span></span></div>
             </div>
             <div style="margin-top: var(--space-4); border-top: 2px dashed var(--color-border); padding-top: var(--space-4); color: var(--color-text-secondary); font-size: var(--text-sm);">
@@ -1561,63 +1538,63 @@ grounding-wiki ────┘             (teach)          (implement)         
             <div class="chat-message" data-msg="0" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>Lesson 101 taught, every checklist item demonstrated. Writing the work order.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="1" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>📨 Dropped <code>spec-101.md</code> in <code>.handoff/</code> — kind: request, from: educate, to: build. Body: what to build + done-criteria.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="2" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>Stamped my logbook: <code>handoff.specd: true</code>, status → <code>spec'd</code>. Now I tell the <em>user</em> to run build — I never call build myself.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="3" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>User woke me. Anything in the mailbox addressed to me? …found <code>spec-101.md</code>.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="4" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>Built it. Now verifying by actually <em>running</em> it, not eyeballing the code… huh, the SPEC missed an <span class="term" data-definition="An unusual input or situation at the boundary of what the code expects — an empty list, a huge file, a name with emoji in it. Bugs love to hide there.">edge case</span>. That goes in my report.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="5" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>📨 Response filed — kind: response, ref: spec-101. Body: what I built, how I verified, what the SPEC got wrong. Moved your request to <code>consumed/</code>.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="6" data-sender="build" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-4)">B</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-4)">build</span>
+                <span class="chat-sender" style="color: var(--color-text)">build</span>
                 <p>My logbook: <code>handoff.returned: true</code>, status → <code>built</code>. User — back to educate for the return leg. I don't write lessons. Not my leg.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="7" data-sender="educate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-2)">E</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-2)">educate</span>
+                <span class="chat-sender" style="color: var(--color-text)">educate</span>
                 <p>Reading your findings… folding the corrections into the lesson. Writing a <code>## Post-build</code> section into the notes and setting <code>handoff.foldedIn: true</code>.</p>
               </div>
             </div>
             <div class="chat-message" data-msg="8" data-sender="gate" style="display:none">
               <div class="chat-avatar" style="background: var(--color-actor-1)">G</div>
               <div class="chat-bubble">
-                <span class="chat-sender" style="color: var(--color-actor-1)">DoD gate</span>
+                <span class="chat-sender" style="color: var(--color-text)">DoD gate</span>
                 <p><em>(checks the logbook AND scans the disk for <code>## Post-build</code>)</em> Both present. You may call it done. Skip that next time and I block the whole lesson.</p>
               </div>
             </div>
@@ -1707,8 +1684,8 @@ grounding-wiki ────┘             (teach)          (implement)         
 
         <div class="animate-in" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); margin: var(--space-8) 0;">
           <div style="background: var(--color-bg-code); padding: var(--space-6); position: relative;">
-            <span style="position: absolute; top: var(--space-2); right: var(--space-3); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; color: #CDD6F4; font-family: var(--font-mono);">docs/handoff-protocol.md</span>
-            <pre style="white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; color: #CDD6F4; margin: 0;">A handoff message is *plumbing*, not a work product — it must not clutter `git status`. So:
+            <span style="position: absolute; top: var(--space-2); right: var(--space-3); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-code); font-family: var(--font-mono);">docs/handoff-protocol.md</span>
+            <pre style="white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; color: var(--color-text-code); margin: 0;">A handoff message is *plumbing*, not a work product — it must not clutter `git status`. So:
 
 - **Payloads** live in a **gitignored `.handoff/`** at the project root (the installer adds the
   ignore). They are opaque markdown files with a small envelope; consuming one moves it to
@@ -2468,8 +2445,8 @@ grounding-wiki ────┘             (teach)          (implement)         
         </div>
 
         <div class="animate-in" style="background:var(--color-bg-code); border-radius:var(--radius-md); padding:var(--space-5) var(--space-6); margin:var(--space-6) 0; box-shadow:var(--shadow-md);">
-          <div style="font-family:var(--font-mono); font-size:var(--text-xs); text-transform:uppercase; letter-spacing:0.1em; color:#6C7086; margin-bottom:var(--space-2);">What a failure actually looks like</div>
-          <pre style="margin:0; font-family:var(--font-mono); font-size:var(--text-sm); color:#F38BA8;">docs/wiki/alpha.md: STALE — sources changed since abc123def456 (3 commit(s), e.g. abc1234 fix parser)</pre>
+          <div style="font-family:var(--font-mono); font-size:var(--text-xs); text-transform:uppercase; letter-spacing:0.1em; color:var(--color-code-comment); margin-bottom:var(--space-2);">What a failure actually looks like</div>
+          <pre style="margin:0; font-family:var(--font-mono); font-size:var(--text-sm); color:var(--color-code-tag);">docs/wiki/alpha.md: STALE — sources changed since abc123def456 (3 commit(s), e.g. abc1234 fix parser)</pre>
         </div>
 
         <div class="callout callout-info animate-in">
@@ -2781,6 +2758,19 @@ grounding-wiki ────┘             (teach)          (implement)         
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>

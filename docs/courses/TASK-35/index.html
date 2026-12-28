@@ -18,30 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <!--
-    CUSTOMIZE PER COURSE — change only the three accent variables below.
-    Options:
-      vermillion  #D94F30 / #C4432A / #FDEEE9 / #E8836C  (default)
-      coral       #E06B56 / #C85A47 / #FDECEA / #E89585
-      teal        #2A7B9B / #1F6280 / #E4F2F7 / #5A9DB8
-      amber       #D4A843 / #BF9530 / #FDF5E0 / #E0C070
-      forest      #2D8B55 / #226B41 / #E8F5EE / #5AAD7A
-  -->
-  <style>
-    :root {
-      --color-accent:       #2D8B55;
-      --color-accent-hover: #226B41;
-      --color-accent-light: #E8F5EE;
-      --color-accent-muted: #5AAD7A;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -317,42 +294,42 @@
         <div class="chat-message" data-msg="0" data-sender="dev" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-1)">🧑‍💻</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-1)">Plugin author</span>
+            <span class="chat-sender" style="color: var(--color-text)">Plugin author</span>
             <p>The checklist says: add your plugin to the catalog — <em>or just run the generator script</em>. Ran it. Nothing happened.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="1" data-sender="review" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🔍</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">The review</span>
+            <span class="chat-sender" style="color: var(--color-text)">The review</span>
             <p>Found it. The generator only refreshed plugins <em>already</em> in the catalog — a brand-new folder was silently ignored. The docs said one thing, the script did another. First thing a newcomer hits, and it costs real time.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="2" data-sender="dev" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-1)">🧑‍💻</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-1)">Plugin author</span>
+            <span class="chat-sender" style="color: var(--color-text)">Plugin author</span>
             <p>And the placement guide lists exactly two shapes a plugin can have. Mine is neither…</p>
           </div>
         </div>
         <div class="chat-message" data-msg="3" data-sender="review" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🔍</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">The review</span>
+            <span class="chat-sender" style="color: var(--color-text)">The review</span>
             <p>That's pothole two: the guide presented two models as if they were the only ones. A caller-supplied-target plugin is a third shape — and one shared helper becomes a trap if you root it at the wrong repo. Nothing warned you.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="4" data-sender="fix" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-3)">🛠️</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-3)">TASK-35.1</span>
+            <span class="chat-sender" style="color: var(--color-text)">TASK-35.1</span>
             <p>Both fixed before the move: the generator now <em>registers</em> unregistered plugin folders — the checklist is true as written, with a test proving it — and the guide names the third shape with the rooting rule inline.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="5" data-sender="dev" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-1)">🧑‍💻</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-1)">Plugin author</span>
+            <span class="chat-sender" style="color: var(--color-text)">Plugin author</span>
             <p>So the ninth plugin gets a paved road. Nice welcome gift.</p>
           </div>
         </div>
@@ -476,6 +453,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>

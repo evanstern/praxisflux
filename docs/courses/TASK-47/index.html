@@ -18,21 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --color-accent:       #D4A843;
-      --color-accent-hover: #BF9530;
-      --color-accent-light: #FDF5E0;
-      --color-accent-muted: #E0C070;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -96,28 +82,28 @@
           <div class="chat-message" data-msg="0" data-sender="session-a" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Session A</span>
+              <span class="chat-sender" style="color: var(--color-text)">Session A</span>
               <p>Checking origin/main:specs/ … nothing at 065. Taking it.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="session-b" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">B</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Session B</span>
+              <span class="chat-sender" style="color: var(--color-text)">Session B</span>
               <p>Checking origin/main:specs/ … nothing at 065 either. Taking it.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="2" data-sender="session-a" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Session A</span>
+              <span class="chat-sender" style="color: var(--color-text)">Session A</span>
               <p>Wrote specs/065-claim-before-work/spec.md. Implementing now.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="3" data-sender="session-b" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">B</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Session B</span>
+              <span class="chat-sender" style="color: var(--color-text)">Session B</span>
               <p>Wrote specs/065-caching-layer/spec.md. Implementing now.</p>
             </div>
           </div>
@@ -547,6 +533,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>

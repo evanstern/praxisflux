@@ -18,30 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <!--
-    CUSTOMIZE PER COURSE — change only the three accent variables below.
-    Options:
-      vermillion  #D94F30 / #C4432A / #FDEEE9 / #E8836C  (default)
-      coral       #E06B56 / #C85A47 / #FDECEA / #E89585
-      teal        #2A7B9B / #1F6280 / #E4F2F7 / #5A9DB8
-      amber       #D4A843 / #BF9530 / #FDF5E0 / #E0C070
-      forest      #2D8B55 / #226B41 / #E8F5EE / #5AAD7A
-  -->
-  <style>
-    :root {
-      --color-accent:       #2A7B9B;
-      --color-accent-hover: #1F6280;
-      --color-accent-light: #E4F2F7;
-      --color-accent-muted: #5A9DB8;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -297,35 +274,35 @@
         <div class="chat-message" data-msg="0" data-sender="orchestrator" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-1)">⏰</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-1)">Scheduler</span>
+            <span class="chat-sender" style="color: var(--color-text)">Scheduler</span>
             <p>Claude, the board in this project is behind the real work. Run the sync skill. I will not be reading along.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="1" data-sender="claude" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🤖</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">AI Session</span>
+            <span class="chat-sender" style="color: var(--color-text)">AI Session</span>
             <p>On it. The skill says: compute the exact edits first, then apply them, then verify my own work before I finish.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="2" data-sender="claude" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-2)">🤖</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-2)">AI Session</span>
+            <span class="chat-sender" style="color: var(--color-text)">AI Session</span>
             <p>Done — board updated, my own checks pass, and I never touched the plan files. Ending the session. Exit code: 0.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="3" data-sender="gate" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-3)">🚧</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-3)">Gate</span>
+            <span class="chat-sender" style="color: var(--color-text)">Gate</span>
             <p>Nice speech. Inspecting the files anyway… nothing left to reconcile, every status matches its evidence. NOW it is done.</p>
           </div>
         </div>
         <div class="chat-message" data-msg="4" data-sender="orchestrator" style="display:none">
           <div class="chat-avatar" style="background: var(--color-actor-1)">⏰</div>
           <div class="chat-bubble">
-            <span class="chat-sender" style="color: var(--color-actor-1)">Scheduler</span>
+            <span class="chat-sender" style="color: var(--color-text)">Scheduler</span>
             <p>Verdict logged. Total: 49 seconds, 71 cents, zero humans interrupted.</p>
           </div>
         </div>
@@ -571,6 +548,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>

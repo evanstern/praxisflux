@@ -18,21 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --color-accent:       #2A7B9B;
-      --color-accent-hover: #1F6280;
-      --color-accent-light: #E4F2F7;
-      --color-accent-muted: #5A9DB8;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -454,49 +440,49 @@
           <div class="chat-message" data-msg="0" data-sender="evaluator" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">🔬</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Evaluator A (gameplay branch)</span>
+              <span class="chat-sender" style="color: var(--color-text)">Evaluator A (gameplay branch)</span>
               <p>Draft ready. Verdict: the project has a brilliant instrument but no game — nothing creates situations that demand the skill it teaches. Boldest evidence: the angel sat on full charges while two villagers died. Open question for the operator: may a &ldquo;director&rdquo; component schedule dramatic events, or is pure emergence sacred?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="lead" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🎓</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Lead</span>
+              <span class="chat-sender" style="color: var(--color-text)">Lead</span>
               <p>Before I pass that up: spot-checking the charge claim against the task board&hellip; confirmed, verbatim, on TASK-111 — charges regenerated to cap while Ash starved and Oak froze. The claim survives. Operator, decision needed.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="2" data-sender="operator" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">🧭</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">Operator</span>
+              <span class="chat-sender" style="color: var(--color-text)">Operator</span>
               <p>Director-lite first: scripted event schedules in tutorial scenarios now, a live watching director later. Don&rsquo;t build the big subsystem yet.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="3" data-sender="lead" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🎓</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Lead</span>
+              <span class="chat-sender" style="color: var(--color-text)">Lead</span>
               <p>Recorded on the board as decision 2 — durable, not just chat. Evaluator A: DECIDED, director-lite first. That&rsquo;s a constraint now. Rework your idea ranking under it, and reconcile with Evaluator B&rsquo;s draft — here it is, copied inline.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="4" data-sender="evaluator" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">🔬</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Evaluator A (gameplay branch)</span>
+              <span class="chat-sender" style="color: var(--color-text)">Evaluator A (gameplay branch)</span>
               <p>Reworked: my #1 idea splits into a v1 that rides existing machinery and a post-v1 director. One honesty note: &ldquo;existing machinery&rdquo; is almost true — nothing today schedules a future event. Small design step, flagging it rather than hiding it.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="5" data-sender="evaluator" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">🔬</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">Evaluator A (gameplay branch)</span>
+              <span class="chat-sender" style="color: var(--color-text)">Evaluator A (gameplay branch)</span>
               <p>Cross-grounding done — analysis note written into my branch. One conflict I could NOT reconcile: an angel that both tutors the player and autonomously saves lives shrinks the space where a learner can fail informatively. Containing it needs a decision you haven&rsquo;t made yet. Flagged, not papered over.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="6" data-sender="lead" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">🎓</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Lead</span>
+              <span class="chat-sender" style="color: var(--color-text)">Lead</span>
               <p>Correct behavior — that tension goes into the synthesis&rsquo;s Open Questions, parked where it will resurface when the next task needs it. An unresolved conflict honestly named is synthesis input, not failure.</p>
             </div>
           </div>
@@ -660,6 +646,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>

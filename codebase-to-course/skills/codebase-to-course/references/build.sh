@@ -23,19 +23,18 @@ if command -v node >/dev/null 2>&1 && [ -f validate.mjs ]; then
 else
   echo "warn: node or validate.mjs missing — skipping translation-block validation" >&2
 fi
-# Stamp line: the plugin version. A chrome refresh reads it from the manifest next
-# to the skill and records it in .c2c-version. Other builds read that record.
+# Stamp line: the plugin version. A reachable manifest always wins, refreshed
+# chrome or not. A chrome refresh also records the version in .c2c-version.
+# A build with no reachable manifest reads that record.
 STAMP_VERSION=""
-if [ -n "$REFRESHED" ]; then
-  for manifest in "$REF/../../../.claude-plugin/plugin.json" "${CLAUDE_PLUGIN_ROOT:+$CLAUDE_PLUGIN_ROOT/.claude-plugin/plugin.json}"; do
-    if [ -n "$manifest" ] && [ -f "$manifest" ]; then
-      STAMP_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9A-Za-z.+-]*\)".*/\1/p' "$manifest" | head -n 1)"
-      break
-    fi
-  done
-  if [ -n "$STAMP_VERSION" ]; then
-    echo "$STAMP_VERSION" > .c2c-version
+for manifest in "${REF:+$REF/../../../.claude-plugin/plugin.json}" "${CLAUDE_PLUGIN_ROOT:+$CLAUDE_PLUGIN_ROOT/.claude-plugin/plugin.json}"; do
+  if [ -n "$manifest" ] && [ -f "$manifest" ]; then
+    STAMP_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9A-Za-z.+-]*\)".*/\1/p' "$manifest" | head -n 1)"
+    break
   fi
+done
+if [ -n "$REFRESHED" ] && [ -n "$STAMP_VERSION" ]; then
+  echo "$STAMP_VERSION" > .c2c-version
 fi
 if [ -z "$STAMP_VERSION" ] && [ -f .c2c-version ]; then
   STAMP_VERSION="$(sed -n 's/^\([0-9A-Za-z.+-]*\)[[:space:]]*$/\1/p' .c2c-version | head -n 1)"

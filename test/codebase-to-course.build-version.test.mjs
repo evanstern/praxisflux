@@ -66,3 +66,19 @@ test("build.sh: no manifest and no .c2c-version stops before index.html", (t) =>
   assert.match(r.stderr, /CLAUDE_PLUGIN_ROOT/);
   assert.ok(!existsSync(join(f.course, "index.html")));
 });
+
+for (const [name, env] of [
+  ["C2C_REFERENCES", (f) => ({ C2C_REFERENCES: f.refs })],
+  ["CLAUDE_PLUGIN_ROOT", (f) => ({ CLAUDE_PLUGIN_ROOT: f.plugin })],
+]) {
+  test(`build.sh: a manifest reached through ${name} wins without a chrome refresh`, (t) => {
+    const f = fixture(t);
+    rmSync(join(f.refs, "main.js"));
+    writeFileSync(join(f.course, ".c2c-version"), "1.2.3\n");
+    const r = build(f.course, env(f));
+    assert.equal(r.status, 0, r.stderr);
+    assert.doesNotMatch(r.stdout, /chrome refreshed/);
+    assert.ok(stamped(f.course, "9.9.9"));
+    assert.equal(readFileSync(join(f.course, ".c2c-version"), "utf8"), "1.2.3\n");
+  });
+}

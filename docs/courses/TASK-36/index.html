@@ -18,21 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --color-accent:       #2D8B55;
-      --color-accent-hover: #226B41;
-      --color-accent-light: #E8F5EE;
-      --color-accent-muted: #5AAD7A;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -169,49 +155,49 @@
           <div class="chat-message" data-msg="0" data-sender="author" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">👩‍💻</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Author</span>
+              <span class="chat-sender" style="color: var(--color-text)">Author</span>
               <p>Done! Copied the team-review folder in. Shipping it.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="gencat" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">🗂️</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">gen-marketplace</span>
+              <span class="chat-sender" style="color: var(--color-text)">gen-marketplace</span>
               <p>Hold on. The folder exists but the marketplace catalog has no entry for it.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="2" data-sender="author" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">👩‍💻</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Author</span>
+              <span class="chat-sender" style="color: var(--color-text)">Author</span>
               <p>Fine, added the catalog entry by hand. Now?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="3" data-sender="checkdocs" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">📋</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">check-docs</span>
+              <span class="chat-sender" style="color: var(--color-text)">check-docs</span>
               <p>README.md: plugin team-review has no row in the plugins table. Also no install line.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="4" data-sender="author" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">👩‍💻</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Author</span>
+              <span class="chat-sender" style="color: var(--color-text)">Author</span>
               <p>Two more edits... okay, README updated. Are we good?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="5" data-sender="syncver" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-4)">🔢</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-4)">sync-version</span>
+              <span class="chat-sender" style="color: var(--color-text)">sync-version</span>
               <p>team-review says version 1.0.0 but the marketplace is on 0.9.0. One release, one number. Everywhere.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="6" data-sender="author" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">👩‍💻</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">Author</span>
+              <span class="chat-sender" style="color: var(--color-text)">Author</span>
               <p>...there has to be a better way to do this.</p>
             </div>
           </div>
@@ -713,6 +699,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>

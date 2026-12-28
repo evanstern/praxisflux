@@ -18,21 +18,7 @@
     })();
   </script>
 
-  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --color-accent:       #D4A843;
-      --color-accent-hover: #BF9530;
-      --color-accent-light: #FDF5E0;
-      --color-accent-muted: #E0C070;
-    }
-  </style>
 
   <script src="main.js" defer></script>
 </head>
@@ -127,49 +113,49 @@
           <div class="chat-message" data-msg="0" data-sender="doc" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">D</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">The Doc</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Doc</span>
               <p>Rule check! I promise readers that EVERY completed task leaves behind a course. Board, how many tasks are Done?</p>
             </div>
           </div>
           <div class="chat-message" data-msg="1" data-sender="board" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">B</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">The Board</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Board</span>
               <p>Sixty-six tasks marked Done.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="2" data-sender="doc" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">D</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">The Doc</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Doc</span>
               <p>Wonderful. Courses folder, you must hold sixty-six course directories then.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="3" data-sender="folder" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">F</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">The Courses Folder</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Courses Folder</span>
               <p>About ten.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="4" data-sender="folder" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-3)">F</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-3)">The Courses Folder</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Courses Folder</span>
               <p>In fairness, each course is around two megabytes of generated HTML. I am the heaviest ceremony in the whole methodology. Some tasks are one-line fixes.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="5" data-sender="doc" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-1)">D</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-1)">The Doc</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Doc</span>
               <p>So I claim 66 and reality holds ~10. I am overclaiming — promising coverage the artifacts do not prove. In this repo that is the cardinal sin.</p>
             </div>
           </div>
           <div class="chat-message" data-msg="6" data-sender="board" style="display:none">
             <div class="chat-avatar" style="background: var(--color-actor-2)">B</div>
             <div class="chat-bubble">
-              <span class="chat-sender" style="color: var(--color-actor-2)">The Board</span>
+              <span class="chat-sender" style="color: var(--color-text)">The Board</span>
               <p>Two honest ways out: enforce the rule until reality matches you — or change yourself to match reality. Filing that decision as TASK-41.</p>
             </div>
           </div>
@@ -698,6 +684,19 @@
   </div>
 </section>
   </main>
+
+  <footer class="stamp-line">
+    <!-- praxisflux:mark:start -->
+    <svg class="ring ring--mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="arc a1" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a2" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a3" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a4" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+      <circle class="arc a5" cx="16" cy="16" r="12" pathLength="100" transform="rotate(-90 16 16)"/>
+    </svg>
+    <!-- praxisflux:mark:end -->
+    <span>Made with praxis · codebase-to-course 2.4.1</span>
+  </footer>
 
 </body>
 </html>
