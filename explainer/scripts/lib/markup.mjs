@@ -29,10 +29,15 @@ const VOID_ELEMENTS = new Set([
   "wbr",
 ]);
 
+// Inside <x-example> the content is code text. There, "<" is markup only when a
+// tag name, a closing tag name or a comment follows it; any other "<" is text.
+const TAG_LIKE = /^<(?:\/?[a-zA-Z]|!--)/;
+
 export class MarkupError extends Error {
   constructor(message, { file, line } = {}) {
     super(`${file ?? "<input>"}:${line ?? "?"}: ${message}`);
     this.name = "MarkupError";
+    this.reason = message;
     this.file = file;
     this.line = line;
   }
@@ -62,6 +67,7 @@ export function parse(html, { file } = {}) {
   const len = html.length;
   let pos = 0;
   const lineCache = { at: 0, line: 1 };
+  let exampleDepth = 0;
 
   function currentLine() {
     if (pos < lineCache.at) {
@@ -115,7 +121,30 @@ export function parse(html, { file } = {}) {
     return attrs;
   }
 
+  // Code such as `List<string>` looks like a tag, so the parser does not guess:
+  // it fails, and the failure names the fix.
   function parseElement() {
+    const startLine = currentLine();
+    const tag = /^<([a-zA-Z][a-zA-Z0-9:-]*)/.exec(html.slice(pos))?.[1];
+    const isExample = tag?.toLowerCase() === "x-example";
+    if (!isExample && exampleDepth === 0) return parseTag();
+    if (isExample) exampleDepth += 1;
+    try {
+      return parseTag();
+    } catch (err) {
+      if (!(err instanceof MarkupError) || err.hinted) throw err;
+      const hinted = new MarkupError(
+        `<${tag}> in <x-example> code does not parse as a tag; write a literal "<" as "&lt;" (${err.reason})`,
+        { file, line: startLine }
+      );
+      hinted.hinted = true;
+      throw hinted;
+    } finally {
+      if (isExample) exampleDepth -= 1;
+    }
+  }
+
+  function parseTag() {
     const startLine = currentLine();
     const tagMatch = /^<([a-zA-Z][a-zA-Z0-9:-]*)/.exec(html.slice(pos));
     if (!tagMatch) fail('expected a tag name after "<"');
@@ -135,7 +164,8 @@ export function parse(html, { file } = {}) {
     }
 
     const lowerTag = tag.toLowerCase();
-    if (selfClosing || VOID_ELEMENTS.has(lowerTag)) {
+    // In code, only a lowercase name is a void element: `List<Link>` is not one.
+    if (selfClosing || VOID_ELEMENTS.has(exampleDepth > 0 ? tag : lowerTag)) {
       return { type: "element", tag, attrs, children: [], selfClosing: true, line: startLine };
     }
 
@@ -156,6 +186,11 @@ export function parse(html, { file } = {}) {
     const nodes = [];
     for (;;) {
       if (pos >= len) break;
+      if (exampleDepth > 0 && html[pos] === "<" && !TAG_LIKE.test(html.slice(pos, pos + 4))) {
+        nodes.push({ type: "text", value: "&lt;", line: currentLine() });
+        pos += 1;
+        continue;
+      }
       if (html.startsWith("<!--", pos)) {
         const end = html.indexOf("-->", pos + 4);
         if (end === -1) fail("unterminated comment");

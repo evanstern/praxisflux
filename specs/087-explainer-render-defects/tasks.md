@@ -8,7 +8,7 @@
 
 - [x] T002 Ladder width cap, with a failing test first (R1, R4)
 - [x] T003 Code block first-line alignment, with a failing test first (R2, R4)
-- [ ] T004 Bare < in x-example, with a failing test first; markup reference updated (R3, R4)
+- [x] T004 Bare < in x-example, with a failing test first; markup reference updated (R3, R4)
 - [ ] T005 Proof re-run in light and dark at 1280px and 375px (R5)
 
 ## Phase 3: Release
