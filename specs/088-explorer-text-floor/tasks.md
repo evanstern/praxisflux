@@ -8,9 +8,9 @@
 
 ## Phase 2: Verification
 
-- [ ] T004 shoot.mjs: measure rendered text size per level at 1280px and 375px, with a test (R7, R8)
-- [ ] T005 verification.md and SKILL.md checklist follow the rule (R7)
-- [ ] T006 Proof page built to the new rule: 0 text elements under 12px at both widths
+- [x] T004 shoot.mjs: measure rendered text size per level at 1280px and 375px, with a test (R7, R8)
+- [x] T005 verification.md and SKILL.md checklist follow the rule (R7)
+- [x] T006 Proof page built to the new rule: 0 text elements under 12px at both widths
 
 ## Phase 3: Release
 

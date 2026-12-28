@@ -4,19 +4,20 @@ description: The architecture-explorer plugin — briefed subagents build an int
 kind: component
 sources:
   - architecture-explorer/.claude-plugin/plugin.json@c82dcc21575417ae7723de60bafaa659acc536c7
-  - architecture-explorer/skills/architecture-explorer/SKILL.md@41e986c165c856a04188e8443319e1211015fd37
+  - architecture-explorer/skills/architecture-explorer/SKILL.md@92df8b91bb24a1345075ccc5a4f0d6d13e34f10a
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
   - architecture-explorer/skills/architecture-explorer/references/images.md@13d34a0701992a3ebd1a214edc0d29d1de8cdd75
   - architecture-explorer/skills/architecture-explorer/references/site-spec.md@4967525c8daf8bb5007a3fac868e46f641335660
   - architecture-explorer/skills/architecture-explorer/references/themes.md@ac14514147e9facb2b781723fe602e2c8f5e75b1
-  - architecture-explorer/skills/architecture-explorer/references/verification.md@5f0bfb0d6946363becc6e6d11f3ec73c07abbdef
+  - architecture-explorer/skills/architecture-explorer/references/verification.md@3b69db3730635e3c27c3145b33903149645d6f9d
   - architecture-explorer/gates/site.mjs@24d04a76806196d08f744ec50abb4786228c19ab
   - architecture-explorer/gates/cli.mjs@812873f07c27eedde72f79d1e70d930344dd3dab
   - architecture-explorer/scripts/assemble.mjs@71393b7898fa76b7ec92836fbabb692331817d8f
   - architecture-explorer/scripts/check_layout.mjs@d5f052f96ecc51772116cd195cc951bf03c7a126
   - architecture-explorer/scripts/check_links.mjs@29dd52959d4c0c297b18d7b8464f184df7b9fb57
   - architecture-explorer/scripts/images_to_webp.py@6409251581c7f6554a35f0bdd4ebbc1a36880528
-  - architecture-explorer/scripts/shoot.mjs@3cbac46b510fa298f3520a57c41c4893a54c76ad
+  - architecture-explorer/scripts/shoot.mjs@684dc131a40247a94375394ef75870c821858c7c
+  - architecture-explorer/scripts/text-floor.mjs@22b3f4606ccbce074bca114298085eebd211d9f5
 ---
 
 # architecture-explorer plugin
@@ -50,7 +51,9 @@ the variable name too, so the skill states the plugin root's absolute path in ev
   `ok`, `status`, `checked` back. Its fetch is injectable for tests.
 - `shoot.mjs` runs the browser checks. It screenshots each level in light and in dark, and
   fails when the page does not follow the OS theme or `#themebtn` does not flip `data-theme`.
-  It finds Playwright through `PLAYWRIGHT_MODULE`, the
+  It also fails when `text-floor.mjs` finds diagram text under 12px at 1280px or 375px, a
+  horizontal page scroll, or a scrolling stage without keyboard access; `--text-only` runs that
+  measure alone. It finds Playwright through `PLAYWRIGHT_MODULE`, the
   current project, then a global install; the skill asks before installing it.
 - `images_to_webp.py` (needs Pillow for PNGs) converts generated images.
 

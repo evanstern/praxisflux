@@ -1,6 +1,6 @@
 ---
 name: architecture-explorer
-version: 0.2.1
+version: 0.2.2
 description: Build an interactive architecture explorer page from design docs, code, meeting transcripts or an interview. The page has four detail levels (an isometric Overview map, Intermediate and Technical box-and-arrow diagrams, and a System diagram that downloads for draw.io or as PNG), clickable components with per-level details and verified documentation links, an animated "Watch a request" tour, and a searchable glossary. It orchestrates subagents for modeling, writing, diagrams, images, building and verification. Use it when someone wants to explain or present a system's architecture visually to a mixed audience, says "architecture explorer", "explain this architecture interactively", or invokes /architecture-explorer.
 ---
 
@@ -131,7 +131,8 @@ Send each owner its findings in one follow-up, in parallel. Re-assemble, then ru
 Look at the screenshots yourself before Phase 6:
 - every level readable, in light and in dark;
 - no overlaps;
-- the System view fits the width;
+- no diagram text under 12px at 1280px and 375px wide;
+- a stage narrower than its diagram scrolls, and the page does not;
 - the tour lights something on every step;
 - the draw.io file opens in the viewer check, when that optional network step ran.
 
