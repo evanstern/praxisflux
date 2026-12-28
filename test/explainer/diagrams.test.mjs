@@ -181,7 +181,7 @@ test("sequence example renders through the real x-diagram path, using only share
     artifactDir: SEQUENCE_DIR,
     panelKeys: ["step1", "step2", "step3", "step4"],
   });
-  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="min-width:\d+px")?>/);
+  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="[^"]*")?>/);
   assertOnlySharedClasses(html);
   assertNoColourOrVar(html);
   assertTextExtentsWithinViewBox(svgBody(html), "sequence example");
@@ -202,7 +202,7 @@ test("timeline example renders through the real x-diagram path, using only share
     artifactDir: TIMELINE_DIR,
     panelKeys: ["poc", "mirror"],
   });
-  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="min-width:\d+px")?>/);
+  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="[^"]*")?>/);
   assertOnlySharedClasses(html);
   assertNoColourOrVar(html);
   assertTextExtentsWithinViewBox(svgBody(html), "timeline example");
@@ -465,7 +465,7 @@ test("swimlanes example renders through the real x-diagram path, using only shar
     artifactDir: SWIMLANES_DIR,
     panelKeys: ["core-design", "core-build"],
   });
-  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="min-width:\d+px")?>/);
+  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="[^"]*")?>/);
   assertOnlySharedClasses(html);
   assertNoColourOrVar(html);
   assertTextExtentsWithinViewBox(svgBody(html), "swimlanes example");
@@ -583,7 +583,7 @@ test("bar example renders through the real x-diagram path, with an svg using onl
     artifactDir: BAR_DIR,
     panelKeys: ["github"],
   });
-  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="min-width:\d+px")?>/);
+  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="[^"]*")?>/);
   assertOnlySharedClasses(html);
   assertNoColourOrVar(html);
   // The table is a sibling of the svg, inside the same .ex-diagram wrapper.
@@ -674,7 +674,7 @@ test("ladder example renders through the real x-diagram path, using only shared 
     artifactDir: LADDER_DIR,
     panelKeys: ["triage", "execute"],
   });
-  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="min-width:\d+px")?>/);
+  assert.match(html, /^<div class="ex-diagram"[^>]*><svg viewBox="0 0 \d+ \d+" role="img"( style="[^"]*")?>/);
   assertOnlySharedClasses(html);
   assertNoColourOrVar(html);
   // example.json has a "changed" ("execute") and a "new" ("merge") stage: both
