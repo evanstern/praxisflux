@@ -173,6 +173,8 @@ This applies to Intermediate, Technical and System.
   - Breadcrumb: `System › Zone › Component`. Click a breadcrumb to go up, and Esc goes up one level.
 - When labels get small on narrow stages, scale them up: `LS = clamp(0.75 / (mapWidth / 1480), 1, 1.5)`.
   - `mapWidth` is `stage.clientWidth`, not the rendered width of `#map`.
+  - Multiply each label `font-size` by `LS`; do not scale the label with a transform.
+  - The minimum scale then reads the scaled font size.
   - Add row spacing to match.
   - Redraw when the stage is resized (ResizeObserver).
   - Grow the viewBox height when the scaled labels need it; do not clip the bottom row.

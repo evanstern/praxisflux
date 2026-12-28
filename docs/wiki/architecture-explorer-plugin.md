@@ -7,7 +7,7 @@ sources:
   - architecture-explorer/skills/architecture-explorer/SKILL.md@92df8b91bb24a1345075ccc5a4f0d6d13e34f10a
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
   - architecture-explorer/skills/architecture-explorer/references/images.md@13d34a0701992a3ebd1a214edc0d29d1de8cdd75
-  - architecture-explorer/skills/architecture-explorer/references/site-spec.md@4967525c8daf8bb5007a3fac868e46f641335660
+  - architecture-explorer/skills/architecture-explorer/references/site-spec.md@6c9b0cfb3f9483a4d426dd83b3ab2621025d33e4
   - architecture-explorer/skills/architecture-explorer/references/themes.md@ac14514147e9facb2b781723fe602e2c8f5e75b1
   - architecture-explorer/skills/architecture-explorer/references/verification.md@3b69db3730635e3c27c3145b33903149645d6f9d
   - architecture-explorer/gates/site.mjs@24d04a76806196d08f744ec50abb4786228c19ab
