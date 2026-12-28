@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:37Z'
-updated_date: '2026-12-28T17:36:15Z'
+updated_date: '2026-12-28T17:44:01Z'
 field_updated_at:
   status: '2026-12-28T17:34:31.296Z'
   assignee: '2026-12-28T17:34:31.296Z'
-  content: '2026-12-28T17:36:15.663Z'
+  content: '2026-12-28T17:44:01.070Z'
 labels: []
 dependencies: []
 ordinal: 198000
@@ -43,4 +43,8 @@ Spec: specs/088-explorer-text-floor
 
 <!-- SECTION:NOTES:BEGIN -->
 Sweep: docs/design/design-followups-runbook.md. Worktree .worktrees/task-0173, branch task-0173-explorer-text-floor.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Advisor: phase=unscheduled-implementer-start served=claude-fable-5-2 outcome=adopted
 <!-- SECTION:NOTES:END -->
