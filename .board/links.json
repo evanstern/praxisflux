@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-28T17:09:59.168Z",
+  "generatedAt": "2026-12-28T17:13:37.750Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4456,6 +4456,16 @@
           "index": 3,
           "checked": false,
           "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "Spec phase: Reference rules"
+        },
+        {
+          "index": 5,
+          "checked": false,
+          "text": "Spec phase: Release"
         }
       ]
     }

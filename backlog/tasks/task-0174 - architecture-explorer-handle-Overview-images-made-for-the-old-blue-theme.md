@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:39Z'
-updated_date: '2026-12-28T17:09:59Z'
+updated_date: '2026-12-28T17:13:37Z'
 field_updated_at:
   status: '2026-12-28T17:09:59.112Z'
   assignee: '2026-12-28T17:09:59.112Z'
-  content: '2026-12-28T17:09:59.112Z'
+  content: '2026-12-28T17:13:37.702Z'
 labels: []
 dependencies: []
 ordinal: 199000
@@ -34,6 +34,8 @@ Spec: specs/086-explorer-old-theme-images
 - [ ] #1 images.md states when existing images count as old-theme and what the skill offers the user
 - [ ] #2 The image brief asks for a neutral ground that matches the suite tokens
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: Reference rules
+- [ ] #5 Spec phase: Release
 <!-- AC:END -->
 
 ## Implementation Notes
