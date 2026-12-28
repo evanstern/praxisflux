@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:39Z'
-updated_date: '2026-12-28T17:13:37Z'
+updated_date: '2026-12-28T17:21:26Z'
 field_updated_at:
   status: '2026-12-28T17:09:59.112Z'
   assignee: '2026-12-28T17:09:59.112Z'
-  content: '2026-12-28T17:13:37.702Z'
+  content: '2026-12-28T17:21:26.990Z'
 labels: []
 dependencies: []
 ordinal: 199000
@@ -42,4 +42,8 @@ Spec: specs/086-explorer-old-theme-images
 
 <!-- SECTION:NOTES:BEGIN -->
 Sweep: docs/design/design-followups-runbook.md. Worktree .worktrees/task-0174, branch task-0174-explorer-old-theme-images.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
+
+Spec 086 R1 and R3 clarified after the implementer's report: the Theme ground line is written only when every image is made; a kept old-theme image set is recorded in intake.md.
 <!-- SECTION:NOTES:END -->

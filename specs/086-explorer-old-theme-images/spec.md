@@ -12,8 +12,9 @@ clash with the grey ground. No reference file tells the skill to notice or to as
 ## Requirements
 
 - **R1 — record the theme.** `references/images.md` tells the images agent to write one line
-  in `images/brief.md`: `Theme ground: <hex of --bg, light mode>`. The agent writes it on
-  every run that makes images.
+  in `images/brief.md`: `Theme ground: <hex of --bg, light mode>`. The agent writes it only
+  on a run that makes every image in `images/list.json`. A run that makes some images leaves
+  the line as it is.
 - **R2 — detect.** `references/images.md` defines an old-theme image set: `site/img/` holds
   images, and `images/brief.md` has no `Theme ground:` line or names a hex that differs from
   the current theme's `--bg`.
@@ -21,6 +22,8 @@ clash with the grey ground. No reference file tells the skill to notice or to as
   orchestrator what to do with an old-theme image set. Tell the user that the images do not
   match the theme. Offer two choices: make the images again, or keep them. Make no image
   until the user chooses. Use the image provider recorded in `work/intake.md`.
+  When the user keeps the images, write `Old-theme images: kept` in `work/intake.md` and do
+  not ask again on later runs. A later run still makes any missing image, in the current theme.
 - **R4 — brief.** `references/images.md` tells the agent to ask for a ground that matches
   the theme's `--bg` value, and for no blue or yellow cast unless the custom theme asks for it.
   The rule against client names and secrets in prompts stays.
