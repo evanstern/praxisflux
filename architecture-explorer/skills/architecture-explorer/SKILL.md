@@ -1,6 +1,6 @@
 ---
 name: architecture-explorer
-version: 0.2.0
+version: 0.2.1
 description: Build an interactive architecture explorer page from design docs, code, meeting transcripts or an interview. The page has four detail levels (an isometric Overview map, Intermediate and Technical box-and-arrow diagrams, and a System diagram that downloads for draw.io or as PNG), clickable components with per-level details and verified documentation links, an animated "Watch a request" tour, and a searchable glossary. It orchestrates subagents for modeling, writing, diagrams, images, building and verification. Use it when someone wants to explain or present a system's architecture visually to a mixed audience, says "architecture explorer", "explain this architecture interactively", or invokes /architecture-explorer.
 ---
 
@@ -150,5 +150,18 @@ Run the skill on the same `<OUT>`. Typical partial runs:
 - "the team decided X": update `model.json`, then re-run only the affected writers, diagram levels and tour, then assemble, verify and deliver as an update;
 - "redo the images with a different tool";
 - "add a component": the model, its zone's writer, every diagram level that should show it, docs.
+
+Before a partial run, check for an old-theme image set (`references/images.md`).
+If you find one and `work/intake.md` has no `Old-theme images: kept` line:
+1. Tell the user that the images do not match the theme.
+2. Offer two choices: make the images again, or keep them.
+3. Make no image until the user chooses. This rule also applies to a verifier finding.
+4. To make images, use the image provider recorded in `work/intake.md`.
+5. If the user keeps the images, write `Old-theme images: kept` in `work/intake.md`.
+
+If `work/intake.md` has that line:
+- Do not ask again.
+- Do not make the old-theme image set again for a verifier finding.
+- Make any missing image in the current theme.
 
 Keep `work/` so these runs stay cheap.
