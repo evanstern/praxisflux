@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-28T17:31:47.468Z",
+  "generatedAt": "2026-12-28T17:34:02.855Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4475,6 +4475,33 @@
       ],
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0172",
+      "status": "In Progress",
+      "specDir": "specs/087-explainer-render-defects",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "The ladder diagram fits its column at 1280px wide and no text is under 12px"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "The first line of a code block aligns with the other lines"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "An x-example with a bare < builds, or the build names the fix in its error"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     },
     {
