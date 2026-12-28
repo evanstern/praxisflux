@@ -7,11 +7,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:36Z'
-updated_date: '2026-12-28T17:34:02Z'
+updated_date: '2026-12-28T17:35:49Z'
 field_updated_at:
   status: '2026-12-28T17:34:02.674Z'
   assignee: '2026-12-28T17:34:02.674Z'
-  content: '2026-12-28T17:34:02.674Z'
+  content: '2026-12-28T17:35:49.226Z'
 labels: []
 dependencies: []
 ordinal: 197000
@@ -37,6 +37,9 @@ Spec: specs/087-explainer-render-defects
 - [ ] #2 The first line of a code block aligns with the other lines
 - [ ] #3 An x-example with a bare < builds, or the build names the fix in its error
 - [ ] #4 All repo gates pass and the marketplace version rises
+- [ ] #5 Spec phase: Reproduce
+- [ ] #6 Spec phase: Fix
+- [ ] #7 Spec phase: Release
 <!-- AC:END -->
 
 ## Implementation Notes
