@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-// Browser checks for a built explorer. Usage: node shoot.mjs <OUT>/site <OUT>/work/checks
+// Browser checks for a built explorer. Usage: node shoot.mjs <OUT>/site <OUT>/work/checks [--text-only]
 // Finds Playwright (project, global, or PLAYWRIGHT_MODULE), opens site/index.html from disk,
 // screenshots every level (light and dark) and tour step, checks the theme toggle, measures overlaps in the rendered SVG, exercises the
 // drawer, glossary and System exports, and writes JSON reports next to the screenshots.
+// It also measures rendered text size at 1280px and 375px (text-floor.mjs); --text-only runs that measure alone.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { measureTextFloor } from './text-floor.mjs';
 
-const [siteDir, outDir] = process.argv.slice(2);
-if (!siteDir || !outDir) { console.error('usage: node shoot.mjs <site dir> <checks dir>'); process.exit(2); }
+const textOnly = process.argv.includes('--text-only');
+const [siteDir, outDir] = process.argv.slice(2).filter(a => a !== '--text-only');
+if (!siteDir || !outDir) { console.error('usage: node shoot.mjs <site dir> <checks dir> [--text-only]'); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
 
 function loadPlaywright() {
@@ -73,7 +76,11 @@ function measure() {
 
 const browser = await launch();
 try {
-  for (const [w, h] of [[1440, 900], [1920, 1080]]) {
+  report.textFloor = await measureTextFloor(browser, url);
+  fs.writeFileSync(shot('text-floor.json'), JSON.stringify(report.textFloor, null, 1));
+  for (const [view, r] of Object.entries(report.textFloor.views)) console.log(`text under 12px  ${view}: ${r.under} of ${r.texts} (smallest ${r.min}px)`);
+  for (const f of report.textFloor.failures) console.log(`TEXT FLOOR FAIL ${f}`);
+  for (const [w, h] of textOnly ? [] : [[1440, 900], [1920, 1080]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: 'light' });
     await ctx.addInitScript(() => {
       window.__saved = [];
@@ -166,10 +173,15 @@ try {
     await ctx.close();
   }
 } finally { await browser.close(); }
+const floorErr = report.textFloor.failures.length;
+if (textOnly) {
+  console.log(`\ntext floor failures: ${floorErr}. JSON in ${outDir}/text-floor.json`);
+  process.exit(floorErr ? 1 : 0);
+}
 
 fs.writeFileSync(shot('browser-report.json'), JSON.stringify(report, null, 1));
 const visErr = Object.values(report.levels).reduce((a, l) => a + l.errors, 0);
 const themeErr = report.theme.followsOS && report.theme.toggles ? 0 : 1;
 console.log(JSON.stringify({ levels: report.levels, theme: report.theme, drawer: report.drawer, tour: report.tour, exports: report.exports, glossary: report.glossary, pageScroll: report.pageScroll, consoleErrors: report.console.length }, null, 1));
-console.log(`\nvisual errors: ${visErr}, console errors: ${report.console.length}, theme errors: ${themeErr}. Screenshots and JSON in ${outDir}`);
-process.exit(visErr || themeErr || report.console.length ? 1 : 0);
+console.log(`\nvisual errors: ${visErr}, console errors: ${report.console.length}, theme errors: ${themeErr}, text floor failures: ${floorErr}. Screenshots and JSON in ${outDir}`);
+process.exit(visErr || themeErr || floorErr || report.console.length ? 1 : 0);

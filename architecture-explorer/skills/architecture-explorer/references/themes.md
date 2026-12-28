@@ -68,6 +68,7 @@ Follow this table for every element.
 | Selected | 2.5px `--ink` stroke and four `--ink` corner handles; no color change |
 | Later, to be decided | `--later-bg` fill, dashed `--later` stroke, the word "Later" |
 | Focus | visible `--focus` ring |
+| Stage scroll cue | edge fade from `--bg`, with a 3px `--line-strong` outer border |
 | Series, zone tiles | `--series-1` … `--series-5`, graphics only |
 
 - Do not use a series token as a text color.

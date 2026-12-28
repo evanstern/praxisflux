@@ -26,6 +26,9 @@ const ARROW_HEAD = 7;
 const MAX_LABEL_LINES = 2;
 const MAX_NOTE_LINES = 2;
 const MAX_ACTOR_LINES = 1;
+const BADGE_ROOM = 24; // info.js's badge beside a label: 2 x max radius (9) plus gaps
+// Glyphs a real font draws about 0.3em wider than _shared/text.mjs's average.
+const WIDE_GLYPHS = /[→←⇒—…✓]/g;
 
 // A horizontal arrow drawn as a plain stroked line plus a two-segment
 // chevron (never a filled <marker>, which would need a colour attribute
@@ -102,6 +105,7 @@ export function render(data, ctx) {
   const stepGroups = [];
   let y = LIFELINE_TOP + STEP_TOP_PAD;
   let bottom = y;
+  let labelRight = 0; // right-most drawn label edge, so the badge beside it stays on canvas
 
   steps.forEach((step, i) => {
     const x1 = colX[actorIndex.get(step.from)];
@@ -115,6 +119,10 @@ export function render(data, ctx) {
       maxLines: MAX_LABEL_LINES,
       label: `sequence step ${i + 1} ("${step.from}" -> "${step.to}")`,
     });
+    for (const ln of labelLines) {
+      const extra = (ln.match(WIDE_GLYPHS) || []).length * TEXT_SIZE * 0.3;
+      labelRight = Math.max(labelRight, mid + (measure(ln, TEXT_SIZE) + extra) / 2);
+    }
     const arrowY = y + labelLines.length * LINE_HEIGHT;
     const labelStartY = arrowY - 6 - (labelLines.length - 1) * LINE_HEIGHT;
 
@@ -155,12 +163,13 @@ export function render(data, ctx) {
   );
   const height = lifelineBottom + 10;
 
+  const viewWidth = Math.max(width, Math.ceil(labelRight + BADGE_ROOM));
   const svgMarkup = svg({
-    width,
+    width: viewWidth,
     height,
     title: data.title || "Sequence diagram",
     children: [...headerParts, ...lifelines, ...stepGroups],
   });
 
-  return { svg: svgMarkup, minWidth: Math.round(width) };
+  return { svg: svgMarkup, minWidth: Math.round(viewWidth) };
 }

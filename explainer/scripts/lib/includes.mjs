@@ -324,7 +324,8 @@ function handleExample(node, ctx) {
     );
   }
   if (!lang) throw new markup.MarkupError('<x-example> requires a "lang" attribute', { file: ctx.file, line: node.line });
-  const code = markup.serialize(expandExampleChildren(node.children, ctx));
+  // A newline right after the opening tag is layout, not code (as in HTML <pre>).
+  const code = markup.serialize(expandExampleChildren(node.children, ctx)).replace(/^\r?\n/, "");
   const html = renderCodeBlock({ tag: "Illustrative", lang, file: fileAttr, code });
   return parseFragment(html, ctx);
 }
@@ -559,7 +560,7 @@ async function handleDiagram(node, ctx) {
   // `svg()` sets only `viewBox`), so it otherwise just stretches/shrinks to
   // fill `.ex-diagram` — forcing its min-width here is what makes it (and
   // only it) overflow the now-unconstrained wrapper.
-  const svgMarkup = result.minWidth ? injectSvgMinWidth(result.svg, Math.round(Number(result.minWidth))) : result.svg;
+  const svgMarkup = injectSvgWidths(result.svg, result.minWidth ? Math.round(Number(result.minWidth)) : undefined);
   const extra = typeof result.html === "string" ? result.html : "";
   const fragment = parseFragment(`<div class="ex-diagram" data-kind="${escapeAttr(kind)}">${svgMarkup}${extra}</div>`, ctx);
   // a generator's `nodeGroup(panel, ...)` (core/diagrams/
@@ -592,10 +593,19 @@ function stampDataInfoThroughout(nodes, ctx) {
   }
 }
 
-/** Inserts (or merges into an existing) `style` attribute on the first `<svg ...>` tag only. */
-function injectSvgMinWidth(svgMarkup, minWidthPx) {
-  const decl = `min-width:${minWidthPx}px`;
+/**
+ * Inserts (or merges into an existing) `style` attribute on the first `<svg ...>`
+ * tag only: `min-width` from the generator, and `max-width` from the viewBox so
+ * a diagram never stretches past its natural size (1 unit = 1 CSS pixel).
+ */
+function injectSvgWidths(svgMarkup, minWidthPx) {
   return svgMarkup.replace(/^<svg\b([^>]*)>/, (full, attrs) => {
+    const viewBox = /\sviewBox="\s*\S+\s+\S+\s+([\d.]+)\s+[\d.]+\s*"/.exec(attrs);
+    const decls = [];
+    if (minWidthPx) decls.push(`min-width:${minWidthPx}px`);
+    if (viewBox) decls.push(`max-width:${viewBox[1]}px`);
+    if (decls.length === 0) return full;
+    const decl = decls.join(";");
     const styleMatch = /\sstyle="([^"]*)"/.exec(attrs);
     if (styleMatch) {
       return `<svg${attrs.replace(/\sstyle="[^"]*"/, ` style="${styleMatch[1]};${decl}"`)}>`;

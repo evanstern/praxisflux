@@ -1517,3 +1517,38 @@ test("explainer.mjs check: every error-level check (browser.* included) passes o
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ------------------------------------------------------ diagram badge placement
+
+// r=7, so the current corner is (box right - 9, box top + 9).
+const BADGE_NODE = { x: 100, y: 50, width: 320, height: 40 };
+const BADGE_VIEW = { x: 0, y: 0, width: 600, height: 300 };
+const LONG_LABEL = { x: 110, y: 50, width: 305, height: 18 };
+
+function placeBadge(texts, viewBox = BADGE_VIEW) {
+  const { sandbox } = runInfoJs({ topChildren: [] });
+  // copy out of the vm realm so deepEqual compares plain objects
+  return { ...sandbox.ExplainerInfo.placeBadge(BADGE_NODE, texts, 7, viewBox) };
+}
+
+test("info.js placeBadge: a long label under the corner moves the badge right of the node", () => {
+  assert.deepEqual(placeBadge([LONG_LABEL]), { cx: 429, cy: 59 });
+});
+
+test("info.js placeBadge: a short label leaves the badge on its current corner", () => {
+  assert.deepEqual(placeBadge([{ x: 200, y: 50, width: 100, height: 18 }]), { cx: 411, cy: 59 });
+});
+
+test("info.js placeBadge: at the view-box edge the badge goes above the corner, not off the canvas", () => {
+  assert.deepEqual(placeBadge([LONG_LABEL], { x: 0, y: 0, width: 425, height: 300 }), { cx: 411, cy: 41 });
+});
+
+test("info.js placeBadge: when every candidate fails, the smallest overlap wins", () => {
+  const texts = [
+    LONG_LABEL, // under the corner
+    { x: 422, y: 50, width: 40, height: 18 }, // under "right of the node"
+    { x: 400, y: 34, width: 40, height: 14 }, // under "above the corner"
+    { x: 90, y: 50, width: 3, height: 18 }, // grazes "left of the node"
+  ];
+  assert.deepEqual(placeBadge(texts), { cx: 91, cy: 59 });
+});

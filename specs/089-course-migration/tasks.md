@@ -18,5 +18,5 @@
 
 ## Phase 4: Release
 
-- [ ] T008 Light and dark screenshots of docs/course and one docs/courses course, before and after
-- [ ] T009 Skill version 0.2.1, marketplace patch bump, wiki re-pins, all gates pass (R7)
+- [x] T008 Light and dark screenshots of docs/course and one docs/courses course, before and after
+- [x] T009 Skill version 0.2.1, marketplace patch bump, wiki re-pins, all gates pass (R7)
