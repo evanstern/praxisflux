@@ -7,8 +7,8 @@
 
 ## Phase 2: Fix
 
-- [ ] T003 info.js: pure placement function, used by addDiagramBadges (R1, R2)
-- [ ] T004 sequence/render.mjs: right margin for the badge (R3)
+- [x] T003 info.js: pure placement function, used by addDiagramBadges (R1, R2)
+- [x] T004 sequence/render.mjs: right margin for the badge (R3)
 
 ## Phase 3: Proof and release
 
