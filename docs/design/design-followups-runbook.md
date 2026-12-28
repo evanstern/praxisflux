@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the cards and the design system win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** draft
+**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off the lanes in the design follow-ups runbook?": "Sign off, run it")
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -140,12 +140,13 @@ required by absolute path. Do not install it into the repo.
 - **Built courses in the repo (TASK-0175).** The design adoption runbook ruled: leave
   `docs/course/` and `docs/courses/TASK-*/` as built. TASK-0175 criterion 2 reverses that
   ruling: it migrates all 19 built courses (44 files load Google Fonts). The operator
-  confirms the scope at sign-off. Recorded answer: _pending_.
+  confirms the scope at sign-off. Recorded answer (operator, 2026-12-28): "Migrate all".
 - **Method for the 12px floor (TASK-0173).** Proposed: the stage never scales a diagram
   below the factor that keeps the smallest label at 12px; a larger diagram scrolls or pans.
-  Recorded answer: _pending_.
-- **Merges publish.** Each merge publishes a public patch release. Recorded merge rule:
-  _pending_.
+  Recorded answer (operator, 2026-12-28): "Minimum scale, then pan".
+- **Merges publish.** Each merge publishes a public patch release. Recorded merge rule
+  (operator, 2026-12-28): "Merge when green". The orchestrator merges each PR once CI passes on
+  its final commit and it has viewed the before and after screenshots. It reports each merge.
 - A text pair that cannot reach 4.5:1 with a suite token. Do not invent a colour.
 - Tier escalations; lane amendments (amend this file, note why, tell the operator).
 
