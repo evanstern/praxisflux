@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T11:47:46.238Z",
+  "generatedAt": "2026-12-28T17:09:59.168Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4435,6 +4435,28 @@
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0174",
+      "status": "In Progress",
+      "specDir": "specs/086-explorer-old-theme-images",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "images.md states when existing images count as old-theme and what the skill offers the user"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "The image brief asks for a neutral ground that matches the suite tokens"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
