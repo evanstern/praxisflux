@@ -64,9 +64,24 @@ It opens `file://…/site/index.html` and:
 - on System, checks the export buttons, stubs `window.claude.use('downloads')`, clicks both downloads and saves the files to `checks/`;
 - types into the glossary search and checks that the results filter;
 - checks that the page has no horizontal scroll (`documentElement.scrollWidth <= innerWidth`);
+- runs the text size measure (see "Text size");
 - collects every console error and page error into `console.json`.
 
 Then **look at the light and the dark screenshots yourself**: a script misses ugly routes, cramped groups, confusing arrows and unreadable labels. Note each one with the level, the element ids and the fix you suggest.
+
+### Text size
+
+`shoot.mjs` measures every text element in `#map`, on every level, at 1280px and 375px wide.
+It also measures each zone floor and the first tour step.
+It computes rendered size as font size × `#map` width ÷ viewBox width.
+
+- Read the `text under 12px` count for each level and width.
+- Report any text under 12px as a `major` finding for the builder.
+- Copy the level, width and texts from `text-floor.json` into the finding.
+- Report each other `TEXT FLOOR FAIL` line as a `major` finding for the builder.
+- Those lines cover page scroll, stage keyboard access and views the measure could not reach.
+
+To run this measure alone, add `--text-only` to the `shoot.mjs` command.
 
 ### Theme review
 

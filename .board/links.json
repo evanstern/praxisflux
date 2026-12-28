@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-28T17:45:00.971Z",
+  "generatedAt": "2026-12-28T17:54:24.468Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4519,6 +4519,47 @@
         }
       ],
       "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0173",
+      "status": "Done",
+      "specDir": "specs/088-explorer-text-floor",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "No diagram label renders under 12px at 1280px wide on the Intermediate, Technical and System levels"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "The verification reference tells the verifier to measure rendered label size"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: The rule"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Verification"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Release"
+        }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     },
