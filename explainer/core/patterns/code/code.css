@@ -54,6 +54,10 @@
 }
 .ex-code-pre:focus-visible { outline: 2px solid var(--ex-focus); outline-offset: -2px; }
 .ex-code-pre code {
+  /* The shell's inline-`code` chip (padding, background) would offset line one. */
+  padding: 0;
+  background: none;
+  border-radius: 0;
   font-family: ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   font-size: .84rem;
   line-height: 1.6;

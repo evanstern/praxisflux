@@ -324,7 +324,8 @@ function handleExample(node, ctx) {
     );
   }
   if (!lang) throw new markup.MarkupError('<x-example> requires a "lang" attribute', { file: ctx.file, line: node.line });
-  const code = markup.serialize(expandExampleChildren(node.children, ctx));
+  // A newline right after the opening tag is layout, not code (as in HTML <pre>).
+  const code = markup.serialize(expandExampleChildren(node.children, ctx)).replace(/^\r?\n/, "");
   const html = renderCodeBlock({ tag: "Illustrative", lang, file: fileAttr, code });
   return parseFragment(html, ctx);
 }

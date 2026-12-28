@@ -1,5 +1,6 @@
 // TASK-0172: regressions for the three explainer render defects.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -26,4 +27,11 @@ test("ladder diagram is capped at its natural width and shrinks no further than 
   });
   const width = Number(/viewBox="0 0 (\d+) /.exec(html)[1]);
   assert.match(html, new RegExp(`style="min-width:${Math.ceil((width * 12) / 13)}px;max-width:${width}px"`));
+});
+
+test("code block has no leading newline and no inline-code padding on line one", async () => {
+  const html = await expandHtml('<x-example kind="illustrative" lang="js">\nconst a = 1;\nconst b = 2;\n</x-example>');
+  assert.match(html, /<code class="ex-code-lang-js">const a = 1;\n/);
+  const css = fs.readFileSync(path.join(PLUGIN_ROOT, "core", "patterns", "code", "code.css"), "utf8");
+  assert.match(/\.ex-code-pre code \{([^}]*)\}/.exec(css)[1], /padding:\s*0;/);
 });
