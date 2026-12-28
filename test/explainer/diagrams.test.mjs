@@ -358,6 +358,18 @@ test("sequence render() produces a valid svg with a scroll-friendly minWidth", (
   assertNoColourOrVar(result.svg);
 });
 
+test("sequence render(): the view box keeps room for a badge beside a wide label in the last column", () => {
+  const widthFor = (label) => {
+    const data = {
+      actors: ["a", "b", "c", "d"].map((id) => ({ id, label: id })),
+      steps: [{ from: "a", to: "d", label }],
+    };
+    return renderSequence(data, { classes: DIAGRAM_BASE_CLASSES }).minWidth;
+  };
+  assert.equal(widthFor("call it"), 587); // short labels: canvas unchanged
+  assert.ok(widthFor("→ ".repeat(36).trim()) > 587);
+});
+
 test("sequence render() rejects a step referencing an unknown actor", () => {
   const data = {
     actors: [

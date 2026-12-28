@@ -653,6 +653,35 @@
     });
   }
 
+  /** Area shared by the badge's bounding square (centre `c`, radius `r`) and `box`. */
+  function badgeOverlap(c, r, box) {
+    var w = Math.min(c.cx + r, box.x + box.width) - Math.max(c.cx - r, box.x);
+    var h = Math.min(c.cy + r, box.y + box.height) - Math.max(c.cy - r, box.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  /** Pure (no DOM): the badge centre. First candidate (current corner, right of the node, above the corner, left of the node) that touches no text box and lies inside the view box; otherwise the one with the least overlap, preferring one inside the view box on a tie. */
+  function placeBadge(node, texts, r, view) {
+    var corner = { cx: node.x + node.width - r - 2, cy: node.y + r + 2 };
+    var candidates = [
+      corner,
+      { cx: node.x + node.width + r + 2, cy: corner.cy },
+      { cx: corner.cx, cy: node.y - r - 2 },
+      { cx: node.x - r - 2, cy: corner.cy },
+    ];
+    var best = null;
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      var inside = !view || (c.cx - r >= view.x && c.cy - r >= view.y && c.cx + r <= view.x + view.width && c.cy + r <= view.y + view.height);
+      var area = texts.reduce(function (sum, box) {
+        return sum + badgeOverlap(c, r, box);
+      }, 0);
+      if (inside && area === 0) return c;
+      if (!best || area < best.area || (area === best.area && inside && !best.inside)) best = { c: c, area: area, inside: inside };
+    }
+    return best.c;
+  }
+
   /**
    * An SVG diagram-node corner badge — a small decorative circle+"i"
    * rendered from each clickable node's own bbox at load (classes only, no
@@ -687,8 +716,12 @@
       if (!box || !(box.width > 0) || !(box.height > 0)) return;
       node.setAttribute("data-ex-badge-done", "");
       var r = Math.max(7, Math.min(9, Math.min(box.width, box.height) * 0.14));
-      var cx = box.x + box.width - r - 2;
-      var cy = box.y + r + 2;
+      var texts = node.querySelectorAll ? Array.prototype.map.call(node.querySelectorAll("text"), function (t) { return t.getBBox(); }) : [];
+      var svgEl = node.ownerSVGElement;
+      var view = svgEl && svgEl.viewBox ? svgEl.viewBox.baseVal : null;
+      var centre = placeBadge(box, texts, r, view);
+      var cx = centre.cx;
+      var cy = centre.cy;
       var badge = document.createElementNS(NS, "g");
       badge.setAttribute("class", "ex-node-badge");
       badge.setAttribute("aria-hidden", "true");
@@ -954,7 +987,7 @@
     runDemoOpenHook();
   }
 
-  var api = { open: open, close: close, openByKey: openByKey, openTerm: openTerm, openFromEntry: openFromEntry };
+  var api = { open: open, close: close, openByKey: openByKey, openTerm: openTerm, openFromEntry: openFromEntry, placeBadge: placeBadge };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof globalThis !== "undefined") globalThis.ExplainerInfo = api;
 })();
