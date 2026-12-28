@@ -17,6 +17,7 @@ import { wrapToBudget } from "../_shared/text.mjs";
 import { line, nodeGroup, polygon, rect, svg, textLines } from "../_shared/svg.mjs";
 
 const TEXT_SIZE = 13;
+const MIN_TEXT_SIZE = 12;
 const LINE_HEIGHT = 16;
 const MAX_STAGE_LINES = 2;
 const MAX_GATE_LINES = 2;
@@ -152,5 +153,10 @@ export function render(data, ctx) {
 
   const svgMarkup = svg({ width, height, title: data.title || "Ladder", children: parts });
 
-  return { svg: svgMarkup, minWidth: Math.round(width) };
+  // The ladder may shrink on a narrow screen, down to where its smallest text
+  // is MIN_TEXT_SIZE; below that the wrapper scrolls instead. A node with a
+  // panel gets a badge already at MIN_TEXT_SIZE (info.css), so no shrink then.
+  const hasBadge = [...stages, ...gates].some((n) => n.panel);
+  const minWidth = hasBadge ? width : Math.ceil((width * MIN_TEXT_SIZE) / TEXT_SIZE);
+  return { svg: svgMarkup, minWidth: Math.round(minWidth) };
 }

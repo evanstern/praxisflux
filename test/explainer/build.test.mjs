@@ -98,7 +98,7 @@ test("build() resolves brand + profile, runs generators, expands every page, and
     assert.doesNotMatch(byId["merge-control"].html, /\[3\]/);
 
     // x-diagram ran the fixture render.mjs through the lookup.
-    assert.match(byId["merge-control"].html, /<div class="ex-diagram" data-kind="box-row"><svg viewBox="0 0 280 80" role="img" style="min-width:280px">/);
+    assert.match(byId["merge-control"].html, /<div class="ex-diagram" data-kind="box-row"><svg viewBox="0 0 280 80" role="img" style="min-width:280px;max-width:280px">/);
     assert.match(byId["merge-control"].html, /data-panel="guard-check"/);
 
     // x-example renders an Illustrative-tagged code block, untouched by cite

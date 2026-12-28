@@ -1,6 +1,6 @@
 ---
 name: explainer
-version: 0.1.3
+version: 0.1.4
 description: "Use when coordinating the explainer pipeline end to end — interview, fact gathering, outline approval, page writing, build, check and publish — for /explain and /explain-answer. Use when the user wants to build or update a cited, house-style explainer artifact from a codebase or design docs."
 allowed-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep", "Task", "ToolSearch", "AskUserQuestion", "Artifact", "Skill"]
 ---

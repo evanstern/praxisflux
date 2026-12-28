@@ -96,6 +96,12 @@ async function retry(fn, attempts = 3) {
 </x-example>
 ```
 
+Inside `x-example`, a `<` that no letter, `/letter` or `!--` follows is code
+text, shown as written: `a < b`, `i <= n`, `1 << 2`. A `<` directly before a
+letter reads as a tag, so write it as `&lt;`: `List&lt;string>`, `a&lt;b`. The
+build stops with the file, the line and this fix when such a `<` does not close
+like a tag. Outside `x-example`, always write a literal `<` as `&lt;`.
+
 `kind` must be `"illustrative"` — a "Real" example is always `x-include`,
 never a hand-written one wearing the Real tag. `lang` is required; `file` is
 an optional label. Keep toy code like this to at most 50 lines per file (see
