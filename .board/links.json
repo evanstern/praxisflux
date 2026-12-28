@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T11:47:46.238Z",
+  "generatedAt": "2026-12-28T17:09:56.913Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4435,6 +4435,28 @@
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0171",
+      "status": "In Progress",
+      "specDir": "specs/085-explainer-badge-overlap",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "No badge overlaps a label in a sequence diagram with long labels at 1280px and 375px wide"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "A test covers the long-label case"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
