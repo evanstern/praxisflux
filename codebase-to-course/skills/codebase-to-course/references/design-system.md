@@ -170,7 +170,7 @@ One palette serves every course. The ground is Neutral grey. There is one accent
 The fonts are system stacks. Do not load a font. Set no text below 12px.
 
 **Rules:**
-- Module numbers: `--text-6xl`, font-display, weight 800, `--color-accent` with 15% opacity
+- Module numbers: `--text-6xl`, font-display, weight 800, `--color-accent`, no opacity
 - Module titles: `--text-4xl`, font-display, weight 700
 - Screen headings: `--text-xl` or `--text-2xl`, font-display, weight 600
 - Body text: `--text-base` or `--text-lg`, font-body, `--leading-normal`

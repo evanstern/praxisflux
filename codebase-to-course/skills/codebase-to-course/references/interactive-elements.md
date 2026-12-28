@@ -94,7 +94,7 @@ The most important teaching element. Shows real code from the project on the lef
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.5;
+  color: var(--color-code-comment);
 }
 .translation-english .translation-label {
   color: var(--color-text-muted);

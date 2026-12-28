@@ -7,12 +7,12 @@ sources:
   - codebase-to-course/README.md@454d6192252acbeba4b2406192c7a8bbf5b86130
   - codebase-to-course/skills/codebase-to-course/SKILL.md@4b4a5468157552915b2e8f7b3944afdba9e585e8
   - codebase-to-course/skills/codebase-to-course/references/content-philosophy.md@7013652806b1add8b7fdb3d2c1681f3d9a159fe4
-  - codebase-to-course/skills/codebase-to-course/references/design-system.md@5a17b8c8ec9c30938786e9f7259dd40631a0bf6c
-  - codebase-to-course/skills/codebase-to-course/references/gotchas.md@b2b773e79ba0b1a8849191ee59d2780dfa435337
-  - codebase-to-course/skills/codebase-to-course/references/interactive-elements.md@d584d61a92d79ff130cb1b17959f34d807b00655
+  - codebase-to-course/skills/codebase-to-course/references/design-system.md@4e0a38e2ddd706fcbc51f2c77dfe2dbd953c6584
+  - codebase-to-course/skills/codebase-to-course/references/gotchas.md@c3bf6d6d96dbaa3b69ae461524553be1a458d7ad
+  - codebase-to-course/skills/codebase-to-course/references/interactive-elements.md@d250e7b0718fc486feb937e6a0325c79dbbc8b77
   - codebase-to-course/skills/codebase-to-course/references/module-brief-template.md@06f320a6cf4d6ae0542bf1f6417951cf5a1b9a68
   - codebase-to-course/skills/codebase-to-course/references/main.js@9678966e48e230dbb78741f655d4710e53f34c55
-  - codebase-to-course/skills/codebase-to-course/references/build.sh@13119cee185f0e190f6c4dabbbaf311570db3231
+  - codebase-to-course/skills/codebase-to-course/references/build.sh@e17abc1b40ad4fe2d01097b59b8fa7350488f777
   - codebase-to-course/skills/codebase-to-course/references/validate.mjs@82f7ba42eda95264857498432a6a24a16f2cda5a
   - codebase-to-course/gates/course.mjs@54d1ba26f70e4cccd392e39e374da84e79454c0d
   - codebase-to-course/gates/cli.mjs@30c94030abec19d2eb16ccd750e1f492e7492fd1
@@ -50,9 +50,9 @@ plugin's `references/` only, never from another course directory** (an existing 
 snapshot of whatever chrome generation built it, not a template). `_base.html` gets exactly
 two substitutions (title, `NAV_DOTS`). Modules are bare
 `<section class="module">` files in `modules/`; `build.sh` assembles `index.html` and
-fills the stamp line in `_footer.html` with the plugin version. A chrome refresh reads it from
-the manifest beside the references and records it in the course's tracked `.c2c-version`; a
-standalone build reads that file, and with neither exits 1 naming `C2C_REFERENCES` and
+fills the stamp line in `_footer.html` with the plugin version. A reachable manifest always
+wins; a chrome refresh records that version in the course's tracked `.c2c-version`. A build with no
+reachable manifest reads that file, and with neither exits 1 naming `C2C_REFERENCES` and
 `CLAUDE_PLUGIN_ROOT`, before writing `index.html`.
 `references/main.js` is the complete JS engine — quizzes, drag-and-drop, group chat and flow
 animations, glossary tooltips, dark mode (`course-theme` in localStorage), and a self-built

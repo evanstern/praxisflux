@@ -14,7 +14,7 @@
 
 ## Phase 3: Contrast
 
-- [ ] T007 Measure every text pair in every course, light and dark; fix pairs under 4.5:1 with course tokens (R4)
+- [x] T007 Measure every text pair in every course, light and dark; fix pairs under 4.5:1 with course tokens (R4)
 
 ## Phase 4: Release
 

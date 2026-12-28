@@ -102,6 +102,7 @@ A match inside course text or a code sample is content. Do not change it.
 4. Replace each text colour `var(--color-actor-N)` with `var(--color-text)`. This applies to `chat-sender` and `<strong>` elements too.
 5. Keep actor colours on backgrounds, borders and dots.
 6. Remove `opacity` from an element that holds text, if the text is under 4.5:1.
+7. If accent text on an accent tint is under 4.5:1, set the ground to `var(--color-accent-light)`.
 
 ### 5. Rebuild
 
@@ -131,6 +132,7 @@ The only new text is the stamp line. Restore any other difference.
 
 1. Open `index.html`.
 2. Open each quiz and each translation block.
-3. Check that each text reaches 4.5:1 on its ground, in light and in dark.
+3. Answer each quiz once correctly and once incorrectly. Read both feedback texts.
+4. Check that each text reaches 4.5:1 on its ground, in light and in dark.
 4. Replace the colour of a failing text with a course token. Then repeat steps 5 to 7.
 5. If no token reaches 4.5:1, stop and report the two colours.

@@ -496,7 +496,6 @@ pre::-webkit-scrollbar { display: none; }
   font-size: var(--text-6xl);
   font-weight: 800;
   color: var(--color-accent);
-  opacity: 0.15;
   line-height: 1;
   margin-bottom: var(--space-2);
 }
@@ -586,7 +585,7 @@ p:last-child { margin-bottom: 0; }
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.5;
+  color: var(--color-code-comment);
 }
 .translation-english .translation-label {
   position: static;
@@ -654,7 +653,7 @@ p:last-child { margin-bottom: 0; }
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.5;
+  color: var(--color-code-comment);
 }
 .ti-toggle {
   font-family: var(--font-mono);
@@ -835,8 +834,9 @@ p:last-child { margin-bottom: 0; }
   transition: opacity var(--duration-fast), transform var(--duration-fast);
 }
 .dnd-chip:active { cursor: grabbing; transform: scale(1.05); }
-.dnd-chip.dragging { opacity: 0.4; }
-.dnd-chip.placed { opacity: 0.3; pointer-events: none; }
+.dnd-chip.dragging,
+.dnd-chip.placed { background: var(--color-bg-warm); color: var(--color-text-secondary); }
+.dnd-chip.placed { pointer-events: none; }
 
 .dnd-zones { display: flex; flex-direction: column; gap: var(--space-4); }
 .dnd-zone {
