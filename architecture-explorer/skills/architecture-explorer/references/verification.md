@@ -32,6 +32,11 @@ Coverage checks:
 
 `assemble.mjs` prints these as warnings.
 
+Image check:
+- Check for an old-theme image set (`images.md`).
+- Report an old-theme image set as a `minor` finding.
+- Name the image agent as its owner.
+
 ## 2. Browser checks
 
 `shoot.mjs` looks for Playwright in this order:

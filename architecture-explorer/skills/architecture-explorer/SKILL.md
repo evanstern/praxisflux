@@ -151,4 +151,11 @@ Run the skill on the same `<OUT>`. Typical partial runs:
 - "redo the images with a different tool";
 - "add a component": the model, its zone's writer, every diagram level that should show it, docs.
 
+Before a partial run, check for an old-theme image set (`references/images.md`).
+If you find one:
+1. Tell the user that the images do not match the theme.
+2. Offer two choices: make the images again, or keep them.
+3. Make no image until the user chooses. This rule also applies to a verifier finding.
+4. To make images, use the image provider recorded in `work/intake.md`.
+
 Keep `work/` so these runs stay cheap.

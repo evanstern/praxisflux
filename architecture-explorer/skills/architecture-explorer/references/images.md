@@ -25,8 +25,25 @@ Write the brief to `work/images/brief.md` and pass it to every image job unchang
 - **No text, letters, numbers, logos or brand marks.** No AWS, Microsoft or vendor logos.
 - **Transparent background:** RGBA PNG with corner alpha 0. If the tool can't do transparency, generate on pure white `#FFFFFF` and remove the background.
 - 1024×1024, or 1536×1024 for the hero. Plenty of empty space, nothing cut off.
+- Ask for images that match a page ground of the theme's light `--bg` value (`themes.md`). Do not paint that ground into the image.
+- Ask for no blue or yellow cast, unless the custom theme asks for it.
+
+Write this line in `work/images/brief.md` on every run that makes images:
+
+```
+Theme ground: <hex of --bg, light mode>
+```
 
 Make one anchor image first, usually a data-store tile. Check it, then use it as a style reference for the rest.
+
+## Old-theme image set
+
+An **old-theme image set** exists when both conditions are true:
+- `site/img/` holds images;
+- `work/images/brief.md` has no `Theme ground:` line, or its hex differs from the current theme's `--bg`.
+
+Compare with the light-mode `--bg` value in `themes.md`.
+The user decides what happens to an old-theme image set (`SKILL.md`, "Updating an explorer later").
 
 ## Providers
 

@@ -2,9 +2,9 @@
 
 ## Phase 1: Reference rules
 
-- [ ] T001 images.md: Theme ground line, old-theme image set, neutral-ground brief (R1, R2, R4)
-- [ ] T002 SKILL.md: ask the user before making images again (R3)
-- [ ] T003 verification.md: report an old-theme image set (R5)
+- [x] T001 images.md: Theme ground line, old-theme image set, neutral-ground brief (R1, R2, R4)
+- [x] T002 SKILL.md: ask the user before making images again (R3)
+- [x] T003 verification.md: report an old-theme image set (R5)
 
 ## Phase 2: Release
 
