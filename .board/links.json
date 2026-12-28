@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-25T11:47:46.238Z",
+  "generatedAt": "2026-12-28T17:10:01.387Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4435,6 +4435,33 @@
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0175",
+      "status": "In Progress",
+      "specDir": "specs/089-course-migration",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "The skill documents how to migrate an old course: remove external font links and replace literal colours with suite tokens"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "The courses in docs/course/ and docs/courses/ pass the course gate, and every text pair reaches 4.5:1"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "A rebuild with no plugin root set stamps the version, or fails with a message that names the variable to set"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
