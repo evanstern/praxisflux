@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the cards and the design system win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off the lanes in the design follow-ups runbook?": "Sign off, run it")
+**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off the lanes in the design follow-ups runbook?": "Sign off, run it") · **done 2026-12-28**: all five tasks Done by merged PRs; gates green on main at f961919d; no sweep worktree left
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -161,3 +161,8 @@ no `task-0171` to `task-0175` worktree. This file's log is complete and its stat
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
+| 2026-12-28 | TASK-0171 | #181 | merged d64b9c26, release v2.4.2 | 1 sonnet dispatch, ~191k tokens | spec 085; 3 badge overlaps before, 0 after; implementer consulted the advisor once (logged on the card) |
+| 2026-12-28 | TASK-0174 | #182 | merged 4a1fc54e, release v2.4.3 | 1 sonnet dispatch plus one follow-up, ~120k tokens | spec 086; R1 and R3 clarified after the implementer found a gap |
+| 2026-12-28 | TASK-0172 | #183 | merged bb7f9332, release v2.4.4 | 1 sonnet dispatch, ~182k tokens | spec 087; all three defects reproduced; open: swimlane edge crosses a label, timeline clips its last label, bar chart data table is unstyled |
+| 2026-12-28 | TASK-0173 | #184 | merged 88c81652, release v2.4.5 | 2 sonnet dispatches, ~282k tokens | spec 088; minimum scale then pan; both implementers consulted the advisor once (logged) |
+| 2026-12-28 | TASK-0175 | #185 | merged f961919d, release v2.4.6 | 2 sonnet dispatches, ~310k tokens | spec 089; 22 courses, not 19; phase 4 done by the orchestrator as release plumbing; module numerals now solid accent |
