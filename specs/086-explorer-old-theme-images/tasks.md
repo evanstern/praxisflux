@@ -8,4 +8,4 @@
 
 ## Phase 2: Release
 
-- [ ] T004 Skill version 0.2.1, marketplace patch bump, wiki re-pins, all gates pass (R6)
+- [x] T004 Skill version 0.2.1, marketplace patch bump, wiki re-pins, all gates pass (R6)
