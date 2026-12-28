@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:37Z'
-updated_date: '2026-12-28T17:34:31Z'
+updated_date: '2026-12-28T17:36:15Z'
 field_updated_at:
   status: '2026-12-28T17:34:31.296Z'
   assignee: '2026-12-28T17:34:31.296Z'
-  content: '2026-12-28T17:34:31.296Z'
+  content: '2026-12-28T17:36:15.663Z'
 labels: []
 dependencies: []
 ordinal: 198000
@@ -34,6 +34,9 @@ Spec: specs/088-explorer-text-floor
 - [ ] #1 No diagram label renders under 12px at 1280px wide on the Intermediate, Technical and System levels
 - [ ] #2 The verification reference tells the verifier to measure rendered label size
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: The rule
+- [ ] #5 Spec phase: Verification
+- [ ] #6 Spec phase: Release
 <!-- AC:END -->
 
 ## Implementation Notes
