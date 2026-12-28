@@ -12,5 +12,5 @@
 
 ## Phase 3: Proof and release
 
-- [ ] T005 Proof: no overlap at 1280px and 375px, light and dark; other diagram kinds checked (R5)
-- [ ] T006 Version bump, skill version, wiki re-pins, all gates pass (R6)
+- [x] T005 Proof: no overlap at 1280px and 375px, light and dark; other diagram kinds checked (R5)
+- [x] T006 Version bump, skill version, wiki re-pins, all gates pass (R6)
