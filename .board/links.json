@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-28T17:10:01.387Z",
+  "generatedAt": "2026-12-28T17:14:04.644Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4461,6 +4461,26 @@
           "index": 4,
           "checked": false,
           "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 5,
+          "checked": false,
+          "text": "Spec phase: Build script and procedure"
+        },
+        {
+          "index": 6,
+          "checked": false,
+          "text": "Spec phase: Migrate the built courses"
+        },
+        {
+          "index": 7,
+          "checked": false,
+          "text": "Spec phase: Contrast"
+        },
+        {
+          "index": 8,
+          "checked": false,
+          "text": "Spec phase: Release"
         }
       ]
     }
