@@ -7,8 +7,8 @@ sources:
   - architecture-explorer/skills/architecture-explorer/SKILL.md@41e986c165c856a04188e8443319e1211015fd37
   - architecture-explorer/skills/architecture-explorer/references/data-contract.md@5d16d0649df3e39bb6199a0b9be2f648576bad91
   - architecture-explorer/skills/architecture-explorer/references/images.md@13d34a0701992a3ebd1a214edc0d29d1de8cdd75
-  - architecture-explorer/skills/architecture-explorer/references/site-spec.md@750f6dff693c753c430895207b722e349c9fdd3c
-  - architecture-explorer/skills/architecture-explorer/references/themes.md@e33e14bc7299efa29082dc4128ae8526c5a0cc76
+  - architecture-explorer/skills/architecture-explorer/references/site-spec.md@4967525c8daf8bb5007a3fac868e46f641335660
+  - architecture-explorer/skills/architecture-explorer/references/themes.md@ac14514147e9facb2b781723fe602e2c8f5e75b1
   - architecture-explorer/skills/architecture-explorer/references/verification.md@5f0bfb0d6946363becc6e6d11f3ec73c07abbdef
   - architecture-explorer/gates/site.mjs@24d04a76806196d08f744ec50abb4786228c19ab
   - architecture-explorer/gates/cli.mjs@812873f07c27eedde72f79d1e70d930344dd3dab
@@ -68,6 +68,11 @@ theme replaces `--accent`, `--accent-ink` and `--callout-bg` only. `references/s
 requires the OS theme, the `#themebtn` override and one stamp line at the page foot. SVG shapes
 take colour from CSS classes. draw.io and PNG exports always use the light values. No external
 request is allowed, so the type stacks use installed fonts.
+
+**Text floor.** `references/site-spec.md` ("Stage scale") keeps every level's smallest SVG
+text at 12 CSS pixels or more. The map takes a minimum rendered width, and the stage then
+scrolls sideways, System included, with a scroll cue and keyboard access.
+`references/diagram-layout.md` sets 12.5 diagram units as the smallest diagram font size.
 
 ## Output gate
 

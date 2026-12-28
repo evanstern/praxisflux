@@ -10,15 +10,20 @@ The bar for done: **no element overlaps another, every label is readable, and ev
 |---|---|---|---|
 | `i` Intermediate | How the parts connect | 15 to 25: the main components per zone | Edge labels in plain words. No numbers. |
 | `t` Technical | How a request flows, exactly | 25 to 45: add stores, hooks, policies, security, delivery | Numbered edges `n` = `flows[0]` steps. Security/operations group. Delivery/environments group. `later` items. |
-| `s` System | A static picture to download into draw.io | 25 to 40: every deployed piece | Decided boundaries (`kind: "acct"`) and undecided boundaries (`kind: "tbd"`). A legend. No numbers, no tour. Must fit the page width. |
+| `s` System | A static picture to download into draw.io | 25 to 40: every deployed piece | Decided boundaries (`kind: "acct"`) and undecided boundaries (`kind: "tbd"`). A legend. No numbers, no tour. A narrower stage scrolls it. |
 
 Use the same names at every level. A box's `node` must exist in the model; boxes for the same component at different levels point at the same node.
 
 ## Canvas
 
-- `i`: about 1720 wide, 950 to 1100 tall. The page gives it a minimum width of 1250px.
-- `t`: about 1890 wide, 1300 to 1450 tall. Minimum width 1500px.
-- `s`: about 1800 wide, 900 to 1000 tall. It scales to fit the page width.
+- The smallest font size on `i`, `t` and `s` is 12.5 diagram units.
+  - Do not plan a label or a tag at a smaller size.
+  - The minimum scale is then 0.96 (12 ÷ 12.5).
+  - The minimum rendered width is then the natural width × 0.96, rounded up.
+- `i`: about 1720 wide, 950 to 1100 tall. The minimum width is the larger of 1250px and the minimum rendered width.
+- `t`: about 1890 wide, 1300 to 1450 tall. The minimum width is the larger of 1500px and the minimum rendered width.
+- `s`: about 1800 wide, 900 to 1000 tall. The minimum width is the minimum rendered width.
+- A stage narrower than the minimum width scrolls horizontally. Do not add width you do not need.
 - **Keep the top-left corner empty** (x < 420, y < 70) at every level. The page floats a label pill ("Technical view · Click any box") there.
   - In `s`, design at y ≥ 20 and then add 90 to every y, so the whole top band is free. The exporter crops that band.
 - Snap every coordinate to a multiple of 5 (10 is better).

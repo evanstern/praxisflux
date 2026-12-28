@@ -2,9 +2,9 @@
 
 ## Phase 1: The rule
 
-- [ ] T001 site-spec.md: minimum scale, minimum rendered width, stage scroll for every level (R1, R2, R4)
-- [ ] T002 site-spec.md: scroll cue and keyboard access for a stage that scrolls (R3)
-- [ ] T003 diagram-layout.md and drawio-export.md follow the rule (R5, R6)
+- [x] T001 site-spec.md: minimum scale, minimum rendered width, stage scroll for every level (R1, R2, R4)
+- [x] T002 site-spec.md: scroll cue and keyboard access for a stage that scrolls (R3)
+- [x] T003 diagram-layout.md and drawio-export.md follow the rule (R5, R6)
 
 ## Phase 2: Verification
 
