@@ -16,7 +16,7 @@ async function expandHtml(html, ctx = {}) {
   return serialize(await expandPage(parse(html, { file: full.file }), full));
 }
 
-test("ladder diagram is capped at its natural width and shrinks no further than 12px text", async () => {
+test("ladder diagram is capped at its natural width; badge nodes keep it from shrinking", async () => {
   const artifactDir = path.join(PLUGIN_ROOT, "core", "diagrams", "ladder");
   const panels = ["triage", "execute"].map((key) => [key, { key, title: key, mode: "panel", scope: "page", pageId: "overview", source: "panel" }]);
   const html = await expandHtml('<x-diagram kind="ladder" data="example.json"/>', {
@@ -26,7 +26,14 @@ test("ladder diagram is capped at its natural width and shrinks no further than 
     infoLocal: new Map(panels),
   });
   const width = Number(/viewBox="0 0 (\d+) /.exec(html)[1]);
-  assert.match(html, new RegExp(`style="min-width:${Math.ceil((width * 12) / 13)}px;max-width:${width}px"`));
+  assert.match(html, new RegExp(`style="min-width:${width}px;max-width:${width}px"`));
+});
+
+test("ladder without panels may shrink until its 13px text is 12px", async () => {
+  const { render } = await import("../../explainer/core/diagrams/ladder/render.mjs");
+  const out = render({ stages: [{ id: "a", label: "A" }, { id: "b", label: "B" }] }, { classes: { box: "ex-box", line: "ex-ln", text: "ex-t" } });
+  const width = Number(/viewBox="0 0 (\d+) /.exec(out.svg)[1]);
+  assert.equal(out.minWidth, Math.ceil((width * 12) / 13));
 });
 
 test("code block has no leading newline and no inline-code padding on line one", async () => {

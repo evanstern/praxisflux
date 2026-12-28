@@ -153,7 +153,10 @@ export function render(data, ctx) {
 
   const svgMarkup = svg({ width, height, title: data.title || "Ladder", children: parts });
 
-  // The ladder may shrink on a narrow screen, down to where its text is
-  // MIN_TEXT_SIZE; below that the wrapper scrolls instead.
-  return { svg: svgMarkup, minWidth: Math.ceil((width * MIN_TEXT_SIZE) / TEXT_SIZE) };
+  // The ladder may shrink on a narrow screen, down to where its smallest text
+  // is MIN_TEXT_SIZE; below that the wrapper scrolls instead. A node with a
+  // panel gets a badge already at MIN_TEXT_SIZE (info.css), so no shrink then.
+  const hasBadge = [...stages, ...gates].some((n) => n.panel);
+  const minWidth = hasBadge ? width : Math.ceil((width * MIN_TEXT_SIZE) / TEXT_SIZE);
+  return { svg: svgMarkup, minWidth: Math.round(minWidth) };
 }
