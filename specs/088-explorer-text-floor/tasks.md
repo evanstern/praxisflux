@@ -14,4 +14,4 @@
 
 ## Phase 3: Release
 
-- [ ] T007 Skill version, marketplace patch bump, wiki re-pins, all gates pass (R9)
+- [x] T007 Skill version, marketplace patch bump, wiki re-pins, all gates pass (R9)

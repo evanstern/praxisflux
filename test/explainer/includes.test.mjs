@@ -225,7 +225,7 @@ test("x-example: an inline <x-info> trigger inside the code expands to its real 
 
 test("x-diagram loads diagrams/<kind>/render.mjs through the lookup and wraps the svg", async () => {
   const html = await expandHtml('<x-diagram kind="box-row" data="diagrams/flow.json"/>');
-  assert.match(html, /^<div class="ex-diagram" data-kind="box-row"><svg viewBox="0 0 280 80" role="img" style="min-width:280px">/);
+  assert.match(html, /^<div class="ex-diagram" data-kind="box-row"><svg viewBox="0 0 280 80" role="img" style="min-width:280px;max-width:280px">/);
   assert.match(html, /<rect x="10" y="10" width="120" height="60" rx="8" class="ex-box">/);
   assert.match(html, /<rect x="150" y="10" width="120" height="60" rx="8" class="ex-box-new">/);
 
@@ -243,7 +243,7 @@ test("x-diagram: minWidth lands on the inner <svg>, never on the .ex-diagram wra
   const html = await expandHtml('<x-diagram kind="box-row" data="diagrams/flow.json"/>');
   const wrapperOpenTag = /^<div class="ex-diagram"[^>]*>/.exec(html)[0];
   assert.doesNotMatch(wrapperOpenTag, /min-width/);
-  assert.match(html, /<svg[^>]*\sstyle="min-width:280px"/);
+  assert.match(html, /<svg[^>]*\sstyle="min-width:280px;max-width:280px"/);
 });
 
 test("data-panel must resolve against the page's info registry (lib/info.mjs) — the alias for a legacy contents.json panels[] key", async () => {
