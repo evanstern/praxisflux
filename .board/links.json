@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-28T17:35:49.272Z",
+  "generatedAt": "2026-12-28T17:45:00.971Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4479,44 +4479,47 @@
     },
     {
       "id": "TASK-0172",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/087-explainer-render-defects",
       "acs": [
         {
           "index": 1,
-          "checked": false,
+          "checked": true,
           "text": "The ladder diagram fits its column at 1280px wide and no text is under 12px"
         },
         {
           "index": 2,
-          "checked": false,
+          "checked": true,
           "text": "The first line of a code block aligns with the other lines"
         },
         {
           "index": 3,
-          "checked": false,
+          "checked": true,
           "text": "An x-example with a bare < builds, or the build names the fix in its error"
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "All repo gates pass and the marketplace version rises"
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Reproduce"
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Fix"
         },
         {
           "index": 7,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Release"
         }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     },
     {
