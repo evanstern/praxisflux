@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T11:47:35Z'
-updated_date: '2026-12-28T17:09:56Z'
+updated_date: '2026-12-28T17:13:08Z'
 field_updated_at:
   status: '2026-12-28T17:09:56.735Z'
   assignee: '2026-12-28T17:09:56.735Z'
-  content: '2026-12-28T17:09:56.735Z'
+  content: '2026-12-28T17:13:08.046Z'
 labels: []
 dependencies: []
 ordinal: 196000
@@ -34,6 +34,9 @@ Spec: specs/085-explainer-badge-overlap
 - [ ] #1 No badge overlaps a label in a sequence diagram with long labels at 1280px and 375px wide
 - [ ] #2 A test covers the long-label case
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: Reproduce and test
+- [ ] #5 Spec phase: Fix
+- [ ] #6 Spec phase: Proof and release
 <!-- AC:END -->
 
 ## Implementation Notes
