@@ -26,6 +26,11 @@ const MAX_HEADER_LINES = 2;
 const MAX_LANE_LINES = 2;
 const MAX_CELL_LINES = 3;
 const BOX_CLEARANCE = 2; // a straight connector closer than this to a third box is rerouted
+const TRACK_SPACING = 4; // between two rerouted connectors in one gap
+const TRACK_CLEARANCE = 3; // from a track to the nearest box edge
+const PORT_SPACING = 12; // between two ports on one edge, when there is room
+const PORT_MIN_SPACING = 6;
+const PORT_CORNER = 8; // from a port to the box corner
 
 function cellRef(laneId, colId) {
   return `${laneId}:${colId}`;
@@ -59,28 +64,114 @@ function crossesBox([x1, y1], [x2, y2], box) {
   return enter < leave;
 }
 
-// The points of one connector, border to border. Straight along the centre line
-// unless that crosses a third box; then right angles through the gutters, which
-// hold no box: out of the source's top or bottom, along the row gap, along the
-// column gap beside the target, and into the target's side.
-function route(from, to, boxes) {
+// One connector before any track or port is chosen. Straight along the centre
+// line unless that crosses a third box; then it is rerouted through the gutters,
+// which hold no box: out of the source's top or bottom, along the row gap, along
+// the column gap beside the target, and into the target's side.
+function plan(from, to, boxes) {
   const dx = to.cx - from.cx;
   const dy = to.cy - from.cy;
   const start = borderPoint(from, dx, dy);
   const end = borderPoint(to, -dx, -dy);
-  if (!boxes.some((box) => box !== from && box !== to && crossesBox(start, end, box))) return [start, end];
-
+  if (!boxes.some((box) => box !== from && box !== to && crossesBox(start, end, box))) {
+    return { from, to, straight: [start, end] };
+  }
   const down = dy >= 0 ? 1 : -1;
-  const rowGapY = (down > 0 ? from.rowBottom : from.rowTop) + down * (ROW_GAP / 2);
   const side = dx > 0 ? -1 : 1;
-  const colGapX = to.cx + side * (COL_WIDTH / 2);
-  return [
-    [from.cx, from.cy + down * from.halfHeight],
-    [from.cx, rowGapY],
-    [colGapX, rowGapY],
-    [colGapX, to.cy],
-    [to.cx + side * to.halfWidth, to.cy],
-  ];
+  return {
+    from,
+    to,
+    down,
+    side,
+    rowGapY: (down > 0 ? from.rowBottom : from.rowTop) + down * (ROW_GAP / 2),
+    colGapX: to.cx + side * (COL_WIDTH / 2),
+  };
+}
+
+// The offset from the middle for item `i` of `count`, `spacing` apart. A gap holds
+// `capacity` items; the rest share the last one.
+function spread(i, count, spacing, capacity) {
+  const n = Math.min(count, capacity);
+  return (Math.min(i, n - 1) - (n - 1) / 2) * spacing;
+}
+
+function trackOffset(i, count, gap) {
+  return spread(i, count, TRACK_SPACING, Math.floor((gap - 2 * TRACK_CLEARANCE) / TRACK_SPACING) + 1);
+}
+
+// The offset from the middle of a box edge for port `i` of `count`. When a
+// straight connector holds the middle, the ports alternate around it.
+function portOffset(i, { count, half, middleTaken }) {
+  const limit = half - PORT_CORNER;
+  if (middleTaken) {
+    const perSide = Math.min(Math.ceil(count / 2), Math.floor(limit / PORT_MIN_SPACING));
+    const j = Math.min(i, 2 * perSide - 1);
+    return (j % 2 ? -1 : 1) * (Math.floor(j / 2) + 1) * Math.min(PORT_SPACING, limit / perSide);
+  }
+  const capacity = Math.floor((2 * limit) / PORT_MIN_SPACING) + 1;
+  const spacing = Math.min(PORT_SPACING, (2 * limit) / Math.max(1, Math.min(count, capacity) - 1));
+  return spread(i, count, spacing, capacity);
+}
+
+// The points of every connector, border to border, in arrow order. Rerouted
+// connectors get one track in each gap they run along and one port on each box
+// edge they touch, so that no two of them draw one line.
+function routeAll(plans) {
+  const groups = new Map();
+  const group = (key) => {
+    if (!groups.has(key)) groups.set(key, { count: 0, half: Infinity, middleTaken: false });
+    return groups.get(key);
+  };
+  // Take the next place in a group.
+  const join = (key, half = Infinity) => {
+    const g = group(key);
+    g.half = Math.min(g.half, half);
+    return { g, i: g.count++ };
+  };
+  // A port group is one gap at one height (or x): two edges that face each other
+  // across a gap share it, because their segments lie on the same line.
+  const topBottomKey = (box, gapY) => `port-x ${box.cx} ${gapY}`;
+  const sideKey = (box, gapX) => `port-y ${gapX} ${box.cy}`;
+
+  const places = plans.map((p) => {
+    const { from, to } = p;
+    if (p.straight) {
+      // A level or upright straight connector holds the middle of both edges.
+      const dx = Math.sign(to.cx - from.cx);
+      const dy = Math.sign(to.cy - from.cy);
+      if (dx === 0) {
+        group(topBottomKey(from, (dy > 0 ? from.rowBottom : from.rowTop) + dy * (ROW_GAP / 2))).middleTaken = true;
+        group(topBottomKey(to, (dy > 0 ? to.rowTop : to.rowBottom) - dy * (ROW_GAP / 2))).middleTaken = true;
+      } else if (dy === 0) {
+        group(sideKey(from, from.cx + dx * (COL_WIDTH / 2))).middleTaken = true;
+        group(sideKey(to, to.cx - dx * (COL_WIDTH / 2))).middleTaken = true;
+      }
+      return null;
+    }
+    return {
+      start: join(topBottomKey(from, p.rowGapY), from.halfWidth),
+      end: join(sideKey(to, p.colGapX), to.halfHeight),
+      row: join(`row ${p.rowGapY}`),
+      col: join(`col ${p.colGapX}`),
+    };
+  });
+
+  return plans.map((p, n) => {
+    if (p.straight) return p.straight;
+    const { from, to, down, side } = p;
+    const { start, end, row, col } = places[n];
+    const startX = from.cx + portOffset(start.i, start.g);
+    const endY = to.cy + portOffset(end.i, end.g);
+    const trackY = p.rowGapY + trackOffset(row.i, row.g.count, ROW_GAP);
+    const trackX = p.colGapX + trackOffset(col.i, col.g.count, 2 * BOX_MARGIN);
+    return [
+      [startX, from.cy + down * from.halfHeight],
+      [startX, trackY],
+      [trackX, trackY],
+      [trackX, endY],
+      [to.cx + side * to.halfWidth, endY],
+    ];
+  });
 }
 
 export function render(data, ctx) {
@@ -225,7 +316,7 @@ export function render(data, ctx) {
   }
   const bottom = y - ROW_GAP + BOTTOM_MARGIN;
 
-  const arrowParts = arrows.map((arrow, i) => {
+  const plans = arrows.map((arrow, i) => {
     const from = cellBoxes.get(arrow.from);
     if (!from) {
       throw new Error(`swimlanes arrow ${i + 1}: "from" ("${arrow.from}") is not a lane:column with a cell`);
@@ -234,7 +325,11 @@ export function render(data, ctx) {
     if (!to) {
       throw new Error(`swimlanes arrow ${i + 1}: "to" ("${arrow.to}") is not a lane:column with a cell`);
     }
-    const points = route(from, to, [...cellBoxes.values()]);
+    return plan(from, to, [...cellBoxes.values()]);
+  });
+
+  const arrowParts = routeAll(plans).map((points, i) => {
+    const arrow = arrows[i];
     const dashed = Boolean(arrow.dashed);
     // Every segment but the last is a plain line; the last carries the arrowhead.
     const lead = points.slice(0, -2).map(([x1, y1], n) => {

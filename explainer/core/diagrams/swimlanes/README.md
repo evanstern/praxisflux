@@ -52,7 +52,17 @@ actor has work in that phase. One of the five mechanical layouts.
 - When that straight line crosses a third box, the connector turns at right angles.
   It leaves the source by the top or bottom, runs along the gap between two rows,
   runs along the gap between two columns, and enters the target from the side.
-- Two rerouted connectors can share a gap, so their segments can overlap.
+- Rerouted connectors that share a gap each use their own track, 4px apart and 3px
+  or more from the boxes. Rerouted connectors on one box edge each use their own
+  port, 6px or more apart and 8px or more from the corner. Two edges that face each
+  other across a gap share one set of ports. Tracks and ports follow the order of
+  `arrows[]`. One connector alone takes the middle.
+- A level or upright straight connector keeps the middle of its edges. Rerouted
+  connectors there use ports beside the middle.
+- Capacity limit: a gap between rows holds 3 tracks and a gap between columns holds
+  4. Further connectors share the last track, so their segments overlap. A box edge
+  also has a limited number of ports, and further connectors share the last port.
+  The build does not fail.
 
 ## Layout notes
 
