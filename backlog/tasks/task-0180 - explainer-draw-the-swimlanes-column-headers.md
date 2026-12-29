@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-29T01:43:43Z'
-updated_date: '2026-12-29T02:33:19Z'
+updated_date: '2026-12-29T02:33:53Z'
 field_updated_at:
   status: '2026-12-29T02:33:19.425Z'
   assignee: '2026-12-29T02:33:19.425Z'
-  content: '2026-12-29T02:33:19.425Z'
+  content: '2026-12-29T02:33:53.677Z'
 labels: []
 dependencies: []
 ordinal: 205000
@@ -35,6 +35,9 @@ Spec: specs/093-swimlanes-headers
 - [ ] #2 No header text is under 12px and each header text pair reaches 4.5:1
 - [ ] #3 A test asserts that the output holds each column label
 - [ ] #4 All repo gates pass and the marketplace version rises
+- [ ] #5 Spec phase: Phase 1: Reproduce
+- [ ] #6 Spec phase: Phase 2: Fix
+- [ ] #7 Spec phase: Phase 3: Release
 <!-- AC:END -->
 
 ## Implementation Notes
