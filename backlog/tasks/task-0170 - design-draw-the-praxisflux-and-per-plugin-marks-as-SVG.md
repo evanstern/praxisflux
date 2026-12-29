@@ -1,15 +1,24 @@
 ---
 id: TASK-0170
 title: 'design: draw the praxisflux and per-plugin marks as SVG'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T04:18:17Z'
+updated_date: '2026-12-29T03:03:26Z'
+field_updated_at:
+  status: '2026-12-29T03:03:26.877Z'
+  assignee: '2026-12-29T03:03:26.877Z'
+  content: '2026-12-29T03:03:26.877Z'
 labels: []
 dependencies: []
 ordinal: 195000
 workflow_history:
   - at: '2026-12-25T04:18:18Z'
     status: To Do
+  - at: '2026-12-29T03:03:26Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -25,3 +34,9 @@ The logo spike (TASK-0166) found that generated images are sketches, not final m
 - [ ] #3 Each mark stays legible at 16px and ships vendored through lib/
 - [ ] #4 All repo gates pass and the marketplace version rises
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Design rounds (pdlc:design-rounds). Long-running worktree .worktrees/task-0170, branch task-0170-svg-marks. Options live in docs/design/marks/. The spec is written after the operator picks the emblems.
+<!-- SECTION:NOTES:END -->
