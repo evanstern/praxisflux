@@ -12,4 +12,4 @@
 
 ## Phase 3: Release
 
-- [ ] T005 Version bump, skill version, wiki re-pins, all gates pass (R6)
+- [x] T005 Version bump, skill version, wiki re-pins, all gates pass (R6)
