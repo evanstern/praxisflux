@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the cards and the design system win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off this lane?": "Sign off, run it")
+**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off this lane?": "Sign off, run it") · **done 2026-12-28**: all three tasks Done by merged PRs; gates green on main; no sweep worktree left
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -149,3 +149,6 @@ no `task-0177` to `task-0179` worktree. This file's log is complete and its stat
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
+| 2026-12-28 | TASK-0178 | #186 | merged 58def267, release v2.4.7 | 1 sonnet dispatch, ~123k tokens | spec 090; cause was a doubled end pad (936px diagram in an 826px column), not a measure error; now 800px |
+| 2026-12-28 | TASK-0177 | #187 | merged 8a80b100, release v2.4.8 | 1 sonnet dispatch, ~132k tokens | spec 091; 7 of 7 proof connectors crossed a label before, 0 after; open: column headers are measured and never drawn, rerouted connectors can overlap in a shared gap |
+| 2026-12-28 | TASK-0179 | #188 | merged 490ccb31, release v2.4.9 | 1 sonnet dispatch, ~140k tokens | spec 092; bar table wrapped in .ex-table; no build change needed |
