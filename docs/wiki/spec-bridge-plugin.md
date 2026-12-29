@@ -3,7 +3,7 @@ name: spec-bridge-plugin
 description: The spec-bridge plugin — Backlog.md as the derived kanban view over GitHub Spec Kit specs, with pure one-way derivation (lib/spec-derive.mjs) reading through a working-tree-or-git-ref resolver (lib/spec-source.mjs) so branch-held specs still derive, link/sync skills, a Stop-hook gate blocking status that exceeds spec artifacts, an opt-in phase-level status vocabulary, and an opt-in project-gate check (a ticked tasks.md box cannot outrun a red declared gate) — all judged on the same derivation.
 kind: component
 sources:
-  - spec-bridge/.claude-plugin/plugin.json@f9e4965cc5fdf41a8393597f3a5d4e5edce77b9d
+  - spec-bridge/.claude-plugin/plugin.json@9caf223886d4e7f900a5deec039e9c7758d978ac
   - spec-bridge/README.md@7e446c13cf4b79badf82cb18698e7e140b6886b8
   - spec-bridge/skills/link/SKILL.md@3e2e677a217e71461370173e12d40ceb813efa77
   - spec-bridge/skills/sync/SKILL.md@ef619514a6bbcb4e7f3d26992e4f916c051e44d1

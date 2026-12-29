@@ -13,4 +13,4 @@
 
 ## Phase 3: Release
 
-- [ ] T006 Version bump, skill version, wiki re-pins, all gates pass (R8)
+- [x] T006 Version bump, skill version, wiki re-pins, all gates pass (R8)
