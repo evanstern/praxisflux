@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the cards and the design system win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off this lane?": "Sign off, run it")
+**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off this lane?": "Sign off, run it") · **done 2026-12-28**: both tasks Done by merged PRs; gates green on main; no sweep worktree left
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -145,3 +145,5 @@ no `task-0180` or `task-0181` worktree. This file's log is complete and its stat
 
 | date | task | PR | merge | tokens/cost (best-effort) | notes |
 |------|------|----|-------|---------------------------|-------|
+| 2026-12-28 | TASK-0180 | #189 | merged 4c1f977e, release v2.4.10 | 1 sonnet dispatch, ~110k tokens | spec 093; headers drawn in the reserved band, view box unchanged; implementer consulted the advisor once before editing (logged on the card) |
+| 2026-12-28 | TASK-0181 | #190 | merged eb42817f, release v2.4.11 | 1 sonnet dispatch, ~118k tokens | spec 094; 7 overlapping segment pairs before, 0 after; open: two straight connectors on one line still overlap |
