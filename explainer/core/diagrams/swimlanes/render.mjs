@@ -155,6 +155,22 @@ export function render(data, ctx) {
   const cellBoxes = new Map(); // "laneId:colId" -> {cx, cy, halfWidth, halfHeight, rowTop, rowBottom}
   const parts = [];
   let y = headerBottom;
+
+  // Column headers, bottom-aligned in the band so a one-line header stays next
+  // to its column when another header takes two lines.
+  headerLineSets.forEach((lines, i) => {
+    parts.push(
+      textLines(lines, {
+        x: colX[i],
+        y: headerTop + (headerLines - lines.length + 1) * LINE_HEIGHT - 4,
+        lineHeight: LINE_HEIGHT,
+        class: classes.text,
+        textAnchor: "middle",
+        fontWeight: 700,
+      })
+    );
+  });
+
   for (const row of laneLayouts) {
     const rowTop = y;
     const rowCenterY = rowTop + row.rowHeight / 2;

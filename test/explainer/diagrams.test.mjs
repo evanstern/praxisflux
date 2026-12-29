@@ -537,6 +537,51 @@ test("swimlanes example: a panel key resolves through contents.json pages[].pane
   assert.match(html, /data-panel="core-build" data-info-target="info--overview--core-build" data-info-mode="panel"/);
 });
 
+// Column headers: the texts whose baseline sits above the first cell box.
+function swimlaneHeaders(svg) {
+  const firstBoxTop = Math.min(...[...svg.matchAll(/<rect [^>]*?\by="([\d.]+)"/g)].map((m) => Number(m[1])));
+  const headers = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>(.*?)<\/text>/g)]
+    .map(([, x, y, body]) => ({
+      x: Number(x),
+      y: Number(y),
+      lines: [...body.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((m) => m[1]),
+    }))
+    .filter((h) => h.y < firstBoxTop);
+  return { firstBoxTop, headers };
+}
+
+test("swimlanes example draws each column label centred over its column", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(SWIMLANES_DIR, "example.json"), "utf8"));
+  const { svg } = renderSwimlanes(data, { classes: DIAGRAM_BASE_CLASSES });
+  const { headers } = swimlaneHeaders(svg);
+  assert.deepEqual(
+    headers.map((h) => h.lines.join(" ")),
+    data.columns.map((c) => c.label)
+  );
+  // 16px side padding, 160px row header, 170px columns.
+  assert.deepEqual(
+    headers.map((h) => h.x),
+    [261, 431, 601]
+  );
+});
+
+test("swimlanes two-line column header stays inside the view box and above the first lane's boxes", () => {
+  const data = {
+    columns: [
+      { id: "c1", label: "Design" },
+      { id: "c2", label: "Verify and release to production" },
+    ],
+    lanes: [{ id: "core", label: "core.py", cells: { c1: { label: "contract" }, c2: { label: "ship" } } }],
+  };
+  const { svg } = renderSwimlanes(data, { classes: DIAGRAM_BASE_CLASSES });
+  const { headers, firstBoxTop } = swimlaneHeaders(svg);
+  const twoLine = headers[1];
+  assert.equal(twoLine?.lines.length, 2, "the long column label is not drawn on two lines");
+  assert.ok(twoLine.y - 13 >= 0, "first header line leaves the top of the view box");
+  assert.ok(twoLine.y + 16 + 4 <= firstBoxTop, "second header line reaches the first lane's boxes");
+  assertTextExtentsWithinViewBox(svg, "swimlanes two-line header");
+});
+
 test("swimlanes render() draws a box per cell, marks new/changed cells, and wraps a panel in ex-node", () => {
   const data = {
     columns: [

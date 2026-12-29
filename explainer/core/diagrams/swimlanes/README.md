@@ -56,6 +56,9 @@ actor has work in that phase. One of the five mechanical layouts.
 
 ## Layout notes
 
+- Each column label is drawn in bold, centred over its column, in a band above the
+  first lane. A label wraps to two lines at most. The band grows with the tallest
+  header, and shorter headers sit on the bottom of the band.
 - Column width and the row-header width are both fixed budgets (not sized from
   content, unlike `sequence`'s widest-actor column spacing) — every column header,
   lane header, and cell label wraps independently to its own fixed budget; a label
