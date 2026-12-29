@@ -6,7 +6,7 @@ PR → merge → re-ground — merging serially, treating merge conflicts as rou
 is decided; do not re-litigate it: the cards and the design system win. Plan-of-record is
 the board; this file carries only ordering, doctrine, and the log.
 
-**Status:** draft
+**Status:** signed-off (operator, 2026-12-28, in chat, answering "Do you sign off this lane?": "Sign off, run it")
 <!-- Only the OPERATOR flips draft → signed-off (the author never pre-fills it). An
      executing session must refuse a runbook whose status it cannot verify. -->
 
@@ -130,8 +130,8 @@ required by absolute path. Do not install it into the repo.
 
 ## Operator checkpoints (do not proceed silently)
 
-- **Merges publish.** Each merge publishes a public patch release. The operator sets the
-  merge rule at sign-off. Proposed rule: the orchestrator merges each PR once CI passes on
+- **Merges publish.** Each merge publishes a public patch release. Recorded merge rule
+  (operator, 2026-12-28): "Merge when green". The orchestrator merges each PR once CI passes on
   its final commit and it has viewed the before and after screenshots. It reports each merge.
 - A connector route that cannot avoid a box label without a change to the diagram layout.
   Stop and report; do not redesign the swimlanes layout.
