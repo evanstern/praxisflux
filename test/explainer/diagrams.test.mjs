@@ -708,6 +708,101 @@ test("swimlanes connector routes around a third box instead of crossing it", () 
   assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c2"], c: ["c3"] }, "c:c3", "a:c1"), 2, 0);
 });
 
+// The line segments of each connector, in arrow order. Two arrowhead strokes end a connector.
+function swimlaneConnectors(data) {
+  const { svg } = renderSwimlanes(data, { classes: DIAGRAM_BASE_CLASSES });
+  const connectors = [];
+  let segments = [];
+  let heads = 0;
+  for (const [tag] of svg.matchAll(/<line [^>]*>/g)) {
+    const l = Object.fromEntries([...tag.matchAll(/\b([xy][12])="([^"]*)"/g)].map((m) => [m[1], Number(m[2])]));
+    if (Math.abs(Math.hypot(l.x2 - l.x1, l.y2 - l.y1) - Math.hypot(7, 4.5)) >= 1e-6) segments.push(l);
+    else if (++heads === 2) {
+      connectors.push(segments);
+      segments = [];
+      heads = 0;
+    }
+  }
+  return connectors;
+}
+
+// Every pair of level or upright segments, from different connectors, that share length.
+function sharedLengths(connectors) {
+  const found = [];
+  const along = (l, a) => [Math.min(l[`${a}1`], l[`${a}2`]), Math.max(l[`${a}1`], l[`${a}2`])];
+  connectors.forEach((first, i) => {
+    connectors.slice(i + 1).forEach((second, j) => {
+      for (const p of first) {
+        for (const q of second) {
+          for (const [fixed, free] of [["x", "y"], ["y", "x"]]) {
+            if (p[`${fixed}1`] !== p[`${fixed}2`] || q[`${fixed}1`] !== q[`${fixed}2`]) continue;
+            if (Math.abs(p[`${fixed}1`] - q[`${fixed}1`]) >= 0.5) continue;
+            const [a0, a1] = along(p, free);
+            const [b0, b1] = along(q, free);
+            if (Math.min(a1, b1) - Math.max(a0, b0) > 0.01) found.push(`${i}/${i + 1 + j} ${fixed}=${p[`${fixed}1`]}`);
+          }
+        }
+      }
+    });
+  });
+  return found;
+}
+
+function withArrows(cells, ...arrows) {
+  const data = threeByThree(cells, "a:c1", "a:c1");
+  data.arrows = arrows.map(([from, to]) => ({ from, to }));
+  return data;
+}
+
+const ROW_OF_THREE = { a: ["c1", "c2", "c3"] };
+// The path of the a:c1 to a:c3 connector as it was before tracks and ports.
+const ALONE = [[261, 102, 261, 110], [261, 110, 516, 110], [516, 110, 516, 74], [516, 74, 526, 74]];
+
+test("swimlanes rerouted connectors that share a row gap run on tracks 4px or more apart", () => {
+  const [first, second] = swimlaneConnectors(withArrows(ROW_OF_THREE, ["a:c1", "a:c3"], ["a:c3", "a:c1"]));
+  assert.equal(first[1].y1, first[1].y2);
+  assert.equal(second[1].y1, second[1].y2);
+  assert.ok(Math.abs(first[1].y1 - second[1].y1) >= 4, `tracks at ${first[1].y1} and ${second[1].y1}`);
+});
+
+test("swimlanes rerouted connectors from one box edge leave from separate ports", () => {
+  const cells = { a: ["c1", "c2", "c3"], b: ["c1"], c: ["c1"] };
+  const [first, second] = swimlaneConnectors(withArrows(cells, ["a:c1", "a:c3"], ["a:c1", "c:c1"]));
+  assert.equal(first[0].y1, second[0].y1, "both leave by the bottom edge");
+  assert.ok(Math.abs(first[0].x1 - second[0].x1) >= 6, `ports at ${first[0].x1} and ${second[0].x1}`);
+});
+
+test("swimlanes one rerouted connector alone takes the middle port and track", () => {
+  const [only] = swimlaneConnectors(withArrows(ROW_OF_THREE, ["a:c1", "a:c3"]));
+  assert.deepEqual(
+    only.map((l) => [l.x1, l.y1, l.x2, l.y2]),
+    ALONE
+  );
+});
+
+test("swimlanes four rerouted connectors never share a length", () => {
+  const cells = { a: ["c1", "c2", "c3"], b: ["c1", "c2"], c: ["c1", "c3"] };
+  const data = withArrows(cells, ["a:c1", "a:c3"], ["a:c1", "c:c1"], ["a:c1", "c:c3"], ["c:c3", "a:c1"]);
+  assert.deepEqual(sharedLengths(swimlaneConnectors(data)), []);
+});
+
+test("swimlanes rerouted connectors keep clear of straight ones and of facing edges", () => {
+  // A straight connector on the middle of the target's side.
+  const straight = withArrows(ROW_OF_THREE, ["a:c2", "a:c3"], ["a:c1", "a:c3"]);
+  assert.deepEqual(sharedLengths(swimlaneConnectors(straight)), []);
+  // Two targets whose sides face each other across one column gap.
+  const cells = { a: ["c1", "c2", "c3"], b: ["c1", "c2", "c3"] };
+  const facing = withArrows(cells, ["b:c3", "a:c2"], ["b:c1", "a:c3"], ["a:c1", "a:c3"], ["a:c3", "a:c1"]);
+  assert.deepEqual(sharedLengths(swimlaneConnectors(facing)), []);
+});
+
+test("swimlanes more connectors than a gap holds share the last track and still build", () => {
+  const data = withArrows(ROW_OF_THREE, ...Array(5).fill(["a:c1", "a:c3"]));
+  const rowTracks = swimlaneConnectors(data).map((c) => c[1].y1);
+  assert.equal(new Set(rowTracks).size, 3);
+  assert.deepEqual(rowTracks.slice(2), Array(3).fill(rowTracks[2]));
+});
+
 test("swimlanes render() rejects a cells key naming an unknown column", () => {
   const data = {
     columns: [{ id: "c1", label: "Design" }],
