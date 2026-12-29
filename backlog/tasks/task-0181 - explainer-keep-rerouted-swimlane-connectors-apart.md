@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-29T01:43:44Z'
-updated_date: '2026-12-29T02:44:02Z'
+updated_date: '2026-12-29T02:45:39Z'
 field_updated_at:
   status: '2026-12-29T02:44:02.372Z'
   assignee: '2026-12-29T02:44:02.372Z'
-  content: '2026-12-29T02:44:02.373Z'
+  content: '2026-12-29T02:45:39.241Z'
 labels: []
 dependencies: []
 ordinal: 206000
@@ -35,6 +35,9 @@ Spec: specs/094-swimlane-tracks
 - [ ] #2 No connector crosses the text of a box
 - [ ] #3 A test covers two rerouted connectors that share one gap
 - [ ] #4 All repo gates pass and the marketplace version rises
+- [ ] #5 Spec phase: Phase 1: Reproduce
+- [ ] #6 Spec phase: Phase 2: Fix
+- [ ] #7 Spec phase: Phase 3: Release
 <!-- AC:END -->
 
 ## Implementation Notes
