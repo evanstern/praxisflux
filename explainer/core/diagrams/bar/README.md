@@ -38,17 +38,20 @@ Every other core generator returns `{ svg, minWidth }`. `bar` adds a third,
 optional field — `html`, already-built markup rendered immediately after the
 `svg` inside the same `.ex-diagram` wrapper `lib/includes.mjs`'s
 `handleDiagram` creates (see `core/diagrams/README.md` for the full contract
-this extends). `bar` sets it to a real `<table>`:
+this extends). `bar` sets it to a real `<table>` inside the `table` pattern's
+`.ex-table` wrapper:
 
 ```html
-<table>
-  <caption>p50 latency by adapter — data</caption>
-  <thead><tr><th scope="col">Label</th><th scope="col">Value (ms)</th><th scope="col">Status</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">GitHubAdapter</th><td>420ms</td><td></td></tr>
-    <tr><th scope="row">AdoAdapter</th><td>610ms</td><td>New</td></tr>
-  </tbody>
-</table>
+<div class="ex-table">
+  <table>
+    <caption>p50 latency by adapter — data</caption>
+    <thead><tr><th scope="col">Label</th><th scope="col">Value (ms)</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GitHubAdapter</th><td>420ms</td><td></td></tr>
+      <tr><th scope="row">AdoAdapter</th><td>610ms</td><td>New</td></tr>
+    </tbody>
+  </table>
+</div>
 ```
 
 - The table is semantic HTML (`<caption>`/`<th scope="col">`/`<th scope="row">`),
@@ -57,9 +60,11 @@ this extends). `bar` sets it to a real `<table>`:
 - The `caption` is only present when `data.title` is set.
 - The third column ("Status") is only emitted when at least one bar has `new: true`
   — a chart with no "new" bars gets a plain two-column table.
-- The table carries no classes and no inline styles of its own (no colour, no
-  `var()`) — it inherits only the page's own prose table styling, if any; it is
-  not currently wired to a shared `table` content pattern.
+- The `.ex-table` wrapper gives the table the `table` pattern's styles
+  (`core/patterns/table/`). The build reads the class and ships `table.css`, so a
+  page with only a bar chart gets the styles too. The table carries no inline
+  styles of its own. Cells, values included, are left-aligned as in the pattern.
+  On a narrow screen the table scrolls inside its wrapper.
 
 ## Layout notes
 

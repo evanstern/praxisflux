@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-29T00:58:26.783Z",
+  "generatedAt": "2026-12-29T01:13:10.993Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4704,6 +4704,46 @@
           "index": 2,
           "checked": true,
           "text": "A test covers a long label on the first and the last event"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: Phase 1: Reproduce"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Phase 2: Fix"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Phase 3: Release"
+        }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0179",
+      "status": "Done",
+      "specDir": "specs/092-bar-table-style",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "The bar chart data table matches the explainer table pattern in light and dark"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "Every text pair in the table reaches 4.5:1 and no text is under 12px"
         },
         {
           "index": 3,

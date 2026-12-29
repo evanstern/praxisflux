@@ -6,10 +6,13 @@
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
+import { runRuleChartWithoutDataTable } from "../../explainer/gates/check.mjs";
+import { build } from "../../explainer/scripts/lib/build.mjs";
 import { createCiteRegistry } from "../../explainer/scripts/lib/cites.mjs";
 import { expandPage } from "../../explainer/scripts/lib/includes.mjs";
 import { collectInfoBodies } from "../../explainer/scripts/lib/info.mjs";
@@ -702,7 +705,7 @@ test("bar example renders through the real x-diagram path, with an svg using onl
   assertOnlySharedClasses(html);
   assertNoColourOrVar(html);
   // The table is a sibling of the svg, inside the same .ex-diagram wrapper.
-  assert.match(html, /<\/svg><table>/);
+  assert.match(html, /<\/svg><div class="ex-table"><table>/);
   assertTextExtentsWithinViewBox(svgBody(html), "bar example");
   assert.match(html, /data-panel="github" data-info-target="info--overview--github" data-info-mode="panel"/);
 });
@@ -724,12 +727,52 @@ test("bar render() always returns an html table with the same label/value pairs 
   assertNoColourOrVar(result.svg);
 
   assert.equal(typeof result.html, "string");
-  assert.match(result.html, /^<table>/);
+  assert.match(result.html, /^<div class="ex-table"><table>/);
   assert.match(result.html, /<th scope="row">GitHubAdapter<\/th><td>420ms<\/td>/);
   assert.match(result.html, /<th scope="row">AdoAdapter<\/th><td>610ms<\/td><td>New<\/td>/);
   assert.doesNotMatch(result.html, /\sfill="/);
   assert.doesNotMatch(result.html, /\sstyle="/);
   assert.doesNotMatch(result.html, /var\(/);
+});
+
+test("bar render() wraps its data table in the table pattern's .ex-table wrapper", () => {
+  const data = { title: "t", bars: [{ label: "A", value: 1 }] };
+  const { html } = renderBar(data, { classes: DIAGRAM_BASE_CLASSES });
+  assert.match(html, /^<div class="ex-table"><table><caption>.*<\/table><\/div>$/);
+});
+
+test("build() of a page whose only table is a bar chart ships the table pattern's CSS, and the chart-without-data-table rule passes", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bar-only-"));
+  try {
+    const contents = {
+      schema: 1,
+      title: "Bar Only Fixture",
+      kind: "pr-explainer",
+      brand: "neutral",
+      voice: "none",
+      groups: [{ id: "start", title: "Start" }],
+      pages: [{ id: "overview", title: "Overview", group: "start", type: "short-answer" }],
+      terms: [],
+      sources: [],
+      publish: { url: null, shape: "single" },
+    };
+    fs.mkdirSync(path.join(dir, "pages"));
+    fs.writeFileSync(path.join(dir, "contents.json"), JSON.stringify(contents));
+    fs.writeFileSync(path.join(dir, "bar.json"), JSON.stringify({ bars: [{ label: "A", value: 1 }] }));
+    fs.writeFileSync(path.join(dir, "pages", "overview.html"), '<x-diagram kind="bar" data="bar.json"/>\n');
+
+    const result = await build({ dir, repoRoot: dir, pluginRoot: REAL_PLUGIN_ROOT });
+    assert.equal(result.ok, true, JSON.stringify(result.errors || result.missing));
+    assert.deepEqual(result.patternsUsed.map((p) => p.name), ["table"]);
+    const relPath = `${path.basename(dir)}.html`;
+    const html = fs.readFileSync(path.join(dir, "dist", relPath), "utf8");
+    assert.match(html, /\.ex-table tbody td,/);
+    assert.match(html, /<div class="ex-table"><table>/);
+    const { messages } = runRuleChartWithoutDataTable({ files: [{ relPath, content: html }], contents });
+    assert.deepEqual(messages, []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("bar render() omits the table's Status column when no bar is new", () => {

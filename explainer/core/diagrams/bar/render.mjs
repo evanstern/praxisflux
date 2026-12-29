@@ -186,9 +186,11 @@ function renderTable(data, unit) {
   });
 
   const caption = data.title ? `<caption>${esc(data.title)} — data</caption>` : "";
+  // The `.ex-table` wrapper is the table pattern's trigger class: the build's
+  // pattern scan reads it and inlines table.css, even on a bar-only page.
   return (
-    `<table>${caption}<thead><tr>${headCells.join("")}</tr></thead>` +
-    `<tbody>${bodyRows.join("")}</tbody></table>`
+    `<div class="ex-table"><table>${caption}<thead><tr>${headCells.join("")}</tr></thead>` +
+    `<tbody>${bodyRows.join("")}</tbody></table></div>`
   );
 }
 
