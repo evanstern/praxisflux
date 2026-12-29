@@ -11,7 +11,7 @@ sources:
   - scripts/check-docs.mjs@655f58bb2848805d4045187a7df822d576c667fd
   - scripts/stop-docs.mjs@cd495cb1db7914d8acc779f05435af0d4a4217fd
   - .claude/settings.json@0c79587ada2088d326c3da3ac4ccfe9c8dcca53d
-  - .claude-plugin/marketplace.json@9ad12811bf08f856b8d36926ec56c0019210dd4e
+  - .claude-plugin/marketplace.json@33744a3e459cbb4d241e8d6fa57988fbd8bbc8f1
   - .githooks/pre-commit@20f6d6e5d2471aa0640d8c6eccfbe238e60b473d
 ---
 

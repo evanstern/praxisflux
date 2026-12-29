@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-29T00:47:07.338Z",
+  "generatedAt": "2026-12-29T00:58:26.783Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4652,39 +4652,42 @@
     },
     {
       "id": "TASK-0177",
-      "status": "In Progress",
+      "status": "Done",
       "specDir": "specs/091-swimlane-connectors",
       "acs": [
         {
           "index": 1,
-          "checked": false,
+          "checked": true,
           "text": "No connector crosses the text of a box in the swimlanes example, in light and dark"
         },
         {
           "index": 2,
-          "checked": false,
+          "checked": true,
           "text": "A test covers a connector between two boxes in different lanes"
         },
         {
           "index": 3,
-          "checked": false,
+          "checked": true,
           "text": "All repo gates pass and the marketplace version rises"
         },
         {
           "index": 4,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Phase 1: Reproduce"
         },
         {
           "index": 5,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Phase 2: Fix"
         },
         {
           "index": 6,
-          "checked": false,
+          "checked": true,
           "text": "Spec phase: Phase 3: Release"
         }
+      ],
+      "dispatches": [
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     },
     {
