@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T04:18:17Z'
-updated_date: '2026-12-29T03:03:26Z'
+updated_date: '2026-12-29T03:05:49Z'
 field_updated_at:
   status: '2026-12-29T03:03:26.877Z'
   assignee: '2026-12-29T03:03:26.877Z'
-  content: '2026-12-29T03:03:26.877Z'
+  content: '2026-12-29T03:05:49.500Z'
 labels: []
 dependencies: []
 ordinal: 195000
@@ -39,4 +39,6 @@ The logo spike (TASK-0166) found that generated images are sketches, not final m
 
 <!-- SECTION:NOTES:BEGIN -->
 Design rounds (pdlc:design-rounds). Long-running worktree .worktrees/task-0170, branch task-0170-svg-marks. Options live in docs/design/marks/. The spec is written after the operator picks the emblems.
+
+Round 1 (2026-12-29): docs/design/marks/round-1.html. Two hand-drawn SVG emblems (A, B) for praxisflux and each of the 11 plugins, inside the shipped ring. Two colourings: ink ring with one accent segment for the plugin's stage (ground, plan, build, gate, teach), or all accent. Three small-size treatments: full, thin ring, emblem alone. Asked of the operator: A or B per mark; the colouring; the treatment under 24px. Known weak drawings: spec-bridge A (bridge sits low), build A (hammer reads as a bolt), team-review A (reads as a face).
 <!-- SECTION:NOTES:END -->
