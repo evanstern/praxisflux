@@ -5,13 +5,13 @@ kind: pipeline
 sources:
   - scripts/build.mjs@2e4695ef2ef410b367a833c039c6cb6e72dc63a8
   - scripts/sync-lib.mjs@16abf2cc0d21f6cf2d038538820f3689a8ba1b72
-  - scripts/sync-shared.mjs@21a91905c646f3b292e446b79afea82c64ea2a96
+  - scripts/sync-shared.mjs@09cbf0192e0097adb3ae268c27e1e07a0a6ff061
   - scripts/gen-marketplace.mjs@8b603f138e19ea036f69c4838479cf82c1792db1
   - scripts/sync-version.mjs@b3159d494b176c18cadb7a60f6f1c01ef919a6d0
   - scripts/check-docs.mjs@655f58bb2848805d4045187a7df822d576c667fd
   - scripts/stop-docs.mjs@cd495cb1db7914d8acc779f05435af0d4a4217fd
   - .claude/settings.json@0c79587ada2088d326c3da3ac4ccfe9c8dcca53d
-  - .claude-plugin/marketplace.json@c2184c0fd13c63161f253271c55e669ff9fab5e1
+  - .claude-plugin/marketplace.json@67d8866675dbbcdea5e768eca3db222615a0df45
   - .githooks/pre-commit@20f6d6e5d2471aa0640d8c6eccfbe238e60b473d
 ---
 
@@ -87,10 +87,10 @@ runner (`scripts/run-gates.mjs`), the package contents, and the exit-code contra
 described in [[gates-consumption-surface]].
 
 **Shared-region stamping** (`scripts/sync-shared.mjs`). Some content must be a literal
-copy in consumers (a planted template can't import at runtime). `SYNCS` maps
+copy in consumers (a template can't import). `SYNCS` maps
 canonical sources to consumers: `praxisflux:{tokens,theme,mark-css,mark,stamp-css,stamp}` from
 `lib/html/base.html` and `praxisflux:tooltip-css`/`praxisflux:tooltip-js` from `lib/toolkit/tooltip.md`, stamped into
-`educate/templates/.template/deck.html`; mark and stamp also into explainer's shell and the course; and `praxisflux:handoff-protocol`,
+`educate/templates/.template/deck.html`; tokens into `lib/html/marks.html`; mark and stamp into explainer's shell and the course; and `praxisflux:handoff-protocol`,
 `docs/handoff-protocol.md` → `lib/handoff-protocol.md`. Regions are delimited by `<name>:start` /
 `<name>:end` marker lines; `extractRegion`/`stampRegion` copy the body between them. Default
 mode re-stamps every consumer; `--check` (via `driftReport`) exits 1 on any byte difference.

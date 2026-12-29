@@ -1,15 +1,15 @@
 ---
 id: TASK-0170
 title: 'design: draw the praxisflux and per-plugin marks as SVG'
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T04:18:17Z'
-updated_date: '2026-12-29T03:10:26Z'
+updated_date: '2026-12-29T03:14:55Z'
 field_updated_at:
-  status: '2026-12-29T03:03:26.877Z'
+  status: '2026-12-29T03:14:55.914Z'
   assignee: '2026-12-29T03:03:26.877Z'
-  content: '2026-12-29T03:10:26.691Z'
+  content: '2026-12-29T03:14:55.914Z'
 labels: []
 dependencies: []
 ordinal: 195000
@@ -21,6 +21,10 @@ workflow_history:
     status: In Progress
   - at: '2026-12-29T03:10:26Z'
     checked: {ac: [1]}
+  - at: '2026-12-29T03:14:55Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [2, 3, 4, 5, 6, 7]}
 ---
 
 ## Description
@@ -34,12 +38,12 @@ Spec: specs/095-svg-marks
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The operator approves an emblem for praxisflux and for each plugin before it is drawn
-- [ ] #2 Each mark is inline SVG, takes colour through CSS classes, and follows light and dark
-- [ ] #3 Each mark stays legible at 16px and ships vendored through lib/
-- [ ] #4 All repo gates pass and the marketplace version rises
-- [ ] #5 Spec phase: Phase 1: Tests and source
-- [ ] #6 Spec phase: Phase 2: Vendor and document
-- [ ] #7 Spec phase: Phase 3: Release
+- [x] #2 Each mark is inline SVG, takes colour through CSS classes, and follows light and dark
+- [x] #3 Each mark stays legible at 16px and ships vendored through lib/
+- [x] #4 All repo gates pass and the marketplace version rises
+- [x] #5 Spec phase: Phase 1: Tests and source
+- [x] #6 Spec phase: Phase 2: Vendor and document
+- [x] #7 Spec phase: Phase 3: Release
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -50,4 +54,12 @@ Design rounds (pdlc:design-rounds). Long-running worktree .worktrees/task-0170, 
 Round 1 (2026-12-29): docs/design/marks/round-1.html. Two hand-drawn SVG emblems (A, B) for praxisflux and each of the 11 plugins, inside the shipped ring. Two colourings: ink ring with one accent segment for the plugin's stage (ground, plan, build, gate, teach), or all accent. Three small-size treatments: full, thin ring, emblem alone. Asked of the operator: A or B per mark; the colouring; the treatment under 24px. Known weak drawings: spec-bridge A (bridge sits low), build A (hammer reads as a bolt), team-review A (reads as a face).
 
 Decision (operator, 2026-12-29, in chat: "Yours, but educate - A"): docs/decisions/task-0170-marks.md. Spec 095 written against it.
+
+Dispatch: tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The praxisflux mark and eleven plugin marks ship as inline SVG in lib/html/marks.html, vendored into each plugin by sync-lib. Each mark is the shipped ring with a hand-drawn emblem; one ring segment takes the accent for the plugin's stage. Each emblem also ships alone for sizes under 24px. Colour comes only from CSS classes that read the suite tokens. Contrast against the card: ink 15.8:1 and accent 6.14:1 in light; 12.51:1 and 5.58:1 in dark. The operator chose the emblems (docs/decisions/task-0170-marks.md). No page shows a plugin mark yet. Version 2.4.12.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -10,7 +10,7 @@ sources:
   - lib/toolkit/code-translation.md@8c77ca81c605b5fb12a44fe28d4791440a421310
   - lib/toolkit/quiz-patterns.md@aa2a2176aa9cee8a584369a63c4b065d72df4fdd
   - lib/toolkit/diagrams.md@ee34e655261486894205a824f26a52d822f6a708
-  - lib/toolkit/praxis-design.md@af6e0ced30a4766dc4bac5b438b6a8c7142aa8d7
+  - lib/toolkit/praxis-design.md@faa1b3c011a272a42cc5881c0df4f5c55da5394a
 ---
 
 # Toolkit
@@ -65,7 +65,8 @@ The modules:
 - `praxis-design.md` — praxis design system usage rules: the token roles, one accent (links and
   the lit tour step), selection in ink, status always with a text label, series colours for
   graphics only, diagram stages on the dotted grid, and how to copy the five-segment ring mark and
-  the stamp line from `lib/html/base.html`.
+  the stamp line from `lib/html/base.html`, and how to copy a plugin mark or its emblem from
+  `lib/html/marks.html` (full mark at 24px and above, emblem alone below).
 
 The one registered chrome entry is codebase-to-course's course chrome (`styles.css`,
 `main.js`, `_footer.html`, `build.sh`, `validate.mjs`), canonical in that plugin's

@@ -13,4 +13,4 @@
 
 ## Phase 3: Release
 
-- [ ] T006 Version bump, wiki re-pins, all gates pass (R11)
+- [x] T006 Version bump, wiki re-pins, all gates pass (R11)
