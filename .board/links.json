@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-29T00:58:26.783Z",
+  "generatedAt": "2026-12-29T01:00:53.457Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4728,6 +4728,28 @@
       ],
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0179",
+      "status": "In Progress",
+      "specDir": "specs/092-bar-table-style",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "The bar chart data table matches the explainer table pattern in light and dark"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "Every text pair in the table reaches 4.5:1 and no text is under 12px"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
