@@ -87,7 +87,7 @@ runner (`scripts/run-gates.mjs`), the package contents, and the exit-code contra
 described in [[gates-consumption-surface]].
 
 **Shared-region stamping** (`scripts/sync-shared.mjs`). Some content must be a literal
-copy in consumers (a template can't import). `SYNCS` maps
+copy in consumers. `SYNCS` maps
 canonical sources to consumers: `praxisflux:{tokens,theme,mark-css,mark,stamp-css,stamp}` from
 `lib/html/base.html` and `praxisflux:tooltip-css`/`praxisflux:tooltip-js` from `lib/toolkit/tooltip.md`, stamped into
 `educate/templates/.template/deck.html`; tokens into `lib/html/marks.html`; mark and stamp into explainer's shell and the course; and `praxisflux:handoff-protocol`,
