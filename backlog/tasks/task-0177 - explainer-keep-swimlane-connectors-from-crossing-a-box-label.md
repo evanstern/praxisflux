@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-28T18:51:03Z'
-updated_date: '2026-12-29T00:46:14Z'
+updated_date: '2026-12-29T00:47:07Z'
 field_updated_at:
   status: '2026-12-29T00:46:14.486Z'
   assignee: '2026-12-29T00:46:14.486Z'
-  content: '2026-12-29T00:46:14.486Z'
+  content: '2026-12-29T00:47:07.285Z'
 labels: []
 dependencies: []
 ordinal: 202000
@@ -34,6 +34,9 @@ Spec: specs/091-swimlane-connectors
 - [ ] #1 No connector crosses the text of a box in the swimlanes example, in light and dark
 - [ ] #2 A test covers a connector between two boxes in different lanes
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: Phase 1: Reproduce
+- [ ] #5 Spec phase: Phase 2: Fix
+- [ ] #6 Spec phase: Phase 3: Release
 <!-- AC:END -->
 
 ## Implementation Notes
