@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-29T01:43:45.606Z",
+  "generatedAt": "2026-12-29T02:33:19.624Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4768,6 +4768,33 @@
       ],
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0180",
+      "status": "In Progress",
+      "specDir": "specs/093-swimlanes-headers",
+      "acs": [
+        {
+          "index": 1,
+          "checked": false,
+          "text": "Each column label of the swimlanes example shows over its column, in light and dark"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "No header text is under 12px and each header text pair reaches 4.5:1"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "A test asserts that the output holds each column label"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        }
       ]
     }
   ]
