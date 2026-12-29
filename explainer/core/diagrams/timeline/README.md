@@ -38,3 +38,6 @@ artifact's "plan / timeline" page .
   text.mjs`'s `wrapToBudget`), never silent overflow.
 - The vertical size of the whole diagram is computed from the tallest "above" block and
   the tallest "below" block, in a first measurement pass, before any SVG is emitted.
+- An end inset is the end entry's measured half-width plus 12px, never less than 60px. Five
+  entries therefore fit the 826px diagram column of a 1280px page. A longer timeline scrolls
+  inside its border.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-28T18:51:07.087Z",
+  "generatedAt": "2026-12-29T00:43:50.559Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4647,6 +4647,46 @@
       ],
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
+        "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0178",
+      "status": "Done",
+      "specDir": "specs/090-timeline-label-clip",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "No timeline label is clipped at 1280px or 375px wide"
+        },
+        {
+          "index": 2,
+          "checked": true,
+          "text": "A test covers a long label on the first and the last event"
+        },
+        {
+          "index": 3,
+          "checked": true,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 4,
+          "checked": true,
+          "text": "Spec phase: Phase 1: Reproduce"
+        },
+        {
+          "index": 5,
+          "checked": true,
+          "text": "Spec phase: Phase 2: Fix"
+        },
+        {
+          "index": 6,
+          "checked": true,
+          "text": "Spec phase: Phase 3: Release"
+        }
+      ],
+      "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
       ]
     }

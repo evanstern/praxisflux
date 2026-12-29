@@ -11,9 +11,13 @@ const TEXT_SIZE = 13;
 const MUTED_SIZE = 12;
 const LINE_HEIGHT = 16;
 const MUTED_LINE_HEIGHT = 14;
+// Minimum axis inset, and the clear space beyond an end entry's widest line.
+// SIDE_PAD + 4 * COL_GAP must leave five entries inside the 826px diagram
+// column of a 1280px page: a wider timeline scrolls and hides its last label.
 const SIDE_PAD = 60;
-const COL_GAP = 170;
-const COL_BUDGET_PAD = 24;
+const EDGE_PAD = 12;
+const COL_GAP = 160;
+const COL_BUDGET_PAD = 14;
 const GAP_FROM_AXIS = 14;
 const GROUP_GAP = 4;
 const TOP_MARGIN = 10;
@@ -99,18 +103,16 @@ export function render(data, ctx) {
 
   // Edge-label overhang guard: every group is drawn
   // text-anchor=middle on its entry's own marker x, so a wide line can
-  // extend past SIDE_PAD even though every *interior* entry is already
-  // safe (COL_GAP is wider than the wrap budget, so neighbours never
-  // collide) — only the first and last entries have no neighbour on the
-  // outward side to have already proven that. Grows the left/right inset
-  // (never shrinks it below SIDE_PAD) so every entry's own measured
-  // half-width fits before the canvas edge.
+  // extend past SIDE_PAD. Only the first and last entries reach an edge.
+  // The inset is the entry's measured half-width plus EDGE_PAD, never less
+  // than SIDE_PAD. Do not add the half-width on top of SIDE_PAD: that
+  // made a five-entry timeline wider than the page column.
   const n = entries.length;
   let leftInset = SIDE_PAD;
   let rightInset = SIDE_PAD;
   laidOut.forEach((l, i) => {
-    leftInset = Math.max(leftInset, SIDE_PAD + l.halfWidth - i * COL_GAP);
-    rightInset = Math.max(rightInset, SIDE_PAD + l.halfWidth - (n - 1 - i) * COL_GAP);
+    leftInset = Math.max(leftInset, l.halfWidth + EDGE_PAD - i * COL_GAP);
+    rightInset = Math.max(rightInset, l.halfWidth + EDGE_PAD - (n - 1 - i) * COL_GAP);
   });
 
   const colX = entries.map((_, i) => leftInset + i * COL_GAP);
