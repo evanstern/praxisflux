@@ -105,6 +105,35 @@ gate, teach.
 - Keep `aria-hidden="true"` on a ring that sits next to its text.
 - Give a ring without text `role="img"` and an `aria-label`.
 
+## Plugin marks
+
+The praxisflux mark and each plugin mark are in `lib/html/marks.html`. A mark is the ring with
+an emblem in its centre. The emblem is the line drawing. It is also used alone.
+
+1. Copy the `praxisflux:marks-css` region of `lib/html/marks.html` into your page styles.
+2. Copy the `praxisflux:mark-<name>` or `praxisflux:emblem-<name>` region into your page body.
+3. Do not change the classes or the path data.
+
+The names are `praxisflux`, `grounding-wiki`, `research`, `reorient`, `spec-bridge`, `pdlc`,
+`build`, `team-review`, `educate`, `explainer`, `architecture-explorer` and `codebase-to-course`.
+
+Each mark has one stage class. The stage segment takes the accent.
+
+| Stage class | Segment |
+|---|---|
+| `mark--ground` | first |
+| `mark--plan` | second |
+| `mark--build` | third |
+| `mark--gate` | fourth |
+| `mark--teach` | fifth |
+
+- Show the full mark at 24px and above.
+- Show the emblem alone below 24px.
+- Do not set `fill`, `stroke` colour or `style` on the SVG.
+- Keep `aria-hidden="true"` on a mark or emblem that sits next to its name.
+- Give a mark or emblem without text `role="img"` and an `aria-label`.
+- Remove `aria-hidden="true"` when you add `role="img"`.
+
 ## The stamp line
 
 End each page with one stamp line: the ring, then `Made with praxis · <plugin> <version>`.

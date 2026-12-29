@@ -3,7 +3,7 @@ name: team-review-plugin
 description: The team-review plugin — a lead-plus-subagent architecture review of a caller-supplied codebase, read-only by doctrine, proven by an output gate (report sections + resolving citations + target untouched) and a Stop hook over in-flight run records.
 kind: component
 sources:
-  - team-review/.claude-plugin/plugin.json@9808cee3527ed461ca6601cf9ebc4d1b3251fc6e
+  - team-review/.claude-plugin/plugin.json@59ba8327a8a6a31b1bc3e8e109497d11434a7070
   - team-review/README.md@889daea83b0e6f25ebb99bf580d55ff4cee6fb52
   - team-review/skills/team-review/SKILL.md@947160588511f60185cb4657b9b6b9d7d2d1a6b6
   - team-review/gates/review.mjs@85c3e42ea7ada8baa975c8581adfff66b306804b

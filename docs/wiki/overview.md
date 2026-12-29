@@ -4,7 +4,7 @@ description: What praxisflux is — a Claude Code plugin marketplace on one shar
 kind: concept
 sources:
   - README.md@761b6fd424507f3f81fa36d2457960344cfce91d
-  - AGENTS.md@4159b1741753605a8aa0af5f7e99239c777b5550
+  - AGENTS.md@869f444474aa592488bda30a84160b58edaa8151
 ---
 
 # praxisflux — system overview

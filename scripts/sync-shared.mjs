@@ -29,6 +29,10 @@ export const SYNCS = [
   { source: "lib/toolkit/tooltip.md",
     regions: ["praxisflux:tooltip-css", "praxisflux:tooltip-js"],
     consumers: ["educate/templates/.template/deck.html"] },
+  // The plugin marks page: its own SVG and CSS, the suite tokens stamped from the base.
+  { source: "lib/html/base.html",
+    regions: ["praxisflux:tokens"],
+    consumers: ["lib/html/marks.html"] },
   // Explainer's page shells: the mark and stamp CSS go in the shared sheet, the mark markup
   // in both shell templates.
   { source: "lib/html/base.html",
