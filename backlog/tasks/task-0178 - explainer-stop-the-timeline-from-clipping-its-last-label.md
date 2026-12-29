@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-28T18:51:04Z'
-updated_date: '2026-12-29T00:30:40Z'
+updated_date: '2026-12-29T00:31:32Z'
 field_updated_at:
   status: '2026-12-29T00:30:40.820Z'
   assignee: '2026-12-29T00:30:40.820Z'
-  content: '2026-12-29T00:30:40.820Z'
+  content: '2026-12-29T00:31:32.250Z'
 labels: []
 dependencies: []
 ordinal: 203000
@@ -34,6 +34,9 @@ Spec: specs/090-timeline-label-clip
 - [ ] #1 No timeline label is clipped at 1280px or 375px wide
 - [ ] #2 A test covers a long label on the first and the last event
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: Phase 1: Reproduce
+- [ ] #5 Spec phase: Phase 2: Fix
+- [ ] #6 Spec phase: Phase 3: Release
 <!-- AC:END -->
 
 ## Implementation Notes
