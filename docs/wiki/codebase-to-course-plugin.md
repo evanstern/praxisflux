@@ -3,7 +3,7 @@ name: codebase-to-course-plugin
 description: Plugin that turns any codebase into a self-contained single-page interactive HTML course for non-technical learners, with a corpus-aware analysis phase and an output gate.
 kind: component
 sources:
-  - codebase-to-course/.claude-plugin/plugin.json@7a16240025a3467574f77f55732997804f8305e5
+  - codebase-to-course/.claude-plugin/plugin.json@d85feafa0a1e478b5dfba98d58f4bb94e03b9e8d
   - codebase-to-course/README.md@454d6192252acbeba4b2406192c7a8bbf5b86130
   - codebase-to-course/skills/codebase-to-course/SKILL.md@4b4a5468157552915b2e8f7b3944afdba9e585e8
   - codebase-to-course/skills/codebase-to-course/references/content-philosophy.md@7013652806b1add8b7fdb3d2c1681f3d9a159fe4
