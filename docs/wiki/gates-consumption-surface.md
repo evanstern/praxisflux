@@ -5,7 +5,7 @@ kind: component
 sources:
   - scripts/build-npm.mjs@11932fdebc65eef5e857c8cbd39e155bccaabed7
   - scripts/run-gates.mjs@b8895cd9f27b84113e5e0a1bf0b5a3a85c034fa7
-  - action.yml@6f09ab93c6818db9c6477d7d819a3308abb907c5
+  - action.yml@ba45276869cf909519c51719f380af5292219398
   - docs/consuming-gates.md@71403a701e99293a82d2a869ab03dc4ddf806e3b
 ---
 

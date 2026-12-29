@@ -566,6 +566,100 @@ test("swimlanes render() draws a box per cell, marks new/changed cells, and wrap
   assertNoColourOrVar(result.svg);
 });
 
+// Connector geometry. `rects` are the cell boxes in emit order; `segments` are the
+// connector lines without the two arrowhead strokes, which are hypot(7, 4.5) long.
+function swimlaneGeometry(data) {
+  const { svg } = renderSwimlanes(data, { classes: DIAGRAM_BASE_CLASSES });
+  const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], Number(m[2])]));
+  const rects = [...svg.matchAll(/<rect [^>]*>/g)].map((m) => attrs(m[0]));
+  const lines = [...svg.matchAll(/<line [^>]*>/g)].map((m) => attrs(m[0]));
+  const isHead = (l) => Math.abs(Math.hypot(l.x2 - l.x1, l.y2 - l.y1) - Math.hypot(7, 4.5)) < 1e-6;
+  return { rects, segments: lines.filter((l) => !isHead(l)), heads: lines.filter(isHead) };
+}
+
+// True when the segment enters the open interior of the rectangle.
+function entersRect(l, r) {
+  let t0 = 0;
+  let t1 = 1;
+  const e = 0.01;
+  const dx = l.x2 - l.x1;
+  const dy = l.y2 - l.y1;
+  for (const [p, q] of [
+    [-dx, l.x1 - (r.x + e)],
+    [dx, r.x + r.width - e - l.x1],
+    [-dy, l.y1 - (r.y + e)],
+    [dy, r.y + r.height - e - l.y1],
+  ]) {
+    if (p === 0) {
+      if (q < 0) return false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+  }
+  return t0 < t1;
+}
+
+function onBorder(x, y, r) {
+  const near = (a, b) => Math.abs(a - b) < 0.01;
+  const inX = x >= r.x - 0.01 && x <= r.x + r.width + 0.01;
+  const inY = y >= r.y - 0.01 && y <= r.y + r.height + 0.01;
+  return (inY && (near(x, r.x) || near(x, r.x + r.width))) || (inX && (near(y, r.y) || near(y, r.y + r.height)));
+}
+
+// One arrow per call: the path is unbroken, joins the two borders and enters no box.
+function assertBorderToBorder(data, fromBox, toBox) {
+  const { rects, segments, heads } = swimlaneGeometry(data);
+  const first = segments[0];
+  const last = segments[segments.length - 1];
+  assert.ok(onBorder(first.x1, first.y1, rects[fromBox]), `start ${first.x1},${first.y1} is not on the source border`);
+  assert.ok(onBorder(last.x2, last.y2, rects[toBox]), `end ${last.x2},${last.y2} is not on the target border`);
+  for (let i = 1; i < segments.length; i += 1) {
+    assert.deepEqual([segments[i].x1, segments[i].y1], [segments[i - 1].x2, segments[i - 1].y2], "path is broken");
+  }
+  for (const h of heads) assert.deepEqual([h.x1, h.y1], [last.x2, last.y2], "arrowhead tip is not at the path end");
+  for (const l of segments) {
+    rects.forEach((r, i) => assert.ok(!entersRect(l, r), `line ${JSON.stringify(l)} enters box ${i}`));
+  }
+  // A shallow approach puts one arrowhead stroke a few px over the border. Text
+  // starts at least 10px inside a box, so the strokes must stay out of that area.
+  for (const l of heads) {
+    rects.forEach((r, i) => {
+      const textArea = { x: r.x + 10, y: r.y + 10, width: r.width - 20, height: r.height - 20 };
+      assert.ok(!entersRect(l, textArea), `arrowhead ${JSON.stringify(l)} reaches the text area of box ${i}`);
+    });
+  }
+}
+
+function threeByThree(cells, from, to) {
+  return {
+    columns: ["c1", "c2", "c3"].map((id) => ({ id, label: id })),
+    lanes: ["a", "b", "c"].map((id) => ({
+      id,
+      label: id,
+      cells: Object.fromEntries((cells[id] || []).map((c) => [c, { label: `${id} ${c}` }])),
+    })),
+    arrows: [{ from, to }],
+  };
+}
+
+test("swimlanes connector between two lanes runs from border to border and crosses neither box", () => {
+  assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c2"] }, "a:c1", "b:c2"), 0, 1);
+  assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c1"] }, "a:c1", "b:c1"), 0, 1);
+});
+
+test("swimlanes connector inside one lane runs from border to border and crosses neither box", () => {
+  assertBorderToBorder(threeByThree({ a: ["c1", "c2"] }, "a:c1", "a:c2"), 0, 1);
+  assertBorderToBorder(threeByThree({ a: ["c1", "c2"] }, "a:c2", "a:c1"), 1, 0);
+});
+
+test("swimlanes connector routes around a third box instead of crossing it", () => {
+  // Same lane, same column (both directions) and diagonal, each with a box between.
+  assertBorderToBorder(threeByThree({ a: ["c1", "c2", "c3"] }, "a:c1", "a:c3"), 0, 2);
+  assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c1"], c: ["c1"] }, "a:c1", "c:c1"), 0, 2);
+  assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c1"], c: ["c1"] }, "c:c1", "a:c1"), 2, 0);
+  assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c2"], c: ["c3"] }, "a:c1", "c:c3"), 0, 2);
+  assertBorderToBorder(threeByThree({ a: ["c1"], b: ["c2"], c: ["c3"] }, "c:c3", "a:c1"), 2, 0);
+});
+
 test("swimlanes render() rejects a cells key naming an unknown column", () => {
   const data = {
     columns: [{ id: "c1", label: "Design" }],
