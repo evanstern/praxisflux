@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "provider": "backlog",
-  "generatedAt": "2026-12-29T03:05:49.553Z",
+  "generatedAt": "2026-12-29T03:10:26.746Z",
   "links": [
     {
       "id": "TASK-27",
@@ -4435,6 +4435,48 @@
       "dispatches": [
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6",
         "tier=sonnet pinned=claude-sonnet-5-6 served=claude-sonnet-5-6"
+      ]
+    },
+    {
+      "id": "TASK-0170",
+      "status": "In Progress",
+      "specDir": "specs/095-svg-marks",
+      "acs": [
+        {
+          "index": 1,
+          "checked": true,
+          "text": "The operator approves an emblem for praxisflux and for each plugin before it is drawn"
+        },
+        {
+          "index": 2,
+          "checked": false,
+          "text": "Each mark is inline SVG, takes colour through CSS classes, and follows light and dark"
+        },
+        {
+          "index": 3,
+          "checked": false,
+          "text": "Each mark stays legible at 16px and ships vendored through lib/"
+        },
+        {
+          "index": 4,
+          "checked": false,
+          "text": "All repo gates pass and the marketplace version rises"
+        },
+        {
+          "index": 5,
+          "checked": false,
+          "text": "Spec phase: Phase 1: Tests and source"
+        },
+        {
+          "index": 6,
+          "checked": false,
+          "text": "Spec phase: Phase 2: Vendor and document"
+        },
+        {
+          "index": 7,
+          "checked": false,
+          "text": "Spec phase: Phase 3: Release"
+        }
       ]
     },
     {
