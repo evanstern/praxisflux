@@ -5,6 +5,7 @@
 // against this plugin's own `core/`) as well as directly.
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -456,6 +457,26 @@ test("timeline render(): a wide caption on the last entry no longer overhangs th
   };
   const result = renderTimeline(data, { classes: DIAGRAM_BASE_CLASSES });
   assertTextExtentsWithinViewBox(result.svg, "timeline (wide last caption)");
+});
+
+// Content width of .ex-diagram at a 1280px viewport: 858px figure less 2 x 16px padding.
+const TIMELINE_COLUMN_WIDTH = 826;
+
+test("timeline render(): long labels on the first and last of five entries stay in the view box and fit a 1280px column", () => {
+  const long = { label: "WWWWWWWW WWWWWWW", date: "MMMMMMMM 2026", detail: "WWWWWMMMMM WWWWMMMM" };
+  const data = {
+    entries: [{ ...long, panel: "a" }, { label: "Two" }, { label: "Three" }, { label: "Four" }, { ...long, panel: "b" }],
+  };
+  const result = renderTimeline(data, { classes: DIAGRAM_BASE_CLASSES });
+  assertTextExtentsWithinViewBox(result.svg, "timeline (long first and last)");
+  const width = Number(/viewBox="0 0 (\d+) /.exec(result.svg)[1]);
+  assert.ok(width <= TIMELINE_COLUMN_WIDTH, `timeline is ${width}px wide; the column is ${TIMELINE_COLUMN_WIDTH}px`);
+});
+
+test("timeline example fits a 1280px column, so no end label is scrolled out of view", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(TIMELINE_DIR, "example.json"), "utf8"));
+  const result = renderTimeline(data, { classes: DIAGRAM_BASE_CLASSES });
+  assert.ok(result.minWidth <= TIMELINE_COLUMN_WIDTH, `timeline example is ${result.minWidth}px wide`);
 });
 
 // ----------------------------------------------------------------- swimlanes
