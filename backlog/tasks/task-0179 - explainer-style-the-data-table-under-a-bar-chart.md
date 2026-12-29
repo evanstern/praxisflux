@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-28T18:51:06Z'
-updated_date: '2026-12-29T01:00:53Z'
+updated_date: '2026-12-29T01:01:47Z'
 field_updated_at:
   status: '2026-12-29T01:00:53.397Z'
   assignee: '2026-12-29T01:00:53.397Z'
-  content: '2026-12-29T01:00:53.397Z'
+  content: '2026-12-29T01:01:47.401Z'
 labels: []
 dependencies: []
 ordinal: 204000
@@ -34,6 +34,9 @@ Spec: specs/092-bar-table-style
 - [ ] #1 The bar chart data table matches the explainer table pattern in light and dark
 - [ ] #2 Every text pair in the table reaches 4.5:1 and no text is under 12px
 - [ ] #3 All repo gates pass and the marketplace version rises
+- [ ] #4 Spec phase: Phase 1: Reproduce
+- [ ] #5 Spec phase: Phase 2: Fix
+- [ ] #6 Spec phase: Phase 3: Release
 <!-- AC:END -->
 
 ## Implementation Notes
