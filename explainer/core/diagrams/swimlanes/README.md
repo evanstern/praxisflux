@@ -44,6 +44,16 @@ actor has work in that phase. One of the five mechanical layouts.
   arrow `sequence` uses.
   - `dashed` — draws the connector dashed.
 
+## Connector routing
+
+- A connector starts on the border of its source box and ends on the border of its
+  target box. The arrowhead tip sits on the target border.
+- A connector runs straight along the line between the two box centres.
+- When that straight line crosses a third box, the connector turns at right angles.
+  It leaves the source by the top or bottom, runs along the gap between two rows,
+  runs along the gap between two columns, and enters the target from the side.
+- Two rerouted connectors can share a gap, so their segments can overlap.
+
 ## Layout notes
 
 - Column width and the row-header width are both fixed budgets (not sized from

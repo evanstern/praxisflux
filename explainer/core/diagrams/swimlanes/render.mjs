@@ -5,7 +5,7 @@
 // a team-by-stage or component-by-environment grid.
 
 import { wrapToBudget } from "../_shared/text.mjs";
-import { connector, nodeGroup, rect, svg, textLines } from "../_shared/svg.mjs";
+import { connector, line, nodeGroup, rect, svg, textLines } from "../_shared/svg.mjs";
 
 const TEXT_SIZE = 13;
 const LINE_HEIGHT = 16;
@@ -25,9 +25,62 @@ const BOTTOM_MARGIN = 16;
 const MAX_HEADER_LINES = 2;
 const MAX_LANE_LINES = 2;
 const MAX_CELL_LINES = 3;
+const BOX_CLEARANCE = 2; // a straight connector closer than this to a third box is rerouted
 
 function cellRef(laneId, colId) {
   return `${laneId}:${colId}`;
+}
+
+// The point where a ray from the box centre toward (dx, dy) leaves the box.
+function borderPoint(box, dx, dy) {
+  const t = dx || dy ? Math.min(box.halfWidth / Math.abs(dx), box.halfHeight / Math.abs(dy)) : 0;
+  return [box.cx + dx * t, box.cy + dy * t];
+}
+
+// Whether the segment p-q touches the box grown by BOX_CLEARANCE (Liang-Barsky clip).
+function crossesBox([x1, y1], [x2, y2], box) {
+  const halfWidth = box.halfWidth + BOX_CLEARANCE;
+  const halfHeight = box.halfHeight + BOX_CLEARANCE;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  let enter = 0;
+  let leave = 1;
+  for (const [p, q] of [
+    [-dx, x1 - (box.cx - halfWidth)],
+    [dx, box.cx + halfWidth - x1],
+    [-dy, y1 - (box.cy - halfHeight)],
+    [dy, box.cy + halfHeight - y1],
+  ]) {
+    if (p === 0) {
+      if (q < 0) return false;
+    } else if (p < 0) enter = Math.max(enter, q / p);
+    else leave = Math.min(leave, q / p);
+  }
+  return enter < leave;
+}
+
+// The points of one connector, border to border. Straight along the centre line
+// unless that crosses a third box; then right angles through the gutters, which
+// hold no box: out of the source's top or bottom, along the row gap, along the
+// column gap beside the target, and into the target's side.
+function route(from, to, boxes) {
+  const dx = to.cx - from.cx;
+  const dy = to.cy - from.cy;
+  const start = borderPoint(from, dx, dy);
+  const end = borderPoint(to, -dx, -dy);
+  if (!boxes.some((box) => box !== from && box !== to && crossesBox(start, end, box))) return [start, end];
+
+  const down = dy >= 0 ? 1 : -1;
+  const rowGapY = (down > 0 ? from.rowBottom : from.rowTop) + down * (ROW_GAP / 2);
+  const side = dx > 0 ? -1 : 1;
+  const colGapX = to.cx + side * (COL_WIDTH / 2);
+  return [
+    [from.cx, from.cy + down * from.halfHeight],
+    [from.cx, rowGapY],
+    [colGapX, rowGapY],
+    [colGapX, to.cy],
+    [to.cx + side * to.halfWidth, to.cy],
+  ];
 }
 
 export function render(data, ctx) {
@@ -99,7 +152,7 @@ export function render(data, ctx) {
 
   // Lay out rows top to bottom, recording each cell's box geometry (for
   // arrows) as we go.
-  const cellCenters = new Map(); // "laneId:colId" -> {cx, cy}
+  const cellBoxes = new Map(); // "laneId:colId" -> {cx, cy, halfWidth, halfHeight, rowTop, rowBottom}
   const parts = [];
   let y = headerBottom;
   for (const row of laneLayouts) {
@@ -142,7 +195,14 @@ export function render(data, ctx) {
         textAnchor: "middle",
       });
       parts.push(nodeGroup(cellLayout.cell.panel, [boxRect, label]));
-      cellCenters.set(cellRef(row.lane.id, col.id), { x: cx, y: rowCenterY });
+      cellBoxes.set(cellRef(row.lane.id, col.id), {
+        cx,
+        cy: rowCenterY,
+        halfWidth: boxWidth / 2,
+        halfHeight: boxHeight / 2,
+        rowTop,
+        rowBottom: rowTop + row.rowHeight,
+      });
     });
 
     y = rowTop + row.rowHeight + ROW_GAP;
@@ -150,15 +210,23 @@ export function render(data, ctx) {
   const bottom = y - ROW_GAP + BOTTOM_MARGIN;
 
   const arrowParts = arrows.map((arrow, i) => {
-    const from = cellCenters.get(arrow.from);
+    const from = cellBoxes.get(arrow.from);
     if (!from) {
       throw new Error(`swimlanes arrow ${i + 1}: "from" ("${arrow.from}") is not a lane:column with a cell`);
     }
-    const to = cellCenters.get(arrow.to);
+    const to = cellBoxes.get(arrow.to);
     if (!to) {
       throw new Error(`swimlanes arrow ${i + 1}: "to" ("${arrow.to}") is not a lane:column with a cell`);
     }
-    return connector(from.x, from.y, to.x, to.y, classes.line, Boolean(arrow.dashed));
+    const points = route(from, to, [...cellBoxes.values()]);
+    const dashed = Boolean(arrow.dashed);
+    // Every segment but the last is a plain line; the last carries the arrowhead.
+    const lead = points.slice(0, -2).map(([x1, y1], n) => {
+      const [x2, y2] = points[n + 1];
+      return line({ x1, y1, x2, y2, class: classes.line, "stroke-dasharray": dashed ? "4,3" : undefined });
+    });
+    const [[x1, y1], [x2, y2]] = points.slice(-2);
+    return lead.join("") + connector(x1, y1, x2, y2, classes.line, dashed);
   });
 
   const svgMarkup = svg({
