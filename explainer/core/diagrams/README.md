@@ -74,7 +74,9 @@ every kind, wherever it lives, is guaranteed to reach.
     inside the same `.ex-diagram` wrapper. A generator that never sets it
     (every other core kind, currently) is unaffected — `handleDiagram`
     treats a missing `html` as `""`. Use real semantic HTML here (e.g.
-    `bar`'s `<table>`), not more SVG — if you need more SVG, put it in `svg`
+    `bar`'s `<table>` in the
+    `table` pattern's `.ex-table` wrapper; the build ships a pattern's CSS for any
+    `ex-<name>` class in this markup), not more SVG — if you need more SVG, put it in `svg`
     instead.
 - Over-budget text (a label that needs more lines than its node's limit
   allows, or a single word wider than its budget even alone) must throw,

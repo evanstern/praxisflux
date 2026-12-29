@@ -22,6 +22,9 @@
      this wrapper's internal layout from affecting anything outside it. */
   contain: layout;
 }
+/* Inside a diagram figure (core/diagrams/bar's data table) the figure's own
+   padding already spaces the bottom edge. */
+.ex-diagram > .ex-table { margin-bottom: 0; }
 .ex-table table {
   border-collapse: collapse;
   width: 100%;
